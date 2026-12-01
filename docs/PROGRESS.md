@@ -7,6 +7,13 @@
 
 Sahibin kararı 24 (18 Kasım 2026): ana oturum M2'den M7'ye sormadan ilerler; akışlar CLAUDE.md "M2 akışları" tablosunda. Sıra URETIM §6: M2 çekirdek sandbox → M3 Kabarma ve savaş → M4 dünya ve içerik → M5 çok oyunculu → M6 cila → M7 çıkış.
 
+### Durum (1 Aralık 2026): yeniden başlama
+
+- **Kararlar:** CLAUDE.md "1 Aralık 2026 kararları" (sahibin kararı 26): Tripossible programıyla Tripo'nun üretebildiği her varlık üretilir; ElevenLabs serbest; kodlama akışları Opus medium, ayak işi Sonnet.
+- **Akışlar:** dilcekisme, anamaya, canli, nesne, ses.
+- **Engel (sahipte):** Tripo API anahtarı (`tripo doctor`: 401) ve `.env` içindeki ElevenLabs anahtarı (401) geçersiz. Yenilenene dek akışlar istem, manifest ve hat hazırlar, harcama yapmaz.
+- **Varlık envanteri (main `1f80431`):** 47 `assets.json` satırının 44'ü yer tutucu, ama çoğunun gerçek .glb'si var. Kodla kurulan: 26 yaratığın 19'u ve 3 türün gövdesi, 6 Ata, 6 Azman, 5 Oyuk koruyucusu, 5 kule ve 4 tuzak (öteki 3+4 Blender betiği yer tutucusu), 6 aracın hepsi, 24 ekinin 23'ü, 174 yerleştirilebilirin yaklaşık 150'si. Kozmetik, Çapa başlığı ve Holding birimlerinin modeli denetlenmedi.
+
 ### Durum (19 Kasım 2026, öğlen): sahip çalışmayı haftaya kadar durdurdu
 
 - **Yer:** main `ec84400`, origin'e push edildi. İki yarım iş origin'de ayrı dalda:
