@@ -97,9 +97,13 @@
     },
     {
       "id": "hu", "name": "Hu", "archetype": "flyer", "weight": 2, "hp": 40, "damage": 5, "speed": 4.5, "swollenScale": 2.6, "weakPointMult": 2.0, "biome": "sis_korusu",
-      "rig": { "plan": "bird", "model": "code:hu", "height": 0.95, "yaw": 0, "triBudget": 8000,
-        "bones": { "root": "root", "body": "body", "head": "head", "comb": "comb", "tail": "tail", "wing_l": "wing_l", "wing_r": "wing_r", "thigh_l": "thigh_l", "shin_l": "shin_l", "foot_l": "foot_l", "thigh_r": "thigh_r", "shin_r": "shin_r", "foot_r": "foot_r" },
-        "placeholder": ["walk"] },
+      "rig": { "plan": "bird",
+          "model": "res://assets/models/hu/hu.glb",
+          "height": 0.95,
+          "yaw": 0,
+          "triBudget": 8000,
+          "bones": {"root": "root", "body": "body", "head": "head", "comb": "comb", "tail": "tail", "wing_l": "wing_l", "wing_r": "wing_r", "thigh_l": "thigh_l", "shin_l": "shin_l", "foot_l": "foot_l", "thigh_r": "thigh_r", "shin_r": "shin_r", "foot_r": "foot_r"},
+          "placeholder": ["walk"] },
       "swell": { "push": 0.03, "wobble": 0.02, "glow": 0.9, "veinScale": 5.0, "seconds": 1.2, "stepJiggle": 0.01, "hitJiggle": 0.03 },
       "wild": { "stance": "nocturnal", "active": "night", "wanderRadius": 14, "walkSpeedMult": 0.4, "runSpeedMult": 1.0, "fleeRadius": 5, "fleeSeconds": 3, "roost": "tree", "flyHeight": 2.2, "pauseMin": 2, "pauseMax": 4, "idleShare": 0.7, "grazeShare": 0.1 }
     },

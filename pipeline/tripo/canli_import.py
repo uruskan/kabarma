@@ -69,6 +69,22 @@ def find_export(asset):
     return ex[-1] if ex else None
 
 
+def short_image_names(glb, asset):
+    """rig_bird.py goruntu adina onek yigar (yuzlerce karakter); Godot cikarirken Windows yol sinirina takilir
+    (_parse_image_save_image). GLB'deki goruntu adlarini kisaltir: <varlik>_<i>."""
+    import struct
+    raw = open(glb, "rb").read()
+    jl = struct.unpack("<I", raw[12:16])[0]
+    j = json.loads(raw[20:20 + jl])
+    rest = raw[20 + jl:]
+    for i, im in enumerate(j.get("images", [])):
+        im["name"] = f"{asset}_{i}"
+    js = json.dumps(j, separators=(",", ":")).encode()
+    js += b" " * ((4 - len(js) % 4) % 4)
+    total = 12 + 8 + len(js) + len(rest)
+    open(glb, "wb").write(b"glTF" + struct.pack("<II", 2, total) + struct.pack("<I", len(js)) + b"JSON" + js + rest)
+
+
 def rig_ok(glb):
     """GLB'de deri (skin) var mi: Tripo rig denemesi basarili mi."""
     import struct
@@ -338,12 +354,15 @@ def import_asset(asset, dry=False):
             rig = dict(old, model=f"res://assets/models/{asset}/{asset}.glb", yaw=0, bones={k: k for k in old["bones"]}, placeholder=["walk"])
             rig.pop("clips", None); rig.pop("clipSpeed", None)
         else:
-            mesh = os.path.join(prog, f"{asset}_mesh.glb")
+            tmp = os.path.join(os.environ.get("TEMP", prog), "canli_tmp", asset)  # ara dosyalar repoya girmez
+            os.makedirs(tmp, exist_ok=True)
+            mesh = os.path.join(tmp, f"{asset}_mesh.glb")
             if not dry:
                 blender("clean_asset.py", "--in", src, "--out", mesh, "--name", asset, "--height", old["height"], "--tris", tris,
                         "--class", klass(tris), "--keep_texture")
                 blender("rig_bird.py", "--in", mesh, "--out", out, "--name", f"{asset}_rig", "--height", old["height"],
-                        "--src_forward", "+z", "--renders", prog)
+                        "--src_forward", "+z", "--renders", tmp)
+                short_image_names(out, asset)
             rig = dict(old, model=f"res://assets/models/{asset}/{asset}.glb", yaw=0, triBudget=tris)
         print(json.dumps(rig, ensure_ascii=False))
         if not dry:
