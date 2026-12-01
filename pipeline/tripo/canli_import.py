@@ -439,8 +439,13 @@ def import_asset(asset, dry=False):
                     "--tris", tris)
     else:
         if not dry:
+            # Tek GLB (LOD'u Godot uretir), kucuk parcada 512 doku (1 Aralik temizlik kurali)
             blender("clean_asset.py", "--in", src, "--out", out, "--name", asset, "--height", 1.0, "--tris", tris,
-                    "--class", klass(tris), "--keep_texture")
+                    "--class", klass(tris), "--keep_texture", "--lods=", "--tex_size", 512 if tris <= 2000 else 1024)
+            for suf in ("_lod1.glb", "_lod2.glb", "_hull.tres", "_icon.png"):
+                p = os.path.splitext(out)[0] + suf
+                if os.path.exists(p):
+                    os.remove(p)
     if not dry:
         sys.path.insert(0, os.path.join(ROOT, "pipeline"))
         from glb_external import externalize
