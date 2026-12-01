@@ -15,7 +15,7 @@ public static class DataLoc
     /// <summary>Gorunen metin alanlari (ozellik adi). Kimlik, model, renk, ses yolu gibi alanlar girmez.</summary>
     public static readonly HashSet<string> Fields = new(StringComparer.Ordinal)
     {
-        "Name", "Text", "Description", "Desc", "Title", "Lines", "ChainText", "OfferingName", "Hint", "Flavor", "Label", "Subtitle", "Summary",
+        "Name", "Text", "Description", "Desc", "Title", "Lines", "ChainText", "Goal", "OfferingName", "Hint", "Flavor", "Label", "Subtitle", "Summary",
     };
 
     /// <summary>Gorunen metni olmayan aileler (GameData ozellik adi): model, govde, ses, girdi, grafik, sunucu ayarlari.</summary>

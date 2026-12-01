@@ -51,7 +51,7 @@ public partial class Director
     public void SayLine(string id)
     {
         if (string.IsNullOrEmpty(id)) return;
-        var text = Data.Scenario.Text(id);
+        var text = Loc.Language != "tr" && Loc.Has($"line.{id}") ? Loc.T($"line.{id}") : Data.Scenario.Text(id); // M6 dil: line.<kimlik> (locale/lines.loc)
         if (string.IsNullOrEmpty(text)) text = Data.Suna.Text(id, SunaLang); // M6: suna.json (TR ve EN)
         if (string.IsNullOrEmpty(text)) { GD.PushWarning($"Suna: '{id}' repligi yok"); return; }
         Hud.Say(text);

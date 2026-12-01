@@ -83,13 +83,13 @@ public static class Loc
     }
 
     /// <summary>Dili degistirir ve saklar; Changed olayi acik panellerin yenilenmesi icin.</summary>
-    public static void SetLanguage(string code)
+    public static void SetLanguage(string code, bool persist = true)
     {
         Init();
         if (!LocTable.Codes.Contains(code) || code == _lang) return;
         _lang = code;
         TranslationServer.SetLocale(code);
-        try { using var f = FileAccess.Open(SavePath, FileAccess.ModeFlags.Write); f?.StoreString(code); } catch { }
+        if (persist) try { using var f = FileAccess.Open(SavePath, FileAccess.ModeFlags.Write); f?.StoreString(code); } catch { } // sinama saklamaz (sahibin secimi)
         foreach (var w in _data) if (w.TryGetTarget(out var d)) DataLoc.Apply(d, DataText);
         Changed?.Invoke();
     }
