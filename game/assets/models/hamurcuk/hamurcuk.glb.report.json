@@ -1,0 +1,11 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\hamurcuk\\canli__hamurcuk__export.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\hamurcuk\\hamurcuk.glb",
+ "body": "hamurcuk",
+ "tris_before": 1929202,
+ "tris_after": 5000,
+ "heat_failed": false,
+ "unweighted_fixed": 0,
+ "bones": 5,
+ "size_kb": 595
+}

@@ -1,0 +1,27 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\vicik\\canli__vicik__export.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\vicik\\vicik.glb",
+ "bones": 26,
+ "tris_before": 19128,
+ "tris_after": 7999,
+ "unweighted_verts": 0,
+ "verts": 9001,
+ "textures": {
+  "canli__vicik__export_basecolor": [
+   2048,
+   2048
+  ],
+  "canli__vicik__export_normal": [
+   2048,
+   2048
+  ],
+  "canli__vicik__export_rm": [
+   2048,
+   2048
+  ]
+ },
+ "clips": [
+  "walk"
+ ],
+ "size_kb": 1974
+}

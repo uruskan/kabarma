@@ -1,0 +1,202 @@
+{
+  "name": "hu_rig",
+  "input": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\progress\\varlik\\canli\\hu\\hu_mesh.glb",
+  "height": 0.95,
+  "src_forward": "+z",
+  "weights": "geo",
+  "heat_error": null,
+  "heat_check": {
+    "vertices": 6428,
+    "unweighted": 48,
+    "region_vertices": 3699,
+    "wrong_region": 360,
+    "wrong_ratio": 0.097
+  },
+  "check": {
+    "vertices": 6428,
+    "unweighted": 0,
+    "region_vertices": 3723,
+    "wrong_region": 0,
+    "wrong_ratio": 0.0
+  },
+  "tris": 7754,
+  "bones": {
+    "root": {
+      "head": [
+        0.0,
+        -0.062,
+        0.0
+      ],
+      "tail": [
+        0.0,
+        -0.062,
+        0.114
+      ],
+      "parent": null
+    },
+    "body": {
+      "head": [
+        0.0,
+        -0.062,
+        0.057
+      ],
+      "tail": [
+        0.0,
+        -0.062,
+        0.551
+      ],
+      "parent": "root"
+    },
+    "head": {
+      "head": [
+        0.0,
+        -0.062,
+        0.551
+      ],
+      "tail": [
+        0.0,
+        -0.062,
+        0.817
+      ],
+      "parent": "body"
+    },
+    "comb": {
+      "head": [
+        0.0,
+        -0.058,
+        0.817
+      ],
+      "tail": [
+        0.0,
+        -0.058,
+        0.95
+      ],
+      "parent": "head"
+    },
+    "tail": {
+      "head": [
+        0.0,
+        0.187,
+        0.099
+      ],
+      "tail": [
+        0.0,
+        0.374,
+        0.156
+      ],
+      "parent": "body"
+    },
+    "wing_l": {
+      "head": [
+        0.219,
+        -0.032,
+        0.491
+      ],
+      "tail": [
+        0.343,
+        -0.032,
+        0.387
+      ],
+      "parent": "body"
+    },
+    "thigh_l": {
+      "head": [
+        0.106,
+        0.0,
+        0.076
+      ],
+      "tail": [
+        0.106,
+        0.0,
+        0.0
+      ],
+      "parent": "body"
+    },
+    "shin_l": {
+      "head": [
+        0.106,
+        0.0,
+        0.0
+      ],
+      "tail": [
+        0.106,
+        0.0,
+        0.029
+      ],
+      "parent": "thigh_l"
+    },
+    "foot_l": {
+      "head": [
+        0.106,
+        0.0,
+        0.029
+      ],
+      "tail": [
+        0.106,
+        0.0,
+        0.009
+      ],
+      "parent": "shin_l"
+    },
+    "wing_r": {
+      "head": [
+        -0.219,
+        -0.031,
+        0.485
+      ],
+      "tail": [
+        -0.343,
+        -0.031,
+        0.381
+      ],
+      "parent": "body"
+    },
+    "thigh_r": {
+      "head": [
+        -0.106,
+        0.0,
+        0.076
+      ],
+      "tail": [
+        -0.106,
+        0.0,
+        0.0
+      ],
+      "parent": "body"
+    },
+    "shin_r": {
+      "head": [
+        -0.106,
+        0.0,
+        0.0
+      ],
+      "tail": [
+        -0.106,
+        0.0,
+        0.029
+      ],
+      "parent": "thigh_r"
+    },
+    "foot_r": {
+      "head": [
+        -0.106,
+        0.0,
+        0.029
+      ],
+      "tail": [
+        -0.106,
+        0.0,
+        0.009
+      ],
+      "parent": "shin_r"
+    }
+  },
+  "landmarks": {
+    "body_bottom": 0.0,
+    "head_base": 0.551,
+    "beak_y": -0.374,
+    "W": 0.708,
+    "D": 0.748
+  },
+  "pass": true
+}

@@ -40,6 +40,8 @@ public partial class WildSwarm : Node3D
         var body = data.Body(def.Id);
         var mesh = body != null ? CreatureBody.BuildStatic(body) : new ArrayMesh();
         if (body == null) GD.PrintErr($"SWARM {def.Id}: bodies.json'da uye govdesi yok");
+        // canli: Tripo uyesi varsa koddan govdenin kutusuna oturtulur (suru kurali ve sayilar degismez).
+        else if (CreatureModels.MemberMesh(def.Id, mesh.GetAabb()) is ArrayMesh tm) mesh = tm;
         _sw = new Swellable(mesh, def.Swell);
         _max = Swarms.Count(def.Swarm!, true);
         _mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = mesh, InstanceCount = _max, VisibleInstanceCount = Swarms.Count(def.Swarm!, false) };
@@ -49,7 +51,11 @@ public partial class WildSwarm : Node3D
         if (hb != null)
         {
             var root = new Node3D { Name = "Hive", TopLevel = true };
-            root.AddChild(CreatureBody.Build(hb, "HiveBody"));
+            var hiveCode = CreatureBody.Build(hb, "HiveBody");
+            // canli: Tripo kovani (vizviz_kovan) koddan kovanin kutusuna oturur; yoksa kod govdesi kalir.
+            var hiveModel = CreatureModels.FitBox(def.Id + "_kovan", CreatureModels.Bounds(hiveCode));
+            if (hiveModel != null) { hiveCode.QueueFree(); root.AddChild(hiveModel); }
+            else root.AddChild(hiveCode);
             AddChild(root);
             _hive = root;
             _hiveSw = new Swellable(root, def.Swell);

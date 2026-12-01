@@ -1,0 +1,30 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\findikci\\canli__findikci__export.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\findikci\\findikci.glb",
+ "bones": 65,
+ "tris_before": 18394,
+ "tris_after": 5000,
+ "unweighted_verts": 0,
+ "verts": 9070,
+ "textures": {
+  "canli__findikci__export_basecolor": [
+   2048,
+   2048
+  ],
+  "canli__findikci__export_normal": [
+   2048,
+   2048
+  ],
+  "canli__findikci__export_rm": [
+   2048,
+   2048
+  ]
+ },
+ "clips": [
+  "A small creature walks forward on two legs with a quick bouncy ",
+  "The small creature quickly bends down, grabs something from the",
+  "The small creature scurries forward fast on two legs, leaning f",
+  "The small creature stands on two legs, breathes, looks around n"
+ ],
+ "size_kb": 3123
+}

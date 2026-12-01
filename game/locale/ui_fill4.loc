@@ -1,0 +1,94 @@
+key,tr,en,de,fr,es,pt_BR,ru,zh_CN,ja,ko
+farm.gene_yield,Verim,Yield,Ertrag,Rendement,Rendimiento,Rendimento,Урожай,产量,収量,수확량
+farm.gene_speed,Hız,Speed,Tempo,Vitesse,Velocidad,Velocidade,Скорость,速度,速さ,속도
+farm.gene_hardy,Dayanıklılık,Hardiness,Widerstandskraft,Robustesse,Resistencia,Resistência,Выносливость,耐性,耐久性,내성
+farm.gene_maya,Maya,Maya,Maya,Maya,Maya,Maya,Maya,Maya,Maya,Maya
+farm.no_seed,TOHUM YOK,NO SEEDS,KEIN SAATGUT,AUCUNE GRAINE,SIN SEMILLAS,SEM SEMENTES,НЕТ СЕМЯН,没有种子,種がない,씨앗 없음
+farm.wild_hint,Yabani bitkiyi Biçme ile topla: ürün ve tohum verir.,Harvest wild plants with Reaping: they give crops and seeds.,Ernte Wildpflanzen mit Mähen: Sie liefern Ertrag und Saatgut.,Récolte les plantes sauvages avec Fauchage : elles donnent des récoltes et des graines.,Cosecha las plantas silvestres con Siega: dan cultivos y semillas.,Colha plantas selvagens com Ceifa: elas dão colheita e sementes.,Собирай дикие растения Жатвой: они дают урожай и семена.,用收割采集野生植物:可获得作物和种子。,野生の植物は刈り取りで収穫:作物と種が手に入る。,야생 식물은 베기로 수확하세요: 작물과 씨앗을 얻습니다.
+farm.seed_head,TOHUM · {0},SEED · {0},SAATGUT · {0},GRAINE · {0},SEMILLA · {0},SEMENTE · {0},СЕМЕНА · {0},种子 · {0},種 · {0},씨앗 · {0}
+farm.info,{0} · {1} gün · su: {2},{0} · {1} days · water: {2},{0} · {1} Tage · Wasser: {2},{0} · {1} jours · eau : {2},{0} · {1} días · agua: {2},{0} · {1} dias · água: {2},{0} · {1} дн. · вода: {2},{0} · {1} 天 · 水分:{2},{0} · {1}日 · 水:{2},{0} · {1}일 · 물: {2}
+farm.perennial,kalıcı,perennial,mehrjährig,vivace,perenne,perene,многолетнее,多年生,多年生,다년생
+farm.dark,karanlıkta,in the dark,im Dunkeln,dans le noir,en la oscuridad,no escuro,в темноте,黑暗中,暗闇で,어둠 속에서
+farm.next_lineage,Sıradaki: kayıtlı soy ({0}/{1}),Next: registered lineage ({0}/{1}),Als Nächstes: registrierte Linie ({0}/{1}),Suivant : lignée enregistrée ({0}/{1}),Siguiente: linaje registrado ({0}/{1}),Próxima: linhagem registrada ({0}/{1}),Далее: записанная линия ({0}/{1}),下一个:已登记血统 ({0}/{1}),次:登録済みの系統 ({0}/{1}),다음: 등록된 혈통 ({0}/{1})
+farm.next_unregistered,Sıradaki: kayıtsız tohum (taban genleri),Next: unregistered seed (base genes),Als Nächstes: unregistriertes Saatgut (Basisgene),Suivant : graine non enregistrée (gènes de base),Siguiente: semilla sin registrar (genes base),Próxima: semente não registrada (genes básicos),Далее: незаписанные семена (базовые гены),下一个:未登记种子(基础基因),次:未登録の種(基本の遺伝子),다음: 미등록 씨앗 (기본 유전자)
+farm.alaca_seed,Alaca tohum: %50 Alaca verir,Alaca seed: 50% chance of Alaca,Alaca-Saatgut: 50 % Alaca-Chance,Graine Alaca : 50 % de donner de l'Alaca,Semilla Alaca: 50 % de dar Alaca,Semente Alaca: 50% de chance de dar Alaca,Семя Alaca: 50% шанс дать Alaca,Alaca种子:50% 几率产出Alaca,Alacaの種:50%でAlacaになる,Alaca 씨앗: 50% 확률로 Alaca
+farm.seed_cycle,{0} sıradaki tohum  ·  {1} tür elde,{0} next seed  ·  {1} kinds on hand,{0} nächstes Saatgut  ·  {1} Sorten vorrätig,{0} graine suivante  ·  {1} types en main,{0} siguiente semilla  ·  {1} tipos disponibles,{0} próxima semente  ·  {1} tipos em mãos,{0} следующие семена  ·  видов в наличии: {1},{0} 下一个种子  ·  持有 {1} 种,{0} 次の種  ·  所持 {1} 種類,{0} 다음 씨앗  ·  보유 {1}종
+farm.stage_seed,Tohum,Seed,Samen,Graine,Semilla,Semente,Семя,种子,種,씨앗
+farm.stage_sprout,Filiz,Sprout,Keimling,Pousse,Brote,Broto,Росток,幼芽,芽,새싹
+farm.stage_young,Genç,Young,Jung,Jeune,Joven,Jovem,Молодое,幼株,若い,어린
+farm.stage_mature,Olgun,Mature,Reif,Mûr,Maduro,Maduro,Зрелое,成熟,成熟,성숙
+farm.wild_tag,YABANİ,WILD,WILD,SAUVAGE,SILVESTRE,SELVAGEM,ДИКОЕ,野生,野生,야생
+farm.swollen_tag,KABARIK {0},SWOLLEN {0},AUFGEBLÄHT {0},GONFLÉ {0},HINCHADO {0},INCHADO {0},РАЗДУТОЕ {0},膨胀 {0},膨張 {0},부풀음 {0}
+farm.stats,Büyüme %{0}  ·  Nem {1}  ·  Bereket {2},Growth {0}%  ·  Moisture {1}  ·  Fertility {2},Wachstum {0} %  ·  Feuchte {1}  ·  Fruchtbarkeit {2},Croissance {0} %  ·  Humidité {1}  ·  Fertilité {2},Crecimiento {0} %  ·  Humedad {1}  ·  Fertilidad {2},Crescimento {0}%  ·  Umidade {1}  ·  Fertilidade {2},Рост {0}%  ·  Влага {1}  ·  Плодородие {2},生长 {0}%  ·  湿度 {1}  ·  肥力 {2},成長 {0}%  ·  湿り気 {1}  ·  肥沃度 {2},성장 {0}%  ·  습도 {1}  ·  비옥도 {2}
+farm.thirsty,Susuz: Sulama ile sula,Thirsty: water it with Watering,Durstig: mit Bewässerung gießen,Assoiffé : arrose avec Arrosage,Sediento: riégalo con Riego,Com sede: regue com Irrigação,Нужна вода: полей Поливом,缺水:用浇水浇灌,水不足:水やりで水をやる,목마름: 물주기로 물을 주세요
+farm.rotation,"Nöbet: art arda farklı aile, verim +%10","Rotation: different families in a row, yield +10%","Fruchtfolge: aufeinanderfolgend verschiedene Familien, Ertrag +10 %","Rotation : familles différentes à la suite, rendement +10 %","Rotación: familias distintas seguidas, rendimiento +10 %","Rodízio: famílias diferentes em sequência, rendimento +10%","Севооборот: разные семейства подряд, урожай +10%","轮作:连续种植不同科,产量 +10%",輪作:異なる科を続けて植えると収量 +10%,윤작: 다른 과를 연달아 심으면 수확량 +10%
+farm.harvest_wild,Biç: ürün ve yabani tohum (genler 1–3),Reap: crop and wild seed (genes 1–3),Mähen: Ertrag und Wildsaatgut (Gene 1–3),Faucher : récolte et graine sauvage (gènes 1–3),Siega: cultivo y semilla silvestre (genes 1–3),Ceifar: colheita e semente selvagem (genes 1–3),Жатва: урожай и дикие семена (гены 1–3),收割:作物和野生种子(基因 1–3),刈り取り:作物と野生の種(遺伝子 1–3),베기: 작물과 야생 씨앗 (유전자 1–3)
+farm.sell_mult,satışta ×{0},sells ×{0},Verkauf ×{0},à la vente ×{0},en venta ×{0},na venda ×{0},при продаже ×{0},售价 ×{0},売値 ×{0},판매가 ×{0}
+farm.protected,Korunuyor (Korkuluk ya da Sarımsak),Protected (Scarecrow or Garlic),Geschützt (Vogelscheuche oder Knoblauch),Protégé (épouvantail ou ail),Protegido (espantapájaros o ajo),Protegido (espantalho ou alho),Защищено (пугало или чеснок),受保护(稻草人或大蒜),保護中(かかしまたはニンニク),보호됨 (허수아비 또는 마늘)
+farm.unprotected,Korumasız: gündüz zararlısı gelebilir,Unprotected: daytime pests may come,Ungeschützt: Tagschädlinge können kommen,Non protégé : des nuisibles de jour peuvent venir,Sin protección: pueden llegar plagas de día,Desprotegido: pragas diurnas podem aparecer,Не защищено: могут прийти дневные вредители,未受保护:白天可能有害虫,無防備:昼の害虫が来るかも,보호 없음: 낮에 해충이 올 수 있음
+farm.pest_damage,Zarar %{0} (hasat ×{1}),Damage {0}% (harvest ×{1}),Schaden {0} % (Ernte ×{1}),Dégâts {0} % (récolte ×{1}),Daño {0} % (cosecha ×{1}),Dano {0}% (colheita ×{1}),Урон {0}% (урожай ×{1}),损害 {0}%(收成 ×{1}),被害 {0}%(収穫 ×{1}),피해 {0}% (수확 ×{1})
+farm.alaca_line,ALACA · {0} · {1},ALACA · {0} · {1},ALACA · {0} · {1},ALACA · {0} · {1},ALACA · {0} · {1},ALACA · {0} · {1},ALACA · {0} · {1},ALACA · {0} · {1},ALACA · {0} · {1},ALACA · {0} · {1}
+farm.family_root,Kök,Root,Wurzel,Racine,Raíz,Raiz,Корнеплоды,根茎,根菜,뿌리
+farm.family_grain,Tahıl,Grain,Getreide,Céréale,Cereal,Grão,Зерновые,谷物,穀物,곡물
+farm.family_gourd,Kabakgil,Gourd,Kürbisgewächs,Cucurbitacée,Cucurbitácea,Cucurbitácea,Тыквенные,瓜类,ウリ科,박과
+farm.family_oil,Yağ,Oil,Öl,Huile,Aceite,Óleo,Масличные,油料,油脂,기름
+farm.family_fiber,Lif,Fiber,Faser,Fibre,Fibra,Fibra,Волокно,纤维,繊維,섬유
+farm.family_fruit,Meyve,Fruit,Obst,Fruit,Fruta,Fruta,Плоды,水果,果実,과일
+farm.family_mushroom,Mantar,Mushroom,Pilz,Champignon,Hongo,Cogumelo,Грибы,蘑菇,キノコ,버섯
+farm.family_spice,Baharat,Spice,Gewürz,Épice,Especia,Tempero,Специи,香料,スパイス,향신료
+farm.family_flower,Çiçek,Flower,Blume,Fleur,Flor,Flor,Цветы,花卉,花,꽃
+dolap.unlocked,Dolap: {0} açıldı (K),Wardrobe: {0} unlocked (K),Schrank: {0} freigeschaltet (K),Garde-robe : {0} débloqué (K),Armario: {0} desbloqueado (K),Guarda-roupa: {0} desbloqueado (K),Гардероб: {0} открыто (K),衣柜:已解锁 {0} (K),クローゼット:{0} を解放 (K),옷장: {0} 해금 (K)
+dolap.slot_kask,Kask,Helmet,Helm,Casque,Casco,Capacete,Шлем,头盔,ヘルメット,헬멧
+dolap.slot_vizor,Vizör yüzü,Visor face,Visiergesicht,Visage de visière,Rostro de visor,Rosto do visor,Лицо визора,面罩表情,バイザーの顔,바이저 얼굴
+dolap.slot_tulum,Tulum deseni,Overalls pattern,Overall-Muster,Motif de combinaison,Patrón de mono,Estampa do macacão,Узор комбинезона,工装花纹,つなぎの柄,작업복 무늬
+dolap.slot_canta,Çanta süsü,Bag charm,Taschenanhänger,Charme de sac,Adorno de mochila,Enfeite de mochila,Брелок для сумки,背包挂饰,バッグ飾り,가방 장식
+dolap.slot_capa,Çapa kaplaması,Çapa skin,Çapa-Skin,Skin de Çapa,Aspecto de Çapa,Skin da Çapa,Покрытие Çapa,Çapa 涂装,Çapaのスキン,Çapa 스킨
+dolap.slot_jest,Jest,Gesture,Geste,Geste,Gesto,Gesto,Жест,动作,ジェスチャー,제스처
+dolap.member_row,Üye tipi: {0}  ({1}/{2}),Member type: {0}  ({1}/{2}),Mitgliedstyp: {0}  ({1}/{2}),Type de membre : {0}  ({1}/{2}),Tipo de miembro: {0}  ({1}/{2}),Tipo de membro: {0}  ({1}/{2}),Тип участника: {0}  ({1}/{2}),成员类型:{0}  ({1}/{2}),メンバータイプ:{0}  ({1}/{2}),멤버 유형: {0}  ({1}/{2})
+dolap.none,yok,none,keine,aucun,ninguno,nenhum,нет,无,なし,없음
+dolap.play_gesture,Jest oyna (J),Play gesture (J),Geste abspielen (J),Jouer le geste (J),Hacer gesto (J),Fazer gesto (J),Показать жест (J),播放动作 (J),ジェスチャー再生 (J),제스처 재생 (J)
+dolap.title,Dolap,Wardrobe,Schrank,Garde-robe,Armario,Guarda-roupa,Гардероб,衣柜,クローゼット,옷장
+dolap.footer_close,{act:interact} / {act:ui_cancel}: kapat,{act:interact} / {act:ui_cancel}: close,{act:interact} / {act:ui_cancel}: schließen,{act:interact} / {act:ui_cancel} : fermer,{act:interact} / {act:ui_cancel}: cerrar,{act:interact} / {act:ui_cancel}: fechar,{act:interact} / {act:ui_cancel}: закрыть,{act:interact} / {act:ui_cancel}:关闭,{act:interact} / {act:ui_cancel}:閉じる,{act:interact} / {act:ui_cancel}: 닫기
+dolap.effect_later,(etkisi sonra),(effect later),(Wirkung folgt später),(effet plus tard),(efecto más adelante),(efeito mais tarde),(эффект позже),(效果稍后加入),(効果は後日),(효과는 나중에)
+dolap.member_type,Üye tipi,Member type,Mitgliedstyp,Type de membre,Tipo de miembro,Tipo de membro,Тип участника,成员类型,メンバータイプ,멤버 유형
+dolap.members_footer,Üye pasifi ve Kabarma'ya başladığı kart seçilince değişir  ·  {act:ui_cancel}: geri,The member passive and the card they start Kabarma with change when selected  ·  {act:ui_cancel}: back,Passiv-Fähigkeit und Startkarte des Mitglieds ändern sich bei Auswahl  ·  {act:ui_cancel}: zurück,Le passif du membre et la carte de départ de Kabarma changent à la sélection  ·  {act:ui_cancel} : retour,El pasivo del miembro y la carta con la que empieza Kabarma cambian al elegir  ·  {act:ui_cancel}: atrás,O passivo do membro e a carta inicial de Kabarma mudam ao selecionar  ·  {act:ui_cancel}: voltar,Пассивка участника и стартовая карта Kabarma меняются при выборе  ·  {act:ui_cancel}: назад,选择后会更改成员被动和 Kabarma 起始卡牌  ·  {act:ui_cancel}:返回,選ぶとメンバーのパッシブとKabarma開始時のカードが変わる  ·  {act:ui_cancel}:戻る,선택하면 멤버 패시브와 Kabarma 시작 카드가 바뀝니다  ·  {act:ui_cancel}: 뒤로
+dolap.unequip,Çıkar (yok),Unequip (none),Ablegen (keine),Retirer (aucun),Quitar (ninguno),Remover (nenhum),Снять (нет),取下(无),外す(なし),해제 (없음)
+dolap.src_catalog,"(Katalog, {0} Kredi)","(Catalog, {0} Credits)","(Katalog, {0} Credits)","(Catalogue, {0} crédits)","(Catálogo, {0} créditos)","(Catálogo, {0} créditos)","(Каталог, {0} кредитов)","(目录,{0} 点数)",(カタログ、{0}クレジット),"(카탈로그, {0} 크레딧)"
+dolap.src_order,(iş emri),(work order),(Arbeitsauftrag),(ordre de travail),(orden de trabajo),(ordem de serviço),(рабочий заказ),(工单),(作業指示),(작업 지시)
+dolap.src_wheel,(Tohum Çarkı),(Seed Wheel),(Saatgutrad),(Roue de graines),(Rueda de semillas),(Roda de sementes),(Колесо семян),(种子转盘),(種子ホイール),(씨앗 룰렛)
+dolap.src_hq,(Genel Merkez),(Headquarters),(Hauptquartier),(Siège social),(Sede central),(Sede central),(Штаб-квартира),(总部),(本社),(본사)
+dolap.footer_back,{act:ui_cancel}: geri,{act:ui_cancel}: back,{act:ui_cancel}: zurück,{act:ui_cancel} : retour,{act:ui_cancel}: atrás,{act:ui_cancel}: voltar,{act:ui_cancel}: назад,{act:ui_cancel}:返回,{act:ui_cancel}:戻る,{act:ui_cancel}: 뒤로
+capa.head_0,Kazma,Pickaxe,Spitzhacke,Pioche,Pico,Picareta,Кирка,镐,ツルハシ,곡괭이
+capa.head_1,Biçme,Reaping,Mähen,Fauchage,Siega,Ceifa,Жатва,收割,刈り取り,베기
+capa.head_2,Toprak,Soil,Erde,Terre,Tierra,Terra,Почва,土壤,土,흙
+capa.head_3,Sulama,Watering,Bewässerung,Arrosage,Riego,Irrigação,Полив,浇水,水やり,물주기
+capa.head_4,Çekim,Pull,Zug,Attraction,Atracción,Atração,Притяжение,牵引,引き寄せ,끌어당김
+capa.head_5,Tırpan Işını,Scythe Beam,Sensenstrahl,Rayon faucheur,Rayo segador,Raio ceifador,Луч косы,镰刀光束,大鎌ビーム,낫 광선
+capa.head_6,Çivi Tab.,Nail Gun,Nagelpistole,Cloueur,Pistola de clavos,Pistola de pregos,Гвоздомёт,钉枪,釘打ち機,못 총
+capa.head_7,Alev Püskürteci,Flamethrower,Flammenwerfer,Lance-flammes,Lanzallamas,Lança-chamas,Огнемёт,火焰喷射器,火炎放射器,화염방사기
+capa.head_8,Havan,Mortar,Mörser,Mortier,Mortero,Almofariz,Ступка,研钵,乳鉢,절구
+capa.head_9,Ark,Arc,Lichtbogen,Arc,Arco,Arco,Дуга,电弧,アーク,아크
+capa.head_10,Tohum Makinalısı,Seed Gatling,Saatgut-Gatling,Gatling à graines,Ametralladora de semillas,Metralhadora de sementes,Семенная митральеза,种子加特林,種のガトリング,씨앗 개틀링
+capa.head_11,Ayaz Lazeri,Frost Laser,Frostlaser,Laser de givre,Láser de escarcha,Laser de gelo,Морозный лазер,霜冻激光,霜のレーザー,서리 레이저
+capa.head_12,Yerçekimi,Gravity,Schwerkraft,Gravité,Gravedad,Gravidade,Гравитация,重力,重力,중력
+capa.head_13,Maya Topu,Maya Ball,Maya-Ball,Boule de Maya,Bola de Maya,Bola de Maya,Шар Maya,Maya球,Mayaボール,Maya 볼
+build.no_socket,yuva yok,no socket,keine Buchse,pas d'emplacement,sin ranura,sem encaixe,нет гнезда,无插槽,ソケットなし,소켓 없음
+build.overlap,çakışıyor,overlapping,überlappt,chevauchement,se superpone,sobrepõe,пересекается,重叠,重なっている,겹침
+build.not_on_ground,araziye konmaz,can't be placed on terrain,nicht aufs Gelände setzbar,ne se pose pas sur le terrain,no va sobre el terreno,não vai sobre o terreno,нельзя на землю,不能放在地面上,地面には置けない,지형에 놓을 수 없음
+build.steep_or_void,arazi çok eğimli / boşlukta,terrain too steep / over a void,Gelände zu steil / über einer Leere,terrain trop pentu / dans le vide,terreno muy inclinado / en el vacío,terreno muito inclinado / no vazio,слишком крутой склон / над пустотой,地形太陡/悬空,地形が急すぎる/空中,지형이 너무 가파름 / 허공
+build.buried,toprağa gömülüyor,buried in the ground,im Boden vergraben,enterré dans le sol,enterrado en el suelo,enterrado no solo,уходит в землю,埋入地下,地面に埋まる,땅에 묻힘
+build.steep,arazi çok eğimli,terrain too steep,Gelände zu steil,terrain trop pentu,terreno muy inclinado,terreno muito inclinado,слишком крутой склон,地形太陡,地形が急すぎる,지형이 너무 가파름
+build.not_touching,zemine değmiyor,not touching the ground,berührt den Boden nicht,ne touche pas le sol,no toca el suelo,não toca o chão,не касается земли,未接触地面,地面に接していない,바닥에 닿지 않음
+build.no_piece,parça yok,no piece,kein Teil,pas de pièce,sin pieza,sem peça,нет детали,没有部件,パーツなし,부품 없음
+azman.bag_full,Çanta dolu: {0} ödül yere düşmedi,Bag full: {0} rewards did not drop,Tasche voll: {0} Belohnungen fielen nicht zu Boden,Sac plein : {0} récompenses n'ont pas été lâchées,Mochila llena: {0} recompensas no cayeron al suelo,Mochila cheia: {0} recompensas não caíram no chão,Сумка полна: награды ({0}) не выпали,背包已满:{0} 个奖励未掉落,バッグが満杯:報酬 {0} 個が落ちなかった,가방 가득 참: 보상 {0}개가 떨어지지 않음
+azman.burn_tag,YANIK,BURN,BRAND,BRÛLURE,QUEMADURA,QUEIMADURA,ОЖОГ,灼烧,やけど,화상
+status.burn,Yanık,Burn,Brand,Brûlure,Quemadura,Queimadura,Ожог,灼烧,やけど,화상
+status.freeze,Donma,Freeze,Frost,Gel,Congelación,Congelamento,Заморозка,冻结,凍結,빙결
+status.lock,Kilit,Lock,Sperre,Verrou,Bloqueo,Trava,Блокировка,锁定,ロック,잠금
+status.stun,Sersem,Stun,Betäubung,Étourdissement,Aturdimiento,Atordoamento,Оглушение,眩晕,スタン,기절
+status.poison,Zehir,Poison,Gift,Poison,Veneno,Veneno,Яд,毒素,毒,독
+gidak.watching,Seni izliyor,Watching you,Beobachtet dich,Te surveille,Te observa,Está te observando,Следит за тобой,正在盯着你,あなたを見ている,당신을 지켜보는 중
+wheel.all_cosmetics_owned,Çark: tüm kozmetikler zaten dolapta,Wheel: all cosmetics are already in the wardrobe,Rad: alle Kosmetika sind schon im Schrank,Roue : tous les cosmétiques sont déjà dans la garde-robe,Ruleta: todos los cosméticos ya están en el armario,Roleta: todos os cosméticos já estão no guarda-roupa,Колесо: вся косметика уже в гардеробе,转盘:所有外观已在衣柜中,ルーレット:コスメはすべてクローゼットにある,룰렛: 모든 외형이 이미 옷장에 있음
+input.mouse_left,Sol tık,Left click,Linksklick,Clic gauche,Clic izquierdo,Clique esquerdo,Левый клик,左键,左クリック,좌클릭
+input.mouse_right,Sağ tık,Right click,Rechtsklick,Clic droit,Clic derecho,Clique direito,Правый клик,右键,右クリック,우클릭
+rivalry.pvp_closed,Açık arazide oyuncu savaşı kapalı,Player combat is off in the open field,PvP ist im offenen Gelände deaktiviert,Le combat entre joueurs est désactivé en terrain ouvert,El combate entre jugadores está desactivado en campo abierto,O combate entre jogadores está desativado em campo aberto,PvP на открытой местности отключён,野外禁止玩家对战,屋外ではプレイヤー対戦は無効,야외에서는 플레이어 전투가 꺼져 있음

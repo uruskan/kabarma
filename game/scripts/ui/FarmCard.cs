@@ -18,7 +18,7 @@ public partial class FarmCard : CanvasLayer
     string _sig = "";
     float _pulse;
 
-    static readonly string[] GeneNames = { "Verim", "Hız", "Dayanıklılık", "Maya" };
+    static string[] GeneNames => new[] { Loc.T("farm.gene_yield"), Loc.T("farm.gene_speed"), Loc.T("farm.gene_hardy"), Loc.T("farm.gene_maya") };
 
     public FarmCard(FarmView fv) { _fv = fv; Layer = 4; }
 
@@ -84,42 +84,42 @@ public partial class FarmCard : CanvasLayer
         var def = d.Data.FindCrop(f.Selected);
         if (choices.Count == 0 || def == null || d.State.Backpack.Count(def.SeedId) <= 0)
         {
-            Head("TOHUM YOK", "");
-            Line("Yabani bitkiyi Biçme ile topla: ürün ve tohum verir.", T.Muted);
+            Head(Loc.T("farm.no_seed"), "");
+            Line(Loc.T("farm.wild_hint"), T.Muted);
             return;
         }
         int n = d.State.Backpack.Count(def.SeedId);
         var best = f.Seeds.Best(def.Id, d.Data.Crops.Genetics);
         int recorded = f.Seeds.CountFor(def.Id);
-        Head($"TOHUM · {T.Upper(def.Name)}", $"×{n}");
-        Line($"{FamilyName(def.Family)} · {def.Days:0.#} gün · su: {def.Water}" + (def.Perennial ? " · kalıcı" : "") + (def.Dark ? " · karanlıkta" : ""), T.Muted);
+        Head(Loc.T("farm.seed_head", T.Upper(def.Name)), $"×{n}");
+        Line(Loc.T("farm.info", FamilyName(def.Family), def.Days.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture), def.Water) + (def.Perennial ? " · " + Loc.T("farm.perennial") : "") + (def.Dark ? " · " + Loc.T("farm.dark") : ""), T.Muted);
         var g = best?.Genes ?? def.SeedGenes;
-        Line(best != null ? $"Sıradaki: kayıtlı soy ({recorded}/{n})" : "Sıradaki: kayıtsız tohum (taban genleri)", T.Ink);
+        Line(best != null ? Loc.T("farm.next_lineage", recorded, n) : Loc.T("farm.next_unregistered"), T.Ink);
         Genes(g);
-        if (best?.Alaca != null) Alaca(d, best.Alaca, "Alaca tohum: %50 Alaca verir");
-        Line($"{d.Hud.G("{act:seed_cycle}")} sıradaki tohum  ·  {choices.Count} tür elde", T.Teal);
+        if (best?.Alaca != null) Alaca(d, best.Alaca, Loc.T("farm.alaca_seed"));
+        Line(Loc.T("farm.seed_cycle", d.Hud.G("{act:seed_cycle}"), choices.Count), T.Teal);
     }
 
     void BuildCrop(Director d, Plot p)
     {
         var def = d.Data.FindCrop(p.Crop);
         if (def == null) return;
-        string stage = p.Stage switch { CropStage.Seed => "Tohum", CropStage.Sprout => "Filiz", CropStage.Young => "Genç", _ => "Olgun" };
-        Head($"{T.Upper(def.Name)}" + (p.Wild ? " · YABANİ" : ""), p.Swollen != null ? $"KABARIK {p.Swollen.Id}" : stage.ToUpper());
+        string stage = p.Stage switch { CropStage.Seed => Loc.T("farm.stage_seed"), CropStage.Sprout => Loc.T("farm.stage_sprout"), CropStage.Young => Loc.T("farm.stage_young"), _ => Loc.T("farm.stage_mature") };
+        Head($"{T.Upper(def.Name)}" + (p.Wild ? " · " + Loc.T("farm.wild_tag") : ""), p.Swollen != null ? Loc.T("farm.swollen_tag", p.Swollen.Id) : T.Upper(stage));
         if (!p.Wild)
         {
-            Line($"Büyüme %{p.Growth * 100:0}  ·  Nem {p.Moisture:0}  ·  Bereket {p.Fertility:0}", T.Ink);
-            if (p.Moisture < d.Data.Crops.Moisture.HalfBelow) Line("Susuz: Sulama ile sula", T.Warning);
-            if (p.RotationBonus) Line("Nöbet: art arda farklı aile, verim +%10", T.Green);
+            Line(Loc.T("farm.stats", (p.Growth * 100).ToString("0", System.Globalization.CultureInfo.InvariantCulture), p.Moisture.ToString("0", System.Globalization.CultureInfo.InvariantCulture), p.Fertility.ToString("0", System.Globalization.CultureInfo.InvariantCulture)), T.Ink);
+            if (p.Moisture < d.Data.Crops.Moisture.HalfBelow) Line(Loc.T("farm.thirsty"), T.Warning);
+            if (p.RotationBonus) Line(Loc.T("farm.rotation"), T.Green);
         }
-        else Line("Biç: ürün ve yabani tohum (genler 1–3)", T.Muted);
+        else Line(Loc.T("farm.harvest_wild"), T.Muted);
         Genes(p.Genes);
-        if (p.Alaca != null) Alaca(d, p.Alaca, "satışta ×" + d.Data.Crops.Genetics.AlacaOf(p.Alaca)?.PriceMult);
+        if (p.Alaca != null) Alaca(d, p.Alaca, Loc.T("farm.sell_mult", d.Data.Crops.Genetics.AlacaOf(p.Alaca)?.PriceMult));
         if (!p.Wild)
         {
-            if (p.Protected) Line("Korunuyor (Korkuluk ya da Sarımsak)", T.Green);
-            else if (p.Stage == CropStage.Mature) Line("Korumasız: gündüz zararlısı gelebilir", T.Warning);
-            if (p.PestDamage > 0) Line($"Zarar %{p.PestDamage * 100:0} (hasat ×{1 - p.PestDamage:0.00})", T.Red);
+            if (p.Protected) Line(Loc.T("farm.protected"), T.Green);
+            else if (p.Stage == CropStage.Mature) Line(Loc.T("farm.unprotected"), T.Warning);
+            if (p.PestDamage > 0) Line(Loc.T("farm.pest_damage", (p.PestDamage * 100).ToString("0", System.Globalization.CultureInfo.InvariantCulture), (1 - p.PestDamage).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)), T.Red);
         }
     }
 
@@ -159,7 +159,7 @@ public partial class FarmCard : CanvasLayer
     void Alaca(Director d, string id, string tail)
     {
         var a = d.Data.Crops.Genetics.AlacaOf(id);
-        var l = Label($"ALACA · {T.Upper(a?.Name ?? id)} · {tail}", 15, CropVisuals.AlacaTint(id).Lerp(T.Star, 0.4f), true);
+        var l = Label(Loc.T("farm.alaca_line", T.Upper(a?.Name ?? id), tail), 15, CropVisuals.AlacaTint(id).Lerp(T.Star, 0.4f), true);
         _box.AddChild(l);
     }
 
@@ -174,7 +174,7 @@ public partial class FarmCard : CanvasLayer
 
     public static string FamilyName(string f) => f switch
     {
-        "root" => "Kök", "grain" => "Tahıl", "gourd" => "Kabakgil", "oil" => "Yağ", "fiber" => "Lif", "fruit" => "Meyve",
-        "mushroom" => "Mantar", "spice" => "Baharat", "flower" => "Çiçek", _ => f,
+        "root" or "grain" or "gourd" or "oil" or "fiber" or "fruit" => Loc.T($"farm.family_{f}"),
+        "mushroom" or "spice" or "flower" => Loc.T($"farm.family_{f}"), _ => f,
     };
 }
