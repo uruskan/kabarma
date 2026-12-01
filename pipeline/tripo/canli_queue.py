@@ -57,8 +57,8 @@ CREATURES = [
     dict(g=1, id="hu", plan="bird", chain="mesh",
          p="Round fluffy forest owl, slate grey-brown feathers, cream barred belly, pale facial discs around huge amber eyes, "
            "small dark beak, short feather ear tufts, short tail, short feathered legs with dark talons."),
-    dict(g=1, id="bozuk", plan="quad", chain="rig",
-         p="Massive grizzled forest bear, dark brown shaggy fur with a frosted grey hump on the shoulders, tan muzzle, small round ears, "
+    dict(g=1, id="bozuk", plan="quad", chain="rig", rev=2,
+         p="Massive grizzled forest bear walking on ALL FOUR PAWS like a real bear, horizontal body, never standing upright, dark brown shaggy fur with a frosted grey hump on the shoulders, tan muzzle, small round ears, "
            "small angry dark eyes, thick legs with big paws, pale claws, heavy imposing stance."),
     dict(g=1, id="findikci", plan="biped", chain="humanoid",
          p="Small upright chipmunk-hamster seed thief, rust-brown fur with a cream stripe down the back, cream belly, huge puffy cheek pouches, "
@@ -206,23 +206,24 @@ def lines_for(c):
     cid, plan, chain, g = c["id"], c["plan"], c["chain"], c["g"]
     pri = 10 * g
     base = f"canli/{cid}"
+    rv = f".{c['rev']}" if c.get("rev") else ""  # yeniden deneme: yeni id (ayni id asla iki kez uretilmez)
     prompt = f"{c['p']} {POSE[plan]} {STYLE_PROP if plan == 'prop' else STYLE}"
     out = []
-    model = f"{base}/model"
+    model = f"{base}/model{rv}"
     out.append(dict(id=model, tool="tripo", kind="text_to_3d", prompt=prompt,
                     settings={"model": "H3.1", "ultra_mesh": True, "texture": "4K PBR", "remove_lighting": True,
                               "mesh": "triangle", "polycount": "default"},
                     after=None, priority=pri, note=f"{cid} ({plan}). {GEN}"))
     prev = model
     if chain in ("rig", "retopo", "probe", "humanoid"):
-        rid = f"{base}/retopo"
+        rid = f"{base}/retopo{rv}"
         faces = c.get("faces", 20000)
         out.append(dict(id=rid, tool="tripo", kind="retopo", prompt="", settings={"mesh": "triangle", "mode": "smart", "faces": faces},
                         after=prev, priority=pri, note=f"{RETOPO.replace('20000', str(faces))} {GATE}"))
         prev = rid
     clips = []
     if chain in ("rig", "probe"):
-        rg = f"{base}/rig"
+        rg = f"{base}/rig{rv}"
         note = RIGQ
         if chain == "probe":
             note += (" DENEME: alti/sekiz bacakli govde, pilotta denenmedi. Rig hata verir ya da bacaklari yanlis bulursa"
@@ -232,7 +233,7 @@ def lines_for(c):
         prev = rg
         clips = ["preset:quadruped:walk"]
     if chain == "humanoid":
-        rg = f"{base}/rig"
+        rg = f"{base}/rig{rv}"
         out.append(dict(id=rg, tool="tripo", kind="rig_humanoid", prompt="", settings={"type": "humanoid"},
                         after=prev, priority=pri, note="Rig: insan bicimli (20, Mixamo 65 kemik). Klipler sonraki anim satirlarinda."))
         prev = rg
@@ -243,12 +244,12 @@ def lines_for(c):
             "steal": "The small creature quickly bends down, grabs something from the ground with both hands and stuffs it into its cheeks",
         }
         for k, a in anims.items():
-            aid = f"{base}/anim_{k}"
+            aid = f"{base}/anim_{k}{rv}"
             out.append(dict(id=aid, tool="tripo", kind="anim", prompt=a, settings={"anim": a, "name": k},
                             after=rg, priority=pri, note=f"AI klip (20): adi '{k}'."))
             clips.append(k)
             prev = aid
-    ex = f"{base}/export"
+    ex = f"{base}/export{rv}"
     if clips:
         note = EXPQ if chain != "humanoid" else EXPQ.replace(
             "Animasyon Sayisi = 1", f"Animasyon Sayisi = {len(clips)} ({', '.join(clips)}; tek seferde en cok 4)")
