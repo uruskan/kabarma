@@ -1,0 +1,27 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\azman_kizgin\\canli__azman_kizgin__export.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\azman_kizgin\\azman_kizgin.glb",
+ "bones": 46,
+ "tris_before": 18521,
+ "tris_after": 12000,
+ "unweighted_verts": 0,
+ "verts": 14899,
+ "textures": {
+  "canli__azman_kizgin__export_basecolor": [
+   2048,
+   2048
+  ],
+  "canli__azman_kizgin__export_normal": [
+   2048,
+   2048
+  ],
+  "canli__azman_kizgin__export_rm": [
+   2048,
+   2048
+  ]
+ },
+ "clips": [
+  "walk"
+ ],
+ "size_kb": 2751
+}
