@@ -54,6 +54,7 @@ public partial class Main : Node3D
         ["cip"] = m => { Args["ciptest"] = "1"; Args["mute"] = "1"; Sfx.Muted = true; return false; }, // CipTest.cs (cip): yuvalar, takma, Defter Cipler sekmesi, dusme, kilit
         ["ilerleme"] = m => { Args["ilerlemetest"] = "1"; Args["mute"] = "1"; Sfx.Muted = true; return false; }, // IlerlemeTest.cs (ilerleme): Defter sekmeleri, Ustalik, basarim, odeme
         ["lineup"] =m => { m.AddChild(new ModelLineup()); return true; }, // gorsel-model: her model ayni isikta (progress/gorsel/model/)
+        ["nesne"] = m => { m.AddChild(new NesneTest()); return true; }, // nesne akisi: Tripo modelleri yer tutucunun kutusunda, hareketli dugumler yerinde (tests/NesneTest.cs)
         ["camera"] = m => { m.AddChild(new CameraTest()); return false; }, // oyuncu akisi: kamera kipleri, tekerlek, carpisma, nisan, ayar dosyasi
         ["grip"] = m => { Args["mute"] = "1"; Sfx.Muted = true; m.AddChild(new GripTest()); return false; }, // oyuncu akisi: Capa elde, namlu nisanda, araba iki elle
         ["dolap"] = m => { Args["mute"] = "1"; Sfx.Muted = true; m.AddChild(new DolapTest()); return false; }, // dolap akisi: uye pasifleri, kozmetik, jest, menu, goruntuler (progress/m4/dolap/, pencereli)

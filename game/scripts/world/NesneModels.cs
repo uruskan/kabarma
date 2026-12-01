@@ -22,6 +22,8 @@ public static class NesneModels
     public const string Dir = "res://assets/models/nesne";
     static readonly string[] Moving = { "head", "muzzle", "plate", "leaf_l", "leaf_r", "rotor", "knob", "bulb", "lid" };
     static Dictionary<string, JsonElement> _cfg;
+    /// <summary>Test: yer tutucuyu olcmek icin degisimi kapatir (NesneTest).</summary>
+    public static bool Disabled;
 
     /// <summary>Arac tekerlegi varligi (VehicleBodies).</summary>
     public static string WheelOf(string vehicle) => vehicle switch
@@ -57,7 +59,7 @@ public static class NesneModels
     /// <summary>Yer tutucu gorunusu (kokun altindaki agac) gercek modelle degistirir; model yoksa ayni dugumu dondurur.</summary>
     public static Node3D Upgrade(Node3D vis, string id)
     {
-        if (vis == null || vis.HasMeta("nesne")) return vis;
+        if (Disabled || vis == null || vis.HasMeta("nesne")) return vis;
         var body = LoadPart(id, null);
         if (body == null) return vis;
         if (vis is MeshInstance3D) { var wrap = new Node3D { Name = vis.Name }; wrap.AddChild(vis); vis = wrap; } // kok tek mesh ise
@@ -91,6 +93,7 @@ public static class NesneModels
     /// <summary>Arac tekerlegini (Wheel dugumu) teker varligiyla degistirir; aks X ekseni.</summary>
     public static void UpgradeWheel(Node3D wheel, string vehicle)
     {
+        if (Disabled) return;
         string wid = WheelOf(vehicle);
         var m = LoadPart(wid, null);
         if (m == null) return;
