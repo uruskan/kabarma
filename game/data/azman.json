@@ -63,7 +63,16 @@
       "charge": { "speed": 14, "seconds": 2.0, "damage": 22, "knockback": 10, "structureDamage": 100, "structureRadius": 2.2, "wallStun": 1.2 },
       "ignite": { "patches": 5, "radius": 3.2, "seconds": 25, "dps": 9, "structureDps": 6, "douseSeconds": 6 },
       "_ignite": "Tarlayi tutusturur: oyuncu cevresine ve tarla yataklarina yangin lekeleri. Sulama basligi ve yagmurlama sondurur (AzmanSystem.Douse). Tarla bitkisine yangin hasari tarim akisinin baglanma noktasidir (raporda).",
-      "reward": { "oz": 240, "items": [ { "item": "azman_kozu", "count": 1 }, { "item": "katran", "count": 6 } ] }
+      "reward": { "oz": 240, "items": [ { "item": "azman_kozu", "count": 1 }, { "item": "katran", "count": 6 } ] },
+      "rig": { "plan": "quadruped",
+        "model": "res://assets/models/azman_kizgin/azman_kizgin.glb",
+        "height": 2.9,
+        "yaw": 0,
+        "triBudget": 12000,
+        "bones": {"root": "tripo::Root", "spine": "tripo::0_Left_Limb_2", "top": "tripo::Spine_3", "head": "tripo::Head_0", "back_l": "tripo::0_Left_Limb_0", "backlow_l": "tripo::0_Left_Limb_1", "tail": "bone_20"},
+        "clips": {"idle": "pose", "walk": "glb:walk", "run": "glb:walk", "attack1": "pose", "attack2": "pose", "hit": "pose", "eat": "pose", "rest": "pose"},
+        "clipSpeed": {"run": 2.2},
+        "placeholder": ["idle", "attack1", "attack2", "hit", "eat", "rest"] }
     },
     {
       "id": "surubasi", "name": "Sürübaşı", "nameEn": "Packleader", "biome": "ayaz_yaylasi",
@@ -75,7 +84,16 @@
       "attacks": ["howl", "charge"], "attackEvery": 6.5, "firstAttack": 1.5, "telegraph": 1.2,
       "charge": { "speed": 15, "seconds": 1.8, "damage": 24, "knockback": 11, "structureDamage": 90, "structureRadius": 2.2, "wallStun": 1.2 },
       "summon": { "count": 2, "max": 6, "creature": "ayaz_kurdu", "scale": 0.9, "hp": 55, "damage": 7, "speed": 5 },
-      "reward": { "oz": 260, "items": [ { "item": "surubasi_postu", "count": 1 }, { "item": "buz", "count": 8 } ] }
+      "reward": { "oz": 260, "items": [ { "item": "surubasi_postu", "count": 1 }, { "item": "buz", "count": 8 } ] },
+      "rig": { "plan": "quadruped",
+        "model": "res://assets/models/surubasi/surubasi.glb",
+        "height": 2.8,
+        "yaw": 0,
+        "triBudget": 12000,
+        "bones": {"root": "tripo::Root", "spine": "tripo::Spine_1", "top": "tripo::Spine_1", "head": "tripo::Head_2", "front_l": "tripo::0_Left_Limb_0", "frontlow_l": "tripo::0_Left_Limb_1", "front_r": "tripo::0_Right_Limb_0", "frontlow_r": "tripo::0_Right_Limb_1", "back_l": "tripo::1_Left_Limb_0", "backlow_l": "tripo::1_Left_Limb_1", "back_r": "tripo::1_Right_Limb_0", "backlow_r": "tripo::1_Right_Limb_1", "ear_l": "bone_22", "ear_r": "bone_23", "tail": "bone_39"},
+        "clips": {"idle": "pose", "walk": "glb:walk", "run": "glb:walk", "attack1": "pose", "attack2": "pose", "hit": "pose", "eat": "pose", "rest": "pose"},
+        "clipSpeed": {"run": 2.2},
+        "placeholder": ["idle", "attack1", "attack2", "hit", "eat", "rest"] }
     },
     {
       "id": "azman_hamur", "name": "Azman Hamur", "nameEn": "Brute Dough", "biome": "gobek",
