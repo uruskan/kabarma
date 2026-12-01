@@ -1,0 +1,27 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\dehliz\\canli__dehliz__export.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\dehliz\\dehliz.glb",
+ "bones": 43,
+ "tris_before": 19708,
+ "tris_after": 8000,
+ "unweighted_verts": 0,
+ "verts": 15092,
+ "textures": {
+  "canli__dehliz__export_basecolor": [
+   2048,
+   2048
+  ],
+  "canli__dehliz__export_normal": [
+   2048,
+   2048
+  ],
+  "canli__dehliz__export_rm": [
+   2048,
+   2048
+  ]
+ },
+ "clips": [
+  "walk"
+ ],
+ "size_kb": 3324
+}

@@ -36,7 +36,22 @@ public partial class AtaPoint : Node3D, IAtaTarget
         _mat = new StandardMaterial3D { AlbedoColor = _color, EmissionEnabled = true, Emission = _color, EmissionEnergyMultiplier = 0.4f };
         _mesh = new MeshInstance3D { Mesh = new SphereMesh { Radius = _r, Height = _r * 2f, RadialSegments = 12, Rings = 6 }, MaterialOverride = _mat };
         AddChild(_mesh);
+        // canli: Tripo parcasi (kese, bogum) kurenin kutusuna oturur; isilti ustune eklenen parlamayla kalir.
+        var model = CreatureModels.FitBox(ModelId, _mesh.GetAabb(), ModelYaw);
+        if (model != null)
+        {
+            _glow = new StandardMaterial3D { ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, BlendMode = BaseMaterial3D.BlendModeEnum.Add, AlbedoColor = new Color(_color, 0f), Transparency = BaseMaterial3D.TransparencyEnum.Alpha };
+            foreach (var mi in model.FindChildren("*", "MeshInstance3D", true, false))
+                ((MeshInstance3D)mi).MaterialOverlay = _glow;
+            _mesh.Mesh = null;
+            _mesh.AddChild(model);
+        }
     }
+
+    /// <summary>canli: Tripo modeli kimligi (bos: kod kuresi) ve Y donusu.</summary>
+    public string ModelId { get; init; } = "";
+    public float ModelYaw { get; init; }
+    StandardMaterial3D _glow;
 
     public void SetActive(bool on)
     {
@@ -73,6 +88,7 @@ public partial class AtaPoint : Node3D, IAtaTarget
     {
         _t += (float)delta;
         if (_mat != null) _mat.EmissionEnergyMultiplier = Alive ? 3f + Mathf.Sin(_t * 8f) * 1.5f : _active ? 0.5f : 0.1f;
+        if (_glow != null) _glow.AlbedoColor = new Color(_color, Alive ? 0.35f + Mathf.Sin(_t * 8f) * 0.15f : 0f);
     }
 }
 
@@ -167,13 +183,14 @@ public partial class KurbagaAga : AtaActor
             kit.Cylinder(0.3f, 0.45f, 1.4f, MeshKit.At(sx * 1.5f, 0.5f, 1.0f), skin.Darkened(0.2f), 8);
             kit.Pillow(new Vector3(0.9f, 0.3f, 1.2f), MeshKit.At(sx * 1.5f, 0.15f, 1.5f), skin.Darkened(0.2f), 0.5f, 8, 4);
         }
-        _body = kit.Instance();
+        _body = CanliBody(kit.Instance()); // canli: Tripo govdesi varsa
         Visual.AddChild(_body);
         var mouthMat = new StandardMaterial3D { AlbedoColor = new Color("7A2A2A") };
         _mouth = new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.9f, Height = 0.5f, RadialSegments = 12, Rings = 4 }, MaterialOverride = mouthMat, Position = new Vector3(0, 1.3f, 1.85f), Scale = new Vector3(1.4f, 0.5f, 0.4f) };
         Visual.AddChild(_mouth);
+        _mouth.Visible = CanliRig == null; // canli: model agzini kendi tasir
         // Karin kesesi (maya kesesi): asama 3'te isiyan zayif nokta.
-        _sac = new AtaPoint(Sys, Def, 0, 0.7f, Palette.MayaTeal) { Name = "KarinKesesi", Position = new Vector3(0, 0.9f, 1.9f) };
+        _sac = new AtaPoint(Sys, Def, 0, 0.7f, Palette.MayaTeal) { Name = "KarinKesesi", Position = new Vector3(0, 0.9f, 1.9f), ModelId = "aga_kese" };
         Visual.AddChild(_sac);
         _sac.Visible = false;
     }
@@ -186,9 +203,9 @@ public partial class KurbagaAga : AtaActor
         if (phase == 2)
         {
             _sac.Reset(); _sac.Visible = true; _sac.SetActive(true);
-            if (!quiet) { D.Hud.Say("Şişti: karnındaki maya kesesi ışıyınca vur!"); Squash.Kick(Visual, 0.3f, 0.8f, 3f); }
+            if (!quiet) { D.Hud.Say(Loc.T("ata.say_swelled")); Squash.Kick(Visual, 0.3f, 0.8f, 3f); }
         }
-        if (!quiet && phase == 1) D.Hud.Say("Suya dalıyor: nilüfer yaprağında dur!");
+        if (!quiet && phase == 1) D.Hud.Say(Loc.T("ata.say_dive"));
     }
 
     protected override void SpecialAttack(string kind, int count)
@@ -204,7 +221,7 @@ public partial class KurbagaAga : AtaActor
                 {
                     _swallowed = true;
                     Fx.Burst(p.GlobalPosition + Vector3.Up, Palette.MayaTeal, 20, 4f, 0.14f, 0.6f, true);
-                    D.Hud.Say("Yutuldun! İçeriden vur: kritik!");
+                    D.Hud.Say(Loc.T("ata.say_swallowed"));
                     GD.Print("ATA swallow caught");
                 }
                 else { Squash.Kick(Visual, 0.15f, 0.3f, 2f); GD.Print("ATA swallow miss"); }
@@ -261,8 +278,8 @@ public partial class KurbagaAga : AtaActor
     }
 
     public override void OnWeakPointBroken(int i) => _sac.Break();
-    protected override void WalkAnim(float dt, float speed) => _body.Position = Vector3.Up * Mathf.Abs(Mathf.Sin(_bobT * 3f)) * 0.12f;
-    protected override void IdleAnim(float dt, bool tense) => _body.Scale = Vector3.One * (1f + Mathf.Sin(_bobT * 2f) * 0.02f);
+    protected override void WalkAnim(float dt, float speed) { if (!CanliAnim(true, speed)) _body.Position = Vector3.Up * Mathf.Abs(Mathf.Sin(_bobT * 3f)) * 0.12f; }
+    protected override void IdleAnim(float dt, bool tense) { if (!CanliAnim(false)) _body.Scale = Vector3.One * (1f + Mathf.Sin(_bobT * 2f) * 0.02f); }
 }
 
 /// <summary>Ciyan Pasa (ICERIK §4.1): 14 bogumlu govde (zayif noktalar), kopan bogumlar, kum firtinasi, mesa duvarindan ziplama ve katran varilleri.</summary>
@@ -284,12 +301,12 @@ public partial class CiyanPasa : AtaActor
         kit.Pillow(new Vector3(2.4f, 1.6f, 2.8f), MeshKit.At(0, 1.0f, 0), shell, 0.6f, 12, 6);
         foreach (float sx in new[] { -1f, 1f }) kit.Cylinder(0.12f, 0.35f, 1.8f, MeshKit.At(new Vector3(sx * 0.9f, 0.6f, 1.6f), new Vector3(1.2f, 0, sx * -0.4f)), plate, 8); // kiskac
         kit.Sphere(0.2f, MeshKit.At(-0.55f, 1.5f, 1.3f), Palette.Warning, 8, 5); kit.Sphere(0.2f, MeshKit.At(0.55f, 1.5f, 1.3f), Palette.Warning, 8, 5);
-        _head = kit.Instance();
+        _head = CanliPart("ciyan_bas", kit.Instance()); // canli: Tripo bas bogumu
         Visual.AddChild(_head);
         // Bogumlar: ust duzey dugumler (Sys altinda), govdenin izini surer.
         for (int i = 0; i < Segs; i++)
         {
-            var s = new AtaPoint(Sys, Def, i, 0.95f - i * 0.02f, i % 2 == 0 ? shell : plate) { Name = "Bogum" + i };
+            var s = new AtaPoint(Sys, Def, i, 0.95f - i * 0.02f, i % 2 == 0 ? shell : plate) { Name = "Bogum" + i, ModelId = i == Segs - 1 ? "ciyan_kuyruk" : "ciyan_bogum" };
             s.AddToGroup("ata_fx");
             Sys.AddChild(s);
             s.GlobalPosition = GlobalPosition - FaceDir * (2.2f + i * 1.5f);
@@ -309,6 +326,8 @@ public partial class CiyanPasa : AtaActor
             var at = _trail.Count > 0 ? _trail[idx] : pos - FaceDir * (i + 1) * 1.5f;
             if (_trail.Count < (i + 1) * 3 + 3) at = pos - FaceDir * (2.2f + i * 1.5f);
             _segs[i].GlobalPosition = _segs[i].GlobalPosition.Lerp(D.World.Ground(at) + Vector3.Up * (0.9f + Mathf.Sin(_walkT * 5f + i) * 0.08f), Mathf.Min(1f, dt * 10f));
+            var ahead = (i == 0 ? GlobalPosition : _segs[i - 1].GlobalPosition) - _segs[i].GlobalPosition; // canli: bogum modeli onundekine bakar
+            if (ahead.X * ahead.X + ahead.Z * ahead.Z > 0.01f) _segs[i].Rotation = new Vector3(0, Mathf.Atan2(ahead.X, ahead.Z), 0);
         }
         // Asama 3: mesa duvarina tirmanip ziplama
         if (Fight.Phase == 2 && Fight.ShieldT <= 0) LeapTick(dt);
@@ -386,9 +405,9 @@ public partial class CiyanPasa : AtaActor
                 Sys.Targets.Add(b);
                 _barrels.Add(b);
             }
-            if (!quiet) D.Hud.Say("Mesa duvarına çıkıyor: katran varillerini patlat!");
+            if (!quiet) D.Hud.Say(Loc.T("ata.say_mesa"));
         }
-        if (!quiet && phase == 1) D.Hud.Say("Bogumlar kopuyor; kum fırtınası başladı!");
+        if (!quiet && phase == 1) D.Hud.Say(Loc.T("ata.say_sandstorm"));
     }
 
     public override void OnWeakPointBroken(int i) { if (i >= 0 && i < _segs.Count) _segs[i].Break(); }
@@ -425,11 +444,11 @@ public partial class BuzTosunu : AtaActor
             kit.Cylinder(0.35f, 0.4f, 1.6f, MeshKit.At(sx * 1.0f, 0.8f, -1.4f), fur.Darkened(0.15f), 8);
             kit.Sphere(0.12f, MeshKit.At(sx * 0.5f, 2.5f, 3.0f), Palette.MayaTeal, 6, 4);
         }
-        Visual.AddChild(kit.Instance());
+        Visual.AddChild(CanliBody(kit.Instance())); // canli: Tripo govdesi varsa
         var gk = new MeshKit();
         gk.Pillow(new Vector3(2.4f, 1.8f, 3.0f), MeshKit.At(0, 3.5f, -0.2f), ice, 0.25f, 10, 5);
         gk.Cylinder(0f, 0.5f, 1.6f, MeshKit.At(-0.7f, 4.8f, 0.2f), ice, 6); gk.Cylinder(0f, 0.4f, 1.3f, MeshKit.At(0.6f, 4.6f, -0.6f), ice, 6);
-        _glacier = gk.Instance(new StandardMaterial3D { AlbedoColor = new Color(ice, 0.8f), Transparency = BaseMaterial3D.TransparencyEnum.Alpha, Roughness = 0.1f });
+        _glacier = CanliPart("tosunu_buzul", gk.Instance(new StandardMaterial3D { AlbedoColor = new Color(ice, 0.8f), Transparency = BaseMaterial3D.TransparencyEnum.Alpha, Roughness = 0.1f })); // canli
         Visual.AddChild(_glacier);
         _glacier.Visible = false;
         _belly = new AtaPoint(Sys, Def, 0, 0.65f, Palette.MayaTeal) { Name = "KarinKesesi", Position = new Vector3(0, 0.9f, 0.3f) };
@@ -443,9 +462,9 @@ public partial class BuzTosunu : AtaActor
         if (phase == 2)
         {
             _glacier.Visible = true; _belly.Reset(); _belly.Visible = true; _belly.SetActive(true);
-            if (!quiet) D.Hud.Say("Sırtında buzul: ateşle erit, sonra karnı aç!");
+            if (!quiet) D.Hud.Say(Loc.T("ata.say_glacier"));
         }
-        if (!quiet && phase == 1) D.Hud.Say("Tipi! Isınma noktalarının yanında kal.");
+        if (!quiet && phase == 1) D.Hud.Say(Loc.T("ata.say_blizzard"));
     }
 
     protected override void SpecialAttack(string kind, int count)
@@ -469,11 +488,12 @@ public partial class BuzTosunu : AtaActor
         float k = Phase.Armor > 0 ? Mathf.Clamp(Fight.Armor / Phase.Armor, 0f, 1f) : 0f;
         _glacier.Scale = new Vector3(1f, 0.25f + 0.75f * k, 1f);
         if (Burning > 0 && (int)(_walkT * 6) != (int)((_walkT - dt) * 6)) Fx.Burst(_glacier.GlobalPosition, new Color("CFE6F2"), 4, 3f, 0.12f, 0.6f);
-        if (k <= 0.01f && _glacier.Visible) { _glacier.Visible = false; Fx.Burst(Center + Vector3.Up * 2f, new Color("CFE6F2"), 50, 7f, 0.2f, 1f); D.Hud.Say("Buzul eridi: karnındaki kese açık!"); }
+        if (k <= 0.01f && _glacier.Visible) { _glacier.Visible = false; Fx.Burst(Center + Vector3.Up * 2f, new Color("CFE6F2"), 50, 7f, 0.2f, 1f); D.Hud.Say(Loc.T("ata.say_melted")); }
     }
 
     public override void OnWeakPointBroken(int i) => _belly.Break();
-    protected override void WalkAnim(float dt, float speed) => Visual.Position = Vector3.Up * Mathf.Abs(Mathf.Sin(_walkT * 3f)) * 0.08f;
+    protected override void WalkAnim(float dt, float speed) { if (!CanliAnim(true, speed)) Visual.Position = Vector3.Up * Mathf.Abs(Mathf.Sin(_walkT * 3f)) * 0.08f; }
+    protected override void IdleAnim(float dt, bool tense) => CanliAnim(false);
 }
 
 /// <summary>Ana Maya (ICERIK §4.1): Atalarin hamurdan kopyalari, kabaran zemin ve Hamurcuk seli, herkesin dev boyu ve cekirdek.</summary>
@@ -493,10 +513,10 @@ public partial class AnaMaya : AtaActor
         kit.Sphere(1.6f, MeshKit.At(-2.4f, 2.2f, 1.0f), dough.Darkened(0.05f), 12, 7);
         kit.Sphere(1.6f, MeshKit.At(2.4f, 2.0f, 1.2f), dough.Darkened(0.05f), 12, 7);
         kit.Sphere(1.2f, MeshKit.At(0, 5.4f, 0.4f), dough.Lightened(0.05f), 12, 7);
-        _blob = kit.Instance();
+        _blob = CanliPart("ana_maya", kit.Instance()); // canli: Tripo hamur kutlesi
         Visual.AddChild(_blob);
         var eyeMat = new StandardMaterial3D { ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, AlbedoColor = Palette.MayaTeal, EmissionEnabled = true, Emission = Palette.MayaTeal, EmissionEnergyMultiplier = 3f };
-        foreach (float sx in new[] { -1f, 1f }) Visual.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.3f, Height = 0.6f }, MaterialOverride = eyeMat, Position = new Vector3(sx * 0.9f, 3.6f, 2.9f) });
+        if (!CreatureModels.Has("ana_maya")) foreach (float sx in new[] { -1f, 1f }) Visual.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.3f, Height = 0.6f }, MaterialOverride = eyeMat, Position = new Vector3(sx * 0.9f, 3.6f, 2.9f) });
         _core = new AtaPoint(Sys, Def, 0, 0.9f, Palette.MayaTeal) { Name = "Cekirdek", Position = new Vector3(0, 2.4f, 2.4f) };
         Visual.AddChild(_core);
         _core.Visible = false;
@@ -508,9 +528,9 @@ public partial class AnaMaya : AtaActor
         if (phase == 2)
         {
             _core.Reset(); _core.Visible = true; _core.SetActive(true);
-            if (!quiet) D.Hud.Say("Hepiniz kabarıyorsunuz: dev boyda dövüşün, çekirdeği aç!");
+            if (!quiet) D.Hud.Say(Loc.T("ata.say_giants"));
         }
-        if (!quiet && phase == 1) D.Hud.Say("Zemin kabarıp iniyor: zıpla! Hamurcuk seli geliyor.");
+        if (!quiet && phase == 1) D.Hud.Say(Loc.T("ata.say_floor"));
     }
 
     protected override void SpecialAttack(string kind, int count)

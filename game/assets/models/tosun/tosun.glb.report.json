@@ -1,0 +1,27 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\tosun\\canli__tosun__export.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\tosun\\tosun.glb",
+ "bones": 26,
+ "tris_before": 17403,
+ "tris_after": 12000,
+ "unweighted_verts": 0,
+ "verts": 17734,
+ "textures": {
+  "canli__tosun__export_basecolor": [
+   2048,
+   2048
+  ],
+  "canli__tosun__export_normal": [
+   2048,
+   2048
+  ],
+  "canli__tosun__export_rm": [
+   2048,
+   2048
+  ]
+ },
+ "clips": [
+  "walk"
+ ],
+ "size_kb": 3619
+}

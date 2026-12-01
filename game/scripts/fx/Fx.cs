@@ -134,12 +134,18 @@ public static class Fx
     }
 
     /// <summary>Kopan parca hedefe (sirt cantasina) ucar: "pit pit" (PLAN 1.4, 0:30).</summary>
-    public static void FlyTo(Vector3 from, Func<Vector3> target, Color color, float size = 0.16f, Action onArrive = null)
+    public static void FlyTo(Vector3 from, Func<Vector3> target, Color color, float size = 0.16f, Action onArrive = null, string item = null)
     {
         if (Root == null) { onArrive?.Invoke(); return; }
-        var kit = new MeshKit();
-        kit.Pillow(Vector3.One * size * 2f, MeshKit.At(0, 0, 0), color, 0.5f, 8, 4);
-        var mi = kit.Instance();
+        MeshInstance3D mi;
+        if (item != null && NesneModelsItems.Look(item, color, size * 2f) is { } look) // nesne akisi: esya ailesinin Tripo modeli
+            mi = new MeshInstance3D { Mesh = look.mesh, MaterialOverride = look.mat };
+        else
+        {
+            var kit = new MeshKit();
+            kit.Pillow(Vector3.One * size * 2f, MeshKit.At(0, 0, 0), color, 0.5f, 8, 4);
+            mi = kit.Instance();
+        }
         Root.AddChild(mi);
         mi.GlobalPosition = from;
         var side = new Vector3((float)GD.RandRange(-1, 1), (float)GD.RandRange(0.6, 1.6), (float)GD.RandRange(-1, 1));

@@ -1,0 +1,27 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\sinsi\\canli__sinsi__export.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\sinsi\\sinsi.glb",
+ "bones": 27,
+ "tris_before": 18706,
+ "tris_after": 8000,
+ "unweighted_verts": 0,
+ "verts": 10262,
+ "textures": {
+  "canli__sinsi__export_basecolor": [
+   2048,
+   2048
+  ],
+  "canli__sinsi__export_normal": [
+   2048,
+   2048
+  ],
+  "canli__sinsi__export_rm": [
+   2048,
+   2048
+  ]
+ },
+ "clips": [
+  "walk"
+ ],
+ "size_kb": 2030
+}
