@@ -125,8 +125,8 @@ CREATURES = [
            "a tiny forest of small green trees and moss growing on them."),
     dict(g=3, id="dede_kovan", plan="prop", chain="mesh",
          p="Small round glowing amber beehive cocoon, soft honey-orange glow from inside, wax texture, a few hexagon patterns."),
-    dict(g=3, id="kurbaga_aga", plan="quad", chain="rig", faces=30000,
-         p="Enormous baron toad boss, warty olive green skin, golden crown-like ridges on the head, huge wide mouth closed, "
+    dict(g=3, id="kurbaga_aga", plan="quad", chain="rig", faces=30000, rev=2,
+         p="Enormous baron toad boss crouching low like a real toad, front legs under the chest, never upright, warty olive green skin, golden crown-like ridges on the head, huge wide mouth closed, "
            "big bulging yellow eyes, pale yellow belly, thick front legs, big webbed back feet."),
     dict(g=3, id="aga_kese", plan="prop", chain="mesh",
          p="Round glowing yeast sac, translucent soft violet skin, bubbling lavender dough inside, small veins."),
