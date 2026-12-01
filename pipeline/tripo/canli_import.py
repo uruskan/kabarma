@@ -123,6 +123,11 @@ def map_tripo_quad(bones, roles):
     def centroid(ps): return [sum(p[i] for p in ps) / len(ps) for i in range(3)]
     gl = list(groups)
     front_g = next((g for g in gl if any(c[0] in head_sub0 for c in groups[g].values() if 0 in c)), None)
+    if front_g is None and len(gl) >= 2 and heads:
+        # on bacaklar govdeye asili (Dalli, Vicik, Tosun): kokten bas zincirine yonde en ondeki grup
+        hc = centroid([h(n) for n in heads]); r0 = h(root)
+        dx, dy = hc[0] - r0[0], hc[1] - r0[1]
+        front_g = max(gl, key=lambda g: sum(p[0] * dx + p[1] * dy for p in gc(g)) / max(1, len(gc(g))))
     back_g = next((g for g in gl if g != front_g), None)
     if front_g is not None and back_g is not None:
         fc, bc = centroid(gc(front_g)), centroid(gc(back_g))
