@@ -58,6 +58,15 @@ public static class CreatureModels
         return holder;
     }
 
+    /// <summary>Modelin butun mesh'lerine ortak ust malzeme (durum rengi, isilti): alfa 0 ile baslar, cagiran rengi surer.</summary>
+    public static StandardMaterial3D Overlay(Node3D model, Color c, bool additive = false)
+    {
+        var m = new StandardMaterial3D { ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, AlbedoColor = new Color(c, 0f), Transparency = BaseMaterial3D.TransparencyEnum.Alpha };
+        if (additive) m.BlendMode = BaseMaterial3D.BlendModeEnum.Add;
+        foreach (var mi in model.FindChildren("*", "MeshInstance3D", true, false).OfType<MeshInstance3D>()) mi.MaterialOverlay = m;
+        return m;
+    }
+
     /// <summary>Kendi kemikli Tripo govdesi (Ata, Azman): dosya varsa sentetik tur tanimiyla CreatureRig kurar, yoksa null.</summary>
     public static CreatureRig LoadRig(string id, Kabarma.Sim.RigDef rig, Kabarma.Sim.SwellDef swell, PoseLibrary poses, Node3D frame)
     {
@@ -66,13 +75,13 @@ public static class CreatureModels
     }
 
     /// <summary>Suru uyesi: modelin ilk (birlesik) mesh'i, hedef kutuya olceklenip tasinmis kopya. Yoksa null.</summary>
-    public static ArrayMesh MemberMesh(string id, Aabb target)
+    public static ArrayMesh MemberMesh(string id, Aabb target, float yawDeg = 0f)
     {
         var m = Has(id) ? Assets.Load(PathFor(id)) : null;
         if (m == null) return null;
         var mi = m.FindChildren("*", "MeshInstance3D", true, false).OfType<MeshInstance3D>().FirstOrDefault();
         if (mi?.Mesh == null) { m.QueueFree(); return null; }
-        var xf = PoseLibrary.RelTo(mi, m);
+        var xf = new Transform3D(new Basis(Vector3.Up, Mathf.DegToRad(yawDeg)), Vector3.Zero) * PoseLibrary.RelTo(mi, m);
         var src = mi.Mesh;
         var b = xf * src.GetAabb();
         float big = Mathf.Max(b.Size.X, Mathf.Max(b.Size.Y, b.Size.Z));
