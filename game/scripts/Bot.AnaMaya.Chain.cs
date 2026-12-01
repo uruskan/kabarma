@@ -32,8 +32,8 @@ public partial class Bot
     static readonly string[] AmChainAtas = { "koca_pofuduk" };
     readonly Dictionary<AmStage, int> _amStageHeals = new();
     string _amSig = "";
-    float _amStallT;
-    AmStage _amSigStage;
+    float _amStallT, _amStageT;
+    AmStage _amSigStage, _amCapStage;
 
     /// <summary>
     /// Kopma bekcisi: asamanin ilerleme imzasi (canta toplami, istasyon, sunulan adak, Ata cani) 600 oyun-sn degismezse
@@ -42,6 +42,12 @@ public partial class Bot
     bool AmWatchdog(float dt)
     {
         if (_d.Phase == Director.Act.Night || _d.Phase == Director.Act.Dawn) { _amStallT = 0; return false; }
+        // Asama tavani: asamanin gunduz suresi 4 oyun gununu (~16000 oyun-sn) asarsa kopma (imza oynasa bile).
+        if (_amStage != _amCapStage) { _amCapStage = _amStage; _amStageT = 0; }
+        _amStageT += dt * (float)Engine.TimeScale;
+        if (_amStageT > 16000f) { AmFail($"kopma: asama {_amStage} 16000 oyun-sn gunduzde bitmedi"); return true; }
+        // Bakim kopmasi: agildaki Pofuduk mutsuzlasiyorsa (aclik) erken dur.
+        if (_amStage > AmStage.Hayvan && _amStage < AmStage.Dovus && HayvanPofuduk is { } hp && hp.Animal.Happiness < 20f) { AmFail($"kopma: Pofuduk mutsuz ({hp.Animal.Happiness:0}) asama {_amStage}"); return true; }
         var bag = _d.State.Backpack;
         var sys = _d.Atalar;
         string bagSig = string.Join(",", bag.Contents.Select(c => $"{c.id}{c.count}"));
@@ -97,11 +103,21 @@ public partial class Bot
         var ag = HayvanPofuduk;
         if (ag == null) { AmNote("yun: Pofuduk yok"); P.MoveOverride = Vector3.Zero; return; }
         var a = ag.Animal;
-        AmNote($"yun bekleniyor yun={bag.Count("yun")} pending={a.Pending.Sum(x => x.Count)} yemlik={(FeederFor("turnip") != null)} turnip={bag.Count("turnip")} happy={a.Happiness:0}");
-        // Yemlik bos: Hayvan bolumunun doldurma yolu (Salgam hasat + Yemlik).
-        if (FeederFor("turnip") == null) { _hayvanDone = false; StepHayvan(); return; }
+        AmNote($"yun bekleniyor yun={bag.Count("yun")} pending={a.Pending.Sum(x => x.Count)} yemlik={(FeederFor("turnip") != null)} turnip={bag.Count("turnip")} happy={a.Happiness:0} seed={bag.Count("turnip_seed")} plots={string.Join("", _d.State.Farm.Plots.Select(p => !p.Planted ? '.' : p.Swollen != null ? 'K' : p.Stage == CropStage.Mature ? 'M' : 'g'))} p={P.GlobalPosition.X:0},{P.GlobalPosition.Z:0}");
+        bool matureTurnip = _d.State.Farm.Plots.Any(p => p.Planted && p.Crop == "turnip" && p.Stage == CropStage.Mature);
+        // Yemlik bos: Hayvan bolumunun doldurma yolu (Salgam hasat + Yemlik). Olgun Salgam yoksa once tarla.
+        if (FeederFor("turnip") == null)
+        {
+            if (bag.Count("turnip") < 2 && !matureTurnip) { if (!AmLeavePen()) AmFarmCare(); return; }
+            _hayvanDone = false; StepHayvan(); return;
+        }
         if (a.Pending.Count == 0)
         {
+            // Beklerken tarla: ekili ve sulu kalsin, olgun Salgam cantaya (Yemlik bosalinca hazir).
+            if (AmFarmNeedsCare()) { if (!AmLeavePen()) AmFarmCare(); return; }
+            if (bag.Count("turnip") < 6 && matureTurnip) { if (!AmLeavePen()) HarvestTurnip(); return; }
+            if (_d.Hud.MenuOpen) { if (_menuT <= 0) { MenuClose(); _menuT = 0.3f; } return; }
+            if (!_d.Capa.InHand) { HoldItem(PlanTools.Capa); return; }
             Aim(ag.Host.GlobalPosition + Vector3.Up * 0.5f);
             if (_d.Pens.PenAt(P.GlobalPosition) == null) { var gate = PenGate; if (gate != null) { var (o, i) = GatePoints(gate); if (gate.Open) MoveRouted(i, 0.5f); else if (MoveRouted(o, 0.5f) && _menuT <= 0) { Use(); _menuT = 0.8f; } } return; }
             MoveTo(ag.Host.GlobalPosition, 2.2f, false);
@@ -173,27 +189,75 @@ public partial class Bot
         if (MoveTo(altar + away.Normalized() * 3.0f, 0.8f, false) && _stepT > 0.8f) { FirePressed = true; _stepT = 0; }
     }
 
-    /// <summary>Kabarik yoksa tarlayi bakimla: bos kareye Salgam eker, sular (dogrudan Farm kurallari, yanina yuruyerek).</summary>
+    /// <summary>Agilin icindeyse kapidan cik (citler MoveTo'yu durdurur). Hala cikiyorsa true.</summary>
+    bool AmLeavePen()
+    {
+        if (_d.Pens?.PenAt(P.GlobalPosition) == null) return false;
+        var gate = PenGate;
+        if (gate == null) return false;
+        var (o, i) = GatePoints(gate);
+        Aim(o + Vector3.Up);
+        if (!gate.Open) { if (MoveRouted(i, 0.5f) && _menuT <= 0) { Use(); _menuT = 0.8f; } return true; }
+        MoveRouted(o + (o - i).Normalized() * 1.5f, 0.6f);
+        return true;
+    }
+
+    /// <summary>Tarlanin bakim isi var mi (bos kare ve tohum, susamis ekin).</summary>
+    bool AmFarmNeedsCare()
+    {
+        var bag = _d.State.Backpack;
+        bool seeds = bag.Count("turnip_seed") > 0 || AmSeedTuft() != null;
+        return _d.State.Farm.Plots.Any(p => !p.Planted && seeds || p.Planted && p.Stage != CropStage.Mature && p.Moisture < 40f);
+    }
+
+    /// <summary>En yakin dolu Salgam tohumu tutami (Yabani Bahce, Bicme ile).</summary>
+    World.Tuft AmSeedTuft()
+    {
+        var p = P.GlobalPosition;
+        return _d.World.Tufts.Where(x => x.Left > 0 && x.Item == "turnip_seed").OrderBy(x => x.Position.DistanceTo(p)).FirstOrDefault();
+    }
+
+    /// <summary>
+    /// Tarlayi oyuncu gibi bakimla: bos kareye Toprak basligiyla (H: Salgam tohumu secili) eker, susamisi Sulama ile sular.
+    /// Ilk gunun StepTillPlant/StepWater yolu (nisan, ates).
+    /// </summary>
     void AmFarmCare()
     {
         var farm = _d.State.Farm;
         var bag = _d.State.Backpack;
-        P.MoveOverride = Vector3.Zero;
+        if (_d.Hud.MenuOpen) { if (_menuT <= 0) { MenuClose(); _menuT = 0.3f; } return; }
+        if (!_d.Capa.InHand) { HoldItem(PlanTools.Capa); return; }
         var plots = farm.Plots.ToList();
-        var empty = plots.FirstOrDefault(p => p.Crop == null);
+        var empty = plots.Where(p => !p.Planted).OrderBy(p => _d.FarmView.CellCenter(p.X, p.Y).DistanceTo(P.GlobalPosition)).FirstOrDefault();
+        // Tohum bitti: oyuncu gibi Yabani Bahce'nin tutamlarini Bicme ile keser (biomes.json yabani_bahce loot, gunde bir dolar).
+        if (empty != null && bag.Count("turnip_seed") == 0 && AmSeedTuft() is { } st)
+        {
+            Head(Capa.Head.Bicme);
+            Aim(st.Position + Vector3.Up * 0.3f);
+            if (BackOffTuft(st.Position)) return;
+            if (MoveTo(st.Position, 3.0f)) Fire = true;
+            AmNote($"tohum: Yabani Bahce tutami {st.Position.X:0},{st.Position.Z:0} kalan={st.Left}");
+            return;
+        }
         if (empty != null && bag.Count("turnip_seed") > 0)
         {
+            Head(Capa.Head.Toprak);
+            if (farm.Selected != "turnip" && _stepT > 0.3f) { _d.FarmView.SelectSeed("turnip"); _stepT = 0; } // oyuncunun H tusu
             var c = _d.FarmView.CellCenter(empty.X, empty.Y);
-            if (MoveTo(c, 2.5f, false)) { farm.Plant(empty.X, empty.Y, "turnip", bag, _d.State.Rng); farm.Water(empty.X, empty.Y); }
+            Aim(c);
+            if (MoveTo(c + new Vector3(0, 0, -3.5f), 1.0f, false)) Fire = true;
             return;
         }
-        var dry = plots.FirstOrDefault(p => p.Crop != null && p.Moisture < 40f);
+        var dry = plots.Where(p => p.Planted && p.Stage != CropStage.Mature && p.Moisture < 40f).OrderBy(p => _d.FarmView.CellCenter(p.X, p.Y).DistanceTo(P.GlobalPosition)).FirstOrDefault();
         if (dry != null)
         {
+            Head(Capa.Head.Sulama);
             var c = _d.FarmView.CellCenter(dry.X, dry.Y);
-            if (MoveTo(c, 2.5f, false)) farm.Water(dry.X, dry.Y);
+            Aim(c);
+            if (MoveTo(c + new Vector3(0, 0, -4f), 1.0f, false)) Fire = true;
             return;
         }
+        P.MoveOverride = Vector3.Zero;
         // Olgun ama kabarmamis ekin: gece sismesini bekle (tarlada dur).
         Aim(_d.FarmCenter() + Vector3.Up);
         MoveTo(_d.FarmCenter() + new Vector3(-2.5f, 0, -2.5f), 1.5f, false);
