@@ -142,9 +142,25 @@ public static partial class Sfx
     /// Tek seferlik ses. <paramref name="at"/> verilirse konumlu (uzaklikla zayiflar ve bogulur).
     /// <paramref name="db"/> verideki duzeyin ustune eklenir; <paramref name="pitch"/> carpani (ornegin boya gore sisme).
     /// </summary>
-    public static void Play(string name, Vector3? at = null, float db = 0f, float pitch = 1f)
+    public static void Play(string name, Vector3? at = null, float db = 0f, float pitch = 1f,
+        [System.Runtime.CompilerServices.CallerFilePath] string caller = "", [System.Runtime.CompilerServices.CallerMemberName] string member = "")
     {
         if (_root == null || Muted || !_root.IsInsideTree()) return;
+        // Cagri noktasina gore ses (ses.json routes; Sfx.Routes.cs): yedek "place/hit" yerine yerine uygun ses.
+        if (_a != null && _a.Routes.Count > 0 && caller != "")
+        {
+            switch (Route(name, caller, member, at))
+            {
+                case RouteResult.SilentR: return;
+                case RouteResult.DeferredR: DeferVfx(name, at, db, pitch); return;
+                case RouteResult.Use u: name = u.Id; break;
+            }
+        }
+        PlayResolved(name, at, db, pitch);
+    }
+
+    static void PlayResolved(string name, Vector3? at, float db, float pitch)
+    {
         var s = Find(name);
         // Dongu sesi tek seferlik cagrildi (ornegin Sulama her karede "water"): tek dongu calar, cagri kesilince soner.
         if (s != null && s.Loop && Variants(s).Count > 0)
