@@ -1,0 +1,379 @@
+{
+ "bones": [
+  {
+   "name": "tripo::Root",
+   "parent": "",
+   "head": [
+    -0.0,
+    0.0,
+    -0.0025
+   ],
+   "tail": [
+    -0.0,
+    0.0,
+    0.3998
+   ]
+  },
+  {
+   "name": "tripo::Spine_0",
+   "parent": "tripo::Root",
+   "head": [
+    -0.0019,
+    0.084,
+    0.3909
+   ],
+   "tail": [
+    -0.0019,
+    -0.1222,
+    0.4215
+   ]
+  },
+  {
+   "name": "tripo::Spine_1",
+   "parent": "tripo::Spine_0",
+   "head": [
+    -0.0019,
+    -0.1222,
+    0.4215
+   ],
+   "tail": [
+    -0.0019,
+    -0.2533,
+    0.395
+   ]
+  },
+  {
+   "name": "tripo::Spine_2",
+   "parent": "tripo::Spine_1",
+   "head": [
+    -0.0019,
+    -0.2559,
+    0.4176
+   ],
+   "tail": [
+    -0.0019,
+    -0.4086,
+    0.3833
+   ]
+  },
+  {
+   "name": "tripo::Head_0",
+   "parent": "tripo::Spine_2",
+   "head": [
+    -0.0019,
+    -0.4086,
+    0.3833
+   ],
+   "tail": [
+    -0.0019,
+    -0.5614,
+    0.3489
+   ]
+  },
+  {
+   "name": "bone_5",
+   "parent": "tripo::Spine_1",
+   "head": [
+    0.0936,
+    -0.1833,
+    0.3183
+   ],
+   "tail": [
+    0.0936,
+    -0.1566,
+    0.1503
+   ]
+  },
+  {
+   "name": "tripo::0_Left_Limb_0",
+   "parent": "bone_5",
+   "head": [
+    0.0936,
+    -0.1566,
+    0.1503
+   ],
+   "tail": [
+    0.0745,
+    -0.1718,
+    0.0396
+   ]
+  },
+  {
+   "name": "tripo::0_Left_Limb_1",
+   "parent": "tripo::0_Left_Limb_0",
+   "head": [
+    0.0745,
+    -0.1718,
+    0.0396
+   ],
+   "tail": [
+    0.0745,
+    -0.2215,
+    -0.0025
+   ]
+  },
+  {
+   "name": "tripo::0_Left_Limb_2",
+   "parent": "tripo::0_Left_Limb_1",
+   "head": [
+    0.0745,
+    -0.2215,
+    -0.0025
+   ],
+   "tail": [
+    0.0745,
+    -0.2711,
+    -0.0445
+   ]
+  },
+  {
+   "name": "bone_9",
+   "parent": "tripo::Spine_1",
+   "head": [
+    -0.0974,
+    -0.1833,
+    0.3183
+   ],
+   "tail": [
+    -0.0859,
+    -0.1566,
+    0.1503
+   ]
+  },
+  {
+   "name": "tripo::0_Right_Limb_0",
+   "parent": "bone_9",
+   "head": [
+    -0.0859,
+    -0.1566,
+    0.1503
+   ],
+   "tail": [
+    -0.0706,
+    -0.1718,
+    0.0396
+   ]
+  },
+  {
+   "name": "tripo::0_Right_Limb_1",
+   "parent": "tripo::0_Right_Limb_0",
+   "head": [
+    -0.0706,
+    -0.1718,
+    0.0396
+   ],
+   "tail": [
+    -0.0706,
+    -0.2215,
+    -0.0025
+   ]
+  },
+  {
+   "name": "tripo::0_Right_Limb_2",
+   "parent": "tripo::0_Right_Limb_1",
+   "head": [
+    -0.0706,
+    -0.2215,
+    -0.0025
+   ],
+   "tail": [
+    -0.0706,
+    -0.2711,
+    -0.0445
+   ]
+  },
+  {
+   "name": "tripo::1_Right_Limb_0",
+   "parent": "tripo::Root",
+   "head": [
+    -0.0936,
+    0.2406,
+    0.3756
+   ],
+   "tail": [
+    -0.0936,
+    0.2062,
+    0.1923
+   ]
+  },
+  {
+   "name": "tripo::1_Right_Limb_1",
+   "parent": "tripo::1_Right_Limb_0",
+   "head": [
+    -0.0936,
+    0.2062,
+    0.1923
+   ],
+   "tail": [
+    -0.0706,
+    0.2788,
+    0.1121
+   ]
+  },
+  {
+   "name": "tripo::1_Right_Limb_2",
+   "parent": "tripo::1_Right_Limb_1",
+   "head": [
+    -0.0706,
+    0.2788,
+    0.1121
+   ],
+   "tail": [
+    -0.0706,
+    0.2597,
+    0.0472
+   ]
+  },
+  {
+   "name": "tripo::1_Right_Limb_3",
+   "parent": "tripo::1_Right_Limb_2",
+   "head": [
+    -0.0706,
+    0.2597,
+    0.0472
+   ],
+   "tail": [
+    -0.0706,
+    0.2215,
+    -0.0025
+   ]
+  },
+  {
+   "name": "tripo::1_Right_Limb_4",
+   "parent": "tripo::1_Right_Limb_3",
+   "head": [
+    -0.0706,
+    0.2215,
+    -0.0025
+   ],
+   "tail": [
+    -0.0706,
+    0.1833,
+    -0.0521
+   ]
+  },
+  {
+   "name": "bone_18",
+   "parent": "tripo::Root",
+   "head": [
+    0.0898,
+    0.2406,
+    0.3756
+   ],
+   "tail": [
+    0.0936,
+    0.2062,
+    0.1923
+   ]
+  },
+  {
+   "name": "tripo::1_Left_Limb_0",
+   "parent": "bone_18",
+   "head": [
+    0.0936,
+    0.2062,
+    0.1923
+   ],
+   "tail": [
+    0.0745,
+    0.2788,
+    0.1121
+   ]
+  },
+  {
+   "name": "tripo::1_Left_Limb_1",
+   "parent": "tripo::1_Left_Limb_0",
+   "head": [
+    0.0745,
+    0.2788,
+    0.1121
+   ],
+   "tail": [
+    0.0745,
+    0.2597,
+    0.0472
+   ]
+  },
+  {
+   "name": "tripo::1_Left_Limb_2",
+   "parent": "tripo::1_Left_Limb_1",
+   "head": [
+    0.0745,
+    0.2597,
+    0.0472
+   ],
+   "tail": [
+    0.0745,
+    0.2215,
+    -0.0025
+   ]
+  },
+  {
+   "name": "tripo::1_Left_Limb_3",
+   "parent": "tripo::1_Left_Limb_2",
+   "head": [
+    0.0745,
+    0.2215,
+    -0.0025
+   ],
+   "tail": [
+    0.0745,
+    0.1833,
+    -0.0521
+   ]
+  },
+  {
+   "name": "bone_23",
+   "parent": "tripo::Root",
+   "head": [
+    -0.0019,
+    0.3208,
+    0.41
+   ],
+   "tail": [
+    -0.0019,
+    0.3743,
+    0.3489
+   ]
+  },
+  {
+   "name": "bone_24",
+   "parent": "bone_23",
+   "head": [
+    -0.0019,
+    0.3743,
+    0.3489
+   ],
+   "tail": [
+    -0.0019,
+    0.4086,
+    0.2725
+   ]
+  },
+  {
+   "name": "tripo::Tail_0",
+   "parent": "bone_24",
+   "head": [
+    -0.0019,
+    0.4086,
+    0.2725
+   ],
+   "tail": [
+    -0.0019,
+    0.443,
+    0.1961
+   ]
+  }
+ ],
+ "bbox_min": [
+  -0.2314,
+  -0.4897,
+  -0.0265
+ ],
+ "bbox_max": [
+  0.2305,
+  0.4898,
+  0.55
+ ],
+ "_": "Blender uzayi (+Z yukari); glTF'e cikista Y-yukari olur: gX=bX, gY=bZ, gZ=-bY"
+}
