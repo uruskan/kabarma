@@ -96,13 +96,13 @@ public static class DataLoc
     /// Metinleri cevirir: translate(anahtar) null ya da bos donerse Turkce asil kalir. Asillar GameData uzerinde saklanir; ayni veri
     /// dil degisince yeniden cevrilebilir.
     /// </summary>
-    public static int Apply(GameData d, Func<string, string?> translate)
+    public static int Apply(GameData d, Func<string, string, string?> translate)
     {
         d.LocEntries ??= Collect(d);
         int n = 0;
         foreach (var e in d.LocEntries)
         {
-            var t = translate(e.Key);
+            var t = translate(e.Key, e.Text);
             var text = string.IsNullOrEmpty(t) ? e.Text : t;
             if (e.Index < 0) e.Prop.SetValue(e.Owner, text);
             else if (e.Prop.GetValue(e.Owner) is List<string> l && e.Index < l.Count) l[e.Index] = text;
@@ -114,8 +114,8 @@ public static class DataLoc
 
 public sealed partial class GameData
 {
-    /// <summary>Godot katmani kurar (Loc): veri anahtarini secili dile cevirir, yoksa null. Null iken veri Turkce kalir.</summary>
-    public static Func<string, string?>? Localize { get; set; }
+    /// <summary>Godot katmani kurar (Loc): (anahtar, Turkce asil) secili dile cevirir; yoksa ya da tablo Turkcesi eskiyse null. Null iken veri Turkce kalir.</summary>
+    public static Func<string, string, string?>? Localize { get; set; }
 
     /// <summary>Her Load sonunda (Godot: dil degisince yeniden cevirmek icin yuklenen veriyi izler).</summary>
     public static Action<GameData>? Loaded { get; set; }

@@ -111,7 +111,7 @@ public partial class KadimTasSystem : Node3D
         Run = run;
         _def = F.Stone(id);
         BuildProps();
-        D.Hud.Big(_def.Name.Replace("Kadim Taş: ", "").ToUpperInvariant(), Palette.MayaViolet, 2f);
+        D.Hud.Big((_def.Name.Contains(": ") ? _def.Name[(_def.Name.IndexOf(": ") + 2)..] : _def.Name).ToUpperInvariant(), Palette.MayaViolet, 2f);
         D.Hud.Say(Brief(_def));
         Sfx.Play("siren", StonePos(_def), -12f);
         GD.Print($"KADIM start {id} trial={_def.Trial}");

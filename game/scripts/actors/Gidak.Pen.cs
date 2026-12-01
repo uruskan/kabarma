@@ -44,7 +44,7 @@ public partial class Gidak
         _layT = -1;
         bool tamed = _dir.State.Coop.Rules.Feed(Animal);
         Fx.Burst(GlobalPosition + Vector3.Up * 1f, Palette.Accent, 6, 1.5f, 0.1f, 0.8f, true, -2f);
-        Fx.Text3D(GlobalPosition + Vector3.Up * 1.2f, tamed ? "♥ Seni izliyor" : "♥", Palette.Accent, 72, 1.2f, 1.2f);
+        Fx.Text3D(GlobalPosition + Vector3.Up * 1.2f, tamed ? "♥ " + Loc.T("gidak.watching") : "♥", Palette.Accent, 72, 1.2f, 1.2f);
         Sfx.Play("pickup", GlobalPosition, -6f);
         GD.Print($"GIDAK fed trust={Animal.Trust:0.00} tame={Tame}");
     }

@@ -107,7 +107,7 @@ public static class Loc
     static readonly List<System.WeakReference<GameData>> _data = new();
 
     /// <summary>Veri metni cevirisi: Turkcede ya da anahtar yoksa null (veri kendi Turkcesinde kalir).</summary>
-    static string DataText(string key) => _lang == "tr" || !Table.Has(key) ? null : Table.Get(_lang, key);
+    static string DataText(string key, string tr) => _lang == "tr" || !Table.Has(key) || Table.Raw("tr", key) != tr.Replace("\r", "") ? null : Table.Get(_lang, key); // tablo Turkcesi eskiyse Turkce kalir
 
     public static string T(string key)
     {
