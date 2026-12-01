@@ -1,3 +1,6 @@
 key,tr,en,de,fr,es,pt_BR,ru,zh_CN,ja,ko
 ff.hit,Dost ateşi!,Friendly fire!,Eigenbeschuss!,Tir allié !,¡Fuego amigo!,Fogo amigo!,Огонь по своим!,友军伤害！,フレンドリーファイア！,아군 사격!
+ff.menu_row,Dost ateşi: {0}   (takım arkadaşına %{1} hasar; tıkla: değiştir),Friendly fire: {0}   ({1}% damage to teammates; click: toggle),Eigenbeschuss: {0}   ({1} % Schaden an Mitspielern; Klick: umschalten),Tir allié : {0}   ({1} % de dégâts aux coéquipiers ; clic : basculer),Fuego amigo: {0}   ({1}% de daño a compañeros; clic: cambiar),Fogo amigo: {0}   ({1}% de dano em colegas; clique: alternar),Огонь по своим: {0}   ({1}% урона союзникам; щёлкните: переключить),友军伤害：{0}   （对队友造成{1}%伤害；点击：切换）,フレンドリーファイア: {0}   (味方へのダメージ{1}%; クリックで切替),아군 사격: {0}   (팀원에게 피해 {1}%; 클릭: 전환)
+ff.on,Açık,On,Ein,Activé,Activado,Ligado,Вкл.,开,オン,켜짐
+ff.off,Kapalı,Off,Aus,Désactivé,Desactivado,Desligado,Выкл.,关,オフ,꺼짐
 ff.you_hit,Dost ateşi: takım arkadaşını vurdun,Friendly fire: you hit a teammate,Eigenbeschuss: Du hast einen Mitspieler getroffen,Tir allié : vous avez touché un coéquipier,Fuego amigo: has herido a un compañero,Fogo amigo: você acertou um colega,Огонь по своим: вы попали в союзника,友军伤害：你击中了队友,フレンドリーファイア：味方に当てた,아군 사격: 팀원을 맞혔습니다

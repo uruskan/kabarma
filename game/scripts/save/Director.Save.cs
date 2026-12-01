@@ -36,12 +36,15 @@ public partial class Director
     public string NewPreset { get; set; }
     /// <summary>Yeni oyunda Yeni Ay'da secilen tuzuk maddeleri (GDD 14.8); dunya kaydinda saklanir, karakter dosyasinda degil.</summary>
     public System.Collections.Generic.List<string> NewMoon { get; set; }
+    /// <summary>Yeni oyunda secilen dost atesi (GDD 22.1); null: net.json varsayilani.</summary>
+    public bool? NewFriendlyFire { get; set; }
 
     /// <summary>Director._Ready sonunda bir kez: bolumleri kaydeder, otomatik kaydi kurar, bekleyen kaydi uygular.</summary>
     void InitSave()
     {
         RegisterGodotSections();
         if (PendingLoad == null && !string.IsNullOrEmpty(NewPreset)) State.Settings.Preset = NewPreset;
+        if (PendingLoad == null && NewFriendlyFire.HasValue) State.Settings.FriendlyFire = NewFriendlyFire;
         if (PendingLoad == null && NewMoon is { Count: > 0 }) GD.Print($"YENIAY secilen={State.SetNewMoon(NewMoon)}"); // GDD 14.8: tuzuk TuzukSection ile dunya kaydina girer
         SaveRoot ??= Main.Args.TryGetValue("save_root", out var r) ? r : null;
         SaveSlot ??= Main.Args.TryGetValue("save_slot", out var sl) ? sl : Data.Save.DefaultSlot;
