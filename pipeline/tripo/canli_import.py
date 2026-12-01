@@ -442,6 +442,9 @@ def import_asset(asset, dry=False):
             blender("clean_asset.py", "--in", src, "--out", out, "--name", asset, "--height", 1.0, "--tris", tris,
                     "--class", klass(tris), "--keep_texture")
     if not dry:
+        sys.path.insert(0, os.path.join(ROOT, "pipeline"))
+        from glb_external import externalize
+        externalize(out)  # doku repoda bir kez: GLB yanindaki dosyayi anar
         ledger(asset)
     return True
 

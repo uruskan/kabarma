@@ -72,6 +72,22 @@ public class RivalryTests
         Assert.Equal(15, killer.Stacks.Sum(x => x.count));
     }
 
+    // Kayit v1 -> v2: dunyanin ortak Acik Silo'su ilk takima gecer
+    [Fact]
+    public void Save_v1_global_silo_migrates_to_first_team()
+    {
+        var s = new GameState(TestData.Load());
+        var sec = s.SaveSections().Single(x => x.Id == "rivalry");
+        var g = new SaveGame();
+        g.Sections["rivalry"] = new SaveBlob { Version = 1, Data = System.Text.Encoding.UTF8.GetBytes(
+            "{\"enabled\":true,\"silo\":{\"turnip\":4},\"siloMaya\":9,\"teams\":[{\"id\":\"a\",\"players\":[\"p0\"],\"silo\":{\"turnip\":1}},{\"id\":\"b\",\"players\":[\"n:x\"]}]}") };
+        new SaveRegistry().Add(sec).Restore(g);
+        var a = s.Rivalry.Team("a")!;
+        Assert.Equal(5, a.Silo["turnip"]);
+        Assert.Equal(9, a.SiloMaya);
+        Assert.Empty(s.Rivalry.Team("b")!.Silo);
+    }
+
     // 3. Oyuncu-oyuncu vurusu: takim arkadasi yok, takimsiz yok, acik arazi ayara bagli, tapu gunduz korunur gece serbest
     [Fact]
     public void Rule3_player_hit_verdicts()
