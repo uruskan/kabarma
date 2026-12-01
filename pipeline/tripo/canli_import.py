@@ -30,7 +30,7 @@ LEDGER = os.path.join(ROOT, "pipeline", "tripo", "ledger_canli.jsonl")
 TABLE = {
     "sinsi": ("rig", 8000), "dalli": ("rig", 8000), "bozuk": ("rig", 12000), "vicik": ("rig", 8000), "tosun": ("rig", 12000),
     "vrak": ("rig", 8000), "kizgin": ("rig", 8000), "dehliz": ("rig", 8000), "ayaz_kurdu": ("rig", 8000), "findikci": ("rig", 5000),
-    "kiskac": ("rig", 8000),
+    "kiskac": ("body", 8000),  # Tripo dort ayakli iskeleti alti bacakta rol vermiyor (deneme 1 Aralik): koddan govde iskeleti
     "hu": ("bird", 8000), "tukurgen": ("bird", 8000), "kosar": ("bird", 8000), "lesci": ("bird", 8000), "paytak": ("bird", 8000),
     "cekirge": ("static", 600), "vizviz": ("static", 400), "suluk_surusu": ("static", 600), "vizviz_kovan": ("static", 4000),
     "hamurcuk": ("body", 5000), "cizbiz": ("body", 8000), "kivrik": ("body", 8000), "billur": ("body", 8000),
@@ -83,6 +83,46 @@ def short_image_names(glb, asset):
     js += b" " * ((4 - len(js) % 4) % 4)
     total = 12 + 8 + len(js) + len(rest)
     open(glb, "wb").write(b"glTF" + struct.pack("<II", 2, total) + struct.pack("<I", len(js)) + b"JSON" + js + rest)
+
+
+def body_roles(body_id):
+    """bodies.json govdesinin kemik adlari (_l kemikleri saga aynalanir): rig_from_body iskeletinin rolleri."""
+    b = json.load(open(_data_path("bodies.json"), encoding="utf-8"))["bodies"][body_id]
+    names = []
+    for x in b["bones"]:
+        names.append(x["name"])
+        if x["name"].endswith("_l"):
+            names.append(x["name"][:-2] + "_r")
+    return names
+
+
+def rename_anims(glb, asset):
+    """Tripo AI klipleri istemin basiyla adlanir; kuyruktaki 'name' ile yeniden adlandirir (walk, run, idle, steal...)."""
+    import struct
+    want = {}
+    for ln in open(r"F:\KabarmaUretim\kuyruk\canli.jsonl", encoding="utf-8"):
+        if not ln.strip():
+            continue
+        q = json.loads(ln)
+        if q["id"].startswith(f"canli/{asset}/anim_") and q["kind"] == "anim":
+            want[q["prompt"]] = q["settings"]["name"]
+    raw = open(glb, "rb").read()
+    jl = struct.unpack("<I", raw[12:16])[0]
+    j = json.loads(raw[20:20 + jl])
+    rest = raw[20 + jl:]
+    out = []
+    for a in j.get("animations", []):
+        n = a.get("name", "")
+        hit = next((v for p, v in want.items() if n and (p.startswith(n) or n.startswith(p[:40]))), None)
+        if hit is None and n not in want.values():  # uretim istemi degistirmis olabilir: anahtar sozcukle
+            hit = next((v for v in want.values() if v in n.lower() and v not in [x.get("name") for x in j["animations"]]), None)
+        if hit:
+            a["name"] = hit
+        out.append(a.get("name"))
+    js = json.dumps(j, separators=(",", ":")).encode()
+    js += b" " * ((4 - len(js) % 4) % 4)
+    open(glb, "wb").write(b"glTF" + struct.pack("<II", 2, 12 + 8 + len(js) + len(rest)) + struct.pack("<I", len(js)) + b"JSON" + js + rest)
+    print(f"{asset}: klipler {out}")
 
 
 def rig_ok(glb):
@@ -306,6 +346,8 @@ def tripo_rig(asset, src, out, prog, tris, plan, roles, height, dry):
     walk = "walk" if plan == "biped" else "preset:quadruped:walk"
     if not dry:
         blender("yaratik_rig.py", "--in", src, "--out", out, "--tris", tris, "--tex", 2048, "--walk", walk, "--dump", dump)
+        if plan == "biped":
+            rename_anims(out, asset)
     if not os.path.exists(dump):
         raise SystemExit(f"{asset}: kemik dokumu yok")
     bones = json.load(open(dump, encoding="utf-8"))["bones"]
@@ -351,7 +393,7 @@ def import_asset(asset, dry=False):
             if not dry:
                 blender("rig_from_body.py", "--in", src, "--out", out, "--body", asset, "--height", old["height"], "--tris", tris,
                         "--dump", os.path.join(prog, "kemikler.json"))
-            rig = dict(old, model=f"res://assets/models/{asset}/{asset}.glb", yaw=0, bones={k: k for k in old["bones"]}, placeholder=["walk"])
+            rig = dict(old, model=f"res://assets/models/{asset}/{asset}.glb", yaw=0, bones={k: k for k in body_roles(asset)}, placeholder=["walk"])
             rig.pop("clips", None); rig.pop("clipSpeed", None)
         else:
             tmp = os.path.join(os.environ.get("TEMP", prog), "canli_tmp", asset)  # ara dosyalar repoya girmez
@@ -383,13 +425,14 @@ def import_asset(asset, dry=False):
             blender("rig_from_body.py", "--in", src, "--out", out, "--body", body, "--height", d.get("height", 1.0), "--tris", tris,
                     "--dump", os.path.join(prog, "kemikler.json"))
         rig = {"plan": base["plan"], "model": f"res://assets/models/{asset}/{asset}.glb", "height": d.get("height", 1.0), "yaw": 0,
-               "triBudget": tris, "bones": {k: k for k in base["bones"]}, "placeholder": ["walk"]}
+               "triBudget": tris, "bones": {k: k for k in body_roles(body)}, "placeholder": ["walk"]}
         if not dry:
             set_rig(fname, asset, rig)
     elif kind == "human":
         if not dry:
             blender("yaratik_rig.py", "--in", src, "--out", out, "--tris", tris, "--tex", 2048, "--walk", "walk",
                     "--dump", os.path.join(prog, "kemikler.json"))
+            rename_anims(out, asset)
     elif kind == "holding":
         if not dry:
             blender("holding_rig.py", "--in", src, "--out", out, "--height", 1.85 if asset in ("holding_ustabasi", "holding_mudur") else 1.6,

@@ -1,0 +1,11 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\kiskac\\canli__kiskac__export.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\kiskac\\kiskac.glb",
+ "body": "kiskac",
+ "tris_before": 19545,
+ "tris_after": 7999,
+ "heat_failed": true,
+ "unweighted_fixed": 15553,
+ "bones": 19,
+ "size_kb": 2977
+}

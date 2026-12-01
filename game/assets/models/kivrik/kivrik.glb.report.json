@@ -1,0 +1,11 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\kivrik\\canli__kivrik__export.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\kivrik\\kivrik.glb",
+ "body": "kivrik",
+ "tris_before": 19548,
+ "tris_after": 8000,
+ "heat_failed": true,
+ "unweighted_fixed": 12773,
+ "bones": 23,
+ "size_kb": 2348
+}
