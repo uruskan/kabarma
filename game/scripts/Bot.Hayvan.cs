@@ -59,8 +59,12 @@ public partial class Bot
             bool spare = pen0 != null && _d.Pens.PropsIn(pen0, "yemlik").Any(y => y.Feeder.Amount == 0);
             var rec0 = _d.Data.Tool.RecipeFor("yemlik");
             if (!spare && rec0 != null)
+            {
                 foreach (var (item, n) in rec0.In)
                     if (bag.Count(item) < n) { if (_d.Hud.MenuOpen) { if (_menuT <= 0) { MenuClose(); _menuT = 0.3f; } return; } EnsureItem(item, n); return; }
+                // Malzeme tamam: Yemlik'i agila girmeden uret (el tarifi; Ana Maya botu: agilin icinde uretim paneli takiliyordu).
+                if (!HavePlaceable("yemlik")) return;
+            }
         }
 
         // 2. Guven
@@ -99,7 +103,7 @@ public partial class Bot
             _hayvanStage = 4;
             if (penNow == null) return;
             if (_hayvanLog > 4.9f)
-                GD.Print($"BOT hayvan s4 p={P.GlobalPosition} pof={ag.Host.GlobalPosition} pen={penNow.Area:0} c={penNow.Centroid} pens={string.Join("/", _d.Pens.Pens.Select(x => $"{x.Area:0}@{x.Centroid.X:0},{x.Centroid.Z:0}"))} yemlik={string.Join("/", _d.Pens.Props.Where(x => IsInstanceValid(x) && x.Feeder != null).Select(x => $"{x.Feeder.Food}:{x.Feeder.Amount}@{x.GlobalPosition.X:0},{x.GlobalPosition.Z:0}"))} bag_yemlik={bag.Count("yemlik")} wood={bag.Count("wood")} gate={gate.Open} vel={P.Velocity.Length():0.0}");
+                GD.Print($"BOT hayvan s4 p={P.GlobalPosition} pof={ag.Host.GlobalPosition} pen={penNow.Area:0} c={penNow.Centroid} pens={string.Join("/", _d.Pens.Pens.Select(x => $"{x.Area:0}@{x.Centroid.X:0},{x.Centroid.Z:0}"))} yemlik={string.Join("/", _d.Pens.Props.Where(x => IsInstanceValid(x) && x.Feeder != null).Select(x => $"{x.Feeder.Food}:{x.Feeder.Amount}@{x.GlobalPosition.X:0},{x.GlobalPosition.Z:0}"))} bag_yemlik={bag.Count("yemlik")} wood={bag.Count("wood")} gate={gate.Open} vel={P.Velocity.Length():0.0} inv={_d.Hud.InventoryOpen} page={_d.Hud.InventoryPage} st={_d.Hud.CraftStation} station={_d.Hud.StationOpen} menuT={_menuT:0.0} jobs={string.Join(",", _d.State.Craft.Jobs.Select(j => j.Recipe.Id))}");
             float maxX = penNow.Polygon.Max(v => v.X), minZ = penNow.Polygon.Min(v => v.Z);
             var c = new Vector3(penNow.Centroid.X, 0, penNow.Centroid.Z);
             // Agilin icinden calisir (kapi acik): disarisi baska yapilarla kapali olabilir.
@@ -131,8 +135,11 @@ public partial class Bot
             for (int k = 0; k < 12; k++)
             {
                 var dir = Vector3.Forward.Rotated(Vector3.Up, k * Mathf.Tau / 12f);
-                var q = ey + dir * 0.8f;
-                if (_d.Pens.PenAt(q) == null) continue;
+                var q = ey + dir * 0.9f;
+                // Yalniz agilin ortasina bakan yari (Yemlik citin dibinde; obur yani yurunemez).
+                if (dir.Dot((c - ey).Normalized()) < 0.2f || _d.Pens.PenAt(q) == null) continue;
+                // Oteki agil nesnesinin (ilk Yemlik, Folluk) ustune durulmaz.
+                if (_d.Pens.Props.Any(o => IsInstanceValid(o) && o != empty && (o.GlobalPosition with { Y = 0 }).DistanceTo(q) < 0.9f)) continue;
                 float score = q.DistanceTo(animalAt) - 0.8f;
                 if (score > bestScore) { bestScore = score; better = q; }
             }

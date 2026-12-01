@@ -46,7 +46,7 @@ public partial class Bot
         var sys = _d.Atalar;
         string bagSig = string.Join(",", bag.Contents.Select(c => $"{c.id}{c.count}"));
         var pp = P.GlobalPosition;
-        string sig = $"{_amStage}|{bagSig}|{Mathf.RoundToInt(pp.X / 20f)},{Mathf.RoundToInt(pp.Z / 20f)}|{_d.Stations.Count}|{sys?.Progress.Records.Sum(r => r.Offered.Values.Sum())}|{sys?.Fight?.Hp:0}|{_d.State.Research.Veri}|{_d.State.Farm.Plots.Count(p => p.Swollen != null)}";
+        string sig = $"{_amStage}|{bagSig}|{Mathf.RoundToInt(pp.X / 20f)},{Mathf.RoundToInt(pp.Z / 20f)}|{_d.Stations.Count}|{sys?.Progress.Records.Sum(r => r.Offered.Values.Sum())}|{sys?.Fight?.Hp:0}|{_d.State.Research.Veri}|{_d.State.Farm.Plots.Count(p => p.Swollen != null)}|{Mathf.FloorToInt((HayvanPofuduk?.Animal.Timers.Values.Sum() ?? 0f) / 30f)}|{string.Join(",", _d.Stations.Select(s => s.Queue.Active?.Id))}";
         if (sig != _amSig || _amStage != _amSigStage) { _amSig = sig; _amSigStage = _amStage; _amStallT = 0; return false; }
         _amStallT += dt * (float)Engine.TimeScale;
         if (_amStallT > 600f) { AmFail($"kopma: asama {_amStage} 600 oyun-sn ilerlemedi ({sig})"); return true; }
