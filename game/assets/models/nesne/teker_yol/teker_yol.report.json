@@ -1,0 +1,182 @@
+{
+  "name": "teker_yol",
+  "label": "teker_yol",
+  "input": "F:\\KabarmaUretim\\tripo\\nesne\\teker_yol\\nesne__teker_yol__model__export.glb",
+  "class": "esya_kaya",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "nesne__teker_yol__model__export_basecolor.jpg": [
+          512,
+          512
+        ],
+        "nesne__teker_yol__model__export_rm.jpg": [
+          512,
+          512
+        ],
+        "nesne__teker_yol__model__export_normal.png": [
+          512,
+          512
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 1024
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 4364,
+      "budget": 6000,
+      "class": "esya_kaya",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": true,
+      "thin_share": 0.0123,
+      "allowed_share": 0.02,
+      "limit_m": 0.06,
+      "stick_min_t_m": 0.0001,
+      "plate_share": 0.0481,
+      "faces_measured": 4359,
+      "old_bbox_min_ratio": 0.011,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 2
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_a652d1fa-fbcf-400e-9de8-cba8cdc8c1c7"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1965278,
+  "welded_verts": 28274,
+  "repair_before": {
+    "fan": 2,
+    "boundary": 1,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 1,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 1
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 512,
+  "tris": 4364,
+  "size_m": [
+    0.97,
+    0.498,
+    1.0
+  ],
+  "parts": 2,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 21.2,
+    "share": [
+      {
+        "color": "tones.soil",
+        "hex": "81605C",
+        "share": 0.749
+      },
+      {
+        "color": "tones.turnip_top",
+        "hex": "9158B7",
+        "share": 0.159
+      },
+      {
+        "color": "neutral.dark_grey",
+        "hex": "3B3F4A",
+        "share": 0.086
+      },
+      {
+        "color": "tones.wood_dark",
+        "hex": "7E5A48",
+        "share": 0.004
+      },
+      {
+        "color": "altin_cayir.shadow",
+        "hex": "5A4A6B",
+        "share": 0.003
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\teker_yol\\teker_yol_icon.png",
+  "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\teker_yol\\teker_yol.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 4364,
+      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\teker_yol\\teker_yol.glb",
+      "tex": 512
+    },
+    {
+      "level": 1,
+      "ratio": 0.5,
+      "tris": 2115,
+      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\teker_yol\\teker_yol_lod1.glb",
+      "tex": 512,
+      "census": {
+        "fan": 0,
+        "boundary": 0,
+        "wire": 0
+      }
+    },
+    {
+      "level": 2,
+      "ratio": 0.2,
+      "tris": 843,
+      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\teker_yol\\teker_yol_lod2.glb",
+      "tex": 256,
+      "census": {
+        "fan": 0,
+        "boundary": 0,
+        "wire": 0
+      }
+    }
+  ],
+  "hull": {
+    "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\teker_yol\\teker_yol_hull.tres",
+    "points": 64,
+    "volume_m3": 0.3232,
+    "mesh_volume_m3": 0.2797,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": true
+}
