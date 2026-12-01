@@ -114,6 +114,8 @@ public sealed class NetFile
     public NetRangesDef Ranges { get; set; } = new();
     public NetCooldownsDef Cooldowns { get; set; } = new();
     public NetDownedDef Downed { get; set; } = new();
+    /// <summary>Oyuncu-oyuncu dost atesi (GDD 16.1, 22.1; dunya ayarinin varsayilani).</summary>
+    public FriendlyFireDef FriendlyFire { get; set; } = new();
     public NetVoiceDef Voice { get; set; } = new();
     public NetSteamDef Steam { get; set; } = new();
     public NetStressDef Stress { get; set; } = new();

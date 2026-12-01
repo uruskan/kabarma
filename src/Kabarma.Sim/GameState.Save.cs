@@ -79,6 +79,8 @@ public sealed class WorldSettings
 {
     /// <summary>save.json worldPresets kimligi.</summary>
     public string Preset { get; set; } = "";
+    /// <summary>Oyuncu-oyuncu dost atesi (GDD 22.1). null: net.json friendlyFire.enabled (varsayilan acik).</summary>
+    public bool? FriendlyFire { get; set; }
 }
 
 public sealed class PacksSave
@@ -116,8 +118,8 @@ public sealed partial class GameState
     [SaveSection("world.settings", 1, Order = SaveOrder.Spawn - 50, Covers = new[] { nameof(Settings) })]
     WorldSettings SettingsSection
     {
-        get => new() { Preset = Settings.Preset };
-        set => Settings.Preset = string.IsNullOrEmpty(value.Preset) ? Data.Save.DefaultPreset : value.Preset;
+        get => new() { Preset = Settings.Preset, FriendlyFire = Settings.FriendlyFire };
+        set { Settings.Preset = string.IsNullOrEmpty(value.Preset) ? Data.Save.DefaultPreset : value.Preset; Settings.FriendlyFire = value.FriendlyFire; }
     }
 
     [SaveSection("core", 1, Order = SaveOrder.Progress, Covers = new[] { nameof(Seed), nameof(Rng), nameof(Ids), nameof(Credits), nameof(Sales), nameof(Known) })]
