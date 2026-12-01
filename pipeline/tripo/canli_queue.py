@@ -40,6 +40,12 @@ EXPS = "Disa aktar: GLB, doku 4K, iskeletsiz, animasyonsuz. Dosyayi id'den adlan
 # plan: quad | reptile | bird | biped | arthropod | legless | swarm | blob
 # chain: rig (model+retopo+rig+export), mesh (model+export; iskelet Blender'da), retopo (model+retopo+export; iskelet Blender'da),
 #        probe (model+retopo+rig denemesi+export), humanoid (model+retopo+rig_humanoid+AI klipler+export)
+HOLDING_BASE = (
+    "Full-body game character of a corporate Bereket Holding worker, same proportions as a chunky stylised space colonist, 1.6 m tall, "
+    "big rounded head about one third of body height, no visible neck. Rounded off-white space helmet whose whole front is one smooth "
+    "dark glass visor screen, no face visible. Bright red one-piece work overalls with dark grey trims and a small white company logo "
+    "on the chest, dark grey gloves, chunky dark grey boots. No backpack, nothing in the hands.")
+
 CREATURES = [
     # ---- Grup 1: en cok gorulen 8 tur ----
     dict(g=1, id="sinsi", plan="quad", chain="rig",
@@ -184,6 +190,15 @@ CREATURES = [
     dict(g=3, id="buz_aynasi", plan="prop", chain="mesh",
          p="Tall magical ice mirror set in a frozen wall, oval frame of thick light blue ice, shiny silver-blue reflective centre, "
            "frost crystals around the frame."),
+    # ---- Grup 4: Bereket Holding birimleri ve Mudur (insan bicimli Mixamo iskelet: oyuncu klipleri Blender'da aynen tasinir) ----
+    *[dict(g=4, id=f"holding_{k}", plan="biped", chain="humanoid", anims={}, faces=15000, p=HOLDING_BASE + extra) for k, extra in [
+        ("isci", " A small yellow hard hat on the helmet, a pickaxe-shaped tool holster on the belt, sturdy work belt with pouches."),
+        ("bekci", " A dark red riot vest with shoulder pads, a security badge on the chest, a short visor rim."),
+        ("ustabasi", " Heavy dark red armour plates on chest and shoulders, gold trims, a commander antenna on the helmet, broad stance."),
+        ("mekanik", " A tool belt with wrenches, welding goggles on the helmet, grey work apron, one big mechanical arm brace."),
+        ("mudur", " Taller and broader, a dark red business suit jacket worn over the overalls, gold tie, gold company badge, "
+                  "a gold visor, polished black boots, arrogant stance."),
+    ]],
 ]
 
 
@@ -221,7 +236,7 @@ def lines_for(c):
         out.append(dict(id=rg, tool="tripo", kind="rig_humanoid", prompt="", settings={"type": "humanoid"},
                         after=prev, priority=pri, note="Rig: insan bicimli (20, Mixamo 65 kemik). Klipler sonraki anim satirlarinda."))
         prev = rg
-        anims = c.get("anims") or {
+        anims = c["anims"] if "anims" in c else {
             "walk": "The small creature walks forward on two legs with a quick bouncy step, tail bobbing, in place, seamless loop",
             "run": "The small creature scurries forward fast on two legs, leaning forward, arms tucked, in place, seamless loop",
             "idle": "The small creature stands on two legs, breathes, looks around nervously, cheeks twitch, idle, seamless loop",
@@ -237,13 +252,73 @@ def lines_for(c):
     if clips:
         note = EXPQ if chain != "humanoid" else EXPQ.replace(
             "Animasyon Sayisi = 1", f"Animasyon Sayisi = {len(clips)} ({', '.join(clips)}; tek seferde en cok 4)")
+    elif chain == "humanoid":
+        note = ("Disa aktar: GLB, doku 4K, 'Iskeleti Disa Aktar' acik, Animasyon Sayisi = 0 (klipler oyuncudan tasinir). "
+                "Dosyayi id'den adlandir.")
     else:
         note = EXPS
     if chain == "probe":
         note += " Rig basarisizsa retopolu agi iskeletsiz disa aktar."
     out.append(dict(id=ex, tool="tripo", kind="export", prompt="", settings={"format": "glb", "texture": "4K", "clips": clips,
-                                                                             "skeleton": bool(clips)},
+                                                                             "skeleton": bool(clips) or chain == "humanoid"},
                     after=prev, priority=pri, note=note))
+    return out
+
+
+# ---- Grup 5: oyuncunun eksik klipleri (player_anims.json placeholder + SANAT-SES §3.1'in listede olmayan 10'u) ve 12 jest ----
+# Var olan kolonist iskeletine uygulanir (19 Kasim, 13613 ucgen, Mixamo 65 kemik). Asla yeniden uretilmez.
+PLAYER_CLIPS = [
+    ("idle_2", "The character stands relaxed, breathes and slowly looks around left and right, idle, seamless loop"),
+    *[(f"{g}_{d}", f"The character {'walks' if g == 'walk' else 'runs'} {txt} at a steady {'walking' if g == 'walk' else 'running'} pace, "
+                   "facing forward the whole time, in place, seamless loop")
+      for g in ("walk", "run") for d, txt in [("b", "backward"), ("l", "sideways to the left (strafe)"), ("r", "sideways to the right (strafe)"),
+                                               ("fl", "diagonally forward-left"), ("fr", "diagonally forward-right"),
+                                               ("bl", "diagonally backward-left"), ("br", "diagonally backward-right")]],
+    ("fall", "The character falls through the air, arms and legs flailing, seamless loop"),
+    ("getup_front", "The character lies face down on the ground, pushes up with both hands and stands up"),
+    ("getup_back", "The character lies on its back, sits up and stands up"),
+    ("climb_ladder", "The character climbs up a vertical ladder hand over hand, in place, seamless loop"),
+    ("glide", "The character glides through the air holding a glider bar above the head, legs together, gentle sway, seamless loop"),
+    ("parachute", "The character hangs from parachute straps holding both straps above the shoulders, legs dangling, seamless loop"),
+    ("sit", "The character sits down on the ground with legs crossed and rests, idle, seamless loop"),
+    ("drive", "The character sits in a driver seat holding a steering wheel with both hands, small steering movements, seamless loop"),
+    ("ride", "The character sits astride an animal, holding reins, bouncing gently with the gait, seamless loop"),
+    ("pet", "The character crouches and gently pets an animal in front of it with one hand"),
+    ("crank", "The character turns a hand crank in front of the chest in circles with both hands, seamless loop"),
+    ("shock_slap", "The character swings one open hand forward in a quick sharp slap"),
+    ("crawl_down", "The character is knocked out and weakly crawls forward on the belly with the arms, seamless loop"),
+    ("jest_el_salla", "The character waves one hand high above the head in a friendly greeting"),
+    ("jest_alkis", "The character claps both hands in front of the chest happily"),
+    ("jest_halay", "The character dances a Turkish halay folk dance step, shoulders shaking, one arm holding a handkerchief up, side steps"),
+    ("jest_zafer", "The character raises both fists high in victory and jumps once"),
+    ("jest_omuz_silk", "The character shrugs both shoulders with open palms up"),
+    ("jest_otur", "The character sits down on the ground and stays sitting"),
+    ("jest_uzan", "The character lies down on its back with hands behind the head, relaxed"),
+    ("jest_parmak_salla", "The character wags one index finger side to side, saying no"),
+    ("jest_cay_ic", "The character holds a small tea glass by the rim and sips from it, then sighs happily"),
+    ("jest_islik", "The character puts two fingers in its mouth area and whistles loudly"),
+    ("jest_reveranz", "The character makes a deep theatrical bow with one arm across the waist"),
+    ("jest_gobek_at", "The character does a playful belly dance, hips swaying, arms up"),
+]
+PLAYER_NOTE = ("OYUNCU KLIBI: Tripo gecmisindeki var olan kolonist rigine uygula (19 Kasim, retopo 13613 ucgen, insan bicimli Mixamo 65 kemik). "
+               "Modeli ASLA yeniden uretme. Once ucretsiz hazir (preset) klip listesine bak: ayni hareketi yapan hazir klip varsa onu uygula "
+               "(0 kredi) ve defterde notla; yoksa bu istemle AI Animasyon (20). Rig bulunamazsa defterde failed yaz ve canli'ya bildir.")
+
+
+def player_lines():
+    out = []
+    for i, (cid, prompt) in enumerate(PLAYER_CLIPS):
+        out.append(dict(id=f"canli/oyuncu/anim_{cid}", tool="tripo", kind="anim", prompt=prompt,
+                        settings={"anim": prompt, "name": cid, "rig": "existing colonist humanoid rig"},
+                        after=None, priority=50, note=f"{PLAYER_NOTE} Klip adi '{cid}'."))
+    ids = [c for c, _ in PLAYER_CLIPS]
+    for b in range(0, len(ids), 4):
+        part = ids[b:b + 4]
+        out.append(dict(id=f"canli/oyuncu/export_{b // 4 + 1:02d}", tool="tripo", kind="export", prompt="",
+                        settings={"format": "glb", "texture": "4K", "clips": part, "skeleton": True},
+                        after=f"canli/oyuncu/anim_{part[-1]}", priority=50,
+                        note=("Disa aktar: kolonist rigi, GLB, 'Iskeleti Disa Aktar' acik, 'Animasyonu Yerinde Tut' acik, "
+                              f"Animasyon Sayisi = {len(part)}: {', '.join(part)}. Dosyayi id'den adlandir.")))
     return out
 
 
@@ -264,6 +339,8 @@ def main():
                 if ln:
                     have.add(json.loads(ln)["id"])
     new = [l for c in CREATURES if c["g"] in groups for l in lines_for(c) if l["id"] not in have]
+    if 5 in groups:
+        new += [l for l in player_lines() if l["id"] not in have]
     cost = sum(COST.get(l["kind"], 0) for l in new)
     for l in new:
         assert all(ord(ch) < 128 for ch in l["prompt"] + l["note"]), l["id"]
