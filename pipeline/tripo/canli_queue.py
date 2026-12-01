@@ -225,7 +225,9 @@ CREATURES = [
 
 # ---- B yolu (sahip 2 Aralik): Tripo Image yandan dort ayak gorseli -> H3.5 gorselden 3B -> retopo -> rig. Yeni kimlik ".b" ----
 # Grup 6: kalan uc Azman once, sonra ilk alti H3.1 yaratigi (eskiler oyunda kalir, yenileri kapidan gecene dek).
-B_IDS = ["azman_bozuk", "azman_kizgin", "surubasi", "dalli", "bozuk", "vicik", "tosun", "vrak"]  # sinsi: B zaten var (export_v35img)
+# Sahip (2 Aralik, diziden sonra): var olan H3.1 yaratiklar kalir, B yalniz yeni yaratiklar icin. Kuyruga yazilmis oteki .b
+# zincirleri (azman_kizgin, surubasi, dalli, bozuk, vicik, tosun, vrak) defterde 'skipped'. Sinsi: B zaten var (export_v35img).
+B_IDS = ["azman_bozuk"]
 
 
 def _b_entry(cid, k):
@@ -237,6 +239,28 @@ def _b_entry(cid, k):
 
 
 CREATURES += [_b_entry(cid, k) for k, cid in enumerate(B_IDS)]
+
+# ---- Oyuk koruyuculari yeniden (sahip 2 Aralik: "calisacakmis gibi gorunmuyorlar"): okunur yuz, bagli uzuvlar, A durusu ----
+HUMAN_IMG = ("Full-body front three-quarter view of a single bipedal character standing upright in a relaxed A-pose "
+             "(arms angled down and slightly away from the body, legs slightly apart, both feet flat on the ground), "
+             "whole body visible, symmetric, clearly readable face with two visible eyes, arms clearly attached at the shoulders, "
+             "legs clearly attached at the hips with visible feet.")
+HUMAN_GATE = ("KAPI: ayakta A durusu, tek karakter, iki goz ve agizla okunur yuz, omuzdan bagli kollar, kalcadan bagli bacak ve ayaklar; "
+              "degilse 'kapi KALDI' ve zinciri birak.")
+CREATURES += [
+    dict(g=3, id="kostebek_bey", plan="biped", chain="humanoid", rev=3, pri=6, gate=HUMAN_GATE,
+         anims=next(c["anims"] for c in CREATURES if c["id"] == "kostebek_bey"), p="",
+         img=(f"{HUMAN_IMG} A plump lord mole gentleman: dark grey velvet fur, a clear mole face with small black eyes behind small round "
+              "spectacles and a pink star-shaped nose above a small mouth, a tiny brown waistcoat with brass buttons, two arms ending in "
+              "large pink digging claws with five thick fingers, short sturdy legs with pink feet. " + STYLE_SHEET +
+              " Plain pure white background, no shadow, no text.")),
+    dict(g=3, id="camur_devi", plan="biped", chain="humanoid", rev=3, pri=6, gate=HUMAN_GATE,
+         anims=next(c["anims"] for c in CREATURES if c["id"] == "camur_devi"), p="",
+         img=(f"{HUMAN_IMG} A hulking swamp mud golem: a big humanoid body of wet dark brown mud with cracked dry light brown patches, "
+              "a few reeds and small stones stuck in it, a clear face on the head with two glowing yellow eyes under a heavy mud brow and "
+              "a wide dark mouth, broad shoulders with huge arms and big three-fingered mud hands, short thick legs with wide feet. "
+              + STYLE_SHEET + " Plain pure white background, no shadow, no text.")),
+]
 
 
 def lines_for(c):
@@ -257,11 +281,11 @@ def lines_for(c):
         img = f"{base}/image{rv}"
         out.append(dict(id=img, tool="tripo", kind="text_to_image", prompt=c["img"], settings={"model": "latest"},
                         after=None, priority=pri,
-                        note="Tripo Image sekmesi (Nano Banana, ucretsiz hak). KAPI: yandan, dort ayak ustunde, tek yaratik; degilse 'kapi KALDI' ve zinciri birak."))
+                        note="Tripo Image sekmesi (Nano Banana, ucretsiz hak). " + c.get("gate", "KAPI: yandan, dort ayak ustunde, tek yaratik; degilse 'kapi KALDI' ve zinciri birak.")))
         out.append(dict(id=model, tool="tripo", kind="image_to_3d", prompt="",
                         settings={"model": "H3.5", "image": img, "ultra_mesh": True, "texture": "4K PBR", "remove_lighting": True,
                                   "mesh": "triangle", "polycount": "default"},
-                        after=img, priority=pri, note=f"{cid}: H3.5 gorselden 3B (60). DUR KAPISI: dort ayak ustunde degilse 'kapi KALDI'."))
+                        after=img, priority=pri, note=f"{cid}: H3.5 gorselden 3B (60). DUR " + c.get("gate", "KAPISI: dort ayak ustunde degilse 'kapi KALDI'.")))
         prev = model
     else:
         out.append(dict(id=model, tool="tripo", kind="text_to_3d", prompt=prompt,
