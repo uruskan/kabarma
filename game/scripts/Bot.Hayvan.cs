@@ -213,7 +213,7 @@ public partial class Bot
     {
         _hayvanStage = 1;
         Head(Capa.Head.Bicme);
-        var v = _d.FarmView.Views.Where(x => x.Plot.Planted && x.Plot.Stage == CropStage.Mature)
+        var v = _d.FarmView.Views.Where(x => x.Plot.Planted && x.Plot.Stage == CropStage.Mature && !(_amKeepSwollen && x.Plot.Swollen != null))
             .OrderBy(x => x.GlobalPosition.DistanceTo(P.GlobalPosition)).FirstOrDefault();
         if (v == null) { if (_hayvanLog > 4.9f) GD.Print("BOT hayvan: olgun salgam yok"); P.MoveOverride = Vector3.Zero; return; }
         Aim(v.GlobalPosition + Vector3.Up * 0.3f);

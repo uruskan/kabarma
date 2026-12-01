@@ -77,6 +77,7 @@ public partial class Bot
         if (_d.Phase == Director.Act.Night || _d.Phase == Director.Act.Dusk && false) { Engine.TimeScale = 1; StepNight(); return false; }
         if (_d.Phase == Director.Act.Dawn) { P.MoveOverride = Vector3.Zero; if (_d.Hud.ReportOpen) { if (_stepT > 1.5f) { CloseReport(); _stepT = 0; } } Engine.TimeScale = 3; return false; }
         Engine.TimeScale = _amStage == AmStage.Dovus ? 1 : 3;
+        if (_amStage > AmStage.Yun && _amStage < AmStage.Dovus && AmUpkeep()) return false;
         switch (_amStage)
         {
             case AmStage.Hayvan:
@@ -85,6 +86,7 @@ public partial class Bot
                 _amStage = AmStage.Yun; return false;
             case AmStage.Yun: AmYun(); return false;
             case AmStage.Bakir:
+                AmNote($"bakir ingot={_d.State.Backpack.Count("copper_ingot")} ore={_d.State.Backpack.Count("copper_ore")} happy={HayvanPofuduk?.Animal.Happiness:0} yemlik={FeederFor("turnip") != null}");
                 if (AmMake("copper_ingot", 20)) { GD.Print($"BOT anamaya bakir tamam ingots={_d.State.Backpack.Count("copper_ingot")}"); _amStage = AmStage.Kabarik; }
                 return false;
             case AmStage.Kabarik: AmKabarik(); return false;
@@ -188,6 +190,31 @@ public partial class Bot
         Aim(altar + Vector3.Up * 0.5f);
         if (MoveTo(altar + away.Normalized() * 3.0f, 0.8f, false) && _stepT > 0.8f) { FirePressed = true; _stepT = 0; }
     }
+
+    /// <summary>
+    /// Surekli bakim (Yun sonrasi her asamada, oyuncunun yapacagi gibi): Pofuduk'un Salgam Yemlik'i bosaldiysa doldurur
+    /// (Salgam yoksa hasat ya da tarla), Salgam azken tarlayi ekili ve sulu tutar. Kabarik asamasindan sonra kabarik
+    /// kareler hasat edilmez (adak icin). Is aldiysa true.
+    /// </summary>
+    bool AmUpkeep()
+    {
+        _amKeepSwollen = _amStage >= AmStage.Kabarik;
+        if (HayvanPofuduk == null) return false;
+        if (_amStage == AmStage.Kabarik && _d.Capa.Held != null) return false; // Cekim'le tasirken birakma
+        var bag = _d.State.Backpack;
+        bool mature = _d.State.Farm.Plots.Any(p => p.Planted && p.Crop == "turnip" && p.Stage == CropStage.Mature && !(_amKeepSwollen && p.Swollen != null));
+        if (FeederFor("turnip") == null)
+        {
+            if (!_amUpkeepOn) { _amUpkeepOn = true; GD.Print($"BOT anamaya bakim: Yemlik bos (asama {_amStage}, turnip={bag.Count("turnip")})"); }
+            if (bag.Count("turnip") < 2 && !mature) { if (!AmLeavePen()) AmFarmCare(); return true; }
+            _hayvanDone = false; StepHayvan(); return true;
+        }
+        if (_amUpkeepOn) { _amUpkeepOn = false; GD.Print("BOT anamaya bakim: Yemlik dolu"); _hayvanDone = true; }
+        if (bag.Count("turnip") < 4 && AmFarmNeedsCare()) { if (!AmLeavePen()) AmFarmCare(); return true; }
+        return false;
+    }
+
+    bool _amUpkeepOn, _amKeepSwollen;
 
     /// <summary>Agilin icindeyse kapidan cik (citler MoveTo'yu durdurur). Hala cikiyorsa true.</summary>
     bool AmLeavePen()
