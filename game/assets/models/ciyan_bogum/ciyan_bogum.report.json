@@ -1,0 +1,171 @@
+{
+  "name": "ciyan_bogum",
+  "label": "ciyan_bogum",
+  "input": "F:\\KabarmaUretim\\tripo\\canli\\ciyan_bogum\\canli__ciyan_bogum__export.glb",
+  "class": "kucuk_yaratik",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "canli__ciyan_bogum__export_basecolor.jpg": [
+          1024,
+          1024
+        ],
+        "canli__ciyan_bogum__export_rm.jpg": [
+          1024,
+          1024
+        ],
+        "canli__ciyan_bogum__export_normal.png": [
+          1024,
+          1024
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 2048
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 3872,
+      "budget": 5000,
+      "class": "kucuk_yaratik",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": false,
+      "thin_share": 0.0323,
+      "allowed_share": 0.02,
+      "limit_m": 0.0655,
+      "stick_min_t_m": 0.004,
+      "plate_share": 0.1746,
+      "faces_measured": 3872,
+      "old_bbox_min_ratio": 0.834,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 1
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_60d72cee-c5a6-4eb5-a97a-b6a984239833"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1952532,
+  "welded_verts": 33263,
+  "repair_before": {
+    "fan": 1,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 2,
+      "filled_faces": 2,
+      "fan": 1,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 2
+    },
+    {
+      "pass": 2,
+      "deleted_slivers": 2,
+      "filled_faces": 2,
+      "fan": 1,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 2
+    },
+    {
+      "pass": 3,
+      "deleted_slivers": 11,
+      "filled_faces": 3,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 1024,
+  "tris": 3872,
+  "size_m": [
+    1.092,
+    0.91,
+    1.0
+  ],
+  "parts": 1,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 23.2,
+    "share": [
+      {
+        "color": "tones.accent_dark",
+        "hex": "B85A48",
+        "share": 0.659
+      },
+      {
+        "color": "tones.wood_dark",
+        "hex": "7E5A48",
+        "share": 0.192
+      },
+      {
+        "color": "neutral.dark_grey",
+        "hex": "3B3F4A",
+        "share": 0.117
+      },
+      {
+        "color": "tones.soil",
+        "hex": "81605C",
+        "share": 0.032
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\ciyan_bogum\\ciyan_bogum_icon.png",
+  "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\ciyan_bogum\\ciyan_bogum.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 3872,
+      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\ciyan_bogum\\ciyan_bogum.glb",
+      "tex": 1024
+    }
+  ],
+  "hull": {
+    "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\ciyan_bogum\\ciyan_bogum_hull.tres",
+    "points": 64,
+    "volume_m3": 0.375,
+    "mesh_volume_m3": 0.1471,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": false
+}

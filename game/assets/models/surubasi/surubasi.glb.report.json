@@ -1,0 +1,27 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\surubasi\\canli__surubasi__export.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\surubasi\\surubasi.glb",
+ "bones": 40,
+ "tris_before": 18541,
+ "tris_after": 12000,
+ "unweighted_verts": 0,
+ "verts": 7806,
+ "textures": {
+  "canli__surubasi__export_basecolor": [
+   2048,
+   2048
+  ],
+  "canli__surubasi__export_normal": [
+   2048,
+   2048
+  ],
+  "canli__surubasi__export_rm": [
+   2048,
+   2048
+  ]
+ },
+ "clips": [
+  "walk"
+ ],
+ "size_kb": 1960
+}
