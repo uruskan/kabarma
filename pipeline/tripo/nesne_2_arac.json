@@ -6,7 +6,8 @@
     { "id": "cekirge", "priority": 20, "note": "pilot: Cekirge ATV govdesi",
       "target": { "width": 1.1, "length": 1.9, "height": 1.25 },
       "parts": [
-        { "part": "body", "prompt": "Body of a small four-wheel farm ATV quad bike, WITHOUT any wheels or tyres: the wheel arches are empty. Olive green bodywork with warning-yellow front and rear fenders, a black padded seat, thick handlebar, round front headlight, a small wooden cargo rack on the back. About 1.1 m wide, 1.9 m long and 1.2 m tall." }
+        { "part": "body", "prompt": "Body of a small four-wheel farm ATV quad bike, WITHOUT any wheels or tyres: the wheel arches are empty. Olive green bodywork with warning-yellow front and rear fenders, a black padded seat, thick handlebar, round front headlight, a small wooden cargo rack on the back. About 1.1 m wide, 1.9 m long and 1.2 m tall." },
+        { "part": "segment", "kind": "segment", "after": "nesne/cekirge/body", "prompt": "", "no_style": true, "note": "Parcalama (segment): govdeyi parcalara ayir ki tekerlekler cikarilsin; Tripo tekerleksiz istemi dinlemedi. Parcali GLB disa aktar." }
       ] },
     { "id": "teker_atv", "priority": 20, "note": "pilot: ATV tekerlegi (Cekirge)",
       "target": { "diameter": 0.64, "width": 0.26 },
@@ -23,15 +24,18 @@
       ] },
     { "id": "traktor", "target": { "width": 1.4, "length": 3.2, "height": 2.3 },
       "parts": [
-        { "part": "body", "prompt": "Body of a classic small farm tractor, WITHOUT any wheels or tyres: the wheel arches are empty. Red engine hood at the front with a grille, a cab with a white roof and windows behind it, a dark exhaust pipe, a warning-yellow tow hitch at the back, big rear mudguards. About 1.4 m wide, 3.2 m long and 2.3 m tall." }
+        { "part": "body", "prompt": "Body of a classic small farm tractor, WITHOUT any wheels or tyres: the wheel arches are empty. Red engine hood at the front with a grille, a cab with a white roof and windows behind it, a dark exhaust pipe, a warning-yellow tow hitch at the back, big rear mudguards. About 1.4 m wide, 3.2 m long and 2.3 m tall." },
+        { "part": "segment", "kind": "segment", "after": "nesne/traktor/body", "prompt": "", "no_style": true, "note": "Parcalama (segment): govdeyi parcalara ayir ki tekerlekler cikarilsin; Tripo tekerleksiz istemi dinlemedi. Parcali GLB disa aktar." }
       ] },
     { "id": "kamyon", "target": { "width": 1.75, "length": 4.0, "height": 2.0 },
       "parts": [
-        { "part": "body", "prompt": "Body of a flatbed farm truck, WITHOUT any wheels or tyres: the wheel arches are empty. A blue rounded cab at the front with headlights and a grille, dark grey chassis, a wooden cargo bed with low plank sides behind. About 1.75 m wide, 4 m long and 2 m tall." }
+        { "part": "body", "prompt": "Body of a flatbed farm truck, WITHOUT any wheels or tyres: the wheel arches are empty. A blue rounded cab at the front with headlights and a grille, dark grey chassis, a wooden cargo bed with low plank sides behind. About 1.75 m wide, 4 m long and 2 m tall." },
+        { "part": "segment", "kind": "segment", "after": "nesne/kamyon/body", "prompt": "", "no_style": true, "note": "Parcalama (segment): govdeyi parcalara ayir ki tekerlekler cikarilsin; Tripo tekerleksiz istemi dinlemedi. Parcali GLB disa aktar." }
       ] },
     { "id": "bicerdover", "target": { "width": 3.6, "length": 4.6, "height": 3.2 },
       "parts": [
-        { "part": "body", "prompt": "Body of a compact combine harvester, WITHOUT any wheels or tyres: the wheel arches are empty. Big boxy yellow body, an off-white glass cab on top at the front, a wide orange cutting header with a thick red reel across the front, a grain unloading pipe folded along the side. About 3.6 m wide at the header, 4.6 m long and 3.2 m tall." }
+        { "part": "body", "prompt": "Body of a compact combine harvester, WITHOUT any wheels or tyres: the wheel arches are empty. Big boxy yellow body, an off-white glass cab on top at the front, a wide orange cutting header with a thick red reel across the front, a grain unloading pipe folded along the side. About 3.6 m wide at the header, 4.6 m long and 3.2 m tall." },
+        { "part": "segment", "kind": "segment", "after": "nesne/bicerdover/body", "prompt": "", "no_style": true, "note": "Parcalama (segment): govdeyi parcalara ayir ki tekerlekler cikarilsin; Tripo tekerleksiz istemi dinlemedi. Parcali GLB disa aktar." }
       ] },
     { "id": "hava_yastikli", "target": { "width": 2.4, "length": 3.4, "height": 1.7 },
       "parts": [

@@ -68,7 +68,8 @@ def klass(asset, man, pl):
 
 
 def out_name(asset, part):
-    return asset if part in BODY_PARTS else f"{asset}_{part}"
+    # segment: Tripo'nun parcaladigi govde (tekerlekler ayri parca; oyun tekerlek yerindeki parcalari gizler)
+    return asset if part in BODY_PARTS or part == "segment" else f"{asset}_{part}"
 
 
 def raw_file(gen_id, rows):
@@ -90,8 +91,17 @@ def append_asset_row(name, asset, man, k, rep, credits):
     txt = open(ASSETS, encoding="utf-8").read()
     if f'"id": "{name}"' in txt or f'"id":"{name}"' in txt:
         return
+    checks = rep.get("checks", {}) if isinstance(rep, dict) else {}
+    names = {1: ("doku", "1_texture"), 2: ("poligon", "2_polygon"), 3: ("kalinlik", "3_thickness"), 4: ("butunluk", "4_integrity"),
+             5: ("olcek_eksen", "5_scale_axis"), 6: ("siluet", None), 7: ("dil_uyumu", None), 8: ("okunaklilik", None)}
+    crit = []
+    for i, (cn, key) in names.items():
+        c = checks.get(key, {}) if key else {}
+        val = {2: f"{c.get('value')} / {c.get('budget')} ucgen", 3: f"cubuk alani {c.get('thin_share')} (izin {c.get('allowed_share')})"}.get(i, "")
+        crit.append({"id": i, "name": cn, "pass": c.get("pass") if key else None, "value": val,
+                     **({"score": None} if i >= 6 else {}), "note": "" if key else "sahibin onayini bekliyor"})
     row = {
-        "id": name, "name": man.get("note", asset), "goldenClass": "", "stream": "nesne", "inGame": True,
+        "id": name, "criteria": crit, "name": man.get("note", asset), "goldenClass": "", "stream": "nesne", "inGame": True,
         "usedBy": "NesneModels.cs (yer tutucunun kutusuna sigdirilir)", "status": "yer_tutucu",
         "statusNote": "Tripo web (Tripossible); olcut 6-8 sahibin onayini bekliyor", "ownerApproved": False,
         "source": {"pool": "tripo_web", "service": "Tripo web H3.1 -> pipeline/nesne_process.py (clean_asset.py)", "credits": credits,
@@ -131,16 +141,16 @@ def process(gen_id, rows, man, pl, force):
     tgt = m.get("target", {})
     height = tgt.get("height") or 1.0
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    rdir = os.path.join(PROG, "render", name)
-    log = os.path.join(PROG, "log", name + ".log")
+    rdir = os.path.join(URETIM, "hat", "nesne", "render", name)  # gorseller F:'de (C: dar; repoya girmez)
+    log = os.path.join(URETIM, "hat", "nesne", "log", name + ".log")
     os.makedirs(os.path.dirname(log), exist_ok=True)
     cmd = [BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", os.path.join(ROOT, "pipeline", "clean_asset.py"), "--",
            "--in", raw, "--out", out, "--name", name, "--label", m.get("note", asset), "--height", str(height),
-           "--tris", str(TRIS[k]), "--class", k, "--keep_texture", "--renders", rdir, "--forward", "+X"]
+           "--tris", str(TRIS[k]), "--class", k, "--keep_texture", "--tex_size", "1024" if k in ("makine", "arac") else "512", "--renders", rdir, "--forward", "+X"] + (["--parts"] if part == "segment" else [])
     with open(log, "w", encoding="utf-8") as fh:
         rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT)
     if rc != 0 or not os.path.exists(out):
-        return f"HATA (rc={rc}, {os.path.relpath(log, ROOT)})"
+        return f"HATA (rc={rc}, {log})"
     rep_path = os.path.splitext(out)[0] + ".report.json"
     rep = json.load(open(rep_path, encoding="utf-8")) if os.path.exists(rep_path) else {}
     credits = sum(r.get("credits", 0) or 0 for r in rows if r.get("id") == gen_id and r.get("status") == "done")
@@ -162,6 +172,15 @@ def main(argv):
             st = "islendi" if os.path.exists(os.path.join(OUT, asset, out_name(asset, part) + ".glb")) else ("bitti" if q in done else "kuyrukta")
             print(f"{st:9} {q}")
         return
+    if "--rows" in argv:  # yalniz assets.json satirlarini islenmis ciktilardan yaz (Blender yok)
+        for q in queued:
+            asset, part = q.split("/")[1:3]
+            out = os.path.join(OUT, asset, out_name(asset, part) + ".glb")
+            rp = os.path.splitext(out)[0] + ".report.json"
+            if os.path.exists(out) and os.path.exists(rp):
+                m = man.get(asset, {})
+                append_asset_row(out_name(asset, part), asset, m, klass(asset, m, pl), json.load(open(rp, encoding="utf-8")), 55)
+        return
     only = {a for a in argv if not a.startswith("--")}
     for q in queued:
         asset = q.split("/")[1]
@@ -169,7 +188,14 @@ def main(argv):
             continue
         if q not in done:
             continue
-        print(f"{q}: {process(q, rows, man, pl, force=bool(only))}", flush=True)
+        part = q.split("/")[2]
+        seg = f"nesne/{asset}/segment"
+        if part in BODY_PARTS and seg in queued:
+            if not only:
+                continue  # parcali govde gelecek; duz govde yalniz elle istenirse (onizleme)
+        print(f"{q}: {process(q, rows, man, pl, force=bool(only) or part == 'segment' and not os.path.exists(os.path.join(PROG, 'seg', asset)))}", flush=True)
+        if part == "segment" and os.path.exists(os.path.join(OUT, asset, asset + ".glb")):
+            os.makedirs(os.path.join(PROG, "seg"), exist_ok=True); open(os.path.join(PROG, "seg", asset), "w").close()
 
 
 if __name__ == "__main__":

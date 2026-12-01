@@ -43,6 +43,7 @@ public partial class NesneTest : Node
         if (ub.Size.Length() < 0.01f) _fail.Add($"{id}: gorunus bos");
         var grow = rb.Grow(Mathf.Max(0.03f, rb.Size.Length() * 0.03f));
         if (!grow.Encloses(ub)) _fail.Add($"{id}: kutu tasiyor yer tutucu {Fmt(rb)} model {Fmt(ub)}");
+        if (Main.Args.ContainsKey("nesne_dump")) Dump(up, up, "");
         var rn = Named(raw); var un = Named(up);
         foreach (var (name, pos) in rn)
         {
@@ -50,6 +51,13 @@ public partial class NesneTest : Node
             else if (p2.DistanceTo(pos) > 0.01f) _fail.Add($"{id}: '{name}' yer degistirdi");
         }
         raw.QueueFree(); up.QueueFree();
+    }
+
+    static void Dump(Node3D root, Node n, string ind)
+    {
+        string box = n is MeshInstance3D mi ? " " + Fmt(root.GlobalTransform.AffineInverse() * mi.GlobalTransform * mi.GetAabb()) : "";
+        GD.Print($"NESNE {ind}{n.Name} ({n.GetClass()}){box}{(n is Node3D n3 && !n3.Visible ? " gizli" : "")}");
+        foreach (var c in n.GetChildren()) Dump(root, c, ind + "  ");
     }
 
     static string Fmt(Aabb b) => $"[{b.Position.X:0.00},{b.Position.Y:0.00},{b.Position.Z:0.00} +{b.Size.X:0.00},{b.Size.Y:0.00},{b.Size.Z:0.00}]";
