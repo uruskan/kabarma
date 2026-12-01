@@ -338,7 +338,8 @@ public partial class AtaSystem : Node3D
                 case "drum": kit.Cylinder(1.3f, 1.4f, 1.6f, MeshKit.At(0, 0.8f, 0), Palette.Wood, 14); kit.Cylinder(1.35f, 1.35f, 0.1f, MeshKit.At(0, 1.6f, 0), Palette.OffWhite, 14); name = "Davul_" + def.Id; break;
                 default: continue;
             }
-            var mi = kit.Instance();
+            Node3D mi = kit.Instance();
+            if (q.Kind == "pad" && CreatureModels.FitBox("aga_nilufer", CreatureModels.Bounds(mi)) is Node3D lily) { mi.Free(); mi = lily; } // canli: Tripo nilufer
             mi.Name = name;
             AddChild(mi);
             mi.GlobalPosition = at;
