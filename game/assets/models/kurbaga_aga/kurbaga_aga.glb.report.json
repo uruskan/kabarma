@@ -1,0 +1,27 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\kurbaga_aga\\canli__kurbaga_aga__export.2.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\kurbaga_aga\\kurbaga_aga.glb",
+ "bones": 16,
+ "tris_before": 19974,
+ "tris_after": 19974,
+ "unweighted_verts": 0,
+ "verts": 24016,
+ "textures": {
+  "canli__kurbaga_aga__export_2_basecolor": [
+   2048,
+   2048
+  ],
+  "canli__kurbaga_aga__export_2_normal": [
+   2048,
+   2048
+  ],
+  "canli__kurbaga_aga__export_2_rm": [
+   2048,
+   2048
+  ]
+ },
+ "clips": [
+  "walk"
+ ],
+ "size_kb": 3626
+}
