@@ -146,7 +146,7 @@
       "rig": { "plan": "biped",
           "model": "res://assets/models/findikci/findikci.glb",
           "height": 0.7,
-          "yaw": 150,
+          "yaw": 0,
           "triBudget": 5000,
           "bones": {"hips": "mixamorig:Hips", "spine": "mixamorig:Spine", "chest": "mixamorig:Spine2", "neck": "mixamorig:Neck", "head": "mixamorig:Head", "upperarm_l": "mixamorig:LeftArm", "forearm_l": "mixamorig:LeftForeArm", "upperarm_r": "mixamorig:RightArm", "forearm_r": "mixamorig:RightForeArm", "thigh_l": "mixamorig:LeftUpLeg", "calf_l": "mixamorig:LeftLeg", "foot_l": "mixamorig:LeftFoot", "thigh_r": "mixamorig:RightUpLeg", "calf_r": "mixamorig:RightLeg", "foot_r": "mixamorig:RightFoot"},
           "clips": {"idle": "glb:idle", "walk": "glb:walk", "run": "glb:run", "attack1": "glb:steal", "attack2": "pose", "hit": "pose", "eat": "glb:steal", "rest": "pose"},
