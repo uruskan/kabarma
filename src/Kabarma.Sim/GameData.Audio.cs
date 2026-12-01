@@ -78,6 +78,41 @@ public sealed class SoundDef
     /// <summary>Kaynak: m0, synth, elevenlabs; null = dosya yok.</summary>
     public string? Source { get; set; }
     public bool Placeholder { get; set; } = true;
+    /// <summary>ses.json: uretim kuyrugundaki grup (pipeline/ses_katalog.py).</summary>
+    public int Batch { get; set; }
+}
+
+/// <summary>Yabani yaratiklarin bekleme sesi: oyuncuya yakin olanlardan biri arada bir ses cikarir.</summary>
+public sealed class WildIdleDef
+{
+    public float Min { get; set; }
+    public float Max { get; set; }
+    public float Distance { get; set; }
+}
+
+/// <summary>Bir muzik durumu: tek parca (dongu ya da bitince susma payi).</summary>
+public sealed class MusicTrackDef
+{
+    public string File { get; set; } = "";
+    public float VolumeDb { get; set; }
+    public bool Loop { get; set; }
+    public bool Placeholder { get; set; } = true;
+}
+
+/// <summary>
+/// SANAT-SES §10.2 muzik durumlari (ses.json "music2"). Dosyasi olmayan durum M1 kuralina duser (cayir gunduz parcasi,
+/// Kabarma katmanlari). Biyom: "{biyom}" -> gunduz/gece; Ata ve ozel geceler dovus boyunca Kabarma katmanlarinin yerine.
+/// </summary>
+public sealed class MusicStatesDef
+{
+    public Dictionary<string, MusicTrackDef> Day { get; set; } = new();
+    public Dictionary<string, MusicTrackDef> Night { get; set; } = new();
+    public Dictionary<string, MusicTrackDef> Ata { get; set; } = new();
+    public Dictionary<string, MusicTrackDef> Special { get; set; } = new();
+    public MusicTrackDef? Menu { get; set; }
+    public MusicTrackDef? Dawn { get; set; }
+    public MusicTrackDef? Base { get; set; }
+    public Dictionary<string, MusicTrackDef> Stingers { get; set; } = new();
 }
 
 public sealed class MusicLayerDef
@@ -179,9 +214,41 @@ public sealed class AudioFile
     public AmbienceDef Ambience { get; set; } = new();
     public List<SoundDef> Sounds { get; set; } = new();
 
+    // ---- ses.json (tam liste, 1 Aralik 2026) ----
+    /// <summary>M1'in 60 sesinin ustune gelen sesler (pipeline/ses_katalog.py). Dosyasi gelmeyen sessizdir.</summary>
+    public List<SoundDef> Full { get; set; } = new();
+    /// <summary>Cagri noktasina gore ses: "Dosya.cs:Uye:ses" ya da "Dosya.cs:*:ses" -> adaylar ("@vfx", "-" ozel).</summary>
+    public Dictionary<string, List<string>> Routes { get; set; } = new();
+    /// <summary>Efekt kimligi (Vfx.Play) -> ses kimligi.</summary>
+    public Dictionary<string, string> Vfx { get; set; } = new();
+    /// <summary>Yabani olay (WildEvent adi, "Down") -> rol; ses kimligi "{tur}_{rol}".</summary>
+    public Dictionary<string, string> Wild { get; set; } = new();
+    public WildIdleDef WildIdle { get; set; } = new();
+    /// <summary>Biyom -> adim sesi (listede olmayan biyom M1 kurali: ot/toprak/tahta).</summary>
+    public Dictionary<string, string> Surfaces { get; set; } = new();
+    /// <summary>Muzik durumlari (biyom gunduz/gece, Ata, menu, ozel geceler, gecis sesleri).</summary>
+    public MusicStatesDef Music2 { get; set; } = new();
+
+    Dictionary<string, SoundDef>? _index;
+    int _indexCount;
+
     /// <summary>Kimlikle ya da eski M0 adiyla ("place", "hit"...) ses; yoksa null.</summary>
-    public SoundDef? Find(string name) =>
-        Sounds.FirstOrDefault(s => s.Id == name) ?? Sounds.FirstOrDefault(s => s.M0 == name);
+    public SoundDef? Find(string name)
+    {
+        if (_index == null || _indexCount != Sounds.Count + Full.Count)
+        {
+            _indexCount = Sounds.Count + Full.Count;
+            var ix = new Dictionary<string, SoundDef>();
+            foreach (var s in Full) ix.TryAdd(s.Id, s);
+            foreach (var s in Sounds) { ix[s.Id] = s; if (s.M0 != null) ix.TryAdd(s.M0, s); }
+            _index = ix;
+        }
+        return _index.GetValueOrDefault(name);
+    }
+
+    /// <summary>Cagri noktasinin adaylari: once tam uye, sonra dosyanin hepsi; yoksa null.</summary>
+    public List<string>? RouteFor(string file, string member, string id) =>
+        Routes.GetValueOrDefault($"{file}:{member}:{id}") ?? Routes.GetValueOrDefault($"{file}:{member}:*") ?? Routes.GetValueOrDefault($"{file}:*:{id}");
 
     public string VariantPath(SoundDef s, int n) => SfxPath.Replace("{id}", s.Id).Replace("{n}", n.ToString());
     public string M0File(SoundDef s) => s.M0 == null ? "" : M0Path.Replace("{m0}", s.M0);
@@ -190,6 +257,6 @@ public sealed class AudioFile
 
 public sealed partial class GameData
 {
-    [DataFile("audio.json")]
+    [DataFile("audio.json", "ses.json")]
     public AudioFile Audio { get; private set; } = new();
 }

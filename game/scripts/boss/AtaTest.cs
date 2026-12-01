@@ -125,6 +125,7 @@ public partial class AtaTest : Node
         }
         if (_fightTime[Cur.Id] > 300f) { Fail($"{Cur.Id}: 300 sn'de yenilmedi (asama {f.Phase + 1}, can {f.Hp:0}/{f.MaxHp:0})"); return; }
         var a = _sys.Actor;
+        if (a is BoynuzluDede dk && CreatureModels.Has("dede_kovan") && dk.Hives.Any(h => !h.HasModel)) { Fail($"{Cur.Id}: dede_kovan modeli kovana takilmadi"); return; } // canli
         if (f.Phase == 1 && f.ShieldT <= 0) Shot($"{Cur.Id}_asama2");
         if (f.Phase == 2 && f.ShieldT <= 0) Shot($"{Cur.Id}_asama3");
         if (_fightTime[Cur.Id] > 4f) Shot($"{Cur.Id}_inis");

@@ -172,3 +172,18 @@ Ham GLB'ler `.tools/tripo_web/dalga1/` (git dışı). Dönüşüm `build_bitki.p
 
 ## Kale yer tutuculari (kale, M4)
 | 19 Kasim 2026 | 5 kule, 4 tuzak ve kalan 56 yerlestirilebilir | `game/scripts/defense/DefenseVisuals4.cs`, `game/scripts/world/PropVisuals4.cs` (MeshKit yastik kutu, silindir) | Proje kodu | YER TUTUCU; Cam seti ahsap geometrisinin saydam boyasi; kredi harcanmadi |
+
+## ElevenLabs web üretimleri (ses akışı, 1 Aralık 2026)
+
+Sahip ElevenLabs web kredisini serbest bıraktı (CLAUDE.md "1 Aralık 2026 kararları"). Üretimi `uretim` oturumu sahibin Brave tarayıcısında yapar; istekler `F:\KabarmaUretim\kuyruk\ses.jsonl` (`pipeline/ses_katalog.py`), alma ve denetim `pipeline/ses_al.py`. Suna: kütüphane sesi Filiz (`PHNT5rJxxIZ4i7JkGLjC`, eleven_v4), M1 replikleriyle aynı ses. Plan adı ve ticari kullanım şartı: ⚠️ `uretim` oturumunun bakiye notundan doğrulanacak (müzik şartı yukarıdaki ElevenLabs satırında).
+
+| Tarih | Kaynak | Kayıt | Ne | Not |
+|---|---|---|---|---|
+| 01.12.2026 | ElevenLabs web (sahibin hesabi, uretim oturumu Brave'den) | ses.json/ses_al.py, ayrinti progress/varlik/ses/alindi.json | tts: 23 is, 23 dosya, sfx: 2 is, 8 dosya; 1725 kredi (defter) | betikli denetimden gecti; dinleme sahipte |
+| 02.12.2026 | ElevenLabs web (sahibin hesabi, uretim oturumu Brave'den) | ses.json/ses_al.py, ayrinti progress/varlik/ses/alindi.json | sfx: 51 is, 204 dosya; 513 kredi (defter) | betikli denetimden gecti; dinleme sahipte |
+| 02.12.2026 | ElevenLabs web (sahibin hesabi, uretim oturumu Brave'den) | ses.json/ses_al.py, ayrinti progress/varlik/ses/alindi.json | sfx: 70 is, 278 dosya; 718 kredi (defter) | betikli denetimden gecti; dinleme sahipte |
+| 02.12.2026 | ElevenLabs web (sahibin hesabi, uretim oturumu Brave'den) | ses.json/ses_al.py, ayrinti progress/varlik/ses/alindi.json | sfx: 120 is, 480 dosya; 2256 kredi (defter) | betikli denetimden gecti; dinleme sahipte |
+| 02.12.2026 | ElevenLabs web (sahibin hesabi, uretim oturumu Brave'den) | ses.json/ses_al.py, ayrinti progress/varlik/ses/alindi.json | sfx: 24 is, 95 dosya; 456 kredi (defter) | betikli denetimden gecti; dinleme sahipte |
+| 02.12.2026 | ElevenLabs web (sahibin hesabi, uretim oturumu Brave'den) | ses.json/ses_al.py, ayrinti progress/varlik/ses/alindi.json | sfx: 24 is, 96 dosya; 636 kredi (defter) | betikli denetimden gecti; dinleme sahipte |
+| 02.12.2026 | ElevenLabs web (sahibin hesabi, uretim oturumu Brave'den) | ses.json/ses_al.py, ayrinti progress/varlik/ses/alindi.json | sfx: 24 is, 96 dosya; 276 kredi (defter) | betikli denetimden gecti; dinleme sahipte |
+| 02.12.2026 | ElevenLabs web (sahibin hesabi, uretim oturumu Brave'den) | ses.json/ses_al.py, ayrinti progress/varlik/ses/alindi.json | sfx: 24 is, 96 dosya; 408 kredi (defter) | betikli denetimden gecti; dinleme sahipte |

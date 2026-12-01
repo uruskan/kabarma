@@ -95,6 +95,7 @@ public static class CosmeticView
                 break;
             case "director": Part(n, Cyl(0.30f, 0.02f), new Vector3(0, 0.30f, 0), c1); Part(n, Cyl(0.15f, 0.24f), new Vector3(0, 0.42f, 0), c1); Part(n, Cyl(0.155f, 0.04f), new Vector3(0, 0.34f, 0), c2); break;
         }
+        NesneModels.Upgrade(n, "kask_" + def.Id, 0f); // nesne akisi: Tripo kaski (bas kemigi +X on), yer tutucunun kutusuna
     }
 
     // ---------------- canta kutusu ----------------
@@ -150,6 +151,7 @@ public static class CosmeticView
             case "rosette": Part(n, Cyl(0.06f, 0.01f), Vector3.Zero, c, new Vector3(90, 0, 0), true); Part(n, Box(0.04f, 0.12f, 0.005f), new Vector3(-0.02f, 0.09f, 0), "#C8372D"); break;
             case "jar": Part(n, Cyl(0.05f, 0.1f), Vector3.Zero, c, null, true, 0.7f); Part(n, Cyl(0.052f, 0.02f), new Vector3(0, -0.06f, 0), "#3B3F4A"); break;
         }
+        NesneModels.Upgrade(n, def.Id.StartsWith("canta_") ? def.Id : "canta_" + def.Id); // nesne akisi: Tripo canta susu
     }
 
     // ---------------- tulum deseni ----------------

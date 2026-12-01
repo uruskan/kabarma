@@ -64,7 +64,7 @@ public partial class Director
     {
         if (rewardId != "kozmetik") return;
         var id = State.Wardrobe.WheelPick(State.MasteryRng);
-        if (id == null) { Hud?.Hint("Çark: tüm kozmetikler zaten dolapta", 3f); return; }
+        if (id == null) { Hud?.Hint(Loc.T("wheel.all_cosmetics_owned"), 3f); return; }
         State.Wardrobe.Unlock("cosmetic", id);
     }
 }

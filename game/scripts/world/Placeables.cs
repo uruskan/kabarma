@@ -12,7 +12,9 @@ public static class PlaceableVisuals
 {
     public const string Dir = "res://assets/models/placeables";
 
-    public static Node3D Make(PlaceableDef def)
+    public static Node3D Make(PlaceableDef def) => NesneModels.Upgrade(MakeRaw(def), def.Id); // nesne akisi: Tripo modeli varsa yer tutucunun yerine
+
+    static Node3D MakeRaw(PlaceableDef def)
     {
         if (PowerVisuals.Has(def.Id)) return PowerVisuals.Make(def.Id); // guc akisi: koddan modeller (power/PowerVisuals.cs)
         switch (def.Id)
@@ -248,7 +250,7 @@ public partial class Furniture : Node3D
         bool near = Def.LightRange <= 0 && InReach(_d.Player.GlobalPosition);
         _label.Visible = near;
         if (near)
-            _label.Text = Storage != null ? $"{Def.Name}  {Storage.UsedSlots}/{Storage.Slots}\nE: aç" : Def.Spawn ? $"{Def.Name}\nE: uyu" : Def.Name;
+            _label.Text = Storage != null ? Loc.T("world.furniture_open", Def.Name, Storage.UsedSlots, Storage.Slots) : Def.Spawn ? Loc.T("world.furniture_sleep", Def.Name) : Def.Name;
         if (_lid != null)
         {
             _open = Mathf.MoveToward(_open, Opened && _d.Hud.MenuOpen ? 1f : 0f, dt * 4f);

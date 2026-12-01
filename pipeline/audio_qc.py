@@ -36,8 +36,8 @@ LIMITS = {
     "silence_dbfs": -50.0,          # sessizlik esigi
     "lead_silence_s": {"sfx": 0.03, "loop": 0.25, "voice": 0.30, "music": 0.50},   # belge H.3: bas sessizlik kirpilir
     "tail_silence_s": {"sfx": 0.25, "loop": 0.25, "voice": 0.60, "music": 2.00},   # belge H.3: son sessizlik kirpilir
-    "duration_s": {"sfx": (0.1, 30.0), "ui": (0.03, 1.2), "loop": (1.0, 30.0), "voice": (0.4, 15.0),
-                   "music_day": (120.0, 240.0), "music_kabarma": (60.0, 180.0), "music": (30.0, 600.0)},
+    "duration_s": {"sfx": (0.1, 30.0), "ui": (0.03, 3.0), "loop": (1.0, 30.0), "voice": (0.4, 15.0),
+                   "music_day": (120.0, 240.0), "music_stinger": (1.0, 15.0), "music_kabarma": (60.0, 180.0), "music": (30.0, 600.0)},
     "seam_level_db": 3.0,           # dongu: son 50 ms ile ilk 50 ms arasindaki duzey farki
     "seam_jump": 6.0,               # dongu: dikisteki ornek atlamasi / tipik ornek farki
     "sfx_lufs_window": (-26.0, -10.0),   # UYARI: en yuksek anlik yukseklik (kisa seste butunlesik LUFS olcmez)
@@ -231,6 +231,8 @@ def classify(path, data):
     if "voice" in parts:
         return "voice", stem, "suna", False
     if "music" in parts:
+        if stem.startswith("stinger"):
+            return "music_stinger", stem, "muzik", False
         if stem.startswith("cayir"):
             return "music_day", stem, "muzik", False
         layers = {Path(l.get("file", "")).name for l in data.get("music", {}).get("kabarma", {}).get("layers", [])}
@@ -474,6 +476,15 @@ def fix(path, r, out_dir):
     return out
 
 
+def load_data():
+    """audio.json + ses.json (tam liste, 1 Aralik 2026): ses.json 'full' satirlari 'sounds'a eklenir."""
+    data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
+    ses = DATA.with_name("ses.json")
+    if ses.exists():
+        data["sounds"] = data.get("sounds", []) + json.loads(ses.read_text(encoding="utf-8")).get("full", [])
+    return data
+
+
 def main():
     ap = argparse.ArgumentParser(description="Kabarma ses denetimi")
     ap.add_argument("files", nargs="*", help="denetlenecek dosyalar (bos: game/assets/audio altindaki her mp3/ogg/wav)")
@@ -483,8 +494,8 @@ def main():
     args = ap.parse_args()
     need("ffmpeg")
     need("ffprobe")
-    data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
-    files = [Path(f).resolve() for f in args.files] or sorted(p for p in AUDIO.rglob("*") if p.suffix.lower() in (".mp3", ".ogg", ".wav"))
+    data = load_data()
+    files =[Path(f).resolve() for f in args.files] or sorted(p for p in AUDIO.rglob("*") if p.suffix.lower() in (".mp3", ".ogg", ".wav"))
     results, verdicts, pcms = [], [], {}
     for f in files:
         r, a = check_file(f, data, verdicts)

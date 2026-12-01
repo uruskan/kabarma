@@ -55,6 +55,10 @@ public partial class AudioTest : Node
         foreach (var old in new[] { "beam_loop", "pickup", "place", "till", "water", "swell", "pop", "nailgun", "hit", "levelup", "siren", "rocket" })
             Check(Sfx.Find(old) != null, $"eski ad '{old}' cozulmuyor");
         Sfx.Play("yok_boyle_ses"); // cokmemeli
+        // Tam liste (ses.json): dosyasi olan da olmayan da cokmeden calar; efekt kopru sesi bilinmeyen kimlikte sessiz.
+        foreach (var s in a.Full) { Sfx.Play(s.Id, Vector3.Zero); Sfx.PlayIf(s.Id); }
+        Sfx.FromVfx("tower_civi_shot", Vector3.Zero);
+        Sfx.FromVfx("yok_boyle_efekt", Vector3.Zero);
         Sfx.Beam(true); Sfx.Beam(false);
         Check(Sfx.CheckAll() == playable, "CheckAll sayisi tutmuyor");
 

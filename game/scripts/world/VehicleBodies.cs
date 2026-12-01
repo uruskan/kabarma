@@ -118,6 +118,10 @@ public static class VehicleBodies
             }
         }
         root.AddChild(kit.Instance());
+        // nesne akisi: Tripo govdesi ve tekerlekleri (yoksa koddan kalir); tekerlek dugumleri ve konumlari degismez
+        NesneModels.Upgrade(root, d.Id);
+        NesneModels.DropBodyWheels(root, wheelsOut, wi);
+        for (int i = 0; i < wi; i++) NesneModels.UpgradeWheel(wheelsOut[i], d.Id);
         return root;
     }
 
@@ -167,6 +171,6 @@ public static class VehicleBodies
                 break;
         }
         n.AddChild(kit.Instance());
-        return n;
+        return NesneModels.Upgrade(n, id); // nesne akisi: Tripo modeli varsa
     }
 }

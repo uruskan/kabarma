@@ -1,0 +1,167 @@
+key,tr,en,de,fr,es,pt_BR,ru,zh_CN,ja,ko
+data.mastery.perks.hayvancilik_50a_suru_lideri.text,hayvan sınırı +8,Animal cap +8,Tierlimit +8,Limite d'animaux +8,Límite de animales +8,Limite de animais +8,Лимит животных +8,动物上限 +8,動物の上限 +8,동물 한도 +8
+data.mastery.perks.hayvancilik_50b_savas_cigligi.name,Savaş Çığlığı,Battle Cry,Schlachtruf,Cri de guerre,Grito de guerra,Grito de guerra,Боевой клич,战吼,雄叫び,전투 함성
+data.mastery.perks.hayvancilik_50b_savas_cigligi.text,kabarık hayvan hasarı +%25,Kabarık animal damage +25%,Kabarık-Tier-Schaden +25 %,Dégâts des animaux Kabarık +25 %,Daño de animales Kabarık +25 %,Dano de animais Kabarık +25%,Урон Kabarık-животных +25%,Kabarık动物伤害 +25%,Kabarık動物のダメージ +25%,Kabarık 동물 피해 +25%
+data.mastery.perks.muhendislik_10a_cabuk_el.name,Çabuk El,Quick Hands,Flinke Hände,Mains agiles,Manos rápidas,Mãos ligeiras,Ловкие руки,手脚麻利,手際よし,빠른 손
+data.mastery.perks.muhendislik_10a_cabuk_el.text,üretim +%15,Production +15%,Produktion +15 %,Production +15 %,Producción +15 %,Produção +15%,Производство +15%,生产 +15%,生産 +15%,생산 +15%
+data.mastery.perks.muhendislik_10b_tutumlu.name,Tutumlu,Thrifty,Sparsam,Économe,Ahorrador,Econômico,Бережливый,精打细算,倹約家,알뜰
+data.mastery.perks.muhendislik_10b_tutumlu.text,malzemenin %10'u iade,10% of materials refunded,10 % der Materialien erstattet,10 % des matériaux remboursés,10 % de los materiales devuelto,10% dos materiais devolvido,Возвращается 10% материалов,返还 10% 的材料,素材の10%を返却,재료의 10% 환급
+data.mastery.perks.muhendislik_20a_uzun_kablo.name,Uzun Kablo,Long Cable,Langes Kabel,Câble long,Cable largo,Cabo longo,Длинный кабель,长电缆,ロングケーブル,긴 케이블
+data.mastery.perks.muhendislik_20a_uzun_kablo.text,16 m,16 m,16 m,16 m,16 m,16 m,16 м,16 米,16 m,16 m
+data.mastery.perks.muhendislik_20b_yalitim.name,Yalıtım,Insulation,Isolierung,Isolation,Aislamiento,Isolamento,Изоляция,绝缘,絶縁,절연
+data.mastery.perks.muhendislik_20b_yalitim.text,akü kapasitesi +%20,Battery capacity +20%,Akkukapazität +20 %,Capacité de batterie +20 %,Capacidad de batería +20 %,Capacidade da bateria +20%,Ёмкость аккумулятора +20%,电池容量 +20%,バッテリー容量 +20%,배터리 용량 +20%
+data.mastery.perks.muhendislik_30a_asiri_devir.name,Aşırı Devir,Overdrive,Überdrehzahl,Surrégime,Sobrerrégimen,Sobrerrotação,Форсаж,超频,オーバードライブ,과부하 가동
+data.mastery.perks.muhendislik_30a_asiri_devir.text,makine hızı ve gücü +%25,Machine speed and power +25%,Maschinentempo und -leistung +25 %,Vitesse et puissance des machines +25 %,Velocidad y potencia de las máquinas +25 %,Velocidade e potência das máquinas +25%,Скорость и мощность машин +25%,机器速度与功率 +25%,機械の速度と出力 +25%,기계 속도와 출력 +25%
+data.mastery.perks.muhendislik_30b_verimli_devir.name,Verimli Devir,Efficient Drive,Effiziente Drehzahl,Régime efficace,Régimen eficiente,Rotação eficiente,Экономичный режим,高效运转,高効率運転,효율 가동
+data.mastery.perks.muhendislik_30b_verimli_devir.text,güç −%25,Power draw −25%,Leistungsaufnahme −25 %,Consommation électrique −25 %,Consumo de energía −25 %,Consumo de energia −25%,Потребление энергии −25%,耗电 −25%,消費電力 −25%,전력 소모 −25%
+data.mastery.perks.muhendislik_40a_usta_tamirci.name,Usta Tamirci,Master Mender,Meisterreparateur,Maître réparateur,Maestro reparador,Mestre reparador,Мастер-ремонтник,修理大师,修理の達人,수리 장인
+data.mastery.perks.muhendislik_40a_usta_tamirci.text,onarım bedava,Repairs are free,Reparaturen sind kostenlos,Réparations gratuites,Reparaciones gratuitas,Reparos gratuitos,Ремонт бесплатный,维修免费,修理は無料,수리 무료
+data.mastery.perks.muhendislik_40b_seri_uretim.name,Seri Üretim,Mass Production,Serienfertigung,Production en série,Producción en serie,Produção em série,Серийное производство,批量生产,大量生産,대량 생산
+data.mastery.perks.muhendislik_40b_seri_uretim.text,Montaj Makinesi %10 çift çıktı,Assembler: 10% double output,Montagemaschine: 10 % doppelte Ausbeute,Machine d'assemblage : 10 % de sortie double,Máquina de montaje: 10 % de salida doble,Máquina de montagem: 10% de saída dupla,Сборочная машина: 10% двойного выхода,装配机：10% 概率双倍产出,組立機：10%で出力2倍,조립기: 10% 확률로 산출 2배
+data.mastery.perks.muhendislik_50a_drone_filosu.name,Drone Filosu,Drone Fleet,Drohnenflotte,Flotte de drones,Flota de drones,Frota de drones,Флот дронов,无人机编队,ドローン艦隊,드론 함대
+data.mastery.perks.muhendislik_50a_drone_filosu.text,istasyon başına +4 drone,+4 drones per station,+4 Drohnen pro Station,+4 drones par station,+4 drones por estación,+4 drones por estação,+4 дрона на станцию,每个站点 +4 架无人机,ステーションごとにドローン +4,스테이션당 드론 +4
+data.mastery.perks.muhendislik_50b_kule_ustasi.name,Kule Ustası,Tower Master,Turmmeister,Maître des tours,Maestro de torres,Mestre das torres,Мастер башен,塔楼大师,タワーの達人,포탑 장인
+data.mastery.perks.muhendislik_50b_kule_ustasi.text,kule hasarı +%20,Tower damage +20%,Turmschaden +20 %,Dégâts des tours +20 %,Daño de torres +20 %,Dano das torres +20%,Урон башен +20%,塔楼伤害 +20%,タワーのダメージ +20%,포탑 피해 +20%
+data.mastery.perks.ascilik_10a_lezzet.name,Lezzet,Flavor,Geschmack,Saveur,Sabor,Sabor,Вкус,美味,風味,풍미
+data.mastery.perks.ascilik_10a_lezzet.text,yemek süresi +%20,Food duration +20%,Essensdauer +20 %,Durée des plats +20 %,Duración de la comida +20 %,Duração da comida +20%,Длительность еды +20%,食物持续时间 +20%,料理の持続時間 +20%,음식 지속시간 +20%
+data.mastery.perks.ascilik_10b_bol_porsiyon.name,Bol Porsiyon,Generous Portions,Große Portionen,Portions généreuses,Raciones generosas,Porções generosas,Большие порции,分量十足,大盛り,푸짐한 양
+data.mastery.perks.ascilik_10b_bol_porsiyon.text,%20 çift çıktı,20% double output,20 % doppelte Ausbeute,20 % de sortie double,20 % de salida doble,20% de saída dupla,20% двойного выхода,20% 概率双倍产出,20%で出力2倍,20% 확률로 산출 2배
+data.mastery.perks.ascilik_20a_baharatci.name,Baharatçı,Spice Master,Gewürzmeister,Épicier,Especiero,Especieiro,Знаток специй,香料师,スパイス使い,향신료 장인
+data.mastery.perks.ascilik_20a_baharatci.text,özel etkiler +%25,Special effects +25%,Spezialeffekte +25 %,Effets spéciaux +25 %,Efectos especiales +25 %,Efeitos especiais +25%,Особые эффекты +25%,特殊效果 +25%,特殊効果 +25%,특수 효과 +25%
+data.mastery.perks.ascilik_20b_erzakci.name,Erzakçı,Provisioner,Proviantmeister,Approvisionneur,Proveedor,Provisionador,Снабженец,储粮员,食料係,보급 담당
+data.mastery.perks.ascilik_20b_erzakci.text,yemek yığını 20,Food stack 20,Essensstapel 20,Pile de nourriture : 20,Pila de comida: 20,Pilha de comida: 20,Стопка еды: 20,食物堆叠 20,料理スタック 20,음식 겹치기 20
+data.mastery.perks.ascilik_30a_dorduncu_tabak.name,Dördüncü Tabak,Fourth Plate,Vierter Teller,Quatrième assiette,Cuarto plato,Quarto prato,Четвёртая тарелка,第四个盘子,4枚目の皿,네 번째 접시
+data.mastery.perks.ascilik_30a_dorduncu_tabak.text,4. yemek yuvası,4th food slot,4. Essensplatz,4e emplacement de nourriture,4.º espacio de comida,4º espaço de comida,4-й слот еды,第 4 个食物栏位,4つ目の料理スロット,4번째 음식 슬롯
+data.mastery.perks.ascilik_30b_hizli_lokma.name,Hızlı Lokma,Quick Bite,Schneller Happen,Bouchée rapide,Bocado rápido,Bocado rápido,Быстрый перекус,速食,早食い,빠른 한입
+data.mastery.perks.ascilik_30b_hizli_lokma.text,yemek anında yenir,Food is eaten instantly,Essen wird sofort gegessen,Les plats se mangent instantanément,La comida se come al instante,A comida é consumida instantaneamente,Еда съедается мгновенно,食物瞬间吃完,料理を即座に食べる,음식을 즉시 먹음
+data.mastery.perks.ascilik_40a_sef.name,Şef,Chef,Küchenchef,Chef,Chef,Chef,Шеф-повар,主厨,シェフ,셰프
+data.mastery.perks.ascilik_40a_sef.text,★3 malzeme özel etkiyi ikiye katlar,A ★3 ingredient doubles the special effect,Eine ★3-Zutat verdoppelt den Spezialeffekt,Un ingrédient ★3 double l'effet spécial,Un ingrediente ★3 duplica el efecto especial,Um ingrediente ★3 dobra o efeito especial,Ингредиент ★3 удваивает особый эффект,★3 食材使特殊效果翻倍,★3の材料で特殊効果が2倍,★3 재료가 특수 효과를 2배로 만듦
+data.mastery.perks.ascilik_40b_sofra.name,Sofra,Feast Table,Gedeckter Tisch,Table dressée,Mesa servida,Mesa posta,Накрытый стол,饭桌,食卓,밥상
+data.mastery.perks.ascilik_40b_sofra.text,yakındaki arkadaşlara etkinin yarısı,Nearby friends get half the effect,Freunde in der Nähe erhalten die Hälfte des Effekts,Les amis proches reçoivent la moitié de l'effet,Los amigos cercanos reciben la mitad del efecto,Amigos próximos recebem metade do efeito,Друзья рядом получают половину эффекта,附近的朋友获得一半效果,近くの仲間に効果の半分,근처 친구가 효과의 절반을 받음
+data.mastery.perks.ascilik_50a_ziyafet_ustasi.name,Ziyafet Ustası,Banquet Master,Festmahl-Meister,Maître du banquet,Maestro del banquete,Mestre do banquete,Мастер пиршеств,宴席大师,宴の達人,연회의 달인
+data.mastery.perks.ascilik_50a_ziyafet_ustasi.text,masa etkisi 45 dk,Table effect 45 min,Tischeffekt 45 Min.,Effet de table : 45 min,Efecto de mesa: 45 min,Efeito da mesa: 45 min,Эффект стола: 45 мин,餐桌效果 45 分钟,食卓の効果 45分,식탁 효과 45분
+data.mastery.perks.ascilik_50b_kendi_tarifi.name,Kendi Tarifi,Own Recipe,Eigenes Rezept,Recette maison,Receta propia,Receita própria,Фирменный рецепт,独家秘方,秘伝のレシピ,나만의 레시피
+data.mastery.perks.ascilik_50b_kendi_tarifi.text,iki yemeğin özel etkisi tek yuvada,Two dishes' special effects in one slot,Spezialeffekte zweier Gerichte in einem Platz,Effets spéciaux de deux plats dans un seul emplacement,Efectos especiales de dos platos en un solo espacio,Efeitos especiais de dois pratos em um só espaço,Особые эффекты двух блюд в одном слоте,两道菜的特殊效果占用一个栏位,2つの料理の特殊効果を1スロットに,두 음식의 특수 효과를 한 슬롯에
+data.mastery.perks.savas_10a_keskin_nisan.name,Keskin Nişan,Sharpshooter,Scharfschütze,Tireur d'élite,Tirador certero,Atirador preciso,Меткий стрелок,神射手,鋭い狙い,정밀 사격
+data.mastery.perks.savas_10a_keskin_nisan.text,kritik +%5,Crit +5%,Krit +5 %,Critique +5 %,Crítico +5 %,Crítico +5%,Крит +5%,暴击 +5%,クリティカル +5%,치명타 +5%
+data.mastery.perks.savas_10b_kalin_deri.name,Kalın Deri,Thick Skin,Dicke Haut,Peau épaisse,Piel gruesa,Pele grossa,Толстая кожа,厚皮,分厚い皮,두꺼운 가죽
+data.mastery.perks.savas_10b_kalin_deri.text,can +15,Health +15,Leben +15,Vie +15,Salud +15,Vida +15,Здоровье +15,生命 +15,体力 +15,체력 +15
+data.mastery.perks.savas_20a_hizli_dolum.name,Hızlı Dolum,Quick Swap,Schneller Wechsel,Changement rapide,Cambio rápido,Troca rápida,Быстрая смена,快速切换,早替え,빠른 교체
+data.mastery.perks.savas_20a_hizli_dolum.text,başlık anında değişir,Çapa head swaps instantly,Çapa-Kopf wechselt sofort,La tête de Çapa change instantanément,El cabezal de Çapa cambia al instante,A cabeça da Çapa troca instantaneamente,Насадка Çapa меняется мгновенно,Çapa 枪头瞬间切换,Çapaのヘッドを即座に切り替え,Çapa 헤드 즉시 교체
+data.mastery.perks.savas_20b_sogukkanli.name,Soğukkanlı,Cool Headed,Kaltblütig,Sang-froid,Sangre fría,Sangue-frio,Хладнокровие,沉着冷静,冷静沈着,침착
+data.mastery.perks.savas_20b_sogukkanli.text,hasar alınca Gösteri düşmez,Show doesn't drop when you take damage,"Show sinkt nicht, wenn du Schaden nimmst",Le Spectacle ne baisse pas quand tu subis des dégâts,El Espectáculo no baja al recibir daño,O Espetáculo não cai ao levar dano,Зрелище не падает при получении урона,受到伤害时演出值不会下降,ダメージを受けてもショーが下がらない,피해를 받아도 쇼가 줄지 않음
+data.mastery.perks.savas_30a_zayif_nokta.name,Zayıf Nokta,Weak Point,Schwachstelle,Point faible,Punto débil,Ponto fraco,Слабое место,弱点,弱点,약점
+data.mastery.perks.savas_30a_zayif_nokta.text,"kese hasarı ×2,5",Pouch damage ×2.5,"Beutelschaden ×2,5","Dégâts à la poche ×2,5","Daño a la bolsa ×2,5","Dano à bolsa ×2,5","Урон по мешочку ×2,5",囊袋伤害 ×2.5,袋へのダメージ ×2.5,주머니 피해 ×2.5
+data.mastery.perks.savas_30b_inatci.name,İnatçı,Stubborn,Hartnäckig,Têtu,Terco,Teimoso,Упрямец,顽强,頑固者,끈기
+data.mastery.perks.savas_30b_inatci.text,baygınlık süresi 45 sn,Knockout time 45 s,Bewusstlosigkeit: 45 Sek.,Durée d'inconscience : 45 s,Tiempo de desmayo: 45 s,Tempo desmaiado: 45 s,Время без сознания: 45 с,昏迷时间 45 秒,気絶時間 45秒,기절 시간 45초
+data.mastery.perks.savas_40a_yenileme_1.name,Yenileme +1,Reroll +1,Neu würfeln +1,Relance +1,Relanzar +1,Re-sortear +1,Переброс +1,重抽 +1,リロール +1,리롤 +1
+data.mastery.perks.savas_40b_surgun_1.name,Sürgün +1,Banish +1,Verbannen +1,Bannir +1,Desterrar +1,Banir +1,Изгнание +1,放逐 +1,追放 +1,추방 +1
+data.mastery.perks.savas_50a_cephanelik.name,Cephanelik,Arsenal,Waffenkammer,Arsenal,Arsenal,Arsenal,Арсенал,军火库,武器庫,무기고
+data.mastery.perks.savas_50a_cephanelik.text,gündüz cephane harcanmaz,No ammo is used during the day,Tagsüber wird keine Munition verbraucht,Pas de munitions consommées le jour,No se gasta munición de día,Não gasta munição de dia,Днём боеприпасы не тратятся,白天不消耗弹药,昼間は弾薬を消費しない,낮에는 탄약이 소모되지 않음
+data.mastery.perks.savas_50b_ilk_kart.name,İlk Kart,First Card,Erste Karte,Première carte,Primera carta,Primeira carta,Первая карта,首张卡牌,最初のカード,첫 카드
+data.mastery.perks.savas_50b_ilk_kart.text,gecenin ilk kartı 2. rütbeden başlar,The night's first card starts at rank 2,Die erste Karte der Nacht beginnt auf Rang 2,La première carte de la nuit commence au rang 2,La primera carta de la noche empieza en rango 2,A primeira carta da noite começa no nível 2,Первая карта ночи начинается со 2-го ранга,每晚第一张卡牌从 2 阶开始,夜の最初のカードはランク2から,밤의 첫 카드는 2등급부터 시작
+data.mastery.perks.surus_10a_hafif_ayak.name,Hafif Ayak,Light Foot,Leichter Fuß,Pied léger,Pie ligero,Pé leve,Лёгкая нога,轻踩油门,軽やかな足,가벼운 발
+data.mastery.perks.surus_10a_hafif_ayak.text,yakıt −%20,Fuel use −20%,Kraftstoffverbrauch −20 %,Consommation de carburant −20 %,Consumo de combustible −20 %,Consumo de combustível −20%,Расход топлива −20%,燃料消耗 −20%,燃料消費 −20%,연료 소모 −20%
+data.mastery.perks.surus_10b_saglam_kasa.name,Sağlam Kasa,Sturdy Hull,Stabile Karosserie,Carrosserie robuste,Carrocería robusta,Carroceria robusta,Прочный кузов,坚固车身,頑丈な車体,튼튼한 차체
+data.mastery.perks.surus_10b_saglam_kasa.text,araç canı +%25,Vehicle health +25%,Fahrzeugleben +25 %,Vie du véhicule +25 %,Salud del vehículo +25 %,Vida do veículo +25%,Прочность машины +25%,载具生命 +25%,乗り物の体力 +25%,탈것 체력 +25%
+data.mastery.perks.surus_20a_yol_tutus.name,Yol Tutuş,Road Grip,Straßenlage,Tenue de route,Agarre,Aderência,Сцепление,抓地力,ロードホールド,접지력
+data.mastery.perks.surus_20a_yol_tutus.text,araç zor devrilir,Vehicle is hard to tip over,Fahrzeug kippt schwer um,Le véhicule se renverse difficilement,El vehículo vuelca con dificultad,O veículo capota com dificuldade,Машину трудно опрокинуть,载具不易翻覆,乗り物が横転しにくい,탈것이 잘 뒤집히지 않음
+data.mastery.perks.surus_20b_cekici.name,Çekici,Tow Rig,Zugmaschine,Remorqueur,Remolcador,Rebocador,Тягач,牵引车,けん引役,견인차
+data.mastery.perks.surus_20b_cekici.text,römork kapasitesi +%50,Trailer capacity +50%,Anhängerkapazität +50 %,Capacité de remorque +50 %,Capacidad de remolque +50 %,Capacidade do reboque +50%,Вместимость прицепа +50%,拖车容量 +50%,トレーラー容量 +50%,트레일러 용량 +50%
+data.mastery.perks.surus_30a_gazci.name,Gazcı,Speed Demon,Raser,Chauffard,Acelerón,Pé de chumbo,Лихач,飙车族,スピード狂,폭주족
+data.mastery.perks.surus_30a_gazci.text,araç hızı +%10,Vehicle speed +10%,Fahrzeuggeschwindigkeit +10 %,Vitesse du véhicule +10 %,Velocidad del vehículo +10 %,Velocidade do veículo +10%,Скорость машины +10%,载具速度 +10%,乗り物の速度 +10%,탈것 속도 +10%
+data.mastery.perks.surus_30b_ezici.name,Ezici,Crusher,Zermalmer,Écraseur,Aplastador,Esmagador,Давилка,碾压者,轢き潰し,으깨기
+data.mastery.perks.surus_30b_ezici.text,ezme hasarı ×2,Run-over damage ×2,Überrollschaden ×2,Dégâts d'écrasement ×2,Daño por atropello ×2,Dano de atropelamento ×2,Урон от наезда ×2,碾压伤害 ×2,轢きダメージ ×2,치임 피해 ×2
+data.mastery.perks.surus_40a_tamir_cantasi.name,Tamir Çantası,Repair Kit,Reparaturset,Trousse de réparation,Kit de reparación,Kit de reparo,Ремкомплект,维修包,修理キット,수리 키트
+data.mastery.perks.surus_40a_tamir_cantasi.text,sürerken araç onarılır,Vehicle repairs itself while driving,Fahrzeug repariert sich während der Fahrt,Le véhicule se répare en roulant,El vehículo se repara mientras conduces,O veículo se repara enquanto você dirige,Машина чинится во время езды,行驶时载具自动修复,運転中に乗り物が修復される,운전 중 탈것이 수리됨
+data.mastery.perks.surus_40b_vinc_ustasi.name,Vinç Ustası,Crane Master,Kranmeister,Maître grutier,Maestro de la grúa,Mestre do guindaste,Мастер крана,吊车大师,クレーンの達人,크레인 장인
+data.mastery.perks.surus_40b_vinc_ustasi.text,"vinç iki kat hızlı, XL kaldırır",Crane is twice as fast and lifts XL,Kran ist doppelt so schnell und hebt XL,La grue va deux fois plus vite et soulève les XL,La grúa es el doble de rápida y levanta XL,O guindaste é duas vezes mais rápido e levanta XL,Кран вдвое быстрее и поднимает XL,吊车速度翻倍，可吊起 XL,クレーンが2倍速になり、XLも持ち上げる,크레인이 2배 빠르고 XL도 들어 올림
+data.mastery.perks.surus_50a_kaskador.name,Kaskadör,Stuntman,Stuntman,Cascadeur,Doble de acción,Dublê,Каскадёр,特技演员,スタントマン,스턴트맨
+data.mastery.perks.surus_50a_kaskador.text,araç havadayken Gösteri kazanır,Gain Show while the vehicle is airborne,"Show steigt, solange das Fahrzeug in der Luft ist",Gain de Spectacle tant que le véhicule est en l'air,Ganas Espectáculo mientras el vehículo está en el aire,Ganha Espetáculo enquanto o veículo está no ar,"Зрелище растёт, пока машина в воздухе",载具腾空时获得演出值,乗り物が空中にいる間ショーを獲得,탈것이 공중에 있는 동안 쇼 획득
+data.mastery.perks.surus_50b_filo.name,Filo,Fleet,Flotte,Flotte,Flota,Frota,Автопарк,车队,フリート,차량단
+data.mastery.perks.surus_50b_filo.text,ikinci araç seni izler,A second vehicle follows you,Ein zweites Fahrzeug folgt dir,Un second véhicule te suit,Un segundo vehículo te sigue,Um segundo veículo te segue,Вторая машина едет за тобой,第二辆载具跟随你,2台目の乗り物がついてくる,두 번째 탈것이 따라옴
+data.members.members.cirak.name,Çırak,Apprentice,Lehrling,Apprenti,Aprendiz,Aprendiz,Ученик,学徒,見習い,견습생
+data.members.members.coban.name,Çoban,Shepherd,Schäfer,Berger,Pastor,Pastor,Пастух,牧羊人,羊飼い,양치기
+data.members.members.makinist.name,Makinist,Machinist,Maschinist,Machiniste,Maquinista,Maquinista,Машинист,机械师,機関士,기관사
+data.members.members.asci.name,Aşçı,Cook,Koch,Cuisinier,Cocinero,Cozinheiro,Повар,厨师,料理人,요리사
+data.members.members.kacak.name,Kaçak,Runaway,Ausreißer,Fuyard,Fugitivo,Fugitivo,Беглец,逃亡者,逃亡者,도망자
+data.members.members.pehlivan.name,Pehlivan,Wrestler,Ringer,Lutteur,Luchador,Lutador,Борец,摔跤手,力士,씨름꾼
+data.members.members.arici.name,Arıcı,Beekeeper,Imker,Apiculteur,Apicultor,Apicultor,Пасечник,养蜂人,養蜂家,양봉가
+data.members.members.muhtar.name,Muhtar,Village Headman,Dorfvorsteher,Chef de village,Alcalde pedáneo,Chefe da aldeia,Староста,村长,村長,이장
+data.members.members.nine.name,Nine,Granny,Oma,Mamie,Abuela,Vovó,Бабушка,奶奶,おばあちゃん,할머니
+data.members.members.robot_kahya.name,Robot Kâhya,Robot Steward,Roboter-Verwalter,Robot intendant,Robot mayordomo,Robô mordomo,Робот-управляющий,机器人管家,ロボット執事,로봇 집사
+data.members.members.gidak_kostumlu.name,Gıdak Kostümlü,Costumed Gıdak,Gıdak im Kostüm,Gıdak costumé,Gıdak disfrazado,Gıdak fantasiado,Gıdak в костюме,穿戏服的 Gıdak,着ぐるみ Gıdak,의상 입은 Gıdak
+data.members.members.holding_firarisi.name,Holding Firarisi,Holding Defector,Holding-Überläufer,Déserteur du Holding,Desertor del Holding,Desertor da Holding,Беглец из Holding,Holding 逃兵,Holdingの脱走者,Holding 탈주자
+data.orders.chains.ciraklik.name,Çıraklık,Apprenticeship,Lehrzeit,Apprentissage,Aprendizaje,Aprendizado,Ученичество,学徒生涯,見習い修行,견습 시절
+data.orders.chains.ciraklik.grants.maya_feneri.name,Maya Feneri planı,Maya Lantern plan,Plan der Maya-Laterne,Plan de la lanterne de Maya,Plano de la linterna de Maya,Planta da Lanterna de Maya,План фонаря Maya,Maya灯笼蓝图,Mayaのランタンの設計図,Maya 등불 설계도
+data.orders.chains.salgam_baronu.name,Şalgam Baronu,Turnip Baron,Rübenbaron,Baron des navets,Barón del nabo,Barão do nabo,Репный барон,芜菁大亨,カブ男爵,순무 남작
+data.orders.chains.salgam_baronu.grants.bereket.name,Kart: Bereket,Card:Bounty,Karte:Fülle,Carte :Abondance,Carta:Abundancia,Carta:Abundância,Карта:Изобилие,卡牌：丰饶,カード：豊穣,카드:풍요
+data.orders.chains.yesil_parmak.name,Yeşil Parmak,Green Thumb,Grüner Daumen,Main verte,Mano verde,Dedo verde,Зелёные пальцы,园艺能手,緑の指,초록 손가락
+data.orders.chains.yesil_parmak.grants.kask_sera_cami.name,Kask: Sera Camı,Helmet:Greenhouse Glass,Helm:Gewächshausglas,Casque :Verre de serre,Casco:Cristal de invernadero,Capacete:Vidro de estufa,Шлем:Тепличное стекло,头盔：温室玻璃,ヘルメット：温室ガラス,헬멧:온실 유리
+data.orders.chains.islahci.name,Islahçı,Breeder,Züchter,Sélectionneur,Mejorador,Melhorista,Селекционер,育种师,品種改良家,육종가
+data.orders.chains.islahci.grants.arici.name,Üye: Arıcı,Member:Beekeeper,Mitglied:Imker,Membre :Apiculteur,Miembro:Apicultor,Membro:Apicultor,Участник:Пасечник,成员：养蜂人,メンバー：養蜂家,멤버:양봉가
+data.orders.chains.alaca_bahce.name,Alaca Bahçe,Alaca Garden,Alaca-Garten,Jardin Alaca,Jardín Alaca,Jardim Alaca,Сад Alaca,Alaca花园,Alacaの庭,Alaca 정원
+data.orders.chains.alaca_bahce.grants.alaca_sansi.name,Kart: Alaca Şansı,Card:Alaca Chance,Karte:Alaca-Chance,Carte :Chance d'Alaca,Carta:Suerte de Alaca,Carta:Chance de Alaca,Карта:Шанс Alaca,卡牌：Alaca几率,カード：Alacaの確率,카드:Alaca 확률
+data.orders.chains.devler_ligi.name,Devler Ligi,Giants League,Liga der Riesen,Ligue des géants,Liga de los gigantes,Liga dos gigantes,Лига гигантов,巨人联赛,巨人リーグ,거인 리그
+data.orders.chains.devler_ligi.grants.hasat_senligi.name,Kart: Hasat Şenliği,Card:Harvest Festival,Karte:Erntefest,Carte :Fête des moissons,Carta:Fiesta de la cosecha,Carta:Festa da colheita,Карта:Праздник урожая,卡牌：丰收节,カード：収穫祭,카드:추수 축제
+data.orders.chains.coban.name,Çoban,Shepherd,Schäfer,Berger,Pastor,Pastor,Пастух,牧羊人,羊飼い,양치기
+data.orders.chains.coban.grants.coban.name,Üye: Çoban,Member:Shepherd,Mitglied:Schäfer,Membre :Berger,Miembro:Pastor,Membro:Pastor,Участник:Пастух,成员：牧羊人,メンバー：羊飼い,멤버:양치기
+data.orders.chains.coban.grants.duduk_kaplama.name,Düdük kaplaması,Whistle skin,Pfeifen-Skin,Skin de sifflet,Aspecto de silbato,Skin de apito,Скин свистка,哨子涂装,ホイッスルのスキン,호루라기 외형
+data.orders.chains.suru_sahibi.name,Sürü Sahibi,Herd Owner,Herdenbesitzer,Propriétaire de troupeau,Dueño del rebaño,Dono do rebanho,Владелец стада,畜群主,群れの主,가축 떼 주인
+data.orders.chains.suru_sahibi.grants.gece_vardiyasi.name,Kart: Gece Vardiyası,Card:Night Shift,Karte:Nachtschicht,Carte :Équipe de nuit,Carta:Turno de noche,Carta:Turno da noite,Карта:Ночная смена,卡牌：夜班,カード：夜勤,카드:야간 근무
+data.orders.chains.mandira.name,Mandıra,Dairy,Molkerei,Laiterie,Lechería,Laticínio,Молочная ферма,乳品坊,酪農場,낙농장
+data.orders.chains.cins_hayvan.name,Cins Hayvan,Pedigree Animal,Rassetier,Animal de race,Animal de raza,Animal de raça,Породистое животное,良种牲畜,血統書付きの動物,혈통 동물
+data.orders.chains.cins_hayvan.grants.gidak_kostumlu.name,Üye: Gıdak Kostümlü,Member:Costumed Gıdak,Mitglied:Gıdak im Kostüm,Membre :Gıdak costumé,Miembro:Gıdak disfrazado,Membro:Gıdak fantasiado,Участник:Gıdak в костюме,成员：穿戏服的 Gıdak,メンバー：着ぐるみ Gıdak,멤버:의상 입은 Gıdak
+data.orders.chains.suvari.name,Süvari,Cavalry,Kavallerie,Cavalerie,Caballería,Cavalaria,Кавалерия,骑兵,騎兵,기병
+data.orders.chains.suvari.grants.altin_eyer.name,Altın eyer,Golden saddle,Goldener Sattel,Selle dorée,Silla de montar dorada,Sela dourada,Золотое седло,金马鞍,金の鞍,황금 안장
+data.orders.chains.savas_agili.name,Savaş Ağılı,War Pen,Kriegsstall,Enclos de guerre,Corral de guerra,Curral de guerra,Боевой загон,战斗圈栏,戦闘囲い,전투 우리
+data.orders.chains.savas_agili.grants.korkuluk_ordusu.name,Kart: Korkuluk Ordusu,Card:Scarecrow Army,Karte:Vogelscheuchen-Armee,Carte :Armée d'épouvantails,Carta:Ejército de espantapájaros,Carta:Exército de espantalhos,Карта:Армия пугал,卡牌：稻草人军团,カード：かかし軍団,카드:허수아비 군대
+data.orders.chains.usta.name,Usta,Master,Meister,Maître,Maestro,Mestre,Мастер,大师,達人,장인
+data.orders.chains.usta.grants.plan_defteri_yuva.name,Plan Defteri +4 yuva,Plan Book +4 slots,Planbuch +4 Plätze,Carnet de plans +4 emplacements,Libro de planos +4 espacios,Livro de planos +4 espaços,Книга планов +4 слота,规划册 +4 栏位,プラン帳 +4スロット,계획 수첩 +4 슬롯
+data.orders.chains.elektrikci.name,Elektrikçi,Electrician,Elektriker,Électricien,Electricista,Eletricista,Электрик,电工,電気技師,전기 기사
+data.orders.chains.elektrikci.grants.yedek_aku.name,Kart: Yedek Akü,Card:Spare Battery,Karte:Ersatzakku,Carte :Batterie de secours,Carta:Batería de repuesto,Carta:Bateria reserva,Карта:Запасной аккумулятор,卡牌：备用电池,カード：予備バッテリー,카드:예비 배터리
+data.orders.chains.otomasyoncu.name,Otomasyoncu,Automator,Automatisierer,Automaticien,Automatizador,Automatizador,Автоматизатор,自动化专家,自動化屋,자동화 전문가
+data.orders.chains.otomasyoncu.grants.robot_kahya.name,Üye: Robot Kâhya,Member:Robot Steward,Mitglied:Roboter-Verwalter,Membre :Robot intendant,Miembro:Robot mayordomo,Membro:Robô mordomo,Участник:Робот-управляющий,成员：机器人管家,メンバー：ロボット執事,멤버:로봇 집사
+data.orders.chains.otomasyoncu.grants.altin_drone.name,Altın drone görünümü,Golden drone skin,Goldener Drohnen-Skin,Skin de drone doré,Aspecto de dron dorado,Skin de drone dourado,Золотой скин дрона,金色无人机涂装,金のドローンスキン,황금 드론 외형
+data.orders.chains.kalfa.name,Kalfa,Journeyman,Geselle,Compagnon,Oficial,Oficial,Подмастерье,熟练工,職人,숙련공
+data.orders.chains.kalfa.grants.makinist.name,Üye: Makinist,Member:Machinist,Mitglied:Maschinist,Membre :Machiniste,Miembro:Maquinista,Membro:Maquinista,Участник:Машинист,成员：机械师,メンバー：機関士,멤버:기관사
+data.orders.chains.kalfa.grants.kaplama_krom.name,Krom kaplama,Chrome skin,Chrom-Skin,Skin chromé,Aspecto cromado,Skin cromado,Хромированный скин,镀铬涂装,クロームスキン,크롬 외형
+data.orders.chains.mantikci.name,Mantıkçı,Logician,Logiker,Logicien,Lógico,Lógico,Логик,逻辑学家,論理屋,논리학자
+data.orders.chains.mantikci.grants.tamirci.name,Kart: Tamirci,Card:Mender,Karte:Flicker,Carte :Réparateur,Carta:Reparador,Carta:Reparador,Карта:Ремонтник,卡牌：修理工,カード：修理屋,카드:수리공
+data.orders.chains.mimar.name,Mimar,Architect,Architekt,Architecte,Arquitecto,Arquiteto,Архитектор,建筑师,建築家,건축가
+data.orders.chains.mimar.grants.ata_heykeli.name,Ata Heykeli seti,Ata Statue set,Ata-Statuen-Set,Set de statues d'Ata,Set de estatuas de Ata,Conjunto de estátuas de Ata,Набор статуй Ata,Ata雕像套装,Ata像セット,Ata 석상 세트
+data.orders.chains.gozcu.name,Gözcü,Lookout,Späher,Guetteur,Vigía,Vigia,Дозорный,瞭望员,見張り,감시병
+data.orders.chains.kasif.name,Kâşif,Explorer,Entdecker,Explorateur,Explorador,Explorador,Исследователь,探险家,探検家,탐험가
+data.orders.chains.kasif.grants.miknatis.name,Kart: Mıknatıs Nişanı +1,Card:Magnet Mark +1,Karte:Magnet-Marke +1,Carte :Marque d'aimant +1,Carta:Marca de imán +1,Carta:Marca de ímã +1,Карта:Метка магнита +1,卡牌：磁铁印记 +1,カード：磁石の印 +1,카드:자석 표식 +1
+data.orders.chains.magaraci.name,Mağaracı,Spelunker,Höhlenforscher,Spéléologue,Espeleólogo,Espeleólogo,Спелеолог,洞穴探险者,洞窟探検家,동굴 탐험가
+data.orders.chains.magaraci.grants.ay_parcasi.name,Kart: Ay Parçası,Card:Moon Shard,Karte:Mondsplitter,Carte :Éclat de lune,Carta:Fragmento lunar,Carta:Fragmento lunar,Карта:Осколок луны,卡牌：月之碎片,カード：月のかけら,카드:달 조각
+data.orders.chains.ansiklopedist.name,Ansiklopedist,Encyclopedist,Enzyklopädist,Encyclopédiste,Enciclopedista,Enciclopedista,Энциклопедист,百科全书家,百科事典家,백과사전가
+data.orders.chains.ansiklopedist.grants.vizor_gozluklu.name,Vizör: Gözlüklü,Visor:Bespectacled,Visier:Mit Brille,Visière :À lunettes,Visor:Con gafas,Viseira:De óculos,Визор:В очках,面罩：眼镜款,バイザー：メガネ,바이저:안경
+data.orders.chains.kadim_yol.name,Kadim Yol,Ancient Path,Uralter Pfad,Voie ancienne,Camino antiguo,Caminho antigo,Древний путь,古道,古の道,고대의 길
+data.orders.chains.kadim_yol.grants.sadik_golge.name,Kart: Sadık Gölge,Card:Loyal Shadow,Karte:Treuer Schatten,Carte :Ombre fidèle,Carta:Sombra leal,Carta:Sombra leal,Карта:Верная тень,卡牌：忠诚之影,カード：忠実な影,카드:충직한 그림자
+data.orders.chains.enkazci.name,Enkazcı,Salvager,Bergungsarbeiter,Récupérateur,Recuperador,Recuperador,Старатель,拾荒者,残骸回収屋,잔해 수집가
+data.orders.chains.enkazci.grants.kooperatif_uydusu.name,Kart: Kooperatif Uydusu,Card:Co-op Satellite,Karte:Koop-Satellit,Carte :Satellite coopératif,Carta:Satélite cooperativo,Carta:Satélite cooperativo,Карта:Кооперативный спутник,卡牌：合作卫星,カード：協同サテライト,카드:협동 위성
+data.orders.chains.tuccar.name,Tüccar,Merchant,Händler,Marchand,Comerciante,Comerciante,Торговец,商人,商人,상인
+data.orders.chains.tuccar.grants.muhtar.name,Üye: Muhtar,Member:Village Headman,Mitglied:Dorfvorsteher,Membre :Chef de village,Miembro:Alcalde pedáneo,Membro:Chefe da aldeia,Участник:Староста,成员：村长,メンバー：村長,멤버:이장
+data.orders.chains.tuccar.grants.tulum_altin.name,Altın tulum,Golden jumpsuit,Goldener Overall,Combinaison dorée,Mono dorado,Macacão dourado,Золотой комбинезон,金色连体服,金のつなぎ,황금 작업복
+data.orders.chains.borsaci.name,Borsacı,Market Trader,Börsenhändler,Boursicoteur,Bolsista,Operador da bolsa,Биржевик,交易员,相場師,거래소 투자자
+data.orders.chains.borsaci.grants.acgozlu.name,Kart: Açgözlü,Card:Greedy,Karte:Gierig,Carte :Avide,Carta:Codicioso,Carta:Ganancioso,Карта:Жадина,卡牌：贪婪,カード：強欲,카드:욕심쟁이
+data.orders.chains.cesitci.name,Çeşitçi,Variety Seeker,Sortenjäger,Chercheur de variétés,Buscador de variedad,Caçador de variedades,Любитель разнообразия,品类达人,多品種マニア,다양성 추구자
+data.orders.chains.cesitci.grants.borc.name,Kart: Borç,Card:Debt,Karte:Schulden,Carte :Dette,Carta:Deuda,Carta:Dívida,Карта:Долг,卡牌：负债,カード：借金,카드:빚
+data.orders.chains.carkci.name,Çarkçı,Wheel Spinner,Raddreher,Tourneur de roue,Girador de la rueda,Giradora da roda,Крутильщик колеса,转盘玩家,ルーレット師,룰렛 돌리는 사람
+data.orders.chains.carkci.grants.altin_cark.name,Altın çark,Golden wheel,Goldenes Rad,Roue dorée,Rueda dorada,Roda dourada,Золотое колесо,金色转盘,金のルーレット,황금 룰렛
+data.orders.chains.gurme.name,Gurme,Gourmet,Feinschmecker,Gourmet,Gourmet,Gourmet,Гурман,美食家,グルメ,미식가
+data.orders.chains.gurme.grants.asci.name,Üye: Aşçı,Member:Cook,Mitglied:Koch,Membre :Cuisinier,Miembro:Cocinero,Membro:Cozinheiro,Участник:Повар,成员：厨师,メンバー：料理人,멤버:요리사
+data.orders.chains.gurme.grants.canta_caydanlik.name,Çaydanlık süsü,Teapot charm,Teekannen-Anhänger,Charme de théière,Adorno de tetera,Enfeite de chaleira,Брелок-чайник,茶壶挂饰,ティーポットのチャーム,찻주전자 장식
+data.orders.chains.koleksiyoncu.name,Koleksiyoncu,Collector,Sammler,Collectionneur,Coleccionista,Colecionador,Коллекционер,收藏家,コレクター,수집가
+data.orders.chains.koleksiyoncu.grants.tulum_aurora.name,Aurora tulum,Aurora jumpsuit,Aurora-Overall,Combinaison Aurora,Mono Aurora,Macacão Aurora,Комбинезон «Аврора»,极光连体服,オーロラのつなぎ,오로라 작업복
+data.orders.chains.can_dostu.name,Can Dostu,Bosom Buddy,Herzensfreund,Ami intime,Amigo del alma,Amigo do peito,Закадычный друг,知心好友,親友,절친
+data.orders.chains.can_dostu.grants.ikinci_nefes.name,Kart: İkinci Nefes,Card:Second Wind,Karte:Zweiter Atem,Carte :Second souffle,Carta:Segundo aliento,Carta:Segundo fôlego,Карта:Второе дыхание,卡牌：第二口气,カード：セカンドウィンド,카드:두 번째 숨
+data.orders.chains.ucan_uye.name,Uçan Üye,Flying Member,Fliegendes Mitglied,Membre volant,Miembro volador,Membro voador,Летающий участник,飞行成员,空飛ぶメンバー,날아다니는 멤버
+data.orders.chains.ucan_uye.grants.kacak.name,Üye: Kaçak,Member:Runaway,Mitglied:Ausreißer,Membre :Fuyard,Miembro:Fugitivo,Membro:Fugitivo,Участник:Беглец,成员：逃亡者,メンバー：逃亡者,멤버:도망자
+data.orders.chains.ucan_uye.grants.planor_deseni.name,Planör deseni,Glider pattern,Gleiter-Muster,Motif de planeur,Patrón de planeador,Padrão de planador,Узор планера,滑翔机图案,グライダー柄,글라이더 무늬
+data.orders.chains.ezilenler_kulubu.name,Ezilenler Kulübü,Squashed Club,Club der Zerquetschten,Club des écrasés,Club de los aplastados,Clube dos esmagados,Клуб раздавленных,被压扁俱乐部,轢かれた者クラブ,짓눌린 자들의 클럽
+data.orders.chains.ezilenler_kulubu.grants.dikenli.name,Kart: Dikenli Nişanı +1,Card:Thorny Mark +1,Karte:Dornige Marke +1,Carte :Marque épineuse +1,Carta:Marca espinosa +1,Carta:Marca espinhosa +1,Карта:Колючая метка +1,卡牌：带刺印记 +1,カード：トゲの印 +1,카드:가시 표식 +1
+data.orders.chains.ezilenler_kulubu.grants.kask_yumurta_kabugu.name,Yumurta Kabuğu kask,Eggshell helmet,Eierschalenhelm,Casque coquille d'œuf,Casco de cascarón,Capacete de casca de ovo,Шлем «Яичная скорлупа»,蛋壳头盔,卵の殻ヘルメット,달걀 껍데기 헬멧
+data.orders.chains.nakliyeci.name,Nakliyeci,Hauler,Spediteur,Transporteur,Transportista,Transportador,Перевозчик,运输商,運送屋,운송업자
+data.orders.chains.nakliyeci.grants.pehlivan.name,Üye: Pehlivan,Member:Wrestler,Mitglied:Ringer,Membre :Lutteur,Miembro:Luchador,Membro:Lutador,Участник:Борец,成员：摔跤手,メンバー：力士,멤버:씨름꾼

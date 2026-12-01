@@ -1,0 +1,167 @@
+key,tr,en,de,fr,es,pt_BR,ru,zh_CN,ja,ko
+data.abilities.abilities.atilma.name,Atılma,Lunge,Satz,Bond,Embestida,Investida,Рывок,冲刺,ダッシュ,돌진
+data.abilities.abilities.kalkan_balonu.name,Kalkan Balonu,Shield Bubble,Schildblase,Bulle protectrice,Burbuja escudo,Bolha escudo,Щитовой пузырь,护盾气泡,シールドバブル,방패 거품
+data.abilities.abilities.sok_dalgasi.name,Şok Dalgası,Shockwave,Schockwelle,Onde de choc,Onda de choque,Onda de choque,Ударная волна,冲击波,衝撃波,충격파
+data.abilities.abilities.yem_hologrami.name,Yem Hologramı,Bait Hologram,Köder-Hologramm,Hologramme appât,Holograma señuelo,Holograma isca,Голограмма-приманка,诱饵全息影像,おとりホログラム,미끼 홀로그램
+data.abilities.abilities.sifa_sisi.name,Şifa Sisi,Healing Mist,Heilnebel,Brume curative,Niebla curativa,Névoa curativa,Целебный туман,治愈迷雾,癒しの霧,치유 안개
+data.abilities.abilities.suru_cagrisi.name,Sürü Çağrısı,Herd Call,Herdenruf,Appel du troupeau,Llamada de la manada,Chamado do rebanho,Зов стада,召唤兽群,群れの呼び声,무리의 부름
+data.abilities.abilities.zaman_bali.name,Zaman Balı,Time Honey,Zeithonig,Miel du temps,Miel del tiempo,Mel do tempo,Мёд времени,时间之蜜,時の蜜,시간의 꿀
+data.abilities.abilities.cekim_kuyusu.name,Çekim Kuyusu,Gravity Well,Gravitationsbrunnen,Puits gravitationnel,Pozo gravitatorio,Poço gravitacional,Гравитационный колодец,引力井,重力の井戸,중력 우물
+data.abilities.abilities.roket_ziplama.name,Roket Zıplama,Rocket Jump,Raketensprung,Saut-fusée,Salto cohete,Pulo foguete,Ракетный прыжок,火箭跳,ロケットジャンプ,로켓 점프
+data.abilities.abilities.alev_cemberi.name,Alev Çemberi,Ring of Fire,Flammenring,Cercle de flammes,Círculo de llamas,Círculo de chamas,Огненное кольцо,火焰之环,炎の輪,불꽃 고리
+data.abilities.abilities.isinlan.name,Işınlan,Teleport,Teleportation,Téléportation,Teletransporte,Teletransporte,Телепорт,传送,テレポート,순간이동
+data.abilities.abilities.buz_duvari.name,Buz Duvarı,Ice Wall,Eiswand,Mur de glace,Muro de hielo,Muro de gelo,Ледяная стена,冰墙,氷の壁,얼음 벽
+data.abilities.abilities.gorunmez_pelerin.name,Görünmez Pelerin,Invisibility Cloak,Unsichtbarkeitsumhang,Cape d'invisibilité,Capa de invisibilidad,Capa da invisibilidade,Плащ-невидимка,隐形斗篷,透明マント,투명 망토
+data.abilities.abilities.yorunge_sulamasi.name,Yörünge Sulaması,Orbital Irrigation,Orbitale Bewässerung,Irrigation orbitale,Riego orbital,Irrigação orbital,Орбитальный полив,轨道灌溉,軌道灌漑,궤도 관개
+data.abilities.abilities.zaman_durdu.name,Zaman Durdu,Time Stop,Zeitstopp,Arrêt du temps,Parada del tiempo,Tempo parado,Остановка времени,时间停止,時間停止,시간 정지
+data.abilities.abilities.dev_mod.name,Dev Mod,Giant Mode,Riesenmodus,Mode géant,Modo gigante,Modo gigante,Режим гиганта,巨人模式,巨大モード,거인 모드
+data.abilities.stones.kadim_atilma.name,Kadim Taş: Atılma,Ancient Stone: Lunge,Uralter Stein: Satz,Pierre ancienne : Bond,Piedra antigua: Embestida,Pedra ancestral: Investida,Древний камень: Рывок,古老之石：冲刺,古の石：ダッシュ,고대의 돌: 돌진
+data.abilities.stones.kadim_kalkan.name,Kadim Taş: Kalkan Balonu,Ancient Stone: Shield Bubble,Uralter Stein: Schildblase,Pierre ancienne : Bulle protectrice,Piedra antigua: Burbuja escudo,Pedra ancestral: Bolha escudo,Древний камень: Щитовой пузырь,古老之石：护盾气泡,古の石：シールドバブル,고대의 돌: 방패 거품
+data.abilities.stones.kadim_sok.name,Kadim Taş: Şok Dalgası,Ancient Stone: Shockwave,Uralter Stein: Schockwelle,Pierre ancienne : Onde de choc,Piedra antigua: Onda de choque,Pedra ancestral: Onda de choque,Древний камень: Ударная волна,古老之石：冲击波,古の石：衝撃波,고대의 돌: 충격파
+data.abilities.stones.kadim_yem.name,Kadim Taş: Yem Hologramı,Ancient Stone: Bait Hologram,Uralter Stein: Köder-Hologramm,Pierre ancienne : Hologramme appât,Piedra antigua: Holograma señuelo,Pedra ancestral: Holograma isca,Древний камень: Голограмма-приманка,古老之石：诱饵全息影像,古の石：おとりホログラム,고대의 돌: 미끼 홀로그램
+data.abilities.stones.kadim_sifa.name,Kadim Taş: Şifa Sisi,Ancient Stone: Healing Mist,Uralter Stein: Heilnebel,Pierre ancienne : Brume curative,Piedra antigua: Niebla curativa,Pedra ancestral: Névoa curativa,Древний камень: Целебный туман,古老之石：治愈迷雾,古の石：癒しの霧,고대의 돌: 치유 안개
+data.abilities.stones.kadim_bal.name,Kadim Taş: Zaman Balı,Ancient Stone: Time Honey,Uralter Stein: Zeithonig,Pierre ancienne : Miel du temps,Piedra antigua: Miel del tiempo,Pedra ancestral: Mel do tempo,Древний камень: Мёд времени,古老之石：时间之蜜,古の石：時の蜜,고대의 돌: 시간의 꿀
+data.abilities.stones.kadim_kuyu.name,Kadim Taş: Çekim Kuyusu,Ancient Stone: Gravity Well,Uralter Stein: Gravitationsbrunnen,Pierre ancienne : Puits gravitationnel,Piedra antigua: Pozo gravitatorio,Pedra ancestral: Poço gravitacional,Древний камень: Гравитационный колодец,古老之石：引力井,古の石：重力の井戸,고대의 돌: 중력 우물
+data.abilities.stones.kadim_roket.name,Kadim Taş: Roket Zıplama,Ancient Stone: Rocket Jump,Uralter Stein: Raketensprung,Pierre ancienne : Saut-fusée,Piedra antigua: Salto cohete,Pedra ancestral: Pulo foguete,Древний камень: Ракетный прыжок,古老之石：火箭跳,古の石：ロケットジャンプ,고대의 돌: 로켓 점프
+data.abilities.stones.kadim_alev.name,Kadim Taş: Alev Çemberi,Ancient Stone: Ring of Fire,Uralter Stein: Flammenring,Pierre ancienne : Cercle de flammes,Piedra antigua: Círculo de llamas,Pedra ancestral: Círculo de chamas,Древний камень: Огненное кольцо,古老之石：火焰之环,古の石：炎の輪,고대의 돌: 불꽃 고리
+data.abilities.stones.kadim_isin.name,Kadim Taş: Işınlan,Ancient Stone: Teleport,Uralter Stein: Teleportation,Pierre ancienne : Téléportation,Piedra antigua: Teletransporte,Pedra ancestral: Teletransporte,Древний камень: Телепорт,古老之石：传送,古の石：テレポート,고대의 돌: 순간이동
+data.abilities.stones.kadim_duvar.name,Kadim Taş: Buz Duvarı,Ancient Stone: Ice Wall,Uralter Stein: Eiswand,Pierre ancienne : Mur de glace,Piedra antigua: Muro de hielo,Pedra ancestral: Muro de gelo,Древний камень: Ледяная стена,古老之石：冰墙,古の石：氷の壁,고대의 돌: 얼음 벽
+data.abilities.stones.kadim_pelerin.name,Kadim Taş: Görünmez Pelerin,Ancient Stone: Invisibility Cloak,Uralter Stein: Unsichtbarkeitsumhang,Pierre ancienne : Cape d'invisibilité,Piedra antigua: Capa de invisibilidad,Pedra ancestral: Capa da invisibilidade,Древний камень: Плащ-невидимка,古老之石：隐形斗篷,古の石：透明マント,고대의 돌: 투명 망토
+data.achievements.chainText,Zinciri tamamla: bes adimi da bitir.,Complete the chain: finish all five steps.,Schließe die Kette ab: Beende alle fünf Schritte.,Terminez la chaîne : accomplissez les cinq étapes.,Completa la cadena: termina los cinco pasos.,Complete a cadeia: conclua os cinco passos.,Завершите цепочку: выполните все пять шагов.,完成任务链：完成全部五个步骤。,チェーンを完了しよう：5つのステップをすべて終えること。,연쇄를 완료하세요: 다섯 단계를 모두 마치세요.
+data.achievements.extras.ilk_gece.name,İlk Gece,First Night,Erste Nacht,Première nuit,Primera noche,Primeira noite,Первая ночь,第一夜,最初の夜,첫 번째 밤
+data.achievements.extras.ilk_gece.text,İlk Kabarma gecesini atlat.,Survive the first Kabarma night.,Überstehe die erste Kabarma-Nacht.,Survivez à la première nuit du Kabarma.,Sobrevive a la primera noche de Kabarma.,Sobreviva à primeira noite do Kabarma.,Переживите первую ночь Kabarma.,熬过第一个Kabarma之夜。,最初のKabarmaの夜を乗り切ろう。,첫 번째 Kabarma의 밤을 버텨내세요.
+data.achievements.extras.maya_hakimi.name,Maya Hâkimi,Maya Master,Maya-Meister,Maître de la Maya,Maestro de la Maya,Mestre da Maya,Повелитель Maya,Maya之主,Mayaの支配者,Maya의 지배자
+data.achievements.extras.maya_hakimi.text,Ana Maya'yı bul ve ele geçir.,Find Mother Maya and take control of her.,Finde die Mutter-Maya und bringe sie unter deine Kontrolle.,Trouvez la Maya mère et prenez-en le contrôle.,Encuentra a la Madre Maya y hazte con ella.,Encontre a Maya-Mãe e assuma o controle dela.,Найдите Праматерь Maya и подчините её.,找到母体Maya并将其收服。,母なるMayaを見つけ出し、手に入れよう。,어머니 Maya를 찾아 손에 넣으세요.
+data.atalar.atalar.koca_pofuduk.name,Koca Pofuduk,Great Pofuduk,Großer Pofuduk,Grand Pofuduk,Gran Pofuduk,Grande Pofuduk,Великий Pofuduk,巨型Pofuduk,巨大Pofuduk,거대 Pofuduk
+data.atalar.atalar.koca_pofuduk.offeringName,Dev Yemlik,Giant Feeder,Riesenfutterkrippe,Mangeoire géante,Comedero gigante,Cocho gigante,Гигантская кормушка,巨型饲槽,巨大な餌箱,거대 여물통
+data.atalar.atalar.koca_pofuduk.phases.0.name,Hücum,Charge,Ansturm,Charge,Embestida,Investida,Атака,冲锋,突進,돌격
+data.atalar.atalar.koca_pofuduk.phases.1.name,Yün Dökümü,Wool Shedding,Wollabwurf,Mue de laine,Muda de lana,Troca de lã,Линька шерсти,脱毛,毛の脱落,털갈이
+data.atalar.atalar.koca_pofuduk.phases.2.name,Çıplak,Bare,Kahl,Dénudé,Pelado,Pelado,Голый,光秃,丸裸,맨몸
+data.atalar.atalar.boynuzlu_dede.name,Boynuzlu Dede,Horned Elder,Gehörnter Alter,Ancien Cornu,Anciano Cornudo,Ancião Chifrudo,Рогатый дед,有角老者,角の翁,뿔 달린 어르신
+data.atalar.atalar.boynuzlu_dede.offeringName,Orman Çıngırağı,Forest Bell,Waldglocke,Clochette de la forêt,Campanilla del bosque,Sino da floresta,Лесной колокольчик,森林铃铛,森の鈴,숲의 방울
+data.atalar.atalar.boynuzlu_dede.phases.0.name,Koru Taşıyan,Grove Bearer,Hainträger,Porteur du bosquet,Portador del bosque,Portador do bosque,Носитель рощи,负林者,森を背負う者,숲을 짊어진 자
+data.atalar.atalar.boynuzlu_dede.phases.1.name,Kök Dalgası,Root Wave,Wurzelwelle,Vague de racines,Ola de raíces,Onda de raízes,Волна корней,根须浪潮,根の波,뿌리 물결
+data.atalar.atalar.boynuzlu_dede.phases.2.name,Kırık Boynuz,Broken Horn,Gebrochenes Horn,Corne brisée,Cuerno roto,Chifre quebrado,Сломанный рог,断角,折れた角,부러진 뿔
+data.atalar.atalar.kurbaga_aga.name,Kurbağa Ağa,Frog Aga,Frosch-Aga,Aga Grenouille,Aga Rana,Aga Sapo,Ага Лягушка,蛙老爷,カエルの旦那,개구리 아가
+data.atalar.atalar.kurbaga_aga.offeringName,Dev Sinek Yemi,Giant Fly Bait,Riesen-Fliegenköder,Appât de mouche géante,Cebo de mosca gigante,Isca de mosca gigante,Приманка из гигантской мухи,巨型苍蝇饵,巨大ハエの餌,거대 파리 미끼
+data.atalar.atalar.kurbaga_aga.phases.0.name,Dil,Tongue,Zunge,Langue,Lengua,Língua,Язык,舌头,舌,혀
+data.atalar.atalar.kurbaga_aga.phases.1.name,Dalış,Dive,Tauchgang,Plongeon,Zambullida,Mergulho,Ныряние,潜水,ダイブ,잠수
+data.atalar.atalar.kurbaga_aga.phases.2.name,Şişik,Swollen,Aufgebläht,Gonflé,Hinchado,Inchado,Раздутый,肿胀,膨れ上がり,부풀음
+data.atalar.atalar.ciyan_pasa.name,Çıyan Paşa,Centipede Pasha,Tausendfüßler-Pascha,Pacha Mille-pattes,Pachá Ciempiés,Paxá Centopeia,Паша Сороконожка,蜈蚣帕夏,ムカデ・パシャ,지네 파샤
+data.atalar.atalar.ciyan_pasa.offeringName,Sismik Davul,Seismic Drum,Seismische Trommel,Tambour sismique,Tambor sísmico,Tambor sísmico,Сейсмический барабан,地震鼓,地震の太鼓,지진 북
+data.atalar.atalar.ciyan_pasa.phases.0.name,Boğumlar,Segments,Segmente,Segments,Segmentos,Segmentos,Сегменты,体节,節,마디
+data.atalar.atalar.ciyan_pasa.phases.1.name,Kopan Boğumlar,Breaking Segments,Brechende Segmente,Segments détachés,Segmentos desprendidos,Segmentos soltos,Отрывающиеся сегменты,断裂体节,千切れる節,떨어져 나가는 마디
+data.atalar.atalar.ciyan_pasa.phases.2.name,Mesa Duvarı,Mesa Wall,Tafelberg-Wand,Mur de mesa,Muro de mesa,Parede de mesa,Стена мезы,台地之墙,メサの壁,메사 벽
+data.atalar.atalar.buz_tosunu.name,Buz Tosunu,Ice Bullock,Eisstier,Taurillon de glace,Novillo de hielo,Novilho de gelo,Ледяной бычок,冰牛犊,氷の若牛,얼음 황소
+data.atalar.atalar.buz_tosunu.offeringName,Tuz Yalağı,Salt Lick,Salzlecke,Pierre à sel,Salegar,Pedra de sal,Солонец,盐舔石,塩舐め場,소금 핥는 돌
+data.atalar.atalar.buz_tosunu.phases.0.name,Diş,Tooth,Zahn,Dent,Diente,Dente,Зуб,牙齿,牙,이빨
+data.atalar.atalar.buz_tosunu.phases.1.name,Donmuş Göl,Frozen Lake,Gefrorener See,Lac gelé,Lago helado,Lago congelado,Замёрзшее озеро,冰封之湖,凍った湖,얼어붙은 호수
+data.atalar.atalar.buz_tosunu.phases.2.name,Buzul,Glacier,Gletscher,Glacier,Glaciar,Geleira,Ледник,冰川,氷河,빙하
+data.atalar.atalar.ana_maya.name,Ana Maya,Mother Maya,Mutter-Maya,Maya mère,Maya Madre,Maya-Mãe,Праматерь Maya,母体Maya,母なるMaya,어머니 Maya
+data.atalar.atalar.ana_maya.offeringName,Ekşi Maya Kazanı,Sour Maya Cauldron,Saurer Maya-Kessel,Chaudron de Maya aigre,Caldero de Maya agria,Caldeirão de Maya azeda,Котёл кислой Maya,酸Maya大锅,酸っぱいMayaの大釜,신 Maya 솥
+data.atalar.atalar.ana_maya.phases.0.name,Kopyalar,Copies,Kopien,Copies,Copias,Cópias,Копии,复制体,コピー,복제체
+data.atalar.atalar.ana_maya.phases.1.name,Kabaran Zemin,Swelling Ground,Anschwellender Boden,Sol gonflant,Suelo que se hincha,Solo que incha,Вздувающаяся земля,膨胀地面,膨らむ地面,부풀어 오르는 땅
+data.atalar.atalar.ana_maya.phases.2.name,Dev Boyut,Giant Size,Riesengröße,Taille géante,Tamaño gigante,Tamanho gigante,Гигантский размер,巨大体型,巨大サイズ,거대 크기
+data.atalar.adds.mini_pofuduk.name,Yün Yumağı,Wool Ball,Wollknäuel,Pelote de laine,Ovillo de lana,Novelo de lã,Клубок шерсти,毛球,毛玉,털뭉치
+data.atalar.adds.koru_bekcisi.name,Koru Bekçisi,Grove Warden,Hainwächter,Gardien du bosquet,Guardián del bosque,Guardião do bosque,Страж рощи,林地守卫,森の番人,숲지기
+data.atalar.adds.suluk.name,Sülük Sürüsü,Leech Swarm,Blutegelschwarm,Essaim de sangsues,Enjambre de sanguijuelas,Enxame de sanguessugas,Рой пиявок,水蛭群,ヒルの群れ,거머리 떼
+data.atalar.adds.kopan_bogum.name,Kopan Boğum,Broken-off Segment,Abgebrochenes Segment,Segment détaché,Segmento desprendido,Segmento solto,Оторванный сегмент,断裂体节,千切れた節,떨어진 마디
+data.atalar.adds.kar_yavrusu.name,Tosun Yavrusu,Bullock Calf,Stierkalb,Veau de taurillon,Ternero de novillo,Bezerro de novilho,Телёнок бычка,小牛犊,若牛の仔,새끼 황소
+data.atalar.adds.maya_kopya.name,Maya Kopyası,Maya Copy,Maya-Kopie,Copie de Maya,Copia de Maya,Cópia de Maya,Копия Maya,Maya复制体,Mayaのコピー,Maya 복제체
+data.atalar.adds.hamurcuk.name,Hamurcuk,Doughling,Teiglein,Pâton,Masita,Massinha,Тестишко,面团仔,生地っ子,반죽이
+data.atalar.seals.bereketli_toprak.name,Bereketli Toprak,Fertile Soil,Fruchtbarer Boden,Sol fertile,Tierra fértil,Solo fértil,Плодородная почва,肥沃土壤,肥沃な土,비옥한 땅
+data.atalar.seals.derin_kok.name,Derin Kök,Deep Root,Tiefe Wurzel,Racine profonde,Raíz profunda,Raiz profunda,Глубокий корень,深根,深い根,깊은 뿌리
+data.atalar.seals.islak_zemin.name,Islak Zemin,Wet Ground,Nasser Boden,Sol humide,Suelo húmedo,Solo úmido,Влажная земля,潮湿地面,濡れた地面,젖은 땅
+data.atalar.seals.sarsilmaz.name,Sarsılmaz,Unshakable,Unerschütterlich,Inébranlable,Inquebrantable,Inabalável,Непоколебимый,不动如山,揺るがぬもの,흔들리지 않음
+data.atalar.seals.kalin_post.name,Kalın Post,Thick Hide,Dickes Fell,Peau épaisse,Piel gruesa,Pele grossa,Толстая шкура,厚皮,厚い毛皮,두꺼운 가죽
+data.atalar.seals.eksi_maya.name,Ekşi Maya,Sour Maya,Saure Maya,Maya aigre,Maya agria,Maya azeda,Кислая Maya,酸Maya,酸っぱいMaya,신 Maya
+data.azman.azmanlar.azman_homur.name,Azman Homur,Hulking Grumbler,Riesiger Brummer Homur,Colosse Homur,Coloso Homur,Colosso Homur,Исполин Homur,巨怪Homur,巨躯のHomur,거구 Homur
+data.azman.azmanlar.azman_bozuk.name,Azman Bozuk,Hulking Rotter,Riesiger Verdorbener Bozuk,Colosse Bozuk,Coloso Bozuk,Colosso Bozuk,Исполин Bozuk,巨怪Bozuk,巨躯のBozuk,거구 Bozuk
+data.azman.azmanlar.azman_kiskac.name,Azman Kıskaç,Hulking Pincer,Riesige Zange Kıskaç,Colosse Kıskaç,Coloso Kıskaç,Colosso Kıskaç,Исполин Kıskaç,巨怪Kıskaç,巨躯のKıskaç,거구 Kıskaç
+data.azman.azmanlar.azman_kizgin.name,Azman Kızgın,Hulking Fury,Riesiger Wüterich Kızgın,Colosse Kızgın,Coloso Kızgın,Colosso Kızgın,Исполин Kızgın,巨怪Kızgın,巨躯のKızgın,거구 Kızgın
+data.azman.azmanlar.surubasi.name,Sürübaşı,Herd Leader,Herdenführer,Chef de troupeau,Líder de la manada,Líder do rebanho,Вожак стада,兽群首领,群れの長,무리의 우두머리
+data.azman.azmanlar.azman_hamur.name,Azman Hamur,Hulking Dough,Riesiger Teig Hamur,Colosse Hamur,Coloso Hamur,Colosso Hamur,Исполин Hamur,巨怪Hamur,巨躯のHamur,거구 Hamur
+data.biomes.world.bookmarks.kapsul.name,İniş kapsülü,Landing Pod,Landekapsel,Capsule d'atterrissage,Cápsula de aterrizaje,Cápsula de pouso,Посадочная капсула,着陆舱,着陸ポッド,착륙 캡슐
+data.biomes.world.bookmarks.us.name,Üs,Base,Basis,Base,Base,Base,База,基地,拠点,기지
+data.biomes.world.bookmarks.gol.name,Göl kıyısı,Lakeshore,Seeufer,Rive du lac,Orilla del lago,Margem do lago,Берег озера,湖岸,湖畔,호숫가
+data.biomes.world.bookmarks.tepe.name,Tepe,Hilltop,Hügelkuppe,Sommet de la colline,Cima de la colina,Topo da colina,Вершина холма,山丘顶,丘の上,언덕 위
+data.biomes.world.bookmarks.gecis.name,Çayır-Koru geçişi,Meadow-Grove Crossing,Übergang Wiese–Hain,Passage Prairie–Bosquet,Cruce Pradera–Arboleda,Travessia Campo–Bosque,Переход луг–роща,草甸与林地交界,草原と森の境,초원-숲 경계
+data.biomes.world.bookmarks.koru.name,Sis Korusu içi,Inside the Mist Grove,Im Nebelhain,Au cœur du Bosquet brumeux,Dentro de la Arboleda de Niebla,Dentro do Bosque da Névoa,Внутри Туманной рощи,迷雾林深处,霧の森の中,안개 숲 안쪽
+data.biomes.world.bookmarks.sazlik.name,Işıl Sazlık,Glimmer Reeds,Glimmerschilf,Roselière scintillante,Juncal Reluciente,Juncal Cintilante,Мерцающие камыши,微光芦苇荡,きらめく葦原,반짝이는 갈대밭
+data.biomes.world.bookmarks.kanyon.name,Kızıl Kanyon,Crimson Canyon,Purpurschlucht,Canyon cramoisi,Cañón Carmesí,Cânion Carmesim,Багровый каньон,赤红峡谷,紅の渓谷,진홍 협곡
+data.biomes.world.bookmarks.ayaz.name,Ayaz Yaylası,Frost Plateau,Frosthochland,Plateau glacial,Meseta Gélida,Planalto Gélido,Морозное плато,严霜高原,霜の高原,서리 고원
+data.biomes.world.bookmarks.gobek.name,Göbek,The Core,Der Kern,Le Cœur,El Núcleo,O Núcleo,Ядро,核心,中核,중심부
+data.biomes.world.poiTypes.yabani_bahce.name,Yabani Bahçe,Wild Garden,Wilder Garten,Jardin sauvage,Jardín silvestre,Jardim selvagem,Дикий сад,野生花园,野生の庭,야생 정원
+data.biomes.world.poiTypes.enkaz.name,Enkaz,Wreckage,Wrack,Épave,Restos,Destroços,Обломки,残骸,残骸,잔해
+data.biomes.world.poiTypes.kadim_tas.name,Kadim Taş,Ancient Stone,Uralter Stein,Pierre ancienne,Piedra antigua,Pedra ancestral,Древний камень,古老之石,古の石,고대의 돌
+data.biomes.world.poiTypes.holding_kampi.name,Holding Kampı,Holding Camp,Holding-Lager,Camp de la Holding,Campamento de la Holding,Acampamento da Holding,Лагерь Холдинга,控股集团营地,ホールディングの野営地,홀딩 캠프
+data.biomes.world.poiTypes.zengin_yatak.name,Zengin Yatak,Rich Deposit,Reiches Vorkommen,Riche gisement,Yacimiento rico,Jazida rica,Богатое месторождение,富矿脉,豊かな鉱床,풍부한 광맥
+data.biomes.biomes.altin_cayir.name,Altın Çayır,Golden Meadow,Goldene Wiese,Prairie dorée,Pradera Dorada,Campo Dourado,Золотой луг,金色草甸,黄金の草原,황금 초원
+data.biomes.biomes.altin_cayir.times.sabah.name,Sabah,Morning,Morgen,Matin,Mañana,Manhã,Утро,清晨,朝,아침
+data.biomes.biomes.altin_cayir.times.ogle.name,Öğle,Noon,Mittag,Midi,Mediodía,Meio-dia,Полдень,正午,昼,정오
+data.biomes.biomes.altin_cayir.times.gunbatimi.name,Gün batımı,Sunset,Sonnenuntergang,Coucher du soleil,Atardecer,Pôr do sol,Закат,日落,夕暮れ,일몰
+data.biomes.biomes.altin_cayir.times.kabarma_gecesi.name,Kabarma gecesi,Kabarma Night,Kabarma-Nacht,Nuit du Kabarma,Noche de Kabarma,Noite do Kabarma,Ночь Kabarma,Kabarma之夜,Kabarmaの夜,Kabarma의 밤
+data.biomes.biomes.altin_cayir.times.normal_gece.name,Normal gece,Normal Night,Normale Nacht,Nuit normale,Noche normal,Noite normal,Обычная ночь,普通夜晚,通常の夜,평범한 밤
+data.biomes.biomes.sis_korusu.name,Sis Korusu,Mist Grove,Nebelhain,Bosquet brumeux,Arboleda de Niebla,Bosque da Névoa,Туманная роща,迷雾林,霧の森,안개 숲
+data.biomes.biomes.sis_korusu.times.sabah.name,Sabah,Morning,Morgen,Matin,Mañana,Manhã,Утро,清晨,朝,아침
+data.biomes.biomes.sis_korusu.times.ogle.name,Öğle,Noon,Mittag,Midi,Mediodía,Meio-dia,Полдень,正午,昼,정오
+data.biomes.biomes.sis_korusu.times.gunbatimi.name,Gün batımı,Sunset,Sonnenuntergang,Coucher du soleil,Atardecer,Pôr do sol,Закат,日落,夕暮れ,일몰
+data.biomes.biomes.sis_korusu.times.kabarma_gecesi.name,Kabarma gecesi,Kabarma Night,Kabarma-Nacht,Nuit du Kabarma,Noche de Kabarma,Noite do Kabarma,Ночь Kabarma,Kabarma之夜,Kabarmaの夜,Kabarma의 밤
+data.biomes.biomes.sis_korusu.times.normal_gece.name,Normal gece,Normal Night,Normale Nacht,Nuit normale,Noche normal,Noite normal,Обычная ночь,普通夜晚,通常の夜,평범한 밤
+data.biomes.biomes.isil_sazlik.name,Işıl Sazlık,Glimmer Reeds,Glimmerschilf,Roselière scintillante,Juncal Reluciente,Juncal Cintilante,Мерцающие камыши,微光芦苇荡,きらめく葦原,반짝이는 갈대밭
+data.biomes.biomes.isil_sazlik.times.sabah.name,Sabah,Morning,Morgen,Matin,Mañana,Manhã,Утро,清晨,朝,아침
+data.biomes.biomes.isil_sazlik.times.ogle.name,Öğle,Noon,Mittag,Midi,Mediodía,Meio-dia,Полдень,正午,昼,정오
+data.biomes.biomes.isil_sazlik.times.gunbatimi.name,Gün batımı,Sunset,Sonnenuntergang,Coucher du soleil,Atardecer,Pôr do sol,Закат,日落,夕暮れ,일몰
+data.biomes.biomes.isil_sazlik.times.kabarma_gecesi.name,Kabarma gecesi,Kabarma Night,Kabarma-Nacht,Nuit du Kabarma,Noche de Kabarma,Noite do Kabarma,Ночь Kabarma,Kabarma之夜,Kabarmaの夜,Kabarma의 밤
+data.biomes.biomes.isil_sazlik.times.normal_gece.name,Normal gece,Normal Night,Normale Nacht,Nuit normale,Noche normal,Noite normal,Обычная ночь,普通夜晚,通常の夜,평범한 밤
+data.biomes.biomes.kizil_kanyon.name,Kızıl Kanyon,Crimson Canyon,Purpurschlucht,Canyon cramoisi,Cañón Carmesí,Cânion Carmesim,Багровый каньон,赤红峡谷,紅の渓谷,진홍 협곡
+data.biomes.biomes.kizil_kanyon.times.sabah.name,Sabah,Morning,Morgen,Matin,Mañana,Manhã,Утро,清晨,朝,아침
+data.biomes.biomes.kizil_kanyon.times.ogle.name,Öğle,Noon,Mittag,Midi,Mediodía,Meio-dia,Полдень,正午,昼,정오
+data.biomes.biomes.kizil_kanyon.times.gunbatimi.name,Gün batımı,Sunset,Sonnenuntergang,Coucher du soleil,Atardecer,Pôr do sol,Закат,日落,夕暮れ,일몰
+data.biomes.biomes.kizil_kanyon.times.kabarma_gecesi.name,Kabarma gecesi,Kabarma Night,Kabarma-Nacht,Nuit du Kabarma,Noche de Kabarma,Noite do Kabarma,Ночь Kabarma,Kabarma之夜,Kabarmaの夜,Kabarma의 밤
+data.biomes.biomes.kizil_kanyon.times.normal_gece.name,Normal gece,Normal Night,Normale Nacht,Nuit normale,Noche normal,Noite normal,Обычная ночь,普通夜晚,通常の夜,평범한 밤
+data.biomes.biomes.ayaz_yaylasi.name,Ayaz Yaylası,Frost Plateau,Frosthochland,Plateau glacial,Meseta Gélida,Planalto Gélido,Морозное плато,严霜高原,霜の高原,서리 고원
+data.biomes.biomes.ayaz_yaylasi.times.sabah.name,Sabah,Morning,Morgen,Matin,Mañana,Manhã,Утро,清晨,朝,아침
+data.biomes.biomes.ayaz_yaylasi.times.ogle.name,Öğle,Noon,Mittag,Midi,Mediodía,Meio-dia,Полдень,正午,昼,정오
+data.biomes.biomes.ayaz_yaylasi.times.gunbatimi.name,Gün batımı,Sunset,Sonnenuntergang,Coucher du soleil,Atardecer,Pôr do sol,Закат,日落,夕暮れ,일몰
+data.biomes.biomes.ayaz_yaylasi.times.kabarma_gecesi.name,Kabarma gecesi,Kabarma Night,Kabarma-Nacht,Nuit du Kabarma,Noche de Kabarma,Noite do Kabarma,Ночь Kabarma,Kabarma之夜,Kabarmaの夜,Kabarma의 밤
+data.biomes.biomes.ayaz_yaylasi.times.normal_gece.name,Normal gece,Normal Night,Normale Nacht,Nuit normale,Noche normal,Noite normal,Обычная ночь,普通夜晚,通常の夜,평범한 밤
+data.biomes.biomes.gobek.name,Göbek,The Core,Der Kern,Le Cœur,El Núcleo,O Núcleo,Ядро,核心,中核,중심부
+data.biomes.biomes.gobek.times.sabah.name,Sabah,Morning,Morgen,Matin,Mañana,Manhã,Утро,清晨,朝,아침
+data.biomes.biomes.gobek.times.ogle.name,Öğle,Noon,Mittag,Midi,Mediodía,Meio-dia,Полдень,正午,昼,정오
+data.biomes.biomes.gobek.times.gunbatimi.name,Gün batımı,Sunset,Sonnenuntergang,Coucher du soleil,Atardecer,Pôr do sol,Закат,日落,夕暮れ,일몰
+data.biomes.biomes.gobek.times.kabarma_gecesi.name,Kabarma gecesi,Kabarma Night,Kabarma-Nacht,Nuit du Kabarma,Noche de Kabarma,Noite do Kabarma,Ночь Kabarma,Kabarma之夜,Kabarmaの夜,Kabarma의 밤
+data.biomes.biomes.gobek.times.normal_gece.name,Normal gece,Normal Night,Normale Nacht,Nuit normale,Noche normal,Noite normal,Обычная ночь,普通夜晚,通常の夜,평범한 밤
+data.build.materials.wood.name,Ahşap,Wood,Holz,Bois,Madera,Madeira,Дерево,木材,木材,목재
+data.calendar.parts.sabah.name,Sabah,Morning,Morgen,Matin,Mañana,Manhã,Утро,清晨,朝,아침
+data.calendar.parts.ogle.name,Öğle,Noon,Mittag,Midi,Mediodía,Meio-dia,Полдень,正午,昼,정오
+data.calendar.parts.aksam.name,Gün batımı,Sunset,Sonnenuntergang,Coucher du soleil,Atardecer,Pôr do sol,Закат,日落,夕暮れ,일몰
+data.calendar.nightPart.name,Gece,Night,Nacht,Nuit,Noche,Noite,Ночь,夜晚,夜,밤
+data.cards.cards.catal.name,Çatal,Fork,Gabel,Fourche,Horquilla,Garfo,Вилка,分叉,フォーク,갈래
+data.cards.cards.catal.text,+1 ışın kolu,+1 beam prong,+1 Strahlarm,+1 branche de rayon,+1 brazo de rayo,+1 braço de raio,+1 ветвь луча,+1 光束分支,ビーム腕+1,빔 갈래 +1
+data.cards.cards.seken.name,Seken,Ricochet,Abpraller,Ricochet,Rebote,Ricochete,Рикошет,弹射,跳弾,튕김
+data.cards.cards.seken.text,Işın 1 kez seker,Beam bounces once,Strahl prallt 1-mal ab,Le rayon rebondit 1 fois,El rayo rebota 1 vez,O raio ricocheteia 1 vez,Луч отскакивает 1 раз,光束弹射1次,ビームが1回跳ね返る,빔이 1번 튕김
+data.cards.cards.tez_el.name,Tez El,Quick Hands,Flinke Hand,Main vive,Manos rápidas,Mãos rápidas,Быстрые руки,快手,速き手,빠른 손
+data.cards.cards.tez_el.text,Ateş hızı +%12,Fire rate +12%,Feuerrate +12 %,Cadence de tir +12 %,Cadencia de disparo +12 %,Cadência de tiro +12%,Скорострельность +12%,射速 +12%,連射速度 +12%,발사 속도 +12%
+data.cards.cards.iri_tane.name,İri Tane,Big Grain,Großes Korn,Gros grain,Grano grueso,Grão grande,Крупное зерно,大颗粒,大粒,굵은 알갱이
+data.cards.cards.iri_tane.text,Boy ve hasar +%15,Size and damage +15%,Größe und Schaden +15 %,Taille et dégâts +15 %,Tamaño y daño +15 %,Tamanho e dano +15%,Размер и урон +15%,体积与伤害 +15%,サイズとダメージ +15%,크기와 피해 +15%
+data.cards.cards.kivilcim.name,Kıvılcım,Spark,Funke,Étincelle,Chispa,Faísca,Искра,火花,火花,불꽃
+data.cards.cards.kivilcim.text,%15 Yanık,15% Burn,15 % Brennen,15 % Brûlure,15 % Quemadura,15% Queimadura,15% Горение,15% 灼烧,15% 燃焼,15% 화상
+data.cards.cards.kiragi.name,Kırağı,Rime,Raureif,Givre,Escarcha,Geada,Иней,霜,霜,서리
+data.cards.cards.kiragi.text,%15 Donma,15% Freeze,15 % Gefrieren,15 % Gel,15 % Congelación,15% Congelamento,15% Заморозка,15% 冻结,15% 凍結,15% 동결
+data.cards.cards.keskin_goz.name,Keskin Göz,Sharp Eye,Scharfes Auge,Œil aiguisé,Ojo agudo,Olho afiado,Зоркий глаз,锐眼,鋭い目,날카로운 눈
+data.cards.cards.keskin_goz.text,Kritik şansı +%8,Crit chance +8%,Kritische Trefferchance +8 %,Chance de critique +8 %,Prob. de crítico +8 %,Chance de crítico +8%,Шанс крита +8%,暴击率 +8%,クリティカル率 +8%,치명타 확률 +8%
+data.cards.cards.tokmak.name,Tokmak,Mallet,Schlägel,Maillet,Mazo,Malho,Колотушка,木槌,木槌,나무망치
+data.cards.cards.tokmak.text,İtme +%30,Knockback +30%,Rückstoß +30 %,Recul +30 %,Empuje +30 %,Empurrão +30%,Отбрасывание +30%,击退 +30%,ノックバック +30%,넉백 +30%
+data.cards.cards.miknatis.name,Mıknatıs,Magnet,Magnet,Aimant,Imán,Ímã,Магнит,磁铁,磁石,자석
+data.cards.cards.miknatis.text,Toplama menzili +%40,Pickup range +40%,Sammelreichweite +40 %,Portée de ramassage +40 %,Alcance de recogida +40 %,Alcance de coleta +40%,Радиус сбора +40%,拾取范围 +40%,回収範囲 +40%,수집 범위 +40%
+data.cards.cards.cevik.name,Çevik,Nimble,Flink,Agile,Ágil,Ágil,Проворство,敏捷,俊敏,민첩
+data.cards.cards.cevik.text,Hız +%8,Speed +8%,Tempo +8 %,Vitesse +8 %,Velocidad +8 %,Velocidade +8%,Скорость +8%,速度 +8%,速度 +8%,속도 +8%
+data.cards.cards.delici.name,Delici,Piercing,Durchdringend,Perforant,Perforante,Perfurante,Пробивной,穿透,貫通,관통
+data.cards.cards.delici.text,+1 hedef deler,Pierces +1 target,Durchbohrt +1 Ziel,Transperce +1 cible,Atraviesa +1 objetivo,Perfura +1 alvo,Пробивает +1 цель,多穿透 1 个目标,貫通 +1体,대상 +1 관통
+data.cards.cards.uzun_namlu.name,Uzun Namlu,Long Barrel,Langer Lauf,Long canon,Cañón largo,Cano longo,Длинный ствол,长枪管,長銃身,긴 총신
+data.cards.cards.uzun_namlu.text,Menzil +%20,Range +20%,Reichweite +20 %,Portée +20 %,Alcance +20 %,Alcance +20%,Дальность +20%,射程 +20%,射程 +20%,사거리 +20%
+data.cards.cards.cereyan.name,Cereyan,Current,Strom,Courant,Corriente,Corrente,Ток,电流,電流,전류
+data.cards.cards.cereyan.text,%15 Şok,15% Shock,15 % Schock,15 % Choc,15 % Descarga,15% Choque,15% Шок,15% 电击,15% 感電,15% 감전
+data.cards.cards.agu.name,Ağu,Venom,Gift,Venin,Veneno,Veneno,Яд,毒液,毒,독
+data.cards.cards.agu.text,%15 Zehir,15% Poison,15 % Gift,15 % Poison,15 % Veneno,15% Veneno,15% Отравление,15% 中毒,15% 毒,15% 독

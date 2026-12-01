@@ -1,0 +1,21 @@
+{
+  "group": "6 Capa basliklari",
+  "priority": 52,
+  "_not": "Capa (el aleti) tek modeldir; baslik, capa.glb'nin 'muzzle' dugumune takilan ayri bir uc parcasidir (yaklasik 0.25 m). Her istem: tek parca, arka yuzu duz bir baglanti halkasi, uc ileri bakar.",
+  "assets": [
+    { "id": "baslik_kazma", "parts": [ { "part": "model", "prompt": "Tool attachment head shown alone, about 25 cm long: a chunky mining pick head with a thick steel point and a flat round mounting collar at the back, warning-yellow band." } ] },
+    { "id": "baslik_bicme", "parts": [ { "part": "model", "prompt": "Tool attachment head shown alone, about 25 cm wide: a round mower head with three thick blunt rotating blades under a dome guard and a flat round mounting collar at the back, green and steel." } ] },
+    { "id": "baslik_toprak", "parts": [ { "part": "model", "prompt": "Tool attachment head shown alone, about 25 cm wide: a tiller head with four thick curved steel tines on a rotating drum and a flat round mounting collar at the back, brown and steel." } ] },
+    { "id": "baslik_sulama", "parts": [ { "part": "model", "prompt": "Tool attachment head shown alone, about 25 cm long: a watering nozzle head with a round shower rose at the front, a small glass water gauge and a flat round mounting collar at the back, pale blue and brass." } ] },
+    { "id": "baslik_cekim", "parts": [ { "part": "model", "prompt": "Tool attachment head shown alone, about 25 cm long: a tractor beam emitter with a wide concave dish ringed by three short thick prongs and a flat round mounting collar at the back, off-white and violet." } ] },
+    { "id": "baslik_tirpan_isini", "parts": [ { "part": "model", "prompt": "Weapon attachment head shown alone, about 25 cm long: a flat wide scythe beam emitter with a curved slot nozzle like a scythe edge and a flat round mounting collar at the back, orange and dark steel." } ] },
+    { "id": "baslik_civi_tabancasi", "parts": [ { "part": "model", "prompt": "Weapon attachment head shown alone, about 25 cm long: a nail gun head with one thick barrel, a round drum magazine of big nails on top and a flat round mounting collar at the back, warning-yellow and dark iron." } ] },
+    { "id": "baslik_alev_puskurtecu", "parts": [ { "part": "model", "prompt": "Weapon attachment head shown alone, about 25 cm long: a flamethrower nozzle head with a soot-blackened flared tip, a small round orange fuel canister on the side and a flat round mounting collar at the back." } ] },
+    { "id": "baslik_havan", "parts": [ { "part": "model", "prompt": "Weapon attachment head shown alone, about 25 cm long: a stubby wide mortar tube head with a reinforced muzzle ring and a flat round mounting collar at the back, olive and dark iron." } ] },
+    { "id": "baslik_ark", "parts": [ { "part": "model", "prompt": "Weapon attachment head shown alone, about 25 cm long: an arc emitter head with two thick copper coil prongs forming a fork and a small glowing violet core between them, a flat round mounting collar at the back." } ] },
+    { "id": "baslik_tohum_makinalisi", "parts": [ { "part": "model", "prompt": "Weapon attachment head shown alone, about 25 cm long: a seed gatling head with five short thick rotating barrels around a hub, a small seed hopper on top and a flat round mounting collar at the back, green and brass." } ] },
+    { "id": "baslik_ayaz_lazeri", "parts": [ { "part": "model", "prompt": "Weapon attachment head shown alone, about 25 cm long: a frost laser head with an off-white finned body, a pale icy blue crystal lens at the front, frost on the fins and a flat round mounting collar at the back." } ] },
+    { "id": "baslik_yercekimi", "parts": [ { "part": "model", "prompt": "Weapon attachment head shown alone, about 25 cm long: a gravity gun head with three thick curved claw prongs around a dark sphere core and a flat round mounting collar at the back, dark grey and violet." } ] },
+    { "id": "baslik_maya_topu", "parts": [ { "part": "model", "prompt": "Weapon attachment head shown alone, about 25 cm long: a leaven cannon head with a wide round barrel, a bubbling glass chamber of glowing violet dough on top and a flat round mounting collar at the back." } ] }
+  ]
+}

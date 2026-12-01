@@ -86,11 +86,13 @@ public partial class BoynuzluDede : AtaActor
                 _branchTips.Add(tip);
             }
             // Kovan: alt catalda (Tirpan'in erisebilecegi yukseklik), asama 2'de isir.
-            var hive = new AtaHive(this, _hives.Count) { Name = "Kovan", Position = a1 + new Vector3(s * 0.05f, -0.15f, 0.2f) };
+            var hive = new AtaHive(this, _hives.Count) { Name = "Kovan", ModelId = "dede_kovan", Position = a1 + new Vector3(s * 0.05f, -0.15f, 0.2f) };
             _antlers.AddChild(hive);
             _hives.Add(hive);
         }
-        _antlers.AddChild(ak.Instance());
+        var antlerMesh = ak.Instance();
+        _antlers.AddChild(antlerMesh);
+        CanliSwap(kit, hk, antlerMesh);
         Visual.Scale = Vector3.One * Def.Scale;
 
         // Sis katmanlari (asama 1): arenayi saran yari saydam perdeler.
@@ -108,6 +110,29 @@ public partial class BoynuzluDede : AtaActor
             _fog.Add(m);
         }
     }
+
+    /// <summary>canli: Tripo govdesi (atalar.json rig) varsa kod govdesi, bacaklar ve bas gizlenir; boynuz ve kovanlar bas kemigine tasinir.</summary>
+    void CanliSwap(MeshKit bodyKit, MeshKit headKit, Node3D antlerMesh)
+    {
+        if (Def.Rig == null || !ResourceLoader.Exists(Def.Rig.Model)) return;
+        // Olcu: kod govdesi + bacaklar + bas birlikte (Visual uzayinda).
+        var probe = new Node3D();
+        probe.AddChild(bodyKit.Instance());
+        foreach (var leg in _legs) { var c = (Node3D)leg.Duplicate(); probe.AddChild(c); }
+        var hcopy = headKit.Instance(); hcopy.Position = _head.Position; probe.AddChild(hcopy);
+        var body = CanliBody(probe);
+        if (CanliRig == null) return;
+        foreach (var n in Visual.GetChildren())
+            if (n is Node3D n3 && n3 != _head && n3 != body) n3.Visible = false; // kod govdesi ve bacaklar
+        foreach (var n in _head.GetChildren())
+            if (n is Node3D n3 && n3 != _antlers) n3.Visible = false; // kod basi ve gozler
+        Visual.AddChild(body);
+        if (CanliBonePos("head", Visual) is Vector3 hp) _head.Position = hp + Vector3.Up * 0.25f;
+        var model = CreatureModels.FitBox("dede_boynuz", CreatureModels.Bounds(antlerMesh));
+        if (model != null) { antlerMesh.Visible = false; _antlers.AddChild(model); }
+    }
+
+    protected override void WalkAnim(float dt, float speed) { if (!CanliAnim(true, speed)) CodeWalk(dt, speed); }
 
     static void Branch(MeshKit k, Vector3 a, Vector3 b, float r, Color c)
     {
@@ -135,7 +160,7 @@ public partial class BoynuzluDede : AtaActor
             {
                 Sfx.Play("parca_darbe", Center, 8f, 0.4f);
                 Fx.Burst(_antlers.GlobalPosition, Palette.OffWhite.Lerp(Palette.Wood, 0.45f), 60, 8f, 0.25f, 1.2f);
-                D.Hud.Say("Boynuz kırıldı: parçaları Çekim'le al, ona fırlat!");
+                D.Hud.Say(Loc.T("ata.say_antler"));
             }
             for (int i = 0; i < Phase.Shards; i++)
             {
@@ -147,8 +172,8 @@ public partial class BoynuzluDede : AtaActor
                 shard.Drop(_antlers.GlobalPosition, at);
             }
         }
-        if (!quiet && phase == 0) D.Hud.Say("Sis çöküyor; dallardan koruyucular düşüyor.");
-        if (!quiet && phase == 1) D.Hud.Say("Kök dalgası: zıpla! Işıyan kovanları vur.");
+        if (!quiet && phase == 0) D.Hud.Say(Loc.T("ata.say_fog"));
+        if (!quiet && phase == 1) D.Hud.Say(Loc.T("ata.say_roots"));
     }
 
     protected override void SpecialAttack(string kind, int count)
@@ -193,7 +218,7 @@ public partial class BoynuzluDede : AtaActor
         foreach (var h in _hives) h.SetActive(false);
     }
 
-    protected override void WalkAnim(float dt, float speed)
+    void CodeWalk(float dt, float speed)
     {
         _walkT += dt * speed * 1.4f;
         for (int i = 0; i < 4; i++) _legs[i].Rotation = new Vector3(Mathf.Sin(_walkT + (i is 0 or 3 ? 0 : Mathf.Pi)) * 0.35f, 0, 0);
@@ -203,6 +228,7 @@ public partial class BoynuzluDede : AtaActor
 
     protected override void IdleAnim(float dt, bool tense)
     {
+        if (CanliAnim(false)) return;
         _walkT += dt;
         foreach (var l in _legs) l.Rotation = l.Rotation.Lerp(Vector3.Zero, Mathf.Min(1, dt * 5));
         if (!Stunned) _head.Rotation = new Vector3(tense ? -0.25f : Mathf.Sin(_walkT * 0.7f) * 0.06f, Mathf.Sin(_walkT * 0.4f) * 0.15f, 0);
@@ -241,8 +267,26 @@ public partial class AtaHive : Node3D, IAtaTarget
         AddChild(_mesh);
         var bands = new MeshKit();
         for (int i = 0; i < 3; i++) bands.Add(new TorusMesh { InnerRadius = 0.27f, OuterRadius = 0.33f, Rings = 14, RingSegments = 4 }, MeshKit.At(0, -0.2f + i * 0.2f, 0), Palette.Wood.Darkened(0.3f));
-        AddChild(bands.Instance());
+        var bandNode = bands.Instance();
+        AddChild(bandNode);
+        // canli: Tripo kovani kapsulun kutusuna oturur; kodun isilti degisimi ustune eklenen parlamayla gorunur.
+        var model = CreatureModels.FitBox(ModelId, _mesh.GetAabb());
+        if (model != null)
+        {
+            _glow = new StandardMaterial3D { ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, BlendMode = BaseMaterial3D.BlendModeEnum.Add, AlbedoColor = new Color(Palette.Warning, 0f), Transparency = BaseMaterial3D.TransparencyEnum.Alpha };
+            foreach (var mi in model.FindChildren("*", "MeshInstance3D", true, false)) ((MeshInstance3D)mi).MaterialOverlay = _glow;
+            _mesh.Mesh = null;
+            _mesh.AddChild(model);
+            bandNode.Visible = false;
+            HasModel = true;
+        }
     }
+
+    /// <summary>canli: Tripo kovan modeli (bos: kod kapsulu). _Ready'den once (kurucu ilklendiricisinde) verilir.</summary>
+    public string ModelId { get; init; } = "";
+    /// <summary>canli: Tripo kovani takildi (test).</summary>
+    public bool HasModel { get; private set; }
+    StandardMaterial3D _glow;
 
     public void SetActive(bool on)
     {
@@ -290,6 +334,7 @@ public partial class AtaHive : Node3D, IAtaTarget
         _t += (float)delta;
         bool lit = _active && !_broken && Open;
         if (_mat != null) _mat.EmissionEnergyMultiplier = lit ? 3f + Mathf.Sin(_t * 8f) * 1.5f : _active ? 0.5f : 0.2f;
+        if (_glow != null && _mat != null) _glow.AlbedoColor = new Color(Palette.Warning, Mathf.Clamp(_mat.EmissionEnergyMultiplier * 0.12f, 0f, 0.6f)); // canli
     }
 }
 

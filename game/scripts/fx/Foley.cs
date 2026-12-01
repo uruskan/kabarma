@@ -28,6 +28,8 @@ public partial class Foley : Node
         float dt = (float)delta;
         Steps(dt);
         Gidak(dt);
+        WildIdle(dt);
+        Machines(dt);
         // Ocak kurulunca bir kez: ates dongusu (dosyasi yoksa bir daha denenmez).
         if (_d.Ocak != null && _d.Ocak != _fireFor && IsInstanceValid(_d.Ocak))
         {
@@ -68,7 +70,56 @@ public partial class Foley : Node
     {
         if (at.Y - _d.World.Ground(at).Y > _f.WoodHeight) return "adim_tahta";
         var (x, y) = FarmView.Cell(at);
-        return _d.State.Farm.Get(x, y) != null ? "adim_toprak" : "adim_ot";
+        if (_d.State.Farm.Get(x, y) != null) return "adim_toprak";
+        // Biyoma gore zemin (ses.json "surfaces"); dosyasi yoksa cayir.
+        string biome = _d.World?.Map != null ? _d.World.BiomeAt(at) : null;
+        return biome != null && _d.Data.Audio.Surfaces.TryGetValue(biome, out var s) && Sfx.Playable(s) ? s : "adim_ot";
+    }
+
+    // ---------- Yabani yaratiklarin bekleme sesi ve makine donguleri (tam liste, 1 Aralik 2026) ----------
+
+    float _idleT = 4f, _machineT;
+    readonly System.Collections.Generic.Dictionary<Station, float> _progress = new();
+
+    void WildIdle(float dt)
+    {
+        var w = _d.Data.Audio.WildIdle;
+        if (w.Max <= 0 || _d.Player == null) return;
+        _idleT -= dt;
+        if (_idleT > 0) return;
+        _idleT = (float)GD.RandRange(w.Min, w.Max);
+        var me = _d.Player.GlobalPosition;
+        Node3D best = null; string sp = null;
+        foreach (var n in GetTree().GetNodesInGroup("wild"))
+        {
+            if (n is WildCreature c && !c.Dead && c.GlobalPosition.DistanceTo(me) < w.Distance && GD.Randf() < 0.5f) { best = c; sp = c.Def.Id; }
+            else if (n is WildSwarm s && !s.Dead && s.GlobalPosition.DistanceTo(me) < w.Distance && GD.Randf() < 0.5f) { best = s; sp = s.Def.Id; }
+            if (best != null) break;
+        }
+        if (best != null) Sfx.PlayIf($"{sp}_bekleme", best.GlobalPosition + Vector3.Up * 0.5f, -2f);
+    }
+
+    /// <summary>Calisan istasyon "{istasyon}_dongu" dongusunu tutar; bir adet bitince "{istasyon}_bitti".</summary>
+    void Machines(float dt)
+    {
+        _machineT -= dt;
+        if (_machineT > 0) return;
+        _machineT = 0.15f; // audio.json holdSeconds (0,3) icinde yenilenir
+        if (_d.Stations == null || _d.Player == null) return;
+        var me = _d.Player.GlobalPosition;
+        foreach (var st in _d.Stations)
+        {
+            if (!IsInstanceValid(st) || !st.IsInsideTree() || st.Queue == null) continue;
+            var q = st.Queue;
+            float prog = q.Active != null ? q.Progress : 0f;
+            if (_progress.TryGetValue(st, out var was) && prog + 0.01f < was) Sfx.PlayIf($"{st.Def.Id}_bitti", st.GlobalPosition);
+            _progress[st] = prog;
+            bool running = q.Active != null && !q.Blocked && (q.PowerOk?.Invoke() ?? true);
+            if (!running || st.GlobalPosition.DistanceTo(me) > 40f) continue;
+            var s = Sfx.Find($"{st.Def.Id}_dongu");
+            if (s == null || !Sfx.Playable(s.Id)) continue;
+            Sfx.HoldStream($"machine{st.GetInstanceId()}", Sfx.Stream(s.Id, true), st.GlobalPosition, s.VolumeDb, s.Bus);
+        }
     }
 
     void Gidak(float dt)

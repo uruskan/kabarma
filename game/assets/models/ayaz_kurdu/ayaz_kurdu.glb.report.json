@@ -1,0 +1,27 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\ayaz_kurdu\\canli__ayaz_kurdu__export.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\ayaz_kurdu\\ayaz_kurdu.glb",
+ "bones": 34,
+ "tris_before": 18748,
+ "tris_after": 8000,
+ "unweighted_verts": 0,
+ "verts": 12295,
+ "textures": {
+  "canli__ayaz_kurdu__export_basecolor": [
+   2048,
+   2048
+  ],
+  "canli__ayaz_kurdu__export_normal": [
+   2048,
+   2048
+  ],
+  "canli__ayaz_kurdu__export_rm": [
+   2048,
+   2048
+  ]
+ },
+ "clips": [
+  "walk"
+ ],
+ "size_kb": 3052
+}

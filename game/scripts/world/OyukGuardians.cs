@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using Godot;
 using Kabarma.Sim;
@@ -64,6 +65,14 @@ public partial class MoleVisual : Node3D
             .Cylinder(0.55f, 0.6f, 0.45f, MeshKit.At(0, 2.2f, 0.05f), new Color("2B2230"), 14) // bere (Bey)
             .Cylinder(0.85f, 0.85f, 0.06f, MeshKit.At(0, 2.0f, 0.05f), new Color("2B2230"), 14)
             .Instance();
+        // canli: Tripo Kostebek Bey (insan bicimli, kendi klipleri) kod govdesinin kutusuna oturur; kod govdesi -Z'ye bakar.
+        if (CreatureModels.FitBox("kostebek_bey", CreatureModels.Bounds(_body), 0f) is Node3D model) // Mixamo modeli +Z'ye bakar (dizi cizimi)
+        {
+            _body.Free(); _body = model;
+            _anim = model.FindChildren("*", "AnimationPlayer", true, false).OfType<AnimationPlayer>().FirstOrDefault();
+            foreach (var n in _anim?.GetAnimationList() ?? System.Array.Empty<string>())
+                if (!n.Contains("dig") && !n.Contains("stun")) _anim.GetAnimation(n).LoopMode = Animation.LoopModeEnum.Linear;
+        }
         AddChild(_body);
         _stars = new Node3D { Name = "Stars", Visible = false };
         for (int i = 0; i < 4; i++)
@@ -90,7 +99,15 @@ public partial class MoleVisual : Node3D
         _body.Rotation = new Vector3(weak ? Mathf.Sin(_t * 9f) * 0.12f : 0f, 0, weak ? 0.2f : 0f);
         if (_flash > 0) { _flash -= dt; _body.Scale = Vector3.One * (1f + _flash * 1.2f); } else _body.Scale = Vector3.One;
         Visible = Rise > 0.01f;
+        if (_anim != null) // canli: klip secimi (sersem / yere dalis / bekleme)
+        {
+            string want = weak ? "stun" : target < Rise ? "dig" : "idle";
+            var name = _anim.GetAnimationList().FirstOrDefault(n => n.Contains(want)) ?? _anim.GetAnimationList().FirstOrDefault();
+            if (name != null && _anim.CurrentAnimation != name) _anim.Play(name, 0.2f);
+        }
     }
+
+    AnimationPlayer _anim;
 }
 
 /// <summary>Yarasa Yumagi gorunusu (YER TUTUCU, koddan): yarasalar MultiMesh; toplu iken tavanda top, dagilinca odada daire
@@ -112,8 +129,10 @@ public partial class BatVisual : Node3D
             .Pillow(new Vector3(0.55f, 0.04f, 0.28f), MeshKit.At(new Vector3(-0.3f, 0.02f, 0), new Vector3(0, 0, 0.35f)), new Color("54496E"), 0.2f)
             .Pillow(new Vector3(0.55f, 0.04f, 0.28f), MeshKit.At(new Vector3(0.3f, 0.02f, 0), new Vector3(0, 0, -0.35f)), new Color("54496E"), 0.2f)
             .Build();
-        _mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = bat, InstanceCount = count };
-        AddChild(new MultiMeshInstance3D { Multimesh = _mm, MaterialOverride = MeshKit.StaticMaterial });
+        // canli: Tripo yarasa uyesi (kod yarasasi -Z'ye bakar); dokulu oldugu icin kod malzemesi verilmez.
+        var tripoBat = CreatureModels.MemberMesh("yarasa", bat.GetAabb(), 180f);
+        _mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = (Mesh)tripoBat ?? bat, InstanceCount = count };
+        AddChild(tripoBat != null ? new MultiMeshInstance3D { Multimesh = _mm } : new MultiMeshInstance3D { Multimesh = _mm, MaterialOverride = MeshKit.StaticMaterial });
         var rng = new RandomNumberGenerator { Seed = 42 };
         _seed = new Vector3[count];
         for (int i = 0; i < count; i++) _seed[i] = new Vector3(rng.Randf(), rng.Randf(), rng.Randf());
@@ -124,6 +143,7 @@ public partial class BatVisual : Node3D
             .Sphere(0.08f, MeshKit.At(-0.16f, 0.12f, -0.4f), new Color("FF3B30"), 6, 3)
             .Sphere(0.08f, MeshKit.At(0.16f, 0.12f, -0.4f), new Color("FF3B30"), 6, 3)
             .Instance();
+        if (CreatureModels.FitBox("ana_yarasa", CreatureModels.Bounds(_main), 180f) is Node3D qm) { _main.Free(); _main = qm; } // canli
         _main.Visible = false;
         AddChild(_main);
     }
