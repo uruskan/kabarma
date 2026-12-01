@@ -1,0 +1,187 @@
+{
+  "name": "dondurucu_puskurtucu",
+  "label": "dondurucu_puskurtucu",
+  "input": "F:\\KabarmaUretim\\tripo\\nesne\\dondurucu_puskurtucu\\nesne__dondurucu_puskurtucu__model__export.glb",
+  "class": "makine",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "nesne__dondurucu_puskurtucu__model__export_basecolor.jpg": [
+          1024,
+          1024
+        ],
+        "nesne__dondurucu_puskurtucu__model__export_rm.jpg": [
+          1024,
+          1024
+        ],
+        "nesne__dondurucu_puskurtucu__model__export_normal.png": [
+          1024,
+          1024
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 2048
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 11640,
+      "budget": 15000,
+      "class": "makine",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": true,
+      "thin_share": 0.0132,
+      "allowed_share": 0.02,
+      "limit_m": 0.0674,
+      "stick_min_t_m": 0.0001,
+      "plate_share": 0.0635,
+      "faces_measured": 11639,
+      "old_bbox_min_ratio": 0.953,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 1
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.07,
+      "target": 1.07,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_fb5bf24e-ceec-4566-adf1-c7072753bf5f"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1999366,
+  "welded_verts": 27985,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 1024,
+  "tris": 11640,
+  "size_m": [
+    1.123,
+    1.115,
+    1.07
+  ],
+  "parts": 1,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 13.3,
+    "share": [
+      {
+        "color": "neutral.dark_grey",
+        "hex": "3B3F4A",
+        "share": 0.4
+      },
+      {
+        "color": "tones.wood_dark",
+        "hex": "7E5A48",
+        "share": 0.173
+      },
+      {
+        "color": "tones.soil",
+        "hex": "81605C",
+        "share": 0.16
+      },
+      {
+        "color": "altin_cayir.fog",
+        "hex": "F3D9A4",
+        "share": 0.123
+      },
+      {
+        "color": "altin_cayir.sky",
+        "hex": "8CC8E8",
+        "share": 0.078
+      },
+      {
+        "color": "tones.blue_dark",
+        "hex": "2E5580",
+        "share": 0.032
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\dondurucu_puskurtucu\\dondurucu_puskurtucu_icon.png",
+  "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\dondurucu_puskurtucu\\dondurucu_puskurtucu.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 11640,
+      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\dondurucu_puskurtucu\\dondurucu_puskurtucu.glb",
+      "tex": 1024
+    },
+    {
+      "level": 1,
+      "ratio": 0.5,
+      "tris": 5644,
+      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\dondurucu_puskurtucu\\dondurucu_puskurtucu_lod1.glb",
+      "tex": 512,
+      "census": {
+        "fan": 0,
+        "boundary": 0,
+        "wire": 0
+      }
+    },
+    {
+      "level": 2,
+      "ratio": 0.2,
+      "tris": 2258,
+      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\dondurucu_puskurtucu\\dondurucu_puskurtucu_lod2.glb",
+      "tex": 256,
+      "census": {
+        "fan": 0,
+        "boundary": 0,
+        "wire": 0
+      }
+    }
+  ],
+  "hull": {
+    "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\dondurucu_puskurtucu\\dondurucu_puskurtucu_hull.tres",
+    "points": 64,
+    "volume_m3": 0.5583,
+    "mesh_volume_m3": 0.1783,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": true
+}

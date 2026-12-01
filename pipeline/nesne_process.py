@@ -9,7 +9,8 @@ carpisma kabugu, ikon, 4 aci goruntu ve rapor. Cikti: game/assets/models/nesne/<
 ya da <varlik>_<parca>.glb (head, plate, leaf, rotor). Oyunda olcek ve yerlesim NesneModels.cs'te (yer tutucunun kutusu).
 Kullanilan defter satirlari pipeline/tripo/ledger_nesne.jsonl'e, varlik satiri game/data/assets.json'a (yalniz ekleme).
 """
-import json, os, subprocess, sys, glob, datetime
+import json, os, subprocess, sys, glob, datetime, threading
+LOCK = threading.Lock()
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 URETIM = r"F:\KabarmaUretim"
@@ -170,9 +171,14 @@ def process(gen_id, rows, man, pl, force):
            "--in", raw, "--out", out, "--name", name, "--label", m.get("note", asset), "--height", str(height),
            "--tris", str(TRIS[k]), "--class", k, "--keep_texture", "--tex_size", "1024" if k in ("makine", "arac") else "512", "--renders", rdir, "--forward", "+X"] + (["--parts"] if part == "segment" else [])
     with open(log, "w", encoding="utf-8") as fh:
-        rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT)
+        rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0))  # makine duyarli kalsin
     if rc != 0 or not os.path.exists(out):
         return f"HATA (rc={rc}, {log})"
+    with LOCK:  # --jobs: Blender paralel, dosya yazimlari (assets.json, defter kopyasi) sirayla
+        return finish(out, gen_id, rows, name, asset, m, k)
+
+
+def finish(out, gen_id, rows, name, asset, m, k):
     slim(out)
     rep_path = os.path.splitext(out)[0] + ".report.json"
     rep = json.load(open(rep_path, encoding="utf-8")) if os.path.exists(rep_path) else {}
@@ -204,7 +210,9 @@ def main(argv):
                 m = man.get(asset, {})
                 append_asset_row(out_name(asset, part), asset, m, klass(asset, m, pl), json.load(open(rp, encoding="utf-8")), 55)
         return
+    jobs = next((int(a.split("=")[1]) for a in argv if a.startswith("--jobs=")), 1)  # paralel Blender sayisi (makine: en cok 2)
     only = {a for a in argv if not a.startswith("--")}
+    todo = []
     for q in queued:
         asset = q.split("/")[1]
         if only and asset not in only:
@@ -216,9 +224,18 @@ def main(argv):
         if part in BODY_PARTS and seg in queued:
             if not only:
                 continue  # parcali govde gelecek; duz govde yalniz elle istenirse (onizleme)
-        print(f"{q}: {process(q, rows, man, pl, force=bool(only) or part == 'segment' and not os.path.exists(os.path.join(PROG, 'seg', asset)))}", flush=True)
+        todo.append(q)
+
+    def one(q):
+        asset, part = q.split("/")[1:3]
+        res = process(q, rows, man, pl, force=bool(only) or part == 'segment' and not os.path.exists(os.path.join(PROG, 'seg', asset)))
+        print(f"{q}: {res}", flush=True)
         if part == "segment" and os.path.exists(os.path.join(OUT, asset, asset + ".glb")):
             os.makedirs(os.path.join(PROG, "seg"), exist_ok=True); open(os.path.join(PROG, "seg", asset), "w").close()
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=max(1, jobs)) as ex:
+        list(ex.map(one, todo))
 
 
 if __name__ == "__main__":

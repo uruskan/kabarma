@@ -44,7 +44,8 @@ public partial class NesneTest : Node
         // Ayak izi (XZ) siki: carpisma ve yerlesim buna bagli. Boy %25 paylı: kule basi tablanin ustune oturur.
         float pad = Mathf.Max(0.03f, rb.Size.Length() * 0.03f);
         bool xz = ub.Position.X >= rb.Position.X - pad && ub.End.X <= rb.End.X + pad && ub.Position.Z >= rb.Position.Z - pad && ub.End.Z <= rb.End.Z + pad;
-        bool y = ub.Position.Y >= rb.Position.Y - pad && ub.End.Y <= rb.End.Y + Mathf.Max(pad, rb.Size.Y * 0.25f);
+        float top = Mathf.Max(rb.End.Y + Mathf.Max(pad, rb.Size.Y * 0.25f), rb.Position.Y + Mathf.Max(rb.Size.X, rb.Size.Z) * 0.3f + pad); // basik yer tutucuda boy serbest (NesneModels.Upgrade)
+        bool y = ub.Position.Y >= rb.Position.Y - pad && ub.End.Y <= top;
         if (!xz || !y) _fail.Add($"{id}: kutu tasiyor yer tutucu {Fmt(rb)} model {Fmt(ub)}");
         if (Main.Args.ContainsKey("nesne_dump")) Dump(up, up, "");
         var rn = Named(raw); var un = Named(up);
@@ -81,7 +82,7 @@ public partial class NesneTest : Node
     {
         var box = new Aabb();
         bool first = true;
-        foreach (var mi in root.FindChildren("*", "MeshInstance3D", true, false).OfType<MeshInstance3D>())
+        foreach (var mi in root.FindChildren("*", "MeshInstance3D", true, false).OfType<MeshInstance3D>().Prepend(root as MeshInstance3D).Where(m => m != null)) // kok tek mesh olabilir (tuzaklar)
         {
             var b = root.GlobalTransform.AffineInverse() * mi.GlobalTransform * mi.GetAabb();
             box = first ? b : box.Merge(b);

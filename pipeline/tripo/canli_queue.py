@@ -125,8 +125,8 @@ CREATURES = [
            "a tiny forest of small green trees and moss growing on them."),
     dict(g=3, id="dede_kovan", plan="prop", chain="mesh",
          p="Small round glowing amber beehive cocoon, soft honey-orange glow from inside, wax texture, a few hexagon patterns."),
-    dict(g=3, id="kurbaga_aga", plan="quad", chain="rig", faces=30000,
-         p="Enormous baron toad boss, warty olive green skin, golden crown-like ridges on the head, huge wide mouth closed, "
+    dict(g=3, id="kurbaga_aga", plan="quad", chain="rig", faces=30000, rev=2,
+         p="Enormous baron toad boss crouching low like a real toad, front legs under the chest, never upright, warty olive green skin, golden crown-like ridges on the head, huge wide mouth closed, "
            "big bulging yellow eyes, pale yellow belly, thick front legs, big webbed back feet."),
     dict(g=3, id="aga_kese", plan="prop", chain="mesh",
          p="Round glowing yeast sac, translucent soft violet skin, bubbling lavender dough inside, small veins."),
@@ -167,7 +167,7 @@ CREATURES = [
     dict(g=3, id="azman_hamur", plan="blob", chain="mesh",
          p="Huge angry sourdough blob, lavender-cream dough, big violet yeast bubbles, glowing violet core visible inside, "
            "angry eyes and wide mouth."),
-    dict(g=3, id="kostebek_bey", plan="biped", chain="humanoid",
+    dict(g=3, id="kostebek_bey", plan="biped", chain="humanoid", m="H3.5", rev=2,
          p="Lord mole, plump dark grey velvet fur, pink star-shaped nose, huge pink digging claws, small round spectacles, "
            "tiny brown waistcoat, short legs.",
          anims={"idle": "The plump mole stands, sniffs the air with its nose, shifts its weight, idle, seamless loop",
@@ -178,7 +178,7 @@ CREATURES = [
          p="Single small round cave bat, dark brown-grey fur, wide leathery wings spread open, big ears, tiny fangs."),
     dict(g=3, id="ana_yarasa", plan="swarm", chain="mesh",
          p="Large plump queen cave bat, dark violet-grey fur, wings folded around the body, big pointed ears, glowing pale eyes."),
-    dict(g=3, id="camur_devi", plan="biped", chain="humanoid",
+    dict(g=3, id="camur_devi", plan="biped", chain="humanoid", m="H3.5", rev=2,
          p="Hulking swamp mud golem, wet dark brown mud body, cracked dry light brown patches, reeds and small stones stuck in it, "
            "huge arms, short thick legs, two glowing yellow eyes.",
          anims={"idle": "The heavy mud golem stands and breathes slowly, mud dripping, idle, seamless loop",
@@ -191,8 +191,12 @@ CREATURES = [
     dict(g=3, id="buz_aynasi", plan="prop", chain="mesh",
          p="Tall magical ice mirror set in a frozen wall, oval frame of thick light blue ice, shiny silver-blue reflective centre, "
            "frost crystals around the frame."),
+    # ---- H3.5 dort ayak denemesi (ana oturum, 1 Aralik): dort ayakli cikarsa dort ayaklilar H3.5'e gecer ----
+    dict(g=3, id="sinsi", plan="quad", chain="rig", m="H3.5", rev="_v35b", pri=5,
+         p="Sly long-bodied night thief, fox and marten hybrid, dusky violet-grey fur, dark grey bandit mask over amber eyes, "
+           "tall pointed ears, huge bushy tail with a cream tip, pale cream belly, small dark paws in the same dark grey as the mask."),
     # ---- Grup 4: Bereket Holding birimleri ve Mudur (insan bicimli Mixamo iskelet: oyuncu klipleri Blender'da aynen tasinir) ----
-    *[dict(g=4, id=f"holding_{k}", plan="biped", chain="humanoid", anims={}, faces=15000, p=HOLDING_BASE + extra) for k, extra in [
+    *[dict(g=4, id=f"holding_{k}", plan="biped", chain="humanoid", anims={}, faces=15000, m="H3.5", rev=2, p=HOLDING_BASE + extra) for k, extra in [
         ("isci", " A small yellow hard hat on the helmet, a pickaxe-shaped tool holster on the belt, sturdy work belt with pouches."),
         ("bekci", " A dark red riot vest with shoulder pads, a security badge on the chest, a short visor rim."),
         ("ustabasi", " Heavy dark red armour plates on chest and shoulders, gold trims, a commander antenna on the helmet, broad stance."),
@@ -207,14 +211,20 @@ def lines_for(c):
     cid, plan, chain, g = c["id"], c["plan"], c["chain"], c["g"]
     pri = 10 * g
     base = f"canli/{cid}"
-    rv = f".{c['rev']}" if c.get("rev") else ""  # yeniden deneme: yeni id (ayni id asla iki kez uretilmez)
-    prompt = f"{c['p']} {POSE[plan]} {STYLE_PROP if plan == 'prop' else STYLE}"
+    rev = c.get("rev")  # yeniden deneme: yeni id (ayni id asla iki kez uretilmez); "_x" bicimi aynen eklenir
+    rv = rev if isinstance(rev, str) and rev.startswith("_") else (f".{rev}" if rev else "")
+    pri = c.get("pri", pri)
+    gen_model = c.get("m", "H3.1")
+    if plan == "quad":  # dort ayak cumlesi istemin basinda (H3.1/H3.5 dik uretiyordu)
+        prompt = f"{POSE[plan]} {c['p']} {STYLE}"
+    else:
+        prompt = f"{c['p']} {POSE[plan]} {STYLE_PROP if plan == 'prop' else STYLE}"
     out = []
     model = f"{base}/model{rv}"
     out.append(dict(id=model, tool="tripo", kind="text_to_3d", prompt=prompt,
-                    settings={"model": "H3.1", "ultra_mesh": True, "texture": "4K PBR", "remove_lighting": True,
+                    settings={"model": gen_model, "ultra_mesh": True, "texture": "4K PBR", "remove_lighting": True,
                               "mesh": "triangle", "polycount": "default"},
-                    after=None, priority=pri, note=f"{cid} ({plan}). {GEN}"))
+                    after=None, priority=pri, note=f"{cid} ({plan}). {GEN.replace('H3.1 metinden 3B (55)', gen_model + ' metinden 3B (' + ('60' if gen_model == 'H3.5' else '55') + ')')}"))
     prev = model
     if chain in ("rig", "retopo", "probe", "humanoid"):
         rid = f"{base}/retopo{rv}"
