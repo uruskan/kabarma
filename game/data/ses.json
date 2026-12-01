@@ -2321,9 +2321,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "suluk_surusu_patlama",
@@ -2335,9 +2336,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kosar_bekleme",
@@ -2349,9 +2351,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kosar_uyari",
@@ -2363,9 +2366,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kosar_saldiri",
@@ -2377,9 +2381,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kosar_aci",
@@ -2391,9 +2396,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kosar_kabarma",
@@ -2405,9 +2411,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kosar_patlama",
@@ -2419,9 +2426,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kivrik_bekleme",
@@ -2433,9 +2441,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kivrik_uyari",
@@ -2447,9 +2456,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kivrik_saldiri",
@@ -2461,9 +2471,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kivrik_aci",
@@ -2475,9 +2486,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kivrik_kabarma",
@@ -2489,9 +2501,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kivrik_patlama",
@@ -2503,9 +2516,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kizgin_bekleme",
@@ -2517,9 +2531,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kizgin_uyari",
@@ -2531,9 +2546,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kizgin_saldiri",
@@ -2545,9 +2561,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kizgin_aci",
@@ -2559,9 +2576,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kizgin_kabarma",
@@ -2573,9 +2591,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kizgin_patlama",
@@ -2587,9 +2606,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "lesci_bekleme",
@@ -2601,9 +2621,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "lesci_uyari",
@@ -2615,9 +2636,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "lesci_saldiri",
@@ -2629,9 +2651,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "lesci_aci",
@@ -2643,9 +2666,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "lesci_kabarma",
@@ -2657,9 +2681,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "lesci_patlama",
@@ -2671,9 +2696,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "dehliz_bekleme",
@@ -2685,9 +2711,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "dehliz_uyari",
@@ -2699,9 +2726,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "dehliz_saldiri",
@@ -2713,9 +2741,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "dehliz_aci",
@@ -2727,9 +2756,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "dehliz_kabarma",
@@ -2741,9 +2771,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "dehliz_patlama",
@@ -2755,9 +2786,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "tosun_bekleme",
@@ -2769,9 +2801,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "tosun_uyari",
@@ -2783,9 +2816,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "tosun_saldiri",
@@ -2797,9 +2831,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "tosun_aci",
@@ -2811,9 +2846,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "tosun_kabarma",
@@ -2825,9 +2861,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "tosun_patlama",
@@ -2839,9 +2876,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ayaz_kurdu_bekleme",
@@ -2853,9 +2891,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ayaz_kurdu_uyari",
@@ -2867,9 +2906,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ayaz_kurdu_saldiri",
@@ -2881,9 +2921,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ayaz_kurdu_aci",
@@ -2895,9 +2936,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ayaz_kurdu_kabarma",
@@ -2909,9 +2951,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ayaz_kurdu_patlama",
@@ -2923,9 +2966,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "paytak_bekleme",
@@ -2937,9 +2981,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "paytak_uyari",
@@ -2951,9 +2996,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "paytak_saldiri",
@@ -2965,9 +3011,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "paytak_aci",
@@ -2979,9 +3026,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "paytak_kabarma",
@@ -2993,9 +3041,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "paytak_patlama",
@@ -3007,9 +3056,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "billur_bekleme",
@@ -3021,9 +3071,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "billur_uyari",
@@ -3035,9 +3086,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "billur_saldiri",
@@ -3049,9 +3101,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "billur_aci",
@@ -3063,9 +3116,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "billur_kabarma",
@@ -3077,9 +3131,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "billur_patlama",
@@ -3091,9 +3146,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "hamurcuk_bekleme",
@@ -3105,9 +3161,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "hamurcuk_uyari",
@@ -3119,9 +3176,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "hamurcuk_saldiri",
@@ -3133,9 +3191,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "hamurcuk_aci",
@@ -3147,9 +3206,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "hamurcuk_kabarma",
@@ -3161,9 +3221,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "hamurcuk_patlama",
@@ -3175,9 +3236,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "zipzip_bekleme",
@@ -3189,9 +3251,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "zipzip_uyari",
@@ -3203,9 +3266,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "zipzip_saldiri",
@@ -3217,9 +3281,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "zipzip_kabarma",
@@ -3231,9 +3296,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "zipzip_patlama",
@@ -3245,9 +3311,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "gidak_bekleme",
@@ -3259,9 +3326,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "gidak_uyari",
@@ -3273,9 +3341,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "gidak_saldiri",
@@ -3287,9 +3356,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "gidak_aci",
@@ -3301,9 +3371,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "gidak_kabarma",
@@ -3315,9 +3386,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "gidak_patlama",
@@ -3329,9 +3401,10 @@
    "volumeDb": -2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 2,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "koca_pofuduk_giris",
@@ -3343,9 +3416,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "koca_pofuduk_saldiri",
@@ -3357,9 +3431,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "koca_pofuduk_ozel",
@@ -3371,9 +3446,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "koca_pofuduk_aci",
@@ -3385,9 +3461,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "koca_pofuduk_evre",
@@ -3399,9 +3476,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "koca_pofuduk_yenilgi",
@@ -3413,9 +3491,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "boynuzlu_dede_giris",
@@ -3427,9 +3506,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "boynuzlu_dede_saldiri",
@@ -3441,9 +3521,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "boynuzlu_dede_ozel",
@@ -3455,9 +3536,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "boynuzlu_dede_aci",
@@ -3469,9 +3551,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "boynuzlu_dede_evre",
@@ -3483,9 +3566,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "boynuzlu_dede_yenilgi",
@@ -3497,9 +3581,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kurbaga_aga_giris",
@@ -3511,9 +3596,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kurbaga_aga_saldiri",
@@ -3525,9 +3611,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kurbaga_aga_ozel",
@@ -3539,9 +3626,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kurbaga_aga_aci",
@@ -3553,9 +3641,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kurbaga_aga_evre",
@@ -3567,9 +3656,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kurbaga_aga_yenilgi",
@@ -3581,9 +3671,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ciyan_pasa_giris",
@@ -3595,9 +3686,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ciyan_pasa_saldiri",
@@ -3609,9 +3701,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ciyan_pasa_ozel",
@@ -3623,9 +3716,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ciyan_pasa_aci",
@@ -3637,9 +3731,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ciyan_pasa_evre",
@@ -3651,9 +3746,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ciyan_pasa_yenilgi",
@@ -3665,9 +3761,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "buz_tosunu_giris",
@@ -3679,9 +3776,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "buz_tosunu_saldiri",
@@ -3693,9 +3791,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "buz_tosunu_ozel",
@@ -3707,9 +3806,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "buz_tosunu_aci",
@@ -3721,9 +3821,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "buz_tosunu_evre",
@@ -3735,9 +3836,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "buz_tosunu_yenilgi",
@@ -3749,9 +3851,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ana_maya_giris",
@@ -3763,9 +3866,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ana_maya_saldiri",
@@ -3777,9 +3881,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ana_maya_ozel",
@@ -3791,9 +3896,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ana_maya_aci",
@@ -3805,9 +3911,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ana_maya_evre",
@@ -3819,9 +3926,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ana_maya_yenilgi",
@@ -3833,9 +3941,10 @@
    "volumeDb": 2,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "mini_pofuduk_ses",
@@ -3847,9 +3956,10 @@
    "volumeDb": 0.0,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "koru_bekcisi_ses",
@@ -3861,9 +3971,10 @@
    "volumeDb": 0.0,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "suluk_ses",
@@ -3875,9 +3986,10 @@
    "volumeDb": 0.0,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kopan_bogum_ses",
@@ -3889,9 +4001,10 @@
    "volumeDb": 0.0,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kar_yavrusu_ses",
@@ -3903,9 +4016,10 @@
    "volumeDb": 0.0,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "maya_kopya_ses",
@@ -3917,9 +4031,10 @@
    "volumeDb": 0.0,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "hamurcuk_ses",
@@ -3931,9 +4046,10 @@
    "volumeDb": 0.0,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "azman_homur_kukreme",
@@ -3945,9 +4061,10 @@
    "volumeDb": 1,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "azman_homur_saldiri",
@@ -3959,9 +4076,10 @@
    "volumeDb": 1,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "azman_homur_aci",
@@ -3973,9 +4091,10 @@
    "volumeDb": 1,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "azman_homur_yenilgi",
@@ -3987,9 +4106,10 @@
    "volumeDb": 1,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 3,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "azman_bozuk_kukreme",
