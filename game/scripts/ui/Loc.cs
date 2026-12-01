@@ -38,11 +38,21 @@ public static class Loc
         Table = t;
         _lang = Pick();
         RegisterWithServer();
+        // Veri metinleri (DataLoc): her GameData.Load secili dile cevrilir; dil degisince izlenen veriler yeniden cevrilir.
+        GameData.Localize = DataText;
+        GameData.Loaded = d => { _data.RemoveAll(w => !w.TryGetTarget(out _)); _data.Add(new System.WeakReference<GameData>(d)); };
         GD.Print($"LOC keys={t.Count} lang={_lang}");
     }
 
     static string Pick()
     {
+        // --lang=xx zorlar; otomatik koşular (--test, --bot, --shots) Türkçe koşar ki sınamalar dile bağlı olmasın.
+        foreach (var a in OS.GetCmdlineUserArgs())
+        {
+            var s = a.TrimStart('-');
+            if (s.StartsWith("lang=") && LocTable.Codes.Contains(s[5..])) return s[5..];
+        }
+        if (OS.GetCmdlineUserArgs().Any(a => a.TrimStart('-').Split('=')[0] is "test" or "bot" or "shots" or "quit_after")) return "tr";
         try
         {
             if (FileAccess.FileExists(SavePath))
@@ -80,6 +90,7 @@ public static class Loc
         _lang = code;
         TranslationServer.SetLocale(code);
         try { using var f = FileAccess.Open(SavePath, FileAccess.ModeFlags.Write); f?.StoreString(code); } catch { }
+        foreach (var w in _data) if (w.TryGetTarget(out var d)) DataLoc.Apply(d, DataText);
         Changed?.Invoke();
     }
 
@@ -92,6 +103,11 @@ public static class Loc
     }
 
     public static bool Has(string key) { Init(); return Table.Has(key); }
+
+    static readonly List<System.WeakReference<GameData>> _data = new();
+
+    /// <summary>Veri metni cevirisi: Turkcede ya da anahtar yoksa null (veri kendi Turkcesinde kalir).</summary>
+    static string DataText(string key) => _lang == "tr" || !Table.Has(key) ? null : Table.Get(_lang, key);
 
     public static string T(string key)
     {

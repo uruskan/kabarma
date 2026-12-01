@@ -91,6 +91,7 @@ public partial class Main : Node3D
 
     public override void _Ready()
     {
+        Loc.Init(); // M6 dil: veri yuklenmeden once (GameData.Localize)
         foreach (var a in OS.GetCmdlineUserArgs())
         {
             var s = a.TrimStart('-');

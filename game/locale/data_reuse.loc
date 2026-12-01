@@ -1,0 +1,600 @@
+key,tr,en,de,fr,es,pt_BR,ru,zh_CN,ja,ko
+data.armor.sets.kooperatif_tulumu.name,Kooperatif Tulumu,Co-op Overalls,Genossenschafts-Overall,Combinaison de la coopérative,Mono de la cooperativa,Macacão da cooperativa,Комбинезон кооператива,合作社连体服,協同組合のつなぎ,협동조합 작업복
+data.armor.sets.deri_yelek.name,Deri Yelek,Leather Vest,Lederweste,Gilet en cuir,Chaleco de cuero,Colete de couro,Кожаный жилет,皮背心,革のベスト,가죽 조끼
+data.armor.sets.demir_plaka.name,Demir Plaka,Iron Plate,Eisenplatte,Plaque de fer,Placa de hierro,Placa de ferro,Железная пластина,铁板,鉄板,철판
+data.armor.sets.celik_zirh.name,Çelik Zırh,Steel Armor,Stahlrüstung,Armure d'acier,Armadura de acero,Armadura de aço,Стальная броня,钢甲,鋼の鎧,강철 갑옷
+data.armor.sets.titan_zirh.name,Titan Zırh,Titan Armor,Titanrüstung,Armure de titane,Armadura de titán,Armadura de titânio,Титановая броня,钛甲,チタンの鎧,티타늄 갑옷
+data.armor.sets.kristal_zirh.name,Kristal Zırh,Crystal Armor,Kristallrüstung,Armure de cristal,Armadura de cristal,Armadura de cristal,Кристальная броня,水晶甲,クリスタルの鎧,크리스탈 갑옷
+data.armor.sets.mayali_zirh.name,Mayalı Zırh,Maya Armor,Maya-Rüstung,Armure de Maya,Armadura de Maya,Armadura de Maya,Броня Maya,Maya护甲,Mayaの鎧,Maya 갑옷
+data.armor.modules.filtre_maskesi.name,Filtre Maskesi,Filter Mask,Filtermaske,Masque filtrant,Mascarilla filtrante,Máscara filtrante,Фильтрующая маска,过滤面罩,フィルターマスク,필터 마스크
+data.armor.modules.serin_yelek.name,Serin Yelek,Cooling Vest,Kühlweste,Gilet rafraîchissant,Chaleco refrescante,Colete refrescante,Охлаждающий жилет,降温背心,冷却ベスト,쿨링 조끼
+data.armor.modules.termal_astar.name,Termal Astar,Thermal Lining,Thermofutter,Doublure thermique,Forro térmico,Forro térmico,Термоподкладка,保暖内衬,保温ライナー,보온 안감
+data.armor.modules.maya_yalitimi.name,Maya Yalıtımı,Maya Insulation,Maya-Isolierung,Isolation Maya,Aislamiento de Maya,Isolamento de Maya,Изоляция Maya,Maya隔热层,Maya断熱材,Maya 단열재
+data.armor.modules.planor.name,Planör,Glider,Gleiter,Planeur,Planeador,Planador,Планёр,滑翔翼,グライダー,글라이더
+data.armor.modules.cift_ziplama_tabani.name,Çift Zıplama Tabanı,Double Jump Soles,Doppelsprung-Sohlen,Semelles de double saut,Suelas de doble salto,Solas de pulo duplo,Подошвы двойного прыжка,二段跳鞋底,二段ジャンプの靴底,이중 점프 밑창
+data.armor.modules.genis_canta.name,Geniş Çanta,Large Bag,Große Tasche,Grand sac,Bolsa grande,Bolsa grande,Большая сумка,大背包,大きなカバン,큰 가방
+data.armor.modules.kemer_uzatmasi.name,Kemer Uzatması,Belt Extension,Gürtelerweiterung,Extension de ceinture,Extensión de cinturón,Extensão de cinto,Расширение пояса,腰带扩展,ベルト拡張,벨트 확장
+data.armor.modules.aku_paketi.name,Akü Paketi,Battery Pack,Akkupack,Pack de batterie,Paquete de batería,Pacote de bateria,Аккумуляторный блок,电池组,バッテリーパック,배터리 팩
+data.armor.modules.hizli_sarj.name,Hızlı Şarj,Fast Charge,Schnellladung,Charge rapide,Carga rápida,Carga rápida,Быстрая зарядка,快速充电,急速充電,고속 충전
+data.armor.modules.miknatis_eldiveni.name,Mıknatıs Eldiveni,Magnet Glove,Magnethandschuh,Gant magnétique,Guante magnético,Luva magnética,Магнитная перчатка,磁铁手套,磁石グローブ,자석 장갑
+data.armor.modules.far.name,Far,Headlight,Scheinwerfer,Phare,Faro,Farol,Фара,车灯,ヘッドライト,전조등
+data.armor.modules.yonlu_parasut.name,Yönlü Paraşüt,Steerable Parachute,Lenkbarer Fallschirm,Parachute dirigeable,Paracaídas dirigible,Paraquedas direcionável,Управляемый парашют,可操控降落伞,操縦可能なパラシュート,조종 낙하산
+data.armor.modules.amortisor.name,Amortisör,Shock Absorber,Stoßdämpfer,Amortisseur,Amortiguador,Amortecedor,Амортизатор,减震器,ショックアブソーバー,충격 흡수기
+data.armor.modules.yuzgec.name,Yüzgeç,Fin,Flosse,Palme,Aleta,Nadadeira,Ласты,脚蹼,フィン,오리발
+data.armor.modules.hayvan_dudugu.name,Hayvan Düdüğü,Animal Whistle,Tierpfeife,Sifflet pour animaux,Silbato para animales,Apito para animais,Свисток для животных,动物哨,動物の笛,동물 호루라기
+data.armor.modules.tamir_kiti.name,Tamir Kiti,Repair Kit,Reparaturset,Kit de réparation,Kit de reparación,Kit de reparo,Ремонтный набор,修理包,修理キット,수리 키트
+data.armor.modules.kalkan_jeneratoru.name,Kalkan Jeneratörü,Shield Generator,Schildgenerator,Générateur de bouclier,Generador de escudo,Gerador de escudo,Генератор щита,护盾发生器,シールド発生器,방패 발생기
+data.biomes.world.poiTypes.seyir_kulesi.name,Seyir Kulesi,Lookout Tower,Aussichtsturm,Tour de guet,Torre de vigía,Torre de vigia,Смотровая башня,瞭望塔,見張り塔,전망탑
+data.biomes.world.poiTypes.ata_tasi.name,Ata Taşı,Ata Stone,Ata-Stein,Pierre d'Ata,Piedra de Ata,Pedra de Ata,Камень Ata,Ata石,Ataの石,Ata 석
+data.biomes.world.poiTypes.yuva.name,Yuva,Nest,Nest,Nid,Nido,Ninho,Гнездо,巢,巣,둥지
+data.biomes.world.poiTypes.oyuk.name,Oyuk,Burrow,Bau,Terrier,Madriguera,Toca,Нора,洞穴,巣穴,굴
+data.build.materials.kerpic_tas.name,Kerpiç-Taş,Adobe Stone,Lehmstein,Pierre d'adobe,Piedra de adobe,Pedra de adobe,Саманный камень,土坯石,日干しレンガ石,흙벽돌석
+data.build.materials.celik_sac.name,Çelik Sac,Steel Sheet,Stahlblech,Tôle d'acier,Chapa de acero,Chapa de aço,Стальной лист,钢板,鋼板,강판
+data.build.materials.mayali_beton.name,Mayalı Beton,Leavened Concrete,Hefebeton,Béton levé,Hormigón fermentado,Concreto fermentado,Дрожжевой бетон,发酵混凝土,発酵コンクリート,발효 콘크리트
+data.build.materials.cam.name,Cam,Glass,Glas,Verre,Vidrio,Vidro,Стекло,玻璃,ガラス,유리
+data.cards.cards.ari_kovani.name,Arı Kovanı,Beehive,Bienenstock,Ruche,Colmena,Colmeia,Улей,蜂箱,ミツバチの巣箱,벌통
+data.chips.rarities.common.name,Sıradan,Common,Gewöhnlich,Commun,Común,Comum,Обычный,普通,コモン,일반
+data.chips.rarities.rare.name,Nadir,Rare,Selten,Rare,Raro,Raro,Редкий,稀有,レア,희귀
+data.chips.rarities.epic.name,Destansı,Epic,Episch,Épique,Épico,Épico,Эпический,史诗,エピック,영웅
+data.chips.rarities.legendary.name,Efsane,Legendary,Legendär,Légendaire,Legendario,Lendário,Легендарный,传说,レジェンド,전설
+data.combat.types.buz.name,Buz,Ice,Eis,Glace,Hielo,Gelo,Лёд,冰,氷,얼음
+data.combat.types.maya.name,Maya,Maya,Maya,Maya,Maya,Maya,Maya,Maya,Maya,Maya
+data.cosmetics.cosmetics.canta_fener.name,Fener,Lantern,Laterne,Lanterne,Farol,Lanterna,Фонарь,灯笼,ランタン,랜턴
+data.cosmetics.cosmetics.canta_saksi.name,Saksı,Flowerpot,Blumentopf,Pot de fleurs,Maceta,Vaso,Горшок,花盆,植木鉢,화분
+data.cosmetics.cosmetics.capa_kemik.name,Kemik,Bone,Knochen,Os,Hueso,Osso,Кость,骨头,骨,뼈
+data.crops.crops.turnip.name,Şalgam,Turnip,Rübe,Navet,Nabo,Nabo,Репа,芜菁,カブ,순무
+data.crops.crops.wheat.name,Buğday,Wheat,Weizen,Blé,Trigo,Trigo,Пшеница,小麦,小麦,밀
+data.crops.crops.pumpkin.name,Kabak,Pumpkin,Kürbis,Citrouille,Calabaza,Abóbora,Тыква,南瓜,カボチャ,호박
+data.crops.crops.sunflower.name,Ayçiçeği,Sunflower,Sonnenblume,Tournesol,Girasol,Girassol,Подсолнух,向日葵,ヒマワリ,해바라기
+data.crops.crops.tomato.name,Domates,Tomato,Tomate,Tomate,Tomate,Tomate,Помидор,番茄,トマト,토마토
+data.crops.crops.mushroom.name,Şapkalı Mantar,Capped Mushroom,Hutpilz,Champignon à chapeau,Hongo de sombrero,Cogumelo de chapéu,Шляпочный гриб,伞菇,カサ付きキノコ,갓버섯
+data.crops.crops.blackberry.name,Böğürtlen,Blackberry,Brombeere,Mûre,Mora,Amora,Ежевика,黑莓,ブラックベリー,블랙베리
+data.crops.crops.sourberry.name,Ekşilik,Sourberry,Sauerbeere,Baie acide,Baya ácida,Baga azeda,Кислая ягода,酸莓,酸っぱいベリー,신 열매
+data.crops.crops.hazelnut.name,Fındık,Hazelnut,Haselnuss,Noisette,Avellana,Avelã,Фундук,榛子,ヘーゼルナッツ,헤이즐넛
+data.crops.crops.garlic.name,Sarımsak,Garlic,Knoblauch,Ail,Ajo,Alho,Чеснок,大蒜,ニンニク,마늘
+data.crops.crops.rice.name,Pirinç,Rice,Reis,Riz,Arroz,Arroz,Рис,稻米,米,쌀
+data.crops.crops.reed.name,Kamış,Reed,Schilf,Roseau,Caña,Junco,Тростник,芦苇,アシ,갈대
+data.crops.crops.glow_lily.name,Işıl Nilüfer,Glow Lily,Leuchtseerose,Nénuphar luisant,Nenúfar luminoso,Nenúfar brilhante,Светящаяся кувшинка,荧光睡莲,光るスイレン,빛나는 수련
+data.crops.crops.chili.name,Acı Biber,Hot Pepper,Scharfe Paprika,Piment fort,Chile picante,Pimenta ardida,Острый перец,辣椒,唐辛子,매운 고추
+data.crops.crops.corn.name,Mısır,Corn,Mais,Maïs,Maíz,Milho,Кукуруза,玉米,トウモロコシ,옥수수
+data.crops.crops.watermelon.name,Karpuz,Watermelon,Wassermelone,Pastèque,Sandía,Melancia,Арбуз,西瓜,スイカ,수박
+data.crops.crops.prickly_pear.name,Kaktüs İnciri,Prickly Pear,Kaktusfeige,Figue de Barbarie,Higo chumbo,Figo-da-índia,Опунция,仙人掌果,サボテンの実,선인장 열매
+data.crops.crops.tar_bean.name,Katran Fasulyesi,Tar Bean,Teerbohne,Haricot goudron,Frijol de alquitrán,Feijão de alcatrão,Дёгтевая фасоль,焦油豆,タールビーン,타르 콩
+data.crops.crops.frost_beet.name,Ayaz Pancarı,Frost Beet,Frostrübe,Betterave de givre,Remolacha de escarcha,Beterraba gelada,Морозная свёкла,霜甜菜,霜ビート,서리 비트
+data.crops.crops.snow_tea.name,Kar Çayı,Snow Tea,Schneetee,Thé des neiges,Té de nieve,Chá da neve,Снежный чай,雪茶,雪茶,눈차
+data.crops.crops.ice_grape.name,Buz Üzümü,Ice Grape,Eistraube,Raisin de glace,Uva de hielo,Uva de gelo,Ледяной виноград,冰葡萄,氷ブドウ,얼음 포도
+data.crops.crops.maya_flower.name,Maya Çiçeği,Maya Flower,Maya-Blume,Fleur de Maya,Flor de Maya,Flor de Maya,Цветок Maya,Maya花,Mayaの花,Maya 꽃
+data.crops.crops.leaven_mushroom.name,Ekşi Maya Mantarı,Sourdough Mushroom,Sauerteigpilz,Champignon au levain,Hongo de masa madre,Cogumelo de fermento natural,Гриб-закваска,酵头蘑菇,サワードウキノコ,사워도우 버섯
+data.defense.towers.civi_kulesi.name,Çivi Kulesi,Nail Tower,Nagelturm,Tour à clous,Torre de clavos,Torre de pregos,Башня с гвоздями,钉子塔,釘の塔,못 타워
+data.defense.towers.sapan_kulesi.name,Sapan Kulesi,Slingshot Tower,Schleuderturm,Tour à fronde,Torre de honda,Torre de funda,Башня-праща,弹弓塔,スリングショット塔,새총 타워
+data.defense.towers.sacma_kulesi.name,Saçma Kulesi,Shotgun Tower,Schrotflintenturm,Tour à fusil,Torre de escopeta,Torre de espingarda,Дробовая башня,霰弹塔,ショットガン塔,샷건 타워
+data.defense.towers.alev_kulesi.name,Alev Kulesi,Flame Tower,Flammenturm,Tour de flammes,Torre de llamas,Torre de chamas,Огненная башня,火焰塔,火炎タワー,화염탑
+data.defense.towers.havan_kulesi.name,Havan Kulesi,Mortar Tower,Mörserturm,Tour de mortier,Torre de mortero,Torre de morteiro,Миномётная башня,迫击炮塔,迫撃砲タワー,박격포탑
+data.defense.towers.ark_bobini.name,Ark Bobini,Arc Coil,Lichtbogenspule,Bobine d'arc,Bobina de arco,Bobina de arco,Дуговая катушка,电弧线圈,アークコイル,아크 코일
+data.defense.towers.lazer_kulesi.name,Lazer Kulesi,Laser Tower,Laserturm,Tour laser,Torre láser,Torre laser,Лазерная башня,激光塔,レーザータワー,레이저탑
+data.defense.towers.maya_topu_kulesi.name,Maya Topu Kulesi,Maya Cannon Tower,Maya-Kanonenturm,Tour canon Maya,Torre de cañón Maya,Torre de canhão Maya,Башня пушки Maya,Maya炮塔,Mayaキャノンタワー,Maya 대포탑
+data.defense.traps.diken_tarlasi.name,Diken Tarlası,Thorn Field,Dornenfeld,Champ d'épines,Campo de espinas,Campo de espinhos,Шипастое поле,荆棘地,トゲの畑,가시 밭
+data.defense.traps.yapiskan_zemin.name,Yapışkan Zemin,Sticky Ground,Klebriger Boden,Sol collant,Suelo pegajoso,Chão pegajoso,Липкая земля,粘性地面,ねばねばの床,끈적한 바닥
+data.defense.traps.firlatma_pedi.name,Fırlatma Pedi,Launch Pad,Katapultplatte,Plateforme de lancement,Plataforma de lanzamiento,Plataforma de lançamento,Пусковая площадка,弹射垫,発射パッド,발사 패드
+data.defense.traps.cukur_kapagi.name,Çukur Kapağı,Pit Cover,Grubenabdeckung,Couvercle de fosse,Tapa de foso,Tampa de fosso,Крышка ямы,坑盖,落とし穴のふた,구덩이 덮개
+data.defense.traps.elektrikli_cit.name,Elektrikli Çit,Electric Fence,Elektrozaun,Clôture électrique,Cerca eléctrica,Cerca elétrica,Электрическая ограда,电栅栏,電気柵,전기 울타리
+data.defense.traps.mayin.name,Mayın,Mine,Mine,Mine,Mina,Mina,Мина,地雷,地雷,지뢰
+data.defense.traps.yag_hendegi.name,Yağ Hendeği,Oil Trench,Ölgraben,Fossé d'huile,Zanja de aceite,Vala de óleo,Масляный ров,油沟,油の堀,기름 도랑
+data.defense.traps.dondurucu_puskurtucu.name,Dondurucu Püskürtücü,Freezing Sprayer,Frost-Sprüher,Pulvérisateur de gel,Pulverizador congelante,Pulverizador congelante,Замораживающий распылитель,冷冻喷雾器,冷凍スプレー,냉동 분무기
+data.holding.camp.structures.silo.name,Silo,Silo,Silo,Silo,Silo,Silo,Силос,筒仓,サイロ,사일로
+data.market.categories.yemek.name,Yemek,Food,Essen,Nourriture,Comida,Comida,Еда,食物,食べ物,음식
+data.orders.chains.mandira.grants.semaver.name,Semaver,Samovar,Samowar,Samovar,Samovar,Samovar,Самовар,茶炊,サモワール,사모바르
+data.orders.chains.gozcu.grants.yonlu_parasut.name,Yönlü Paraşüt,Steerable Parachute,Lenkbarer Fallschirm,Parachute dirigeable,Paracaídas dirigible,Paraquedas direcionável,Управляемый парашют,可操控降落伞,操縦可能なパラシュート,조종 낙하산
+data.research.scan.entries.turnip.name,Şalgam,Turnip,Rübe,Navet,Nabo,Nabo,Репа,芜菁,カブ,순무
+data.research.scan.entries.stone.name,Taş,Stone,Stein,Pierre,Piedra,Pedra,Камень,石头,石,돌
+data.research.scan.entries.clay.name,Kil,Clay,Ton,Argile,Arcilla,Argila,Глина,黏土,粘土,점토
+data.tool.craftCategories.yemek.name,Yemek,Food,Essen,Nourriture,Comida,Comida,Еда,食物,食べ物,음식
+data.tool.weapon.name,Tırpan Işını,Scythe Beam,Sensenstrahl,Rayon faucheur,Rayo segador,Raio ceifador,Луч косы,镰刀光束,大鎌ビーム,낫 광선
+data.tool.nailgun.name,Çivi Tabancası,Nail Gun,Nagelpistole,Cloueur,Pistola de clavos,Pistola de pregos,Гвоздомёт,钉枪,釘打ち機,못 총
+data.tool.recipes.tezgah.name,Tezgâh,Workbench,Werkbank,Établi,Mesa de trabajo,Bancada,Верстак,工作台,作業台,작업대
+data.tool.recipes.mesale.name,Meşale,Torch,Fackel,Torche,Antorcha,Tocha,Факел,火把,松明,횃불
+data.tool.recipes.uyku_tulumu.name,Uyku Tulumu,Sleeping Bag,Schlafsack,Sac de couchage,Saco de dormir,Saco de dormir,Спальный мешок,睡袋,寝袋,침낭
+data.tool.recipes.sandik.name,Sandık,Chest,Truhe,Coffre,Cofre,Baú,Сундук,箱子,チェスト,상자
+data.tool.recipes.yemlik.name,Yemlik,Feed Trough,Futtertrog,Mangeoire,Comedero,Comedouro,Кормушка,饲料槽,飼い葉桶,여물통
+data.tool.recipes.folluk.name,Folluk,Nest Box,Legenest,Pondoir,Nidal,Ninho de postura,Куриное гнездо,产蛋窝,産卵箱,산란 상자
+data.tool.recipes.ahsap_kapi.name,Ahşap Kapı,Wooden Door,Holztür,Porte en bois,Puerta de madera,Porta de madeira,Деревянная дверь,木门,木の扉,나무 문
+data.tool.recipes.civi.name,Çivi,Nail,Nagel,Clou,Clavo,Prego,Гвоздь,钉子,釘,못
+data.tool.recipes.civi_tabancasi.name,Çivi Tabancası,Nail Gun,Nagelpistole,Cloueur,Pistola de clavos,Pistola de pregos,Гвоздомёт,钉枪,釘打ち機,못 총
+data.tool.recipes.el_arabasi.name,El Arabası,Handcart,Handkarren,Charrette à bras,Carretilla de mano,Carrinho de mão,Ручная тележка,手推车,手押し車,손수레
+data.tool.recipes.copper_ingot.name,Bakır Külçe,Copper Ingot,Kupferbarren,Lingot de cuivre,Lingote de cobre,Lingote de cobre,Медный слиток,铜锭,銅インゴット,구리 주괴
+data.tool.recipes.kozde_salgam.name,Közde Şalgam,Ember-Roasted Turnip,Geröstete Rübe,Navet braisé,Nabo asado,Nabo assado,Печёная репа,烤芜菁,焼きカブ,구운 순무
+data.tool.recipes.haslanmis_yumurta.name,Haşlanmış Yumurta,Boiled Egg,Gekochtes Ei,Œuf bouilli,Huevo hervido,Ovo cozido,Варёное яйцо,煮鸡蛋,ゆで卵,삶은 달걀
+data.tool.recipes.sebze_corbasi.name,Sebze Çorbası,Vegetable Soup,Gemüsesuppe,Soupe de légumes,Sopa de verduras,Sopa de legumes,Овощной суп,蔬菜汤,野菜スープ,야채 수프
+data.tool.recipes.kargo_kasasi.name,Kargo Kasası,Cargo Crate,Frachtkiste,Caisse de cargaison,Caja de carga,Caixa de carga,Грузовой ящик,货箱,貨物箱,화물 상자
+data.tool.recipes.tas_firin.name,Taş Fırın,Stone Oven,Steinofen,Four en pierre,Horno de piedra,Forno de pedra,Каменная печь,石炉,石窯,돌 화덕
+data.tool.recipes.ocakbasi.name,Ocakbaşı,Ocakbaşı,Ocakbaşı,Ocakbaşı,Ocakbaşı,Ocakbaşı,Ocakbaşı,Ocakbaşı,Ocakbaşı,Ocakbaşı
+data.tool.recipes.paketleme.name,Paketleme Tezgâhı,Packing Workbench,Packwerkbank,Établi d'emballage,Mesa de empaquetado,Bancada de embalagem,Упаковочный верстак,包装工作台,梱包作業台,포장 작업대
+data.tool.recipes.copper_wire.name,Bakır Tel,Copper Wire,Kupferdraht,Fil de cuivre,Alambre de cobre,Fio de cobre,Медная проволока,铜线,銅線,구리선
+data.tool.recipes.brick.name,Kerpiç,Adobe Brick,Lehmziegel,Brique d'adobe,Ladrillo de adobe,Tijolo de adobe,Саман,土坯,日干しレンガ,흙벽돌
+data.tool.recipes.arastirma_masasi.name,Araştırma Masası,Research Table,Forschungstisch,Table de recherche,Mesa de investigación,Mesa de pesquisa,Исследовательский стол,研究台,研究台,연구대
+data.tool.recipes.komur_ocagi.name,Kömür Ocağı,Charcoal Kiln,Kohlenmeiler,Four à charbon,Horno de carbón,Forno de carvão,Угольная печь,炭窑,炭焼き窯,숯가마
+data.tool.recipes.charcoal.name,Odun Kömürü,Charcoal,Holzkohle,Charbon de bois,Carbón vegetal,Carvão vegetal,Древесный уголь,木炭,木炭,숯
+data.tool.recipes.demirci_ocagi.name,Demirci Ocağı,Smith's Forge,Schmiedeesse,Forge de forgeron,Fragua de herrero,Forja de ferreiro,Кузнечный горн,铁匠炉,鍛冶炉,대장간 화로
+data.tool.recipes.iron_ingot.name,Demir Külçe,Iron Ingot,Eisenbarren,Lingot de fer,Lingote de hierro,Lingote de ferro,Железный слиток,铁锭,鉄インゴット,철 주괴
+data.tool.recipes.sacma.name,Saçma,Buckshot,Schrot,Chevrotine,Perdigones,Chumbinho,Дробь,霰弹,散弾,산탄
+data.tool.recipes.bicki.name,Bıçkı,Sawmill,Sägewerk,Scierie,Aserradero,Serraria,Лесопилка,锯木机,製材機,제재소
+data.tool.recipes.plank.name,Kereste,Plank,Brett,Planche,Tabla,Tábua,Доска,木板,板材,판자
+data.tool.recipes.degirmen.name,Değirmen,Mill,Mühle,Moulin,Molino,Moinho,Мельница,磨坊,製粉所,방앗간
+data.tool.recipes.flour.name,Un,Flour,Mehl,Farine,Harina,Farinha,Мука,面粉,小麦粉,밀가루
+data.tool.recipes.dokuma_tezgahi.name,Dokuma Tezgâhı,Weaving Workbench,Webwerkbank,Établi de tissage,Mesa de tejido,Bancada de tecelagem,Ткацкий верстак,织布工作台,織物作業台,직조 작업대
+data.tool.recipes.cloth.name,Kumaş,Cloth,Stoff,Tissu,Tela,Tecido,Ткань,布料,布,천
+data.tool.recipes.kasap_tezgahi.name,Kasap Tezgâhı,Butcher Workbench,Fleischer-Werkbank,Établi de boucher,Mesa de carnicero,Bancada de açougueiro,Мясницкий верстак,屠宰工作台,精肉作業台,정육 작업대
+data.tool.recipes.kulucka.name,Kuluçka,Incubator,Brutkasten,Couveuse,Incubadora,Chocadeira,Инкубатор,孵化器,孵卵器,부화기
+data.tool.recipes.asi_tezgahi.name,Aşı Tezgâhı,Grafting Workbench,Veredelungswerkbank,Établi de greffage,Banco de injertos,Bancada de enxertia,Верстак для прививок,嫁接工作台,接ぎ木作業台,접붙이기 작업대
+data.tool.recipes.arac_atolyesi.name,Araç Atölyesi,Vehicle Workshop,Fahrzeugwerkstatt,Atelier de véhicules,Taller de vehículos,Oficina de veículos,Мастерская техники,载具工坊,乗り物工房,차량 작업장
+data.tool.recipes.oyma_iskelesi.name,Oyma İskelesi,Carving Scaffold,Schnitzgerüst,Échafaudage de sculpture,Andamio de tallado,Andaime de entalhe,Резные леса,雕刻架,彫刻足場,조각 비계
+data.tool.recipes.filtre_maskesi.name,Filtre Maskesi,Filter Mask,Filtermaske,Masque filtrant,Mascarilla filtrante,Máscara filtrante,Фильтрующая маска,过滤面罩,フィルターマスク,필터 마스크
+data.tool.recipes.suluk.name,Suluk,Water Trough,Wassertrog,Abreuvoir,Bebedero,Bebedouro,Поилка,饮水槽,水飲み器,물그릇
+data.tool.recipes.kasinma_fircasi.name,Kaşınma Fırçası,Scratching Brush,Kratzbürste,Brosse à gratter,Cepillo rascador,Escova de coçar,Щётка-чесалка,抓痒刷,かゆみ取りブラシ,긁기 솔
+data.tool.recipes.korkuluk.name,Korkuluk,Scarecrow,Vogelscheuche,Épouvantail,Espantapájaros,Espantalho,Пугало,稻草人,かかし,허수아비
+data.tool.recipes.ari_kovani.name,Arı Kovanı,Beehive,Bienenstock,Ruche,Colmena,Colmeia,Улей,蜂箱,ミツバチの巣箱,벌통
+data.tool.recipes.kablo.name,Kablo,Cable,Kabel,Câble,Cable,Cabo,Кабель,电缆,ケーブル,케이블
+data.tool.recipes.direk.name,Direk,Pole,Mast,Poteau,Poste,Poste,Столб,电线杆,電柱,전봇대
+data.tool.recipes.salter.name,Şalter,Switch,Schalter,Interrupteur,Interruptor,Interruptor,Рубильник,开关,スイッチ,스위치
+data.tool.recipes.ruzgar_gulu.name,Rüzgâr Gülü,Wind Turbine,Windrad,Éolienne,Aerogenerador,Aerogerador,Ветрогенератор,风力发电机,風力タービン,풍력 터빈
+data.tool.recipes.hayvan_carki.name,Hayvan Çarkı,Animal Wheel,Tierrad,Roue à animaux,Rueda de animales,Roda de animais,Колесо для животных,动物转轮,動物の車輪,동물 바퀴
+data.tool.recipes.elektrik_lambasi.name,Elektrik Lambası,Electric Lamp,Elektrolampe,Lampe électrique,Lámpara eléctrica,Lâmpada elétrica,Электрическая лампа,电灯,電灯,전등
+data.tool.recipes.dugme.name,Düğme,Button,Knopf,Bouton,Botón,Botão,Кнопка,按钮,ボタン,버튼
+data.tool.recipes.basinc_plakasi.name,Basınç Plakası,Pressure Plate,Druckplatte,Plaque de pression,Placa de presión,Placa de pressão,Нажимная плита,压力板,感圧板,압력판
+data.tool.recipes.aku_mk1.name,Akü Mk1,Battery Mk1,Batterie Mk1,Batterie Mk1,Batería Mk1,Bateria Mk1,Аккумулятор Mk1,电池 Mk1,バッテリー Mk1,배터리 Mk1
+data.tool.recipes.mancinik.name,Mancınık,Catapult,Katapult,Catapulte,Catapulta,Catapulta,Катапульта,投石机,カタパルト,투석기
+data.tool.recipes.savas_agili_bayragi.name,Savaş Ağılı Bayrağı,War Pen Banner,Kriegsstall-Banner,Bannière de l'enclos de guerre,Estandarte del corral de guerra,Bandeira do curral de guerra,Знамя боевого загона,战斗圈栏旗帜,戦闘囲いの旗,전투 우리 깃발
+data.tool.recipes.ahir_zili.name,Ahır Zili,Barn Bell,Stallglocke,Cloche de l'étable,Campana del establo,Sino do estábulo,Колокол хлева,畜棚铃,畜舎の鐘,외양간 종
+data.tool.recipes.baglama_diregi.name,Bağlama Direği,Hitching Post,Anbindepfosten,Poteau d'attache,Poste de amarre,Poste de amarração,Коновязь,拴马桩,つなぎ柱,말뚝
+data.tool.recipes.eyerlik.name,Eyerlik,Saddle Rack,Sattelständer,Porte-selle,Soporte para sillas,Suporte de selas,Седельная стойка,马鞍架,鞍掛け,안장 걸이
+data.tool.recipes.eyer.name,Eyer,Saddle,Sattel,Selle,Silla de montar,Sela,Седло,马鞍,鞍,안장
+data.tool.recipes.civi_kulesi.name,Çivi Kulesi,Nail Tower,Nagelturm,Tour à clous,Torre de clavos,Torre de pregos,Башня с гвоздями,钉子塔,釘の塔,못 타워
+data.tool.recipes.sapan_kulesi.name,Sapan Kulesi,Slingshot Tower,Schleuderturm,Tour à fronde,Torre de honda,Torre de funda,Башня-праща,弹弓塔,スリングショット塔,새총 타워
+data.tool.recipes.sacma_kulesi.name,Saçma Kulesi,Shotgun Tower,Schrotflintenturm,Tour à fusil,Torre de escopeta,Torre de espingarda,Дробовая башня,霰弹塔,ショットガン塔,샷건 타워
+data.tool.recipes.diken_tarlasi.name,Diken Tarlası,Thorn Field,Dornenfeld,Champ d'épines,Campo de espinas,Campo de espinhos,Шипастое поле,荆棘地,トゲの畑,가시 밭
+data.tool.recipes.yapiskan_zemin.name,Yapışkan Zemin,Sticky Ground,Klebriger Boden,Sol collant,Suelo pegajoso,Chão pegajoso,Липкая земля,粘性地面,ねばねばの床,끈적한 바닥
+data.tool.recipes.firlatma_pedi.name,Fırlatma Pedi,Launch Pad,Katapultplatte,Plateforme de lancement,Plataforma de lanzamiento,Plataforma de lançamento,Пусковая площадка,弹射垫,発射パッド,발사 패드
+data.tool.recipes.cukur_kapagi.name,Çukur Kapağı,Pit Cover,Grubenabdeckung,Couvercle de fosse,Tapa de foso,Tampa de fosso,Крышка ямы,坑盖,落とし穴のふた,구덩이 덮개
+data.tool.recipes.maya_feneri.name,Maya Feneri,Maya Lantern,Maya-Laterne,Lanterne de Maya,Linterna de Maya,Lanterna de Maya,Фонарь Maya,Maya灯笼,Mayaのランタン,Maya 등불
+data.tool.recipes.menemen.name,Menemen,Menemen,Menemen,Menemen,Menemen,Menemen,Менемен,梅内门炒蛋,メネメン,메네멘
+data.tool.recipes.bazlama.name,Bazlama,Bazlama,Bazlama,Bazlama,Bazlama,Bazlama,Базлама,巴兹拉玛饼,バズラマ,바즐라마
+data.tool.recipes.izgara_et.name,Izgara Et,Grilled Meat,Gegrilltes Fleisch,Viande grillée,Carne a la parrilla,Carne grelhada,Мясо на гриле,烤肉,焼き肉,구운 고기
+data.tool.recipes.salgam_suyu.name,Şalgam Suyu,Turnip Juice,Rübensaft,Jus de navet,Jugo de nabo,Suco de nabo,Сок из репы,萝卜汁,カブジュース,순무 주스
+data.tool.recipes.mantar_sote.name,Mantar Sote,Sautéed Mushrooms,Gebratene Pilze,Champignons sautés,Hongos salteados,Cogumelos refogados,Жареные грибы,炒蘑菇,キノコのソテー,버섯 볶음
+data.tool.recipes.bogurtlen_receli.name,Böğürtlen Reçeli,Blackberry Jam,Brombeermarmelade,Confiture de mûre,Mermelada de mora,Geleia de amora,Ежевичное варенье,黑莓酱,ブラックベリージャム,블랙베리 잼
+data.tool.recipes.gozleme.name,Gözleme,Gözleme,Gözleme,Gözleme,Gözleme,Gözleme,Гёзлеме,土耳其薄饼,ギョズレメ,괴즐레메
+data.tool.recipes.sarimsakli_yogurt.name,Sarımsaklı Yoğurt,Garlic Yogurt,Knoblauchjoghurt,Yaourt à l'ail,Yogur de ajo,Iogurte de alho,Чесночный йогурт,蒜香酸奶,ガーリックヨーグルト,마늘 요거트
+data.tool.recipes.findik_ezmesi.name,Fındık Ezmesi,Hazelnut Paste,Haselnusspaste,Pâte de noisette,Pasta de avellana,Pasta de avelã,Ореховая паста,榛子酱,ヘーゼルナッツペースト,헤이즐넛 페이스트
+data.tool.recipes.kavurma.name,Kavurma,Kavurma,Kavurma,Kavurma,Kavurma,Kavurma,Кавурма,卡乌尔玛肉,カヴルマ,카부르마
+data.tool.recipes.ayran.name,Ayran,Ayran,Ayran,Ayran,Ayran,Ayran,Айран,艾兰酸奶,アイラン,아이란
+data.tool.recipes.pilav.name,Pilav,Pilaf,Pilaw,Pilaf,Pilaf,Pilaf,Плов,抓饭,ピラフ,필라프
+data.tool.recipes.acili_ezme.name,Acılı Ezme,Spicy Ezme,Scharfes Ezme,Ezme pimenté,Ezme picante,Ezme picante,Острая эзме,辣酱泥,辛いエズメ,매운 에즈메
+data.tool.recipes.tursu.name,Turşu,Pickles,Eingelegtes Gemüse,Pickles,Encurtidos,Picles,Соленья,腌菜,ピクルス,절임
+data.tool.recipes.sucuk.name,Sucuk,Sucuk,Sucuk,Sucuk,Sucuk,Sucuk,Суджук,苏朱克香肠,スジュク,수죽
+data.tool.recipes.lahmacun.name,Lahmacun,Lahmacun,Lahmacun,Lahmacun,Lahmacun,Lahmacun,Лахмаджун,土耳其肉饼,ラフマジュン,라흐마준
+data.tool.recipes.bal_kaymak.name,Bal Kaymak,Honey and Cream,Honig mit Rahm,Crème au miel,Nata con miel,Nata com mel,Мёд со сливками,蜂蜜奶油,はちみつクリーム,꿀 크림
+data.tool.recipes.misir_ekmegi.name,Mısır Ekmeği,Cornbread,Maisbrot,Pain de maïs,Pan de maíz,Pão de milho,Кукурузный хлеб,玉米面包,コーンブレッド,옥수수빵
+data.tool.recipes.karpuz_peynir.name,Karpuz Peynir,Watermelon and Cheese,Wassermelone mit Käse,Pastèque et fromage,Sandía con queso,Melancia com queijo,Арбуз с сыром,西瓜配奶酪,スイカとチーズ,수박과 치즈
+data.tool.recipes.kaktus_serbeti.name,Kaktüs Şerbeti,Cactus Sherbet,Kaktus-Sorbet,Sorbet de cactus,Sorbete de cactus,Sorbet de cacto,Кактусовый шербет,仙人掌果汁,サボテンシャーベット,선인장 셔벗
+data.tool.recipes.kozde_misir.name,Közde Mısır,Roasted Corn,Gerösteter Mais,Maïs grillé,Maíz asado,Milho assado,Печёная кукуруза,烤玉米,焼きトウモロコシ,구운 옥수수
+data.tool.recipes.guvec.name,Güveç,Güveç Stew,Güveç-Eintopf,Ragoût güveç,Estofado güveç,Ensopado güveç,Гювеч,土锅炖菜,ギュヴェチ,귀베치
+data.tool.recipes.kar_cayi.name,Kar Çayı,Snow Tea,Schneetee,Thé des neiges,Té de nieve,Chá da neve,Снежный чай,雪茶,雪茶,눈차
+data.tool.recipes.pekmez.name,Pekmez,Grape Molasses,Traubensirup,Mélasse de raisin,Melaza de uva,Melado de uva,Виноградная патока,葡萄糖浆,ブドウ糖蜜,포도 조청
+data.tool.recipes.pancar_tatlisi.name,Pancar Tatlısı,Beet Dessert,Rübendessert,Dessert à la betterave,Postre de remolacha,Doce de beterraba,Десерт из свёклы,甜菜甜点,ビートのデザート,비트 디저트
+data.tool.recipes.baklava.name,Baklava,Baklava,Baklava,Baklava,Baklava,Baklava,Баклава,果仁蜜饼,バクラヴァ,바클라바
+data.tool.recipes.eksi_maya_ekmegi.name,Ekşi Maya Ekmeği,Sourdough Bread,Sauerteigbrot,Pain au levain,Pan de masa madre,Pão de fermentação natural,Хлеб на закваске,酸面包,サワードウパン,사워도우 빵
+data.tool.recipes.maya_corbasi.name,Maya Çorbası,Maya Soup,Maya-Suppe,Soupe de Maya,Sopa de Maya,Sopa de Maya,Суп Maya,Maya汤,Mayaスープ,Maya 수프
+data.tool.recipes.kooperatif_ziyafeti.name,Kooperatif Ziyafeti,Co-op Feast,Genossenschaftsfest,Festin de la coopérative,Banquete cooperativo,Banquete da cooperativa,Пир кооператива,合作社盛宴,協同組合の宴,협동조합 잔치
+data.tool.recipes.sirt_yazicisi.name,Sırt Yazıcısı,Backpack Printer,Rucksack-Drucker,Imprimante dorsale,Impresora de espalda,Impressora de costas,Ранцевый принтер,背负式打印机,背負い式プリンター,등짐 프린터
+data.tool.recipes.tabaklama_askisi.name,Tabaklama Askısı,Tanning Rack,Gerbgestell,Support de tannage,Soporte de curtido,Suporte de curtimento,Рама для дубления,制革架,なめし架,무두질 걸이
+data.tool.recipes.harman_yeri.name,Harman Yeri,Threshing Floor,Dreschplatz,Aire de battage,Era de trillar,Eira de debulha,Гумно,打谷场,脱穀場,타작마당
+data.tool.recipes.yuksek_firin.name,Yüksek Fırın,Blast Furnace,Hochofen,Haut fourneau,Alto horno,Alto-forno,Доменная печь,高炉,高炉,용광로
+data.tool.recipes.kimya_tezgahi.name,Kimya Tezgâhı,Chemistry Workbench,Chemie-Werkbank,Établi de chimie,Mesa de trabajo de química,Bancada de química,Химический верстак,化学工作台,化学作業台,화학 작업대
+data.tool.recipes.pres.name,Pres,Press,Presse,Presse,Prensa,Prensa,Пресс,压榨机,プレス機,압착기
+data.tool.recipes.mutfak.name,Mutfak,Kitchen,Küche,Cuisine,Cocina,Cozinha,Кухня,厨房,キッチン,주방
+data.tool.recipes.damitici.name,Damıtıcı,Distiller,Destillierapparat,Distillateur,Destilador,Destilador,Перегонный куб,蒸馏器,蒸留器,증류기
+data.tool.recipes.tursu_ficisi.name,Turşu Fıçısı,Pickle Barrel,Einlegefass,Baril à marinades,Barril de encurtidos,Barril de picles,Бочка для солений,腌菜桶,ピクルス樽,절임통
+data.tool.recipes.hasat_robotu.name,Hasat Robotu,Harvest Robot,Ernteroboter,Robot de récolte,Robot cosechador,Robô colhedor,Робот-жнец,收割机器人,収穫ロボット,수확 로봇
+data.tool.recipes.otomatik_yemlik.name,Otomatik Yemlik,Automatic Feeder,Automatischer Futtertrog,Mangeoire automatique,Comedero automático,Comedouro automático,Автокормушка,自动饲槽,自動餌箱,자동 여물통
+data.tool.recipes.yumurta_toplayici.name,Yumurta Toplayıcı,Egg Collector,Eiersammler,Collecteur d'œufs,Recolector de huevos,Coletor de ovos,Сборщик яиц,集蛋器,卵回収機,달걀 수집기
+data.tool.recipes.kompostor.name,Kompostör,Composter,Komposter,Composteur,Compostador,Composteira,Компостер,堆肥机,コンポスター,퇴비통
+data.tool.recipes.cam_ocagi.name,Cam Ocağı,Glass Furnace,Glasofen,Four à verre,Horno de vidrio,Forno de vidro,Стекловаренная печь,玻璃炉,ガラス炉,유리 가마
+data.tool.recipes.elektronik_tezgahi.name,Elektronik Tezgâhı,Electronics Workbench,Elektronik-Werkbank,Établi électronique,Mesa de trabajo electrónica,Bancada eletrônica,Электронный верстак,电子工作台,電子作業台,전자 작업대
+data.tool.recipes.montaj_makinesi.name,Montaj Makinesi,Assembler,Montagemaschine,Machine d'assemblage,Máquina de montaje,Máquina de montagem,Сборочная машина,装配机,組立機,조립기
+data.tool.recipes.rafineri.name,Rafineri,Refinery,Raffinerie,Raffinerie,Refinería,Refinaria,Нефтеперерабатывающий завод,炼油厂,精製所,정제소
+data.tool.recipes.sera_kontrol_unitesi.name,Sera Kontrol Ünitesi,Greenhouse Control Unit,Gewächshaus-Steuereinheit,Unité de contrôle de serre,Unidad de control de invernadero,Unidade de controle de estufa,Блок управления теплицей,温室控制单元,温室制御ユニット,온실 제어 장치
+data.tool.recipes.ekim_robotu.name,Ekim Robotu,Planting Robot,Pflanzroboter,Robot planteur,Robot sembrador,Robô plantador,Робот-сеятель,播种机器人,植え付けロボット,파종 로봇
+data.tool.recipes.sagim_kirkim_kolu.name,Sağım-Kırkım Kolu,Milking-Shearing Arm,Melk-Schur-Arm,Bras de traite et tonte,Brazo de ordeño y esquila,Braço de ordenha e tosquia,Рука для дойки и стрижки,挤奶剪毛机械臂,搾乳・刈毛アーム,착유·털깎이 팔
+data.tool.recipes.paketleyici.name,Paketleyici,Packager,Verpacker,Emballeur,Empaquetador,Empacotador,Упаковщик,打包机,梱包機,포장기
+data.tool.recipes.sondaj_kulesi.name,Sondaj Kulesi,Drilling Tower,Bohrturm,Tour de forage,Torre de perforación,Torre de perfuração,Буровая вышка,钻井塔,掘削タワー,시추탑
+data.tool.recipes.kristal_kesici.name,Kristal Kesici,Crystal Cutter,Kristallschneider,Découpeur de cristal,Cortador de cristal,Cortador de cristal,Резак кристаллов,水晶切割机,クリスタルカッター,크리스탈 절단기
+data.tool.recipes.batarya_tezgahi.name,Batarya Tezgâhı,Battery Workbench,Batterie-Werkbank,Établi de batteries,Mesa de trabajo de baterías,Bancada de baterias,Аккумуляторный верстак,电池工作台,バッテリー作業台,배터리 작업대
+data.tool.recipes.zeplin_hangari.name,Zeplin Hangarı,Zeppelin Hangar,Zeppelin-Hangar,Hangar à zeppelin,Hangar de zepelín,Hangar de zepelim,Ангар для дирижабля,飞艇机库,飛行船格納庫,비행선 격납고
+data.tool.recipes.maya_dokumhanesi.name,Maya Dökümhanesi,Maya Foundry,Maya-Gießerei,Fonderie de Maya,Fundición de Maya,Fundição de Maya,Литейная Maya,Maya铸造厂,Maya鋳造所,Maya 주조소
+data.tool.recipes.kabartma_odasi.name,Kabartma Odası,Puffing Room,Aufblähkammer,Salle de gonflage,Sala de hinchado,Sala de inchamento,Комната вздутия,膨胀室,膨張室,부풀림실
+data.tool.recipes.ark_eki.name,Ark Eki,Arc Attachment,Lichtbogen-Aufsatz,Accessoire d'arc,Accesorio de arco,Acessório de arco,Дуговая насадка,电弧附件,アーク拡張パーツ,아크 부착물
+data.tool.recipes.celik.name,Çelik,Steel,Stahl,Acier,Acero,Aço,Сталь,钢,鋼,강철
+data.tool.recipes.titan_ingot.name,Titan Külçe,Titanium Ingot,Titanbarren,Lingot de titane,Lingote de titanio,Lingote de titânio,Титановый слиток,钛锭,チタンインゴット,티타늄 주괴
+data.tool.recipes.kaucuk.name,Kauçuk,Rubber,Gummi,Caoutchouc,Caucho,Borracha,Резина,橡胶,ゴム,고무
+data.tool.recipes.bitkisel_yag.name,Bitkisel Yağ,Vegetable Oil,Pflanzenöl,Huile végétale,Aceite vegetal,Óleo vegetal,Растительное масло,植物油,植物油,식물성 기름
+data.tool.recipes.barut.name,Barut,Gunpowder,Schießpulver,Poudre à canon,Pólvora,Pólvora,Порох,火药,火薬,화약
+data.tool.recipes.kimyasal_gubre.name,Kimyasal Gübre,Chemical Fertilizer,Chemiedünger,Engrais chimique,Fertilizante químico,Fertilizante químico,Химическое удобрение,化学肥料,化学肥料,화학 비료
+data.tool.recipes.havan_mermisi.name,Havan Mermisi,Mortar Shell,Mörsergranate,Obus de mortier,Proyectil de mortero,Projétil de morteiro,Миномётный снаряд,迫击炮弹,迫撃砲弾,박격포탄
+data.tool.recipes.maya_siringasi.name,Maya Şırıngası,Maya Syringe,Maya-Spritze,Seringue de Maya,Jeringa de Maya,Seringa de Maya,Шприц Maya,Maya注射器,Maya注射器,Maya 주사기
+data.tool.recipes.biyoyakit.name,Biyoyakıt,Biofuel,Biokraftstoff,Biocarburant,Biocombustible,Biocombustível,Биотопливо,生物燃料,バイオ燃料,바이오연료
+data.tool.recipes.cam.name,Cam,Glass,Glas,Verre,Vidrio,Vidro,Стекло,玻璃,ガラス,유리
+data.tool.recipes.devre.name,Devre,Circuit,Schaltkreis,Circuit,Circuito,Circuito,Схема,电路,回路,회로
+data.tool.recipes.plastik.name,Plastik,Plastic,Kunststoff,Plastique,Plástico,Plástico,Пластик,塑料,プラスチック,플라스틱
+data.tool.recipes.termal_kumas.name,Termal Kumaş,Thermal Fabric,Thermostoff,Tissu thermique,Tela térmica,Tecido térmico,Термоткань,保温织物,断熱布,보온 천
+data.tool.recipes.kristal_lens.name,Kristal Lens,Crystal Lens,Kristalllinse,Lentille de cristal,Lente de cristal,Lente de cristal,Кристаллическая линза,水晶透镜,クリスタルレンズ,크리스탈 렌즈
+data.tool.recipes.aku_hucresi.name,Akü Hücresi,Battery Cell,Akkuzelle,Cellule de batterie,Celda de batería,Célula de bateria,Аккумуляторная ячейка,电池单元,バッテリーセル,배터리 셀
+data.tool.recipes.mayali_alasim.name,Mayalı Alaşım,Maya Alloy,Maya-Legierung,Alliage de Maya,Aleación de Maya,Liga de Maya,Сплав Maya,Maya合金,Maya合金,Maya 합금
+data.tool.recipes.mayali_beton.name,Mayalı Beton,Leavened Concrete,Hefebeton,Béton levé,Hormigón fermentado,Concreto fermentado,Дрожжевой бетон,发酵混凝土,発酵コンクリート,발효 콘크리트
+data.tool.recipes.reaktor_cubugu.name,Reaktör Çubuğu,Reactor Rod,Reaktorstab,Barre de réacteur,Barra de reactor,Barra de reator,Стержень реактора,反应堆燃料棒,原子炉棒,원자로 막대
+data.tool.recipes.su_carki.name,Su Çarkı,Water Wheel,Wasserrad,Roue à eau,Rueda hidráulica,Roda-d'água,Водяное колесо,水车,水車,물레바퀴
+data.tool.recipes.biyoyakit_jeneratoru.name,Biyoyakıt Jeneratörü,Biofuel Generator,Biokraftstoff-Generator,Générateur de biocarburant,Generador de biocombustible,Gerador de biocombustível,Биотопливный генератор,生物燃料发电机,バイオ燃料発電機,바이오연료 발전기
+data.tool.recipes.gunes_paneli.name,Güneş Paneli,Solar Panel,Solarpanel,Panneau solaire,Panel solar,Painel solar,Солнечная панель,太阳能板,ソーラーパネル,태양광 패널
+data.tool.recipes.cizbiz_tanki.name,Cızbız Tankı,Cızbız Tank,Cızbız-Tank,Réservoir Cızbız,Tanque Cızbız,Tanque Cızbız,Бак Cızbız,Cızbız罐,Cızbızタンク,Cızbız 탱크
+data.tool.recipes.kabarma_toplayicisi.name,Kabarma Toplayıcısı,Kabarma Collector,Kabarma-Sammler,Collecteur de Kabarma,Colector de Kabarma,Coletor de Kabarma,Коллектор Kabarma,Kabarma收集器,Kabarma収集器,Kabarma 수집기
+data.tool.recipes.maya_reaktoru.name,Maya Reaktörü,Maya Reactor,Maya-Reaktor,Réacteur Maya,Reactor Maya,Reator Maya,Реактор Maya,Maya反应堆,Mayaリアクター,Maya 원자로
+data.tool.recipes.aku_mk2.name,Akü Mk2,Battery Mk2,Akku Mk2,Batterie Mk2,Batería Mk2,Bateria Mk2,Аккумулятор Mk2,电池 Mk2,バッテリー Mk2,배터리 Mk2
+data.tool.recipes.aku_mk3.name,Akü Mk3,Battery Mk3,Akku Mk3,Batterie Mk3,Batería Mk3,Bateria Mk3,Аккумулятор Mk3,电池 Mk3,バッテリー Mk3,배터리 Mk3
+data.tool.recipes.aku_mk4.name,Akü Mk4,Battery Mk4,Akku Mk4,Batterie Mk4,Batería Mk4,Bateria Mk4,Аккумулятор Mk4,电池 Mk4,バッテリー Mk4,배터리 Mk4
+data.tool.recipes.sigorta_kutusu.name,Sigorta Kutusu,Fuse Box,Sicherungskasten,Boîte à fusibles,Caja de fusibles,Caixa de fusíveis,Блок предохранителей,保险丝盒,ヒューズボックス,퓨즈 박스
+data.tool.recipes.salter_kolu.name,Şalter Kolu,Switch Lever,Schalthebel,Levier d'interrupteur,Palanca de interruptor,Alavanca de interruptor,Рычаг выключателя,开关拉杆,スイッチレバー,스위치 레버
+data.tool.recipes.sayac.name,Sayaç,Counter,Zähler,Compteur,Contador,Contador,Счётчик,计数器,カウンター,카운터
+data.tool.recipes.zamanlayici.name,Zamanlayıcı,Timer,Zeitschaltuhr,Minuterie,Temporizador,Temporizador,Таймер,定时器,タイマー,타이머
+data.tool.recipes.hareket_sensoru.name,Hareket Sensörü,Motion Sensor,Bewegungssensor,Capteur de mouvement,Sensor de movimiento,Sensor de movimento,Датчик движения,运动传感器,モーションセンサー,움직임 센서
+data.tool.recipes.gun_gece_sensoru.name,Gün-Gece Sensörü,Day-Night Sensor,Tag-Nacht-Sensor,Capteur jour-nuit,Sensor día-noche,Sensor dia-noite,Датчик день-ночь,昼夜传感器,昼夜センサー,낮밤 센서
+data.tool.recipes.kabarma_sensoru.name,Kabarma Sensörü,Kabarma Sensor,Kabarma-Sensor,Capteur de Kabarma,Sensor de Kabarma,Sensor de Kabarma,Датчик Kabarma,Kabarma传感器,Kabarmaセンサー,Kabarma 센서
+data.tool.recipes.depo_sensoru.name,Depo Sensörü,Storage Sensor,Lagersensor,Capteur de stockage,Sensor de almacén,Sensor de armazenamento,Датчик склада,仓储传感器,倉庫センサー,창고 센서
+data.tool.recipes.guc_sensoru.name,Güç Sensörü,Power Sensor,Leistungssensor,Capteur de puissance,Sensor de energía,Sensor de energia,Датчик мощности,电力传感器,電力センサー,전력 센서
+data.tool.recipes.nem_sensoru.name,Nem Sensörü,Moisture Sensor,Feuchtigkeitssensor,Capteur d'humidité,Sensor de humedad,Sensor de umidade,Датчик влажности,湿度传感器,湿度センサー,습도 센서
+data.tool.recipes.kapi_ve.name,VE Kapısı,AND Gate,UND-Gatter,Porte ET,Puerta AND,Porta AND,Вентиль И,与门,ANDゲート,AND 게이트
+data.tool.recipes.kapi_veya.name,VEYA Kapısı,OR Gate,ODER-Gatter,Porte OU,Puerta OR,Porta OR,Вентиль ИЛИ,或门,ORゲート,OR 게이트
+data.tool.recipes.kapi_degil.name,DEĞİL Kapısı,NOT Gate,NICHT-Gatter,Porte NON,Puerta NOT,Porta NOT,Вентиль НЕ,非门,NOTゲート,NOT 게이트
+data.tool.recipes.karsilastirici.name,Karşılaştırıcı,Comparator,Komparator,Comparateur,Comparador,Comparador,Компаратор,比较器,コンパレーター,비교기
+data.tool.recipes.bellek.name,Bellek,Memory,Speicher,Mémoire,Memoria,Memória,Память,存储器,メモリー,메모리
+data.tool.recipes.siren.name,Siren,Siren,Sirene,Sirène,Sirena,Sirene,Сирена,警报器,サイレン,사이렌
+data.tool.recipes.sinyal_lambasi.name,Sinyal Lambası,Signal Lamp,Signallampe,Lampe de signalisation,Lámpara de señal,Lâmpada de sinal,Сигнальная лампа,信号灯,信号ランプ,신호등
+data.tool.recipes.bant.name,Bant,Conveyor Belt,Förderband,Tapis roulant,Cinta transportadora,Esteira,Конвейер,传送带,ベルトコンベア,컨베이어 벨트
+data.tool.recipes.ayirici.name,Ayırıcı,Splitter,Verteiler,Séparateur,Divisor,Divisor,Разветвитель,分流器,スプリッター,분배기
+data.tool.recipes.birlestirici.name,Birleştirici,Merger,Zusammenführer,Fusionneur,Fusionador,Mesclador,Объединитель,合流器,マージャー,합류기
+data.tool.recipes.tasima_kolu.name,Kol,Arm,Arm,Bras,Brazo,Braço,Манипулятор,机械臂,アーム,팔
+data.tool.recipes.boru.name,Boru,Pipe,Rohr,Tuyau,Tubería,Tubo,Труба,管道,パイプ,파이프
+data.tool.recipes.pompa.name,Pompa,Pump,Pumpe,Pompe,Bomba,Bomba,Насос,泵,ポンプ,펌프
+data.tool.recipes.drone_istasyonu.name,Drone İstasyonu,Drone Station,Drohnenstation,Station de drones,Estación de drones,Estação de drones,Станция дронов,无人机站,ドローンステーション,드론 정거장
+data.tool.recipes.teleferik_istasyonu.name,Teleferik İstasyonu,Cable Car Station,Seilbahnstation,Station de téléphérique,Estación de teleférico,Estação de teleférico,Станция канатной дороги,缆车站,ロープウェイ駅,케이블카 정거장
+data.tool.recipes.teleferik_diregi.name,Teleferik Direği,Cable Car Pylon,Seilbahnmast,Pylône de téléphérique,Torre de teleférico,Torre de teleférico,Опора канатной дороги,缆车支柱,ロープウェイ支柱,케이블카 지주
+data.tool.recipes.tabaklanmis_deri.name,Tabaklanmış Deri,Tanned Leather,Gegerbtes Leder,Cuir tanné,Cuero curtido,Couro curtido,Выделанная кожа,鞣制皮革,なめし革,무두질 가죽
+data.tool.recipes.wheat_seed.name,Buğday Tohumu,Wheat Seed,Weizensamen,Graine de blé,Semilla de trigo,Semente de trigo,Семена пшеницы,小麦种子,小麦の種,밀 씨앗
+data.tool.recipes.pumpkin_seed.name,Kabak Tohumu,Pumpkin Seed,Kürbissamen,Graine de citrouille,Semilla de calabaza,Semente de abóbora,Семена тыквы,南瓜种子,カボチャの種,호박 씨앗
+data.tool.recipes.sunflower_seed.name,Ayçiçeği Tohumu,Sunflower Seed,Sonnenblumensamen,Graine de tournesol,Semilla de girasol,Semente de girassol,Семена подсолнуха,向日葵种子,ヒマワリの種,해바라기 씨앗
+data.tool.recipes.tomato_seed.name,Domates Tohumu,Tomato Seed,Tomatensamen,Graine de tomate,Semilla de tomate,Semente de tomate,Семена помидора,番茄种子,トマトの種,토마토 씨앗
+data.tool.recipes.garlic_seed.name,Sarımsak Dişi,Garlic Clove,Knoblauchzehe,Gousse d'ail,Diente de ajo,Dente de alho,Зубчик чеснока,蒜瓣,ニンニクの片,마늘쪽
+data.tool.recipes.kompost.name,Kompost,Compost,Kompost,Compost,Compost,Composto,Компост,堆肥,コンポスト,퇴비
+data.tool.recipes.sira.name,Şıra,Fresh Must,Traubenmost,Moût,Mosto,Mosto,Сусло,果汁,搾り汁,과즙
+data.tool.recipes.alev_kulesi.name,Alev Kulesi,Flame Tower,Flammenturm,Tour de flammes,Torre de llamas,Torre de chamas,Огненная башня,火焰塔,火炎タワー,화염탑
+data.tool.recipes.havan_kulesi.name,Havan Kulesi,Mortar Tower,Mörserturm,Tour de mortier,Torre de mortero,Torre de morteiro,Миномётная башня,迫击炮塔,迫撃砲タワー,박격포탑
+data.tool.recipes.ark_bobini.name,Ark Bobini,Arc Coil,Lichtbogenspule,Bobine d'arc,Bobina de arco,Bobina de arco,Дуговая катушка,电弧线圈,アークコイル,아크 코일
+data.tool.recipes.lazer_kulesi.name,Lazer Kulesi,Laser Tower,Laserturm,Tour laser,Torre láser,Torre laser,Лазерная башня,激光塔,レーザータワー,레이저탑
+data.tool.recipes.maya_topu_kulesi.name,Maya Topu Kulesi,Maya Cannon Tower,Maya-Kanonenturm,Tour canon Maya,Torre de cañón Maya,Torre de canhão Maya,Башня пушки Maya,Maya炮塔,Mayaキャノンタワー,Maya 대포탑
+data.tool.recipes.elektrikli_cit.name,Elektrikli Çit,Electric Fence,Elektrozaun,Clôture électrique,Cerca eléctrica,Cerca elétrica,Электрическая ограда,电栅栏,電気柵,전기 울타리
+data.tool.recipes.mayin.name,Mayın,Mine,Mine,Mine,Mina,Mina,Мина,地雷,地雷,지뢰
+data.tool.recipes.yag_hendegi.name,Yağ Hendeği,Oil Trench,Ölgraben,Fossé d'huile,Zanja de aceite,Vala de óleo,Масляный ров,油沟,油の堀,기름 도랑
+data.tool.recipes.dondurucu_puskurtucu.name,Dondurucu Püskürtücü,Freezing Sprayer,Frost-Sprüher,Pulvérisateur de gel,Pulverizador congelante,Pulverizador congelante,Замораживающий распылитель,冷冻喷雾器,冷凍スプレー,냉동 분무기
+data.tool.recipes.celik_kapi.name,Çelik Kapı,Steel Door,Stahltür,Porte en acier,Puerta de acero,Porta de aço,Стальная дверь,钢门,鋼鉄のドア,강철 문
+data.tool.recipes.cift_kanat_kapi.name,Çift Kanat Kapı,Double Door,Doppeltür,Porte double,Puerta doble,Porta dupla,Двустворчатая дверь,双开门,両開きドア,양문
+data.tool.recipes.garaj_kapisi.name,Garaj Kapısı,Garage Door,Garagentor,Porte de garage,Puerta de garaje,Porta de garagem,Гаражные ворота,车库门,ガレージドア,차고 문
+data.tool.recipes.tavan_kapagi.name,Tavan Kapağı,Ceiling Hatch,Deckenluke,Trappe de plafond,Trampilla de techo,Alçapão de teto,Потолочный люк,天花板活门,天井ハッチ,천장 해치
+data.tool.recipes.el_merdiveni.name,El Merdiveni,Ladder,Leiter,Échelle,Escalera de mano,Escada de mão,Лестница,梯子,はしご,사다리
+data.tool.recipes.ambar.name,Ambar,Granary,Kornspeicher,Grenier,Granero,Celeiro,Амбар,谷仓,穀倉,곡창
+data.tool.recipes.silo.name,Silo,Silo,Silo,Silo,Silo,Silo,Силос,筒仓,サイロ,사일로
+data.tool.recipes.sivi_tanki.name,Sıvı Tankı,Liquid Tank,Flüssigkeitstank,Réservoir de liquide,Tanque de líquido,Tanque de líquido,Резервуар для жидкости,液体罐,液体タンク,액체 탱크
+data.tool.recipes.akilli_depo.name,Akıllı Depo,Smart Storage,Intelligentes Lager,Entrepôt intelligent,Almacén inteligente,Armazém inteligente,Умный склад,智能仓库,スマート倉庫,스마트 창고
+data.tool.recipes.tohum_dolabi.name,Tohum Dolabı,Seed Cabinet,Saatgutschrank,Armoire à graines,Armario de semillas,Armário de sementes,Шкаф для семян,种子柜,種子キャビネット,씨앗 보관함
+data.tool.recipes.alet_askisi.name,Alet Askısı,Tool Rack,Werkzeughalter,Support d'outils,Soporte de herramientas,Suporte de ferramentas,Подставка для инструментов,工具架,工具掛け,도구 걸이
+data.tool.recipes.kupa_rafi.name,Kupa Rafı,Trophy Shelf,Trophäenregal,Étagère à trophées,Estante de trofeos,Prateleira de troféus,Полка для кубков,奖杯架,トロフィー棚,트로피 선반
+data.tool.recipes.yatak.name,Yatak,Bed,Bett,Lit,Cama,Cama,Кровать,床,ベッド,침대
+data.tool.recipes.ranza.name,Ranza,Bunk Bed,Etagenbett,Lits superposés,Litera,Beliche,Двухъярусная кровать,上下铺,二段ベッド,이층 침대
+data.tool.recipes.sedir.name,Sedir,Divan,Diwan,Divan,Diván,Divã,Диван,长榻,ディバン,디반
+data.tool.recipes.masa.name,Masa,Table,Tisch,Table,Mesa,Mesa,Стол,桌子,テーブル,탁자
+data.tool.recipes.sandalye.name,Sandalye,Chair,Stuhl,Chaise,Silla,Cadeira,Стул,椅子,椅子,의자
+data.tool.recipes.hali.name,Halı,Rug,Teppich,Tapis,Alfombra,Tapete,Ковёр,地毯,ラグ,러그
+data.tool.recipes.soba.name,Soba,Stove,Ofen,Poêle,Estufa,Fogão a lenha,Печь,炉子,ストーブ,난로
+data.tool.recipes.fener.name,Fener,Lantern,Laterne,Lanterne,Farol,Lanterna,Фонарь,灯笼,ランタン,랜턴
+data.tool.recipes.projektor.name,Projektör,Floodlight,Scheinwerfer,Projecteur,Foco,Holofote,Прожектор,探照灯,投光器,투광기
+data.tool.recipes.nilufer_saksisi.name,Nilüfer Saksısı,Water Lily Pot,Seerosentopf,Pot de nénuphar,Maceta de nenúfar,Vaso de nenúfar,Горшок с кувшинкой,睡莲盆,スイレン鉢,수련 화분
+data.tool.recipes.sokak_lambasi.name,Sokak Lambası,Street Lamp,Straßenlaterne,Lampadaire,Farola,Poste de luz,Уличный фонарь,路灯,街灯,가로등
+data.tool.recipes.yagmurlama.name,Yağmurlama,Sprinkler,Regner,Arroseur,Aspersor,Aspersor,Спринклер,洒水器,スプリンクラー,스프링클러
+data.tool.recipes.damla_hatti.name,Damla Hattı,Drip Line,Tropfleitung,Ligne goutte-à-goutte,Línea de goteo,Linha de gotejamento,Капельная линия,滴灌管,点滴ライン,점적 호스
+data.tool.recipes.buyutme_lambasi.name,Büyütme Lambası,Grow Lamp,Wachstumslampe,Lampe de croissance,Lámpara de cultivo,Lâmpada de cultivo,Лампа для роста,植物生长灯,育成ライト,식물 성장등
+data.tool.recipes.kompost_kasasi.name,Kompost Kasası,Compost Bin,Kompostkiste,Bac à compost,Caja de compost,Caixa de composto,Компостный ящик,堆肥箱,堆肥ボックス,퇴비 상자
+data.tool.recipes.saksi.name,Saksı,Flowerpot,Blumentopf,Pot de fleurs,Maceta,Vaso,Горшок,花盆,植木鉢,화분
+data.tool.recipes.yukseltilmis_yatak.name,Yükseltilmiş Yatak,Raised Bed,Hochbeet,Carré surélevé,Bancal elevado,Canteiro elevado,Приподнятая грядка,高架种植床,レイズドベッド,높은 화단
+data.tool.recipes.sirik.name,Sırık,Pole,Stange,Perche,Pértiga,Vara,Шест,竿,ポール,장대
+data.tool.recipes.tarla_tabelasi.name,Tarla Tabelası,Field Sign,Feldschild,Panneau de champ,Letrero de campo,Placa de campo,Табличка поля,农田标牌,畑の看板,밭 표지판
+data.tool.recipes.harita_masasi.name,Harita Masası,Map Table,Kartentisch,Table de cartes,Mesa de mapas,Mesa de mapas,Картографический стол,地图桌,地図テーブル,지도 탁자
+data.tool.recipes.is_emri_panosu.name,İş Emri Panosu,Work Order Board,Auftragstafel,Tableau des commandes,Tablero de órdenes de trabajo,Quadro de ordens de serviço,Доска заказов,工单板,作業指示ボード,작업 지시판
+data.tool.recipes.borsa_tahtasi.name,Borsa Tahtası,Exchange Board,Börsentafel,Tableau de bourse,Tablero de bolsa,Quadro da bolsa,Биржевая доска,交易板,取引ボード,시세판
+data.tool.recipes.katalog_terminali.name,Katalog Terminali,Catalog Terminal,Katalog-Terminal,Terminal de catalogue,Terminal de catálogo,Terminal de catálogo,Каталожный терминал,目录终端,カタログ端末,카탈로그 단말기
+data.tool.recipes.tohum_carki.name,Tohum Çarkı,Seed Wheel,Saatgutrad,Roue de graines,Rueda de semillas,Roda de sementes,Колесо семян,种子转盘,種子ホイール,씨앗 룰렛
+data.tool.recipes.gardirop.name,Gardırop,Wardrobe,Kleiderschrank,Garde-robe,Armario,Guarda-roupa,Гардероб,衣柜,ワードローブ,옷장
+data.tool.recipes.tabela.name,Tabela,Sign,Schild,Panneau,Letrero,Placa,Вывеска,招牌,看板,간판
+data.tool.recipes.saksi_cicegi.name,Saksı Çiçeği,Potted Flower,Topfblume,Fleur en pot,Flor en maceta,Flor em vaso,Цветок в горшке,盆花,鉢植えの花,화분 꽃
+data.tool.recipes.duvar_halisi.name,Duvar Halısı,Wall Hanging,Wandteppich,Tapisserie murale,Tapiz de pared,Tapeçaria de parede,Настенный ковёр,挂毯,壁掛けタペストリー,벽걸이 태피스트리
+data.tool.recipes.tablo.name,Tablo,Painting,Gemälde,Tableau,Cuadro,Quadro,Картина,画作,絵画,그림
+data.tool.recipes.ekip_bayragi.name,Ekip Bayrağı,Crew Flag,Teamflagge,Drapeau d'équipe,Bandera del equipo,Bandeira da equipe,Флаг команды,队旗,チームの旗,팀 깃발
+data.tool.recipes.ata_heykeli.name,Ata Heykeli,Ata Statue,Ata-Statue,Statue d'Ata,Estatua de Ata,Estátua de Ata,Статуя Ata,Ata雕像,Ata像,Ata 석상
+data.tool.recipes.ruzgar_cani.name,Rüzgâr Çanı,Wind Chime,Windspiel,Carillon éolien,Campana de viento,Sino de vento,Ветряной колокольчик,风铃,風鈴,풍경
+data.tool.recipes.kus_evi.name,Kuş Evi,Birdhouse,Vogelhaus,Nichoir,Casa de pájaros,Casa de passarinho,Скворечник,鸟屋,巣箱,새집
+data.tool.recipes.gidak_cucesi.name,Gıdak Cücesi,Gıdak Gnome,Gıdak-Gartenzwerg,Nain de jardin Gıdak,Gnomo de Gıdak,Gnomo de Gıdak,Гном Gıdak,Gıdak地精,Gıdakノーム,Gıdak 노움
+data.tool.recipes.cesme.name,Çeşme,Fountain,Brunnen,Fontaine,Fuente,Fonte,Фонтан,喷泉,噴水,분수
+data.tool.recipes.hamak.name,Hamak,Hammock,Hängematte,Hamac,Hamaca,Rede,Гамак,吊床,ハンモック,해먹
+data.tool.recipes.salincak.name,Salıncak,Swing,Schaukel,Balançoire,Columpio,Balanço,Качели,秋千,ブランコ,그네
+data.tool.recipes.kamp_atesi.name,Kamp Ateşi,Campfire,Lagerfeuer,Feu de camp,Fogata,Fogueira,Костёр,篝火,キャンプファイヤー,모닥불
+data.tool.recipes.raf.name,Raf,Shelf,Regal,Étagère,Estante,Prateleira,Полка,架子,棚,선반
+data.tool.recipes.kitaplik.name,Kitaplık,Bookshelf,Bücherregal,Bibliothèque,Librería,Estante de livros,Книжный шкаф,书架,本棚,책장
+data.tool.recipes.saat.name,Saat,Clock,Uhr,Horloge,Reloj,Relógio,Часы,时钟,時計,시계
+data.tool.recipes.radyo.name,Radyo,Radio,Radio,Radio,Radio,Rádio,Радио,收音机,ラジオ,라디오
+data.tool.recipes.semaver.name,Semaver,Samovar,Samowar,Samovar,Samovar,Samovar,Самовар,茶炊,サモワール,사모바르
+data.tool.recipes.kilim.name,Kilim,Kilim,Kilim,Kilim,Kilim,Kilim,Килим,基里姆毯,キリム,킬림
+data.tool.recipes.arac_projektoru.name,Projektör,Floodlight,Scheinwerfer,Projecteur,Foco,Holofote,Прожектор,探照灯,投光器,투광기
+data.tool.recipes.kooperatif_tulumu.name,Kooperatif Tulumu,Co-op Overalls,Genossenschafts-Overall,Combinaison de la coopérative,Mono de la cooperativa,Macacão da cooperativa,Комбинезон кооператива,合作社连体服,協同組合のつなぎ,협동조합 작업복
+data.tool.recipes.deri_yelek.name,Deri Yelek,Leather Vest,Lederweste,Gilet en cuir,Chaleco de cuero,Colete de couro,Кожаный жилет,皮背心,革のベスト,가죽 조끼
+data.tool.recipes.demir_plaka.name,Demir Plaka,Iron Plate,Eisenplatte,Plaque de fer,Placa de hierro,Placa de ferro,Железная пластина,铁板,鉄板,철판
+data.tool.recipes.celik_zirh.name,Çelik Zırh,Steel Armor,Stahlrüstung,Armure d'acier,Armadura de acero,Armadura de aço,Стальная броня,钢甲,鋼の鎧,강철 갑옷
+data.tool.recipes.titan_zirh.name,Titan Zırh,Titan Armor,Titanrüstung,Armure de titane,Armadura de titán,Armadura de titânio,Титановая броня,钛甲,チタンの鎧,티타늄 갑옷
+data.tool.recipes.kristal_zirh.name,Kristal Zırh,Crystal Armor,Kristallrüstung,Armure de cristal,Armadura de cristal,Armadura de cristal,Кристальная броня,水晶甲,クリスタルの鎧,크리스탈 갑옷
+data.tool.recipes.mayali_zirh.name,Mayalı Zırh,Maya Armor,Maya-Rüstung,Armure de Maya,Armadura de Maya,Armadura de Maya,Броня Maya,Maya护甲,Mayaの鎧,Maya 갑옷
+data.tool.recipes.serin_yelek.name,Serin Yelek,Cooling Vest,Kühlweste,Gilet rafraîchissant,Chaleco refrescante,Colete refrescante,Охлаждающий жилет,降温背心,冷却ベスト,쿨링 조끼
+data.tool.recipes.termal_astar.name,Termal Astar,Thermal Lining,Thermofutter,Doublure thermique,Forro térmico,Forro térmico,Термоподкладка,保暖内衬,保温ライナー,보온 안감
+data.tool.recipes.maya_yalitimi.name,Maya Yalıtımı,Maya Insulation,Maya-Isolierung,Isolation Maya,Aislamiento de Maya,Isolamento de Maya,Изоляция Maya,Maya隔热层,Maya断熱材,Maya 단열재
+data.tool.recipes.planor.name,Planör,Glider,Gleiter,Planeur,Planeador,Planador,Планёр,滑翔翼,グライダー,글라이더
+data.tool.recipes.cift_ziplama_tabani.name,Çift Zıplama Tabanı,Double Jump Soles,Doppelsprung-Sohlen,Semelles de double saut,Suelas de doble salto,Solas de pulo duplo,Подошвы двойного прыжка,二段跳鞋底,二段ジャンプの靴底,이중 점프 밑창
+data.tool.recipes.genis_canta.name,Geniş Çanta,Large Bag,Große Tasche,Grand sac,Bolsa grande,Bolsa grande,Большая сумка,大背包,大きなカバン,큰 가방
+data.tool.recipes.kemer_uzatmasi.name,Kemer Uzatması,Belt Extension,Gürtelerweiterung,Extension de ceinture,Extensión de cinturón,Extensão de cinto,Расширение пояса,腰带扩展,ベルト拡張,벨트 확장
+data.tool.recipes.aku_paketi.name,Akü Paketi,Battery Pack,Akkupack,Pack de batterie,Paquete de batería,Pacote de bateria,Аккумуляторный блок,电池组,バッテリーパック,배터리 팩
+data.tool.recipes.hizli_sarj.name,Hızlı Şarj,Fast Charge,Schnellladung,Charge rapide,Carga rápida,Carga rápida,Быстрая зарядка,快速充电,急速充電,고속 충전
+data.tool.recipes.miknatis_eldiveni.name,Mıknatıs Eldiveni,Magnet Glove,Magnethandschuh,Gant magnétique,Guante magnético,Luva magnética,Магнитная перчатка,磁铁手套,磁石グローブ,자석 장갑
+data.tool.recipes.far.name,Far,Headlight,Scheinwerfer,Phare,Faro,Farol,Фара,车灯,ヘッドライト,전조등
+data.tool.recipes.yonlu_parasut.name,Yönlü Paraşüt,Steerable Parachute,Lenkbarer Fallschirm,Parachute dirigeable,Paracaídas dirigible,Paraquedas direcionável,Управляемый парашют,可操控降落伞,操縦可能なパラシュート,조종 낙하산
+data.tool.recipes.amortisor.name,Amortisör,Shock Absorber,Stoßdämpfer,Amortisseur,Amortiguador,Amortecedor,Амортизатор,减震器,ショックアブソーバー,충격 흡수기
+data.tool.recipes.yuzgec.name,Yüzgeç,Fin,Flosse,Palme,Aleta,Nadadeira,Ласты,脚蹼,フィン,오리발
+data.tool.recipes.hayvan_dudugu.name,Hayvan Düdüğü,Animal Whistle,Tierpfeife,Sifflet pour animaux,Silbato para animales,Apito para animais,Свисток для животных,动物哨,動物の笛,동물 호루라기
+data.tool.recipes.tamir_kiti.name,Tamir Kiti,Repair Kit,Reparaturset,Kit de réparation,Kit de reparación,Kit de reparo,Ремонтный набор,修理包,修理キット,수리 키트
+data.tool.recipes.kalkan_jeneratoru.name,Kalkan Jeneratörü,Shield Generator,Schildgenerator,Générateur de bouclier,Generador de escudo,Gerador de escudo,Генератор щита,护盾发生器,シールド発生器,방패 발생기
+data.tool.recipes.capa_mk2.name,Çapa Mk.2,Çapa Mk.2,Çapa Mk.2,Çapa Mk.2,Çapa Mk.2,Çapa Mk.2,Çapa Mk.2,Çapa Mk.2,Çapa Mk.2,Çapa Mk.2
+data.tool.recipes.capa_mk3.name,Çapa Mk.3,Çapa Mk.3,Çapa Mk.3,Çapa Mk.3,Çapa Mk.3,Çapa Mk.3,Çapa Mk.3,Çapa Mk.3,Çapa Mk.3,Çapa Mk.3
+data.tool.recipes.capa_mk4.name,Çapa Mk.4,Çapa Mk.4,Çapa Mk.4,Çapa Mk.4,Çapa Mk.4,Çapa Mk.4,Çapa Mk.4,Çapa Mk.4,Çapa Mk.4,Çapa Mk.4
+data.tool.recipes.capa_mk5.name,Çapa Mk.5,Çapa Mk.5,Çapa Mk.5,Çapa Mk.5,Çapa Mk.5,Çapa Mk.5,Çapa Mk.5,Çapa Mk.5,Çapa Mk.5,Çapa Mk.5
+data.tool.recipes.capa_mk6.name,Çapa Mk.6,Çapa Mk.6,Çapa Mk.6,Çapa Mk.6,Çapa Mk.6,Çapa Mk.6,Çapa Mk.6,Çapa Mk.6,Çapa Mk.6,Çapa Mk.6
+data.tool.recipes.alev_puskurtecu.name,Alev Püskürteci,Flamethrower,Flammenwerfer,Lance-flammes,Lanzallamas,Lança-chamas,Огнемёт,火焰喷射器,火炎放射器,화염방사기
+data.tool.recipes.havan.name,Havan,Mortar,Mörser,Mortier,Mortero,Almofariz,Ступка,研钵,乳鉢,절구
+data.tool.recipes.ark.name,Ark,Arc,Lichtbogen,Arc,Arco,Arco,Дуга,电弧,アーク,아크
+data.tool.recipes.tohum_makinalisi.name,Tohum Makinalısı,Seed Machine Gun,Samen-Maschinengewehr,Mitrailleuse à graines,Ametralladora de semillas,Metralhadora de sementes,Семенной пулемёт,种子机枪,種マシンガン,씨앗 기관총
+data.tool.recipes.ayaz_lazeri.name,Ayaz Lazeri,Frost Laser,Frostlaser,Laser de givre,Láser de escarcha,Laser de gelo,Морозный лазер,霜冻激光,霜のレーザー,서리 레이저
+data.tool.recipes.yercekimi.name,Yerçekimi,Gravity,Schwerkraft,Gravité,Gravedad,Gravidade,Гравитация,重力,重力,중력
+data.tool.recipes.maya_topu.name,Maya Topu,Maya Ball,Maya-Ball,Boule de Maya,Bola de Maya,Bola de Maya,Шар Maya,Maya球,Mayaボール,Maya 볼
+data.tool.foods.kozde_salgam.name,Közde Şalgam,Ember-Roasted Turnip,Geröstete Rübe,Navet braisé,Nabo asado,Nabo assado,Печёная репа,烤芜菁,焼きカブ,구운 순무
+data.tool.foods.haslanmis_yumurta.name,Haşlanmış Yumurta,Boiled Egg,Gekochtes Ei,Œuf bouilli,Huevo hervido,Ovo cozido,Варёное яйцо,煮鸡蛋,ゆで卵,삶은 달걀
+data.tool.foods.sebze_corbasi.name,Sebze Çorbası,Vegetable Soup,Gemüsesuppe,Soupe de légumes,Sopa de verduras,Sopa de legumes,Овощной суп,蔬菜汤,野菜スープ,야채 수프
+data.tool.foods.menemen.name,Menemen,Menemen,Menemen,Menemen,Menemen,Menemen,Менемен,梅内门炒蛋,メネメン,메네멘
+data.tool.foods.bazlama.name,Bazlama,Bazlama,Bazlama,Bazlama,Bazlama,Bazlama,Базлама,巴兹拉玛饼,バズラマ,바즐라마
+data.tool.foods.izgara_et.name,Izgara Et,Grilled Meat,Gegrilltes Fleisch,Viande grillée,Carne a la parrilla,Carne grelhada,Мясо на гриле,烤肉,焼き肉,구운 고기
+data.tool.foods.salgam_suyu.name,Şalgam Suyu,Turnip Juice,Rübensaft,Jus de navet,Jugo de nabo,Suco de nabo,Сок из репы,萝卜汁,カブジュース,순무 주스
+data.tool.foods.mantar_sote.name,Mantar Sote,Sautéed Mushrooms,Gebratene Pilze,Champignons sautés,Hongos salteados,Cogumelos refogados,Жареные грибы,炒蘑菇,キノコのソテー,버섯 볶음
+data.tool.foods.bogurtlen_receli.name,Böğürtlen Reçeli,Blackberry Jam,Brombeermarmelade,Confiture de mûre,Mermelada de mora,Geleia de amora,Ежевичное варенье,黑莓酱,ブラックベリージャム,블랙베리 잼
+data.tool.foods.gozleme.name,Gözleme,Gözleme,Gözleme,Gözleme,Gözleme,Gözleme,Гёзлеме,土耳其薄饼,ギョズレメ,괴즐레메
+data.tool.foods.sarimsakli_yogurt.name,Sarımsaklı Yoğurt,Garlic Yogurt,Knoblauchjoghurt,Yaourt à l'ail,Yogur de ajo,Iogurte de alho,Чесночный йогурт,蒜香酸奶,ガーリックヨーグルト,마늘 요거트
+data.tool.foods.findik_ezmesi.name,Fındık Ezmesi,Hazelnut Paste,Haselnusspaste,Pâte de noisette,Pasta de avellana,Pasta de avelã,Ореховая паста,榛子酱,ヘーゼルナッツペースト,헤이즐넛 페이스트
+data.tool.foods.kavurma.name,Kavurma,Kavurma,Kavurma,Kavurma,Kavurma,Kavurma,Кавурма,卡乌尔玛肉,カヴルマ,카부르마
+data.tool.foods.ayran.name,Ayran,Ayran,Ayran,Ayran,Ayran,Ayran,Айран,艾兰酸奶,アイラン,아이란
+data.tool.foods.pilav.name,Pilav,Pilaf,Pilaw,Pilaf,Pilaf,Pilaf,Плов,抓饭,ピラフ,필라프
+data.tool.foods.acili_ezme.name,Acılı Ezme,Spicy Ezme,Scharfes Ezme,Ezme pimenté,Ezme picante,Ezme picante,Острая эзме,辣酱泥,辛いエズメ,매운 에즈메
+data.tool.foods.tursu.name,Turşu,Pickles,Eingelegtes Gemüse,Pickles,Encurtidos,Picles,Соленья,腌菜,ピクルス,절임
+data.tool.foods.sucuk.name,Sucuk,Sucuk,Sucuk,Sucuk,Sucuk,Sucuk,Суджук,苏朱克香肠,スジュク,수죽
+data.tool.foods.lahmacun.name,Lahmacun,Lahmacun,Lahmacun,Lahmacun,Lahmacun,Lahmacun,Лахмаджун,土耳其肉饼,ラフマジュン,라흐마준
+data.tool.foods.bal_kaymak.name,Bal Kaymak,Honey and Cream,Honig mit Rahm,Crème au miel,Nata con miel,Nata com mel,Мёд со сливками,蜂蜜奶油,はちみつクリーム,꿀 크림
+data.tool.foods.misir_ekmegi.name,Mısır Ekmeği,Cornbread,Maisbrot,Pain de maïs,Pan de maíz,Pão de milho,Кукурузный хлеб,玉米面包,コーンブレッド,옥수수빵
+data.tool.foods.karpuz_peynir.name,Karpuz Peynir,Watermelon and Cheese,Wassermelone mit Käse,Pastèque et fromage,Sandía con queso,Melancia com queijo,Арбуз с сыром,西瓜配奶酪,スイカとチーズ,수박과 치즈
+data.tool.foods.kaktus_serbeti.name,Kaktüs Şerbeti,Cactus Sherbet,Kaktus-Sorbet,Sorbet de cactus,Sorbete de cactus,Sorbet de cacto,Кактусовый шербет,仙人掌果汁,サボテンシャーベット,선인장 셔벗
+data.tool.foods.kozde_misir.name,Közde Mısır,Roasted Corn,Gerösteter Mais,Maïs grillé,Maíz asado,Milho assado,Печёная кукуруза,烤玉米,焼きトウモロコシ,구운 옥수수
+data.tool.foods.guvec.name,Güveç,Güveç Stew,Güveç-Eintopf,Ragoût güveç,Estofado güveç,Ensopado güveç,Гювеч,土锅炖菜,ギュヴェチ,귀베치
+data.tool.foods.kar_cayi.name,Kar Çayı,Snow Tea,Schneetee,Thé des neiges,Té de nieve,Chá da neve,Снежный чай,雪茶,雪茶,눈차
+data.tool.foods.pekmez.name,Pekmez,Grape Molasses,Traubensirup,Mélasse de raisin,Melaza de uva,Melado de uva,Виноградная патока,葡萄糖浆,ブドウ糖蜜,포도 조청
+data.tool.foods.pancar_tatlisi.name,Pancar Tatlısı,Beet Dessert,Rübendessert,Dessert à la betterave,Postre de remolacha,Doce de beterraba,Десерт из свёклы,甜菜甜点,ビートのデザート,비트 디저트
+data.tool.foods.baklava.name,Baklava,Baklava,Baklava,Baklava,Baklava,Baklava,Баклава,果仁蜜饼,バクラヴァ,바클라바
+data.tool.foods.eksi_maya_ekmegi.name,Ekşi Maya Ekmeği,Sourdough Bread,Sauerteigbrot,Pain au levain,Pan de masa madre,Pão de fermentação natural,Хлеб на закваске,酸面包,サワードウパン,사워도우 빵
+data.tool.foods.maya_corbasi.name,Maya Çorbası,Maya Soup,Maya-Suppe,Soupe de Maya,Sopa de Maya,Sopa de Maya,Суп Maya,Maya汤,Mayaスープ,Maya 수프
+data.tool.foods.kooperatif_ziyafeti.name,Kooperatif Ziyafeti,Co-op Feast,Genossenschaftsfest,Festin de la coopérative,Banquete cooperativo,Banquete da cooperativa,Пир кооператива,合作社盛宴,協同組合の宴,협동조합 잔치
+data.tool.placeables.ocak.name,Ocak,Ocak,Ocak,Ocak,Ocak,Ocak,Ocak,Ocak,Ocak,Ocak
+data.tool.placeables.tezgah.name,Tezgâh,Workbench,Werkbank,Établi,Mesa de trabajo,Bancada,Верстак,工作台,作業台,작업대
+data.tool.placeables.tas_firin.name,Taş Fırın,Stone Oven,Steinofen,Four en pierre,Horno de piedra,Forno de pedra,Каменная печь,石炉,石窯,돌 화덕
+data.tool.placeables.ocakbasi.name,Ocakbaşı,Ocakbaşı,Ocakbaşı,Ocakbaşı,Ocakbaşı,Ocakbaşı,Ocakbaşı,Ocakbaşı,Ocakbaşı,Ocakbaşı
+data.tool.placeables.paketleme.name,Paketleme Tezgâhı,Packing Workbench,Packwerkbank,Établi d'emballage,Mesa de empaquetado,Bancada de embalagem,Упаковочный верстак,包装工作台,梱包作業台,포장 작업대
+data.tool.placeables.sandik.name,Sandık,Chest,Truhe,Coffre,Cofre,Baú,Сундук,箱子,チェスト,상자
+data.tool.placeables.uyku_tulumu.name,Uyku Tulumu,Sleeping Bag,Schlafsack,Sac de couchage,Saco de dormir,Saco de dormir,Спальный мешок,睡袋,寝袋,침낭
+data.tool.placeables.mesale.name,Meşale,Torch,Fackel,Torche,Antorcha,Tocha,Факел,火把,松明,횃불
+data.tool.placeables.ahsap_kapi.name,Ahşap Kapı,Wooden Door,Holztür,Porte en bois,Puerta de madera,Porta de madeira,Деревянная дверь,木门,木の扉,나무 문
+data.tool.placeables.yemlik.name,Yemlik,Feed Trough,Futtertrog,Mangeoire,Comedero,Comedouro,Кормушка,饲料槽,飼い葉桶,여물통
+data.tool.placeables.folluk.name,Folluk,Nest Box,Legenest,Pondoir,Nidal,Ninho de postura,Куриное гнездо,产蛋窝,産卵箱,산란 상자
+data.tool.placeables.arastirma_masasi.name,Araştırma Masası,Research Table,Forschungstisch,Table de recherche,Mesa de investigación,Mesa de pesquisa,Исследовательский стол,研究台,研究台,연구대
+data.tool.placeables.komur_ocagi.name,Kömür Ocağı,Charcoal Kiln,Kohlenmeiler,Four à charbon,Horno de carbón,Forno de carvão,Угольная печь,炭窑,炭焼き窯,숯가마
+data.tool.placeables.demirci_ocagi.name,Demirci Ocağı,Smith's Forge,Schmiedeesse,Forge de forgeron,Fragua de herrero,Forja de ferreiro,Кузнечный горн,铁匠炉,鍛冶炉,대장간 화로
+data.tool.placeables.bicki.name,Bıçkı,Sawmill,Sägewerk,Scierie,Aserradero,Serraria,Лесопилка,锯木机,製材機,제재소
+data.tool.placeables.degirmen.name,Değirmen,Mill,Mühle,Moulin,Molino,Moinho,Мельница,磨坊,製粉所,방앗간
+data.tool.placeables.dokuma_tezgahi.name,Dokuma Tezgâhı,Weaving Workbench,Webwerkbank,Établi de tissage,Mesa de tejido,Bancada de tecelagem,Ткацкий верстак,织布工作台,織物作業台,직조 작업대
+data.tool.placeables.kasap_tezgahi.name,Kasap Tezgâhı,Butcher Workbench,Fleischer-Werkbank,Établi de boucher,Mesa de carnicero,Bancada de açougueiro,Мясницкий верстак,屠宰工作台,精肉作業台,정육 작업대
+data.tool.placeables.kulucka.name,Kuluçka,Incubator,Brutkasten,Couveuse,Incubadora,Chocadeira,Инкубатор,孵化器,孵卵器,부화기
+data.tool.placeables.asi_tezgahi.name,Aşı Tezgâhı,Grafting Workbench,Veredelungswerkbank,Établi de greffage,Banco de injertos,Bancada de enxertia,Верстак для прививок,嫁接工作台,接ぎ木作業台,접붙이기 작업대
+data.tool.placeables.arac_atolyesi.name,Araç Atölyesi,Vehicle Workshop,Fahrzeugwerkstatt,Atelier de véhicules,Taller de vehículos,Oficina de veículos,Мастерская техники,载具工坊,乗り物工房,차량 작업장
+data.tool.placeables.oyma_iskelesi.name,Oyma İskelesi,Carving Scaffold,Schnitzgerüst,Échafaudage de sculpture,Andamio de tallado,Andaime de entalhe,Резные леса,雕刻架,彫刻足場,조각 비계
+data.tool.placeables.suluk.name,Suluk,Water Trough,Wassertrog,Abreuvoir,Bebedero,Bebedouro,Поилка,饮水槽,水飲み器,물그릇
+data.tool.placeables.kasinma_fircasi.name,Kaşınma Fırçası,Scratching Brush,Kratzbürste,Brosse à gratter,Cepillo rascador,Escova de coçar,Щётка-чесалка,抓痒刷,かゆみ取りブラシ,긁기 솔
+data.tool.placeables.korkuluk.name,Korkuluk,Scarecrow,Vogelscheuche,Épouvantail,Espantapájaros,Espantalho,Пугало,稻草人,かかし,허수아비
+data.tool.placeables.ari_kovani.name,Arı Kovanı,Beehive,Bienenstock,Ruche,Colmena,Colmeia,Улей,蜂箱,ミツバチの巣箱,벌통
+data.tool.placeables.savas_agili_bayragi.name,Savaş Ağılı Bayrağı,War Pen Banner,Kriegsstall-Banner,Bannière de l'enclos de guerre,Estandarte del corral de guerra,Bandeira do curral de guerra,Знамя боевого загона,战斗圈栏旗帜,戦闘囲いの旗,전투 우리 깃발
+data.tool.placeables.ahir_zili.name,Ahır Zili,Barn Bell,Stallglocke,Cloche de l'étable,Campana del establo,Sino do estábulo,Колокол хлева,畜棚铃,畜舎の鐘,외양간 종
+data.tool.placeables.baglama_diregi.name,Bağlama Direği,Hitching Post,Anbindepfosten,Poteau d'attache,Poste de amarre,Poste de amarração,Коновязь,拴马桩,つなぎ柱,말뚝
+data.tool.placeables.eyerlik.name,Eyerlik,Saddle Rack,Sattelständer,Porte-selle,Soporte para sillas,Suporte de selas,Седельная стойка,马鞍架,鞍掛け,안장 걸이
+data.tool.placeables.direk.name,Direk,Pole,Mast,Poteau,Poste,Poste,Столб,电线杆,電柱,전봇대
+data.tool.placeables.salter.name,Şalter,Switch,Schalter,Interrupteur,Interruptor,Interruptor,Рубильник,开关,スイッチ,스위치
+data.tool.placeables.ruzgar_gulu.name,Rüzgâr Gülü,Wind Turbine,Windrad,Éolienne,Aerogenerador,Aerogerador,Ветрогенератор,风力发电机,風力タービン,풍력 터빈
+data.tool.placeables.hayvan_carki.name,Hayvan Çarkı,Animal Wheel,Tierrad,Roue à animaux,Rueda de animales,Roda de animais,Колесо для животных,动物转轮,動物の車輪,동물 바퀴
+data.tool.placeables.elektrik_lambasi.name,Elektrik Lambası,Electric Lamp,Elektrolampe,Lampe électrique,Lámpara eléctrica,Lâmpada elétrica,Электрическая лампа,电灯,電灯,전등
+data.tool.placeables.dugme.name,Düğme,Button,Knopf,Bouton,Botón,Botão,Кнопка,按钮,ボタン,버튼
+data.tool.placeables.basinc_plakasi.name,Basınç Plakası,Pressure Plate,Druckplatte,Plaque de pression,Placa de presión,Placa de pressão,Нажимная плита,压力板,感圧板,압력판
+data.tool.placeables.aku_mk1.name,Akü Mk1,Battery Mk1,Batterie Mk1,Batterie Mk1,Batería Mk1,Bateria Mk1,Аккумулятор Mk1,电池 Mk1,バッテリー Mk1,배터리 Mk1
+data.tool.placeables.mancinik.name,Mancınık,Catapult,Katapult,Catapulte,Catapulta,Catapulta,Катапульта,投石机,カタパルト,투석기
+data.tool.placeables.civi_kulesi.name,Çivi Kulesi,Nail Tower,Nagelturm,Tour à clous,Torre de clavos,Torre de pregos,Башня с гвоздями,钉子塔,釘の塔,못 타워
+data.tool.placeables.sapan_kulesi.name,Sapan Kulesi,Slingshot Tower,Schleuderturm,Tour à fronde,Torre de honda,Torre de funda,Башня-праща,弹弓塔,スリングショット塔,새총 타워
+data.tool.placeables.sacma_kulesi.name,Saçma Kulesi,Shotgun Tower,Schrotflintenturm,Tour à fusil,Torre de escopeta,Torre de espingarda,Дробовая башня,霰弹塔,ショットガン塔,샷건 타워
+data.tool.placeables.diken_tarlasi.name,Diken Tarlası,Thorn Field,Dornenfeld,Champ d'épines,Campo de espinas,Campo de espinhos,Шипастое поле,荆棘地,トゲの畑,가시 밭
+data.tool.placeables.yapiskan_zemin.name,Yapışkan Zemin,Sticky Ground,Klebriger Boden,Sol collant,Suelo pegajoso,Chão pegajoso,Липкая земля,粘性地面,ねばねばの床,끈적한 바닥
+data.tool.placeables.firlatma_pedi.name,Fırlatma Pedi,Launch Pad,Katapultplatte,Plateforme de lancement,Plataforma de lanzamiento,Plataforma de lançamento,Пусковая площадка,弹射垫,発射パッド,발사 패드
+data.tool.placeables.cukur_kapagi.name,Çukur Kapağı,Pit Cover,Grubenabdeckung,Couvercle de fosse,Tapa de foso,Tampa de fosso,Крышка ямы,坑盖,落とし穴のふた,구덩이 덮개
+data.tool.placeables.maya_feneri.name,Maya Feneri,Maya Lantern,Maya-Laterne,Lanterne de Maya,Linterna de Maya,Lanterna de Maya,Фонарь Maya,Maya灯笼,Mayaのランタン,Maya 등불
+data.tool.placeables.sirt_yazicisi.name,Sırt Yazıcısı,Backpack Printer,Rucksack-Drucker,Imprimante dorsale,Impresora de espalda,Impressora de costas,Ранцевый принтер,背负式打印机,背負い式プリンター,등짐 프린터
+data.tool.placeables.tabaklama_askisi.name,Tabaklama Askısı,Tanning Rack,Gerbgestell,Support de tannage,Soporte de curtido,Suporte de curtimento,Рама для дубления,制革架,なめし架,무두질 걸이
+data.tool.placeables.harman_yeri.name,Harman Yeri,Threshing Floor,Dreschplatz,Aire de battage,Era de trillar,Eira de debulha,Гумно,打谷场,脱穀場,타작마당
+data.tool.placeables.yuksek_firin.name,Yüksek Fırın,Blast Furnace,Hochofen,Haut fourneau,Alto horno,Alto-forno,Доменная печь,高炉,高炉,용광로
+data.tool.placeables.kimya_tezgahi.name,Kimya Tezgâhı,Chemistry Workbench,Chemie-Werkbank,Établi de chimie,Mesa de trabajo de química,Bancada de química,Химический верстак,化学工作台,化学作業台,화학 작업대
+data.tool.placeables.pres.name,Pres,Press,Presse,Presse,Prensa,Prensa,Пресс,压榨机,プレス機,압착기
+data.tool.placeables.mutfak.name,Mutfak,Kitchen,Küche,Cuisine,Cocina,Cozinha,Кухня,厨房,キッチン,주방
+data.tool.placeables.damitici.name,Damıtıcı,Distiller,Destillierapparat,Distillateur,Destilador,Destilador,Перегонный куб,蒸馏器,蒸留器,증류기
+data.tool.placeables.tursu_ficisi.name,Turşu Fıçısı,Pickle Barrel,Einlegefass,Baril à marinades,Barril de encurtidos,Barril de picles,Бочка для солений,腌菜桶,ピクルス樽,절임통
+data.tool.placeables.hasat_robotu.name,Hasat Robotu,Harvest Robot,Ernteroboter,Robot de récolte,Robot cosechador,Robô colhedor,Робот-жнец,收割机器人,収穫ロボット,수확 로봇
+data.tool.placeables.otomatik_yemlik.name,Otomatik Yemlik,Automatic Feeder,Automatischer Futtertrog,Mangeoire automatique,Comedero automático,Comedouro automático,Автокормушка,自动饲槽,自動餌箱,자동 여물통
+data.tool.placeables.yumurta_toplayici.name,Yumurta Toplayıcı,Egg Collector,Eiersammler,Collecteur d'œufs,Recolector de huevos,Coletor de ovos,Сборщик яиц,集蛋器,卵回収機,달걀 수집기
+data.tool.placeables.kompostor.name,Kompostör,Composter,Komposter,Composteur,Compostador,Composteira,Компостер,堆肥机,コンポスター,퇴비통
+data.tool.placeables.cam_ocagi.name,Cam Ocağı,Glass Furnace,Glasofen,Four à verre,Horno de vidrio,Forno de vidro,Стекловаренная печь,玻璃炉,ガラス炉,유리 가마
+data.tool.placeables.elektronik_tezgahi.name,Elektronik Tezgâhı,Electronics Workbench,Elektronik-Werkbank,Établi électronique,Mesa de trabajo electrónica,Bancada eletrônica,Электронный верстак,电子工作台,電子作業台,전자 작업대
+data.tool.placeables.montaj_makinesi.name,Montaj Makinesi,Assembler,Montagemaschine,Machine d'assemblage,Máquina de montaje,Máquina de montagem,Сборочная машина,装配机,組立機,조립기
+data.tool.placeables.rafineri.name,Rafineri,Refinery,Raffinerie,Raffinerie,Refinería,Refinaria,Нефтеперерабатывающий завод,炼油厂,精製所,정제소
+data.tool.placeables.sera_kontrol_unitesi.name,Sera Kontrol Ünitesi,Greenhouse Control Unit,Gewächshaus-Steuereinheit,Unité de contrôle de serre,Unidad de control de invernadero,Unidade de controle de estufa,Блок управления теплицей,温室控制单元,温室制御ユニット,온실 제어 장치
+data.tool.placeables.ekim_robotu.name,Ekim Robotu,Planting Robot,Pflanzroboter,Robot planteur,Robot sembrador,Robô plantador,Робот-сеятель,播种机器人,植え付けロボット,파종 로봇
+data.tool.placeables.sagim_kirkim_kolu.name,Sağım-Kırkım Kolu,Milking-Shearing Arm,Melk-Schur-Arm,Bras de traite et tonte,Brazo de ordeño y esquila,Braço de ordenha e tosquia,Рука для дойки и стрижки,挤奶剪毛机械臂,搾乳・刈毛アーム,착유·털깎이 팔
+data.tool.placeables.paketleyici.name,Paketleyici,Packager,Verpacker,Emballeur,Empaquetador,Empacotador,Упаковщик,打包机,梱包機,포장기
+data.tool.placeables.sondaj_kulesi.name,Sondaj Kulesi,Drilling Tower,Bohrturm,Tour de forage,Torre de perforación,Torre de perfuração,Буровая вышка,钻井塔,掘削タワー,시추탑
+data.tool.placeables.kristal_kesici.name,Kristal Kesici,Crystal Cutter,Kristallschneider,Découpeur de cristal,Cortador de cristal,Cortador de cristal,Резак кристаллов,水晶切割机,クリスタルカッター,크리스탈 절단기
+data.tool.placeables.batarya_tezgahi.name,Batarya Tezgâhı,Battery Workbench,Batterie-Werkbank,Établi de batteries,Mesa de trabajo de baterías,Bancada de baterias,Аккумуляторный верстак,电池工作台,バッテリー作業台,배터리 작업대
+data.tool.placeables.zeplin_hangari.name,Zeplin Hangarı,Zeppelin Hangar,Zeppelin-Hangar,Hangar à zeppelin,Hangar de zepelín,Hangar de zepelim,Ангар для дирижабля,飞艇机库,飛行船格納庫,비행선 격납고
+data.tool.placeables.maya_dokumhanesi.name,Maya Dökümhanesi,Maya Foundry,Maya-Gießerei,Fonderie de Maya,Fundición de Maya,Fundição de Maya,Литейная Maya,Maya铸造厂,Maya鋳造所,Maya 주조소
+data.tool.placeables.kabartma_odasi.name,Kabartma Odası,Puffing Room,Aufblähkammer,Salle de gonflage,Sala de hinchado,Sala de inchamento,Комната вздутия,膨胀室,膨張室,부풀림실
+data.tool.placeables.su_carki.name,Su Çarkı,Water Wheel,Wasserrad,Roue à eau,Rueda hidráulica,Roda-d'água,Водяное колесо,水车,水車,물레바퀴
+data.tool.placeables.biyoyakit_jeneratoru.name,Biyoyakıt Jeneratörü,Biofuel Generator,Biokraftstoff-Generator,Générateur de biocarburant,Generador de biocombustible,Gerador de biocombustível,Биотопливный генератор,生物燃料发电机,バイオ燃料発電機,바이오연료 발전기
+data.tool.placeables.gunes_paneli.name,Güneş Paneli,Solar Panel,Solarpanel,Panneau solaire,Panel solar,Painel solar,Солнечная панель,太阳能板,ソーラーパネル,태양광 패널
+data.tool.placeables.cizbiz_tanki.name,Cızbız Tankı,Cızbız Tank,Cızbız-Tank,Réservoir Cızbız,Tanque Cızbız,Tanque Cızbız,Бак Cızbız,Cızbız罐,Cızbızタンク,Cızbız 탱크
+data.tool.placeables.kabarma_toplayicisi.name,Kabarma Toplayıcısı,Kabarma Collector,Kabarma-Sammler,Collecteur de Kabarma,Colector de Kabarma,Coletor de Kabarma,Коллектор Kabarma,Kabarma收集器,Kabarma収集器,Kabarma 수집기
+data.tool.placeables.maya_reaktoru.name,Maya Reaktörü,Maya Reactor,Maya-Reaktor,Réacteur Maya,Reactor Maya,Reator Maya,Реактор Maya,Maya反应堆,Mayaリアクター,Maya 원자로
+data.tool.placeables.aku_mk2.name,Akü Mk2,Battery Mk2,Akku Mk2,Batterie Mk2,Batería Mk2,Bateria Mk2,Аккумулятор Mk2,电池 Mk2,バッテリー Mk2,배터리 Mk2
+data.tool.placeables.aku_mk3.name,Akü Mk3,Battery Mk3,Akku Mk3,Batterie Mk3,Batería Mk3,Bateria Mk3,Аккумулятор Mk3,电池 Mk3,バッテリー Mk3,배터리 Mk3
+data.tool.placeables.aku_mk4.name,Akü Mk4,Battery Mk4,Akku Mk4,Batterie Mk4,Batería Mk4,Bateria Mk4,Аккумулятор Mk4,电池 Mk4,バッテリー Mk4,배터리 Mk4
+data.tool.placeables.sigorta_kutusu.name,Sigorta Kutusu,Fuse Box,Sicherungskasten,Boîte à fusibles,Caja de fusibles,Caixa de fusíveis,Блок предохранителей,保险丝盒,ヒューズボックス,퓨즈 박스
+data.tool.placeables.salter_kolu.name,Şalter Kolu,Switch Lever,Schalthebel,Levier d'interrupteur,Palanca de interruptor,Alavanca de interruptor,Рычаг выключателя,开关拉杆,スイッチレバー,스위치 레버
+data.tool.placeables.hareket_sensoru.name,Hareket Sensörü,Motion Sensor,Bewegungssensor,Capteur de mouvement,Sensor de movimiento,Sensor de movimento,Датчик движения,运动传感器,モーションセンサー,움직임 센서
+data.tool.placeables.gun_gece_sensoru.name,Gün-Gece Sensörü,Day-Night Sensor,Tag-Nacht-Sensor,Capteur jour-nuit,Sensor día-noche,Sensor dia-noite,Датчик день-ночь,昼夜传感器,昼夜センサー,낮밤 센서
+data.tool.placeables.kabarma_sensoru.name,Kabarma Sensörü,Kabarma Sensor,Kabarma-Sensor,Capteur de Kabarma,Sensor de Kabarma,Sensor de Kabarma,Датчик Kabarma,Kabarma传感器,Kabarmaセンサー,Kabarma 센서
+data.tool.placeables.depo_sensoru.name,Depo Sensörü,Storage Sensor,Lagersensor,Capteur de stockage,Sensor de almacén,Sensor de armazenamento,Датчик склада,仓储传感器,倉庫センサー,창고 센서
+data.tool.placeables.guc_sensoru.name,Güç Sensörü,Power Sensor,Leistungssensor,Capteur de puissance,Sensor de energía,Sensor de energia,Датчик мощности,电力传感器,電力センサー,전력 센서
+data.tool.placeables.nem_sensoru.name,Nem Sensörü,Moisture Sensor,Feuchtigkeitssensor,Capteur d'humidité,Sensor de humedad,Sensor de umidade,Датчик влажности,湿度传感器,湿度センサー,습도 센서
+data.tool.placeables.sayac.name,Sayaç,Counter,Zähler,Compteur,Contador,Contador,Счётчик,计数器,カウンター,카운터
+data.tool.placeables.zamanlayici.name,Zamanlayıcı,Timer,Zeitschaltuhr,Minuterie,Temporizador,Temporizador,Таймер,定时器,タイマー,타이머
+data.tool.placeables.kapi_ve.name,VE Kapısı,AND Gate,UND-Gatter,Porte ET,Puerta AND,Porta AND,Вентиль И,与门,ANDゲート,AND 게이트
+data.tool.placeables.kapi_veya.name,VEYA Kapısı,OR Gate,ODER-Gatter,Porte OU,Puerta OR,Porta OR,Вентиль ИЛИ,或门,ORゲート,OR 게이트
+data.tool.placeables.kapi_degil.name,DEĞİL Kapısı,NOT Gate,NICHT-Gatter,Porte NON,Puerta NOT,Porta NOT,Вентиль НЕ,非门,NOTゲート,NOT 게이트
+data.tool.placeables.karsilastirici.name,Karşılaştırıcı,Comparator,Komparator,Comparateur,Comparador,Comparador,Компаратор,比较器,コンパレーター,비교기
+data.tool.placeables.bellek.name,Bellek,Memory,Speicher,Mémoire,Memoria,Memória,Память,存储器,メモリー,메모리
+data.tool.placeables.siren.name,Siren,Siren,Sirene,Sirène,Sirena,Sirene,Сирена,警报器,サイレン,사이렌
+data.tool.placeables.sinyal_lambasi.name,Sinyal Lambası,Signal Lamp,Signallampe,Lampe de signalisation,Lámpara de señal,Lâmpada de sinal,Сигнальная лампа,信号灯,信号ランプ,신호등
+data.tool.placeables.bant.name,Bant,Conveyor Belt,Förderband,Tapis roulant,Cinta transportadora,Esteira,Конвейер,传送带,ベルトコンベア,컨베이어 벨트
+data.tool.placeables.ayirici.name,Ayırıcı,Splitter,Verteiler,Séparateur,Divisor,Divisor,Разветвитель,分流器,スプリッター,분배기
+data.tool.placeables.birlestirici.name,Birleştirici,Merger,Zusammenführer,Fusionneur,Fusionador,Mesclador,Объединитель,合流器,マージャー,합류기
+data.tool.placeables.tasima_kolu.name,Kol,Arm,Arm,Bras,Brazo,Braço,Манипулятор,机械臂,アーム,팔
+data.tool.placeables.boru.name,Boru,Pipe,Rohr,Tuyau,Tubería,Tubo,Труба,管道,パイプ,파이프
+data.tool.placeables.pompa.name,Pompa,Pump,Pumpe,Pompe,Bomba,Bomba,Насос,泵,ポンプ,펌프
+data.tool.placeables.drone_istasyonu.name,Drone İstasyonu,Drone Station,Drohnenstation,Station de drones,Estación de drones,Estação de drones,Станция дронов,无人机站,ドローンステーション,드론 정거장
+data.tool.placeables.teleferik_istasyonu.name,Teleferik İstasyonu,Cable Car Station,Seilbahnstation,Station de téléphérique,Estación de teleférico,Estação de teleférico,Станция канатной дороги,缆车站,ロープウェイ駅,케이블카 정거장
+data.tool.placeables.teleferik_diregi.name,Teleferik Direği,Cable Car Pylon,Seilbahnmast,Pylône de téléphérique,Torre de teleférico,Torre de teleférico,Опора канатной дороги,缆车支柱,ロープウェイ支柱,케이블카 지주
+data.tool.placeables.alev_kulesi.name,Alev Kulesi,Flame Tower,Flammenturm,Tour de flammes,Torre de llamas,Torre de chamas,Огненная башня,火焰塔,火炎タワー,화염탑
+data.tool.placeables.havan_kulesi.name,Havan Kulesi,Mortar Tower,Mörserturm,Tour de mortier,Torre de mortero,Torre de morteiro,Миномётная башня,迫击炮塔,迫撃砲タワー,박격포탑
+data.tool.placeables.ark_bobini.name,Ark Bobini,Arc Coil,Lichtbogenspule,Bobine d'arc,Bobina de arco,Bobina de arco,Дуговая катушка,电弧线圈,アークコイル,아크 코일
+data.tool.placeables.lazer_kulesi.name,Lazer Kulesi,Laser Tower,Laserturm,Tour laser,Torre láser,Torre laser,Лазерная башня,激光塔,レーザータワー,레이저탑
+data.tool.placeables.maya_topu_kulesi.name,Maya Topu Kulesi,Maya Cannon Tower,Maya-Kanonenturm,Tour canon Maya,Torre de cañón Maya,Torre de canhão Maya,Башня пушки Maya,Maya炮塔,Mayaキャノンタワー,Maya 대포탑
+data.tool.placeables.elektrikli_cit.name,Elektrikli Çit,Electric Fence,Elektrozaun,Clôture électrique,Cerca eléctrica,Cerca elétrica,Электрическая ограда,电栅栏,電気柵,전기 울타리
+data.tool.placeables.mayin.name,Mayın,Mine,Mine,Mine,Mina,Mina,Мина,地雷,地雷,지뢰
+data.tool.placeables.yag_hendegi.name,Yağ Hendeği,Oil Trench,Ölgraben,Fossé d'huile,Zanja de aceite,Vala de óleo,Масляный ров,油沟,油の堀,기름 도랑
+data.tool.placeables.dondurucu_puskurtucu.name,Dondurucu Püskürtücü,Freezing Sprayer,Frost-Sprüher,Pulvérisateur de gel,Pulverizador congelante,Pulverizador congelante,Замораживающий распылитель,冷冻喷雾器,冷凍スプレー,냉동 분무기
+data.tool.placeables.celik_kapi.name,Çelik Kapı,Steel Door,Stahltür,Porte en acier,Puerta de acero,Porta de aço,Стальная дверь,钢门,鋼鉄のドア,강철 문
+data.tool.placeables.cift_kanat_kapi.name,Çift Kanat Kapı,Double Door,Doppeltür,Porte double,Puerta doble,Porta dupla,Двустворчатая дверь,双开门,両開きドア,양문
+data.tool.placeables.garaj_kapisi.name,Garaj Kapısı,Garage Door,Garagentor,Porte de garage,Puerta de garaje,Porta de garagem,Гаражные ворота,车库门,ガレージドア,차고 문
+data.tool.placeables.tavan_kapagi.name,Tavan Kapağı,Ceiling Hatch,Deckenluke,Trappe de plafond,Trampilla de techo,Alçapão de teto,Потолочный люк,天花板活门,天井ハッチ,천장 해치
+data.tool.placeables.el_merdiveni.name,El Merdiveni,Ladder,Leiter,Échelle,Escalera de mano,Escada de mão,Лестница,梯子,はしご,사다리
+data.tool.placeables.ambar.name,Ambar,Granary,Kornspeicher,Grenier,Granero,Celeiro,Амбар,谷仓,穀倉,곡창
+data.tool.placeables.silo.name,Silo,Silo,Silo,Silo,Silo,Silo,Силос,筒仓,サイロ,사일로
+data.tool.placeables.sivi_tanki.name,Sıvı Tankı,Liquid Tank,Flüssigkeitstank,Réservoir de liquide,Tanque de líquido,Tanque de líquido,Резервуар для жидкости,液体罐,液体タンク,액체 탱크
+data.tool.placeables.akilli_depo.name,Akıllı Depo,Smart Storage,Intelligentes Lager,Entrepôt intelligent,Almacén inteligente,Armazém inteligente,Умный склад,智能仓库,スマート倉庫,스마트 창고
+data.tool.placeables.tohum_dolabi.name,Tohum Dolabı,Seed Cabinet,Saatgutschrank,Armoire à graines,Armario de semillas,Armário de sementes,Шкаф для семян,种子柜,種子キャビネット,씨앗 보관함
+data.tool.placeables.alet_askisi.name,Alet Askısı,Tool Rack,Werkzeughalter,Support d'outils,Soporte de herramientas,Suporte de ferramentas,Подставка для инструментов,工具架,工具掛け,도구 걸이
+data.tool.placeables.kupa_rafi.name,Kupa Rafı,Trophy Shelf,Trophäenregal,Étagère à trophées,Estante de trofeos,Prateleira de troféus,Полка для кубков,奖杯架,トロフィー棚,트로피 선반
+data.tool.placeables.yatak.name,Yatak,Bed,Bett,Lit,Cama,Cama,Кровать,床,ベッド,침대
+data.tool.placeables.ranza.name,Ranza,Bunk Bed,Etagenbett,Lits superposés,Litera,Beliche,Двухъярусная кровать,上下铺,二段ベッド,이층 침대
+data.tool.placeables.sedir.name,Sedir,Divan,Diwan,Divan,Diván,Divã,Диван,长榻,ディバン,디반
+data.tool.placeables.masa.name,Masa,Table,Tisch,Table,Mesa,Mesa,Стол,桌子,テーブル,탁자
+data.tool.placeables.sandalye.name,Sandalye,Chair,Stuhl,Chaise,Silla,Cadeira,Стул,椅子,椅子,의자
+data.tool.placeables.hali.name,Halı,Rug,Teppich,Tapis,Alfombra,Tapete,Ковёр,地毯,ラグ,러그
+data.tool.placeables.soba.name,Soba,Stove,Ofen,Poêle,Estufa,Fogão a lenha,Печь,炉子,ストーブ,난로
+data.tool.placeables.fener.name,Fener,Lantern,Laterne,Lanterne,Farol,Lanterna,Фонарь,灯笼,ランタン,랜턴
+data.tool.placeables.projektor.name,Projektör,Floodlight,Scheinwerfer,Projecteur,Foco,Holofote,Прожектор,探照灯,投光器,투광기
+data.tool.placeables.nilufer_saksisi.name,Nilüfer Saksısı,Water Lily Pot,Seerosentopf,Pot de nénuphar,Maceta de nenúfar,Vaso de nenúfar,Горшок с кувшинкой,睡莲盆,スイレン鉢,수련 화분
+data.tool.placeables.sokak_lambasi.name,Sokak Lambası,Street Lamp,Straßenlaterne,Lampadaire,Farola,Poste de luz,Уличный фонарь,路灯,街灯,가로등
+data.tool.placeables.yagmurlama.name,Yağmurlama,Sprinkler,Regner,Arroseur,Aspersor,Aspersor,Спринклер,洒水器,スプリンクラー,스프링클러
+data.tool.placeables.damla_hatti.name,Damla Hattı,Drip Line,Tropfleitung,Ligne goutte-à-goutte,Línea de goteo,Linha de gotejamento,Капельная линия,滴灌管,点滴ライン,점적 호스
+data.tool.placeables.buyutme_lambasi.name,Büyütme Lambası,Grow Lamp,Wachstumslampe,Lampe de croissance,Lámpara de cultivo,Lâmpada de cultivo,Лампа для роста,植物生长灯,育成ライト,식물 성장등
+data.tool.placeables.kompost_kasasi.name,Kompost Kasası,Compost Bin,Kompostkiste,Bac à compost,Caja de compost,Caixa de composto,Компостный ящик,堆肥箱,堆肥ボックス,퇴비 상자
+data.tool.placeables.saksi.name,Saksı,Flowerpot,Blumentopf,Pot de fleurs,Maceta,Vaso,Горшок,花盆,植木鉢,화분
+data.tool.placeables.yukseltilmis_yatak.name,Yükseltilmiş Yatak,Raised Bed,Hochbeet,Carré surélevé,Bancal elevado,Canteiro elevado,Приподнятая грядка,高架种植床,レイズドベッド,높은 화단
+data.tool.placeables.sirik.name,Sırık,Pole,Stange,Perche,Pértiga,Vara,Шест,竿,ポール,장대
+data.tool.placeables.tarla_tabelasi.name,Tarla Tabelası,Field Sign,Feldschild,Panneau de champ,Letrero de campo,Placa de campo,Табличка поля,农田标牌,畑の看板,밭 표지판
+data.tool.placeables.harita_masasi.name,Harita Masası,Map Table,Kartentisch,Table de cartes,Mesa de mapas,Mesa de mapas,Картографический стол,地图桌,地図テーブル,지도 탁자
+data.tool.placeables.is_emri_panosu.name,İş Emri Panosu,Work Order Board,Auftragstafel,Tableau des commandes,Tablero de órdenes de trabajo,Quadro de ordens de serviço,Доска заказов,工单板,作業指示ボード,작업 지시판
+data.tool.placeables.borsa_tahtasi.name,Borsa Tahtası,Exchange Board,Börsentafel,Tableau de bourse,Tablero de bolsa,Quadro da bolsa,Биржевая доска,交易板,取引ボード,시세판
+data.tool.placeables.katalog_terminali.name,Katalog Terminali,Catalog Terminal,Katalog-Terminal,Terminal de catalogue,Terminal de catálogo,Terminal de catálogo,Каталожный терминал,目录终端,カタログ端末,카탈로그 단말기
+data.tool.placeables.tohum_carki.name,Tohum Çarkı,Seed Wheel,Saatgutrad,Roue de graines,Rueda de semillas,Roda de sementes,Колесо семян,种子转盘,種子ホイール,씨앗 룰렛
+data.tool.placeables.gardirop.name,Gardırop,Wardrobe,Kleiderschrank,Garde-robe,Armario,Guarda-roupa,Гардероб,衣柜,ワードローブ,옷장
+data.tool.placeables.tabela.name,Tabela,Sign,Schild,Panneau,Letrero,Placa,Вывеска,招牌,看板,간판
+data.tool.placeables.saksi_cicegi.name,Saksı Çiçeği,Potted Flower,Topfblume,Fleur en pot,Flor en maceta,Flor em vaso,Цветок в горшке,盆花,鉢植えの花,화분 꽃
+data.tool.placeables.duvar_halisi.name,Duvar Halısı,Wall Hanging,Wandteppich,Tapisserie murale,Tapiz de pared,Tapeçaria de parede,Настенный ковёр,挂毯,壁掛けタペストリー,벽걸이 태피스트리
+data.tool.placeables.tablo.name,Tablo,Painting,Gemälde,Tableau,Cuadro,Quadro,Картина,画作,絵画,그림
+data.tool.placeables.ekip_bayragi.name,Ekip Bayrağı,Crew Flag,Teamflagge,Drapeau d'équipe,Bandera del equipo,Bandeira da equipe,Флаг команды,队旗,チームの旗,팀 깃발
+data.tool.placeables.ata_heykeli.name,Ata Heykeli,Ata Statue,Ata-Statue,Statue d'Ata,Estatua de Ata,Estátua de Ata,Статуя Ata,Ata雕像,Ata像,Ata 석상
+data.tool.placeables.ruzgar_cani.name,Rüzgâr Çanı,Wind Chime,Windspiel,Carillon éolien,Campana de viento,Sino de vento,Ветряной колокольчик,风铃,風鈴,풍경
+data.tool.placeables.kus_evi.name,Kuş Evi,Birdhouse,Vogelhaus,Nichoir,Casa de pájaros,Casa de passarinho,Скворечник,鸟屋,巣箱,새집
+data.tool.placeables.gidak_cucesi.name,Gıdak Cücesi,Gıdak Gnome,Gıdak-Gartenzwerg,Nain de jardin Gıdak,Gnomo de Gıdak,Gnomo de Gıdak,Гном Gıdak,Gıdak地精,Gıdakノーム,Gıdak 노움
+data.tool.placeables.cesme.name,Çeşme,Fountain,Brunnen,Fontaine,Fuente,Fonte,Фонтан,喷泉,噴水,분수
+data.tool.placeables.hamak.name,Hamak,Hammock,Hängematte,Hamac,Hamaca,Rede,Гамак,吊床,ハンモック,해먹
+data.tool.placeables.salincak.name,Salıncak,Swing,Schaukel,Balançoire,Columpio,Balanço,Качели,秋千,ブランコ,그네
+data.tool.placeables.kamp_atesi.name,Kamp Ateşi,Campfire,Lagerfeuer,Feu de camp,Fogata,Fogueira,Костёр,篝火,キャンプファイヤー,모닥불
+data.tool.placeables.raf.name,Raf,Shelf,Regal,Étagère,Estante,Prateleira,Полка,架子,棚,선반
+data.tool.placeables.kitaplik.name,Kitaplık,Bookshelf,Bücherregal,Bibliothèque,Librería,Estante de livros,Книжный шкаф,书架,本棚,책장
+data.tool.placeables.saat.name,Saat,Clock,Uhr,Horloge,Reloj,Relógio,Часы,时钟,時計,시계
+data.tool.placeables.radyo.name,Radyo,Radio,Radio,Radio,Radio,Rádio,Радио,收音机,ラジオ,라디오
+data.tool.placeables.semaver.name,Semaver,Samovar,Samowar,Samovar,Samovar,Samovar,Самовар,茶炊,サモワール,사모바르
+data.tool.placeables.kilim.name,Kilim,Kilim,Kilim,Kilim,Kilim,Kilim,Килим,基里姆毯,キリム,킬림
+data.tool.weaponHeads.alev_puskurtecu.name,Alev Püskürteci,Flamethrower,Flammenwerfer,Lance-flammes,Lanzallamas,Lança-chamas,Огнемёт,火焰喷射器,火炎放射器,화염방사기
+data.tool.weaponHeads.havan.name,Havan,Mortar,Mörser,Mortier,Mortero,Almofariz,Ступка,研钵,乳鉢,절구
+data.tool.weaponHeads.ark.name,Ark,Arc,Lichtbogen,Arc,Arco,Arco,Дуга,电弧,アーク,아크
+data.tool.weaponHeads.tohum_makinalisi.name,Tohum Makinalısı,Seed Machine Gun,Samen-Maschinengewehr,Mitrailleuse à graines,Ametralladora de semillas,Metralhadora de sementes,Семенной пулемёт,种子机枪,種マシンガン,씨앗 기관총
+data.tool.weaponHeads.ayaz_lazeri.name,Ayaz Lazeri,Frost Laser,Frostlaser,Laser de givre,Láser de escarcha,Laser de gelo,Морозный лазер,霜冻激光,霜のレーザー,서리 레이저
+data.tool.weaponHeads.yercekimi.name,Yerçekimi,Gravity,Schwerkraft,Gravité,Gravedad,Gravidade,Гравитация,重力,重力,중력
+data.tool.weaponHeads.maya_topu.name,Maya Topu,Maya Ball,Maya-Ball,Boule de Maya,Bola de Maya,Bola de Maya,Шар Maya,Maya球,Mayaボール,Maya 볼
+data.ui.heads.0.title,Kazma,Pickaxe,Spitzhacke,Pioche,Pico,Picareta,Кирка,镐,つるはし,곡괭이
+data.ui.heads.1.title,Biçme,Reaping,Mähen,Fauchage,Siega,Ceifa,Жатва,收割,刈り取り,베기
+data.ui.heads.2.title,Toprak,Soil,Erde,Terre,Tierra,Terra,Земля,泥土,土,흙
+data.ui.heads.3.title,Sulama,Watering,Bewässerung,Arrosage,Riego,Irrigação,Полив,浇水,水やり,물주기
+data.ui.heads.4.title,Çekim,Pull,Zug,Attraction,Atracción,Atração,Притяжение,牵引,引き寄せ,끌어당김
+data.ui.heads.5.title,Tırpan Işını,Scythe Beam,Sensenstrahl,Rayon faucheur,Rayo segador,Raio ceifador,Луч косы,镰刀光束,大鎌ビーム,낫 광선
+data.ui.heads.6.title,Çivi Tabancası,Nail Gun,Nagelpistole,Cloueur,Pistola de clavos,Pistola de pregos,Гвоздомёт,钉枪,釘打ち機,못 총
+data.vehicles.attachments.arac_projektoru.name,Projektör,Floodlight,Scheinwerfer,Projecteur,Foco,Holofote,Прожектор,探照灯,投光器,투광기
+data.wheel.rewards.yumurta.name,Yumurta,Egg,Ei,Œuf,Huevo,Ovo,Яйцо,鸡蛋,卵,달걀
