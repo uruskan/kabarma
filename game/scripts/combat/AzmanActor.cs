@@ -73,7 +73,10 @@ public partial class AzmanActor : Node3D, IAtaTarget
     void BuildModel()
     {
         var baseDef = _d.Data.Creature(Def.Base);
-        _rig = baseDef != null ? CreatureRig.Load(baseDef, _d.Poses, _frame) : null;
+        // canli: Azman'in kendi Tripo govdesi (azman.json rig) varsa o; kod susleri o zaman kurulmaz.
+        _rig = CreatureModels.LoadRig("azman_" + Def.Id, Def.Rig, baseDef?.Swell, _d.Poses, _frame);
+        bool own = _rig != null;
+        _rig ??= baseDef != null ? CreatureRig.Load(baseDef, _d.Poses, _frame) : null;
         var box = new Aabb(new Vector3(-0.5f, 0, -0.7f), new Vector3(1f, 1f, 1.4f));
         if (_rig?.Model != null)
         {
@@ -96,7 +99,8 @@ public partial class AzmanActor : Node3D, IAtaTarget
         var kitD = new MeshKit();
         string deco = string.IsNullOrEmpty(Def.Decor) ? Def.Base : Def.Decor;
         var tint = string.IsNullOrEmpty(Def.Color) ? Palette.Wood : new Color(Def.Color);
-        if (deco is "kiskac" or "kizgin" or "surubasi" or "hamur")
+        if (own && deco != "homur") { } // canli: Tripo govdesi suslerini kendi tasir; Homur'un sirt binicileri kural geregi kalir
+        else if (deco is "kiskac" or "kizgin" or "surubasi" or "hamur")
         {
             DecorM4(deco, tint, box, kitD);
             _decor.AddChild(kitD.Instance());
@@ -104,7 +108,7 @@ public partial class AzmanActor : Node3D, IAtaTarget
         else if (deco == "homur")
         {
             // Semer ve sirttaki kucuk Homurlar (dusunce gizlenir).
-            kitD.Pillow(new Vector3(w * 0.7f, w * 0.12f, len * 0.45f), MeshKit.At(c.X, top, c.Z), Palette.HoldingRed.Darkened(0.2f), 0.4f);
+            if (!own) kitD.Pillow(new Vector3(w * 0.7f, w * 0.12f, len * 0.45f), MeshKit.At(c.X, top, c.Z), Palette.HoldingRed.Darkened(0.2f), 0.4f);
             _decor.AddChild(kitD.Instance());
             int n = Def.Riders?.Count ?? 0;
             for (int i = 0; i < n; i++)
@@ -114,7 +118,9 @@ public partial class AzmanActor : Node3D, IAtaTarget
                 float x = c.X + (i % 2 == 0 ? -1 : 1) * w * 0.15f;
                 r.Sphere(w * 0.12f, MeshKit.At(x, top + w * 0.14f, z), Palette.Wood.Lerp(Palette.Soil, 0.4f), 8, 6);
                 r.Sphere(w * 0.05f, MeshKit.At(x, top + w * 0.22f, z + w * 0.09f), Palette.Shadow, 6, 4);
-                var inst = r.Instance();
+                // canli: binici gercek Homur modeli (kucuk olcek); model yoksa kod topu.
+                Node3D inst = CreatureModels.Fit("homur", w * 0.3f) is Node3D hm ? hm : r.Instance();
+                if (inst.Name.ToString().StartsWith("Model_")) inst.Position = new Vector3(x, top + w * 0.04f, z);
                 _decor.AddChild(inst);
                 _riderMeshes.Add(inst);
             }

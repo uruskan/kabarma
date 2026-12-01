@@ -192,6 +192,16 @@ public sealed class CreatureRig
     public static CreatureRig Load(CreatureDef def, PoseLibrary poses, Node3D frame, string fallbackModel = null)
     {
         var rig = def.Rig;
+        // canli: Tripo modeli dosyada yoksa (henuz gelmedi ya da silindi) koddan govde yedegine duser; rol adlari govdede ayni
+        // (Wildlife.Sira karsilastirmasiyla ayni yol). Tanim bir kez duzeltilir, butun ornekler ayni yolu izler.
+        if (rig != null && !CreatureBody.IsCode(rig.Model) && !string.IsNullOrEmpty(rig.Model) && !ResourceLoader.Exists(rig.Model)
+            && poses?.Data.Body(def.Id) != null)
+        {
+            GD.PrintErr($"RIG {def.Id}: '{rig.Model}' yok; koddan govde yedegi");
+            rig.Model = CreatureBody.Prefix + def.Id;
+            rig.Bones = rig.Bones.Keys.ToDictionary(k => k, k => k);
+            rig.Clips = new(); rig.ClipSpeed = new(); rig.RestFix = new(); rig.Yaw = 0;
+        }
         // "code:<kimlik>": koddan parca govde (bodies.json, CreatureBody); Tripo modeli gelene kadar yer tutucu.
         var body = rig != null && CreatureBody.IsCode(rig.Model) ? poses?.Data.Body(rig.Model[CreatureBody.Prefix.Length..]) : null;
         var model = rig == null ? null : CreatureBody.IsCode(rig.Model) ? (body != null ? CreatureBody.Build(body, def.Id) : null) : Assets.Load(rig.Model);
