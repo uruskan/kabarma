@@ -117,6 +117,28 @@ def append_asset_row(name, asset, man, k, rep, credits):
     open(ASSETS, "w", encoding="utf-8", newline="\n").write(txt)
 
 
+def slim(out):
+    """Ana oturum karari (1 Aralik): varlik basina ~2-3 MB. Elle LOD yok (Godot meshes/generate_lods uretir). Doku repoda
+    tek kopya: GLB'nin yaninda harici jpg/png (Godot VRAM sikistirmali, mipmapli alir); GLB gorsel tasimaz."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from glb_externalize import externalize, has_embedded
+    base = os.path.splitext(out)[0]
+    d, stem = os.path.dirname(out), os.path.basename(base)
+    embedded = has_embedded(out)
+    for f in os.listdir(d):
+        p = os.path.join(d, f)
+        is_lod = f.startswith(stem + "_lod")
+        # Godot'un eski ice aktarmada cikardigi kopyalar (GLB hala gomulu tasiyorsa): disari alinca yeniden yazilir
+        is_extracted = embedded and f.startswith(stem + "_") and (".png" in f or ".jpg" in f) and "_icon.png" not in f \
+            and not any(f.startswith(stem + "_" + part) for part in ("head", "plate", "leaf", "rotor"))
+        if is_lod or is_extracted:
+            os.remove(p)
+    externalize(out)
+    imp = out + ".import"
+    if not os.path.exists(imp):
+        open(imp, "w", encoding="utf-8", newline="\n").write(
+            '[remap]\n\nimporter="scene"\nimporter_version=1\ntype="PackedScene"\n\n[params]\n\nmeshes/generate_lods=true\n')
+
 def copy_ledger(gen_id, rows):
     have = {(r.get("id"), r.get("status")) for r in jl(LEDGER)}
     new = [r for r in rows if r.get("id") in (gen_id, gen_id + "/export") and (r.get("id"), r.get("status")) not in have]
@@ -151,6 +173,7 @@ def process(gen_id, rows, man, pl, force):
         rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT)
     if rc != 0 or not os.path.exists(out):
         return f"HATA (rc={rc}, {log})"
+    slim(out)
     rep_path = os.path.splitext(out)[0] + ".report.json"
     rep = json.load(open(rep_path, encoding="utf-8")) if os.path.exists(rep_path) else {}
     credits = sum(r.get("credits", 0) or 0 for r in rows if r.get("id") == gen_id and r.get("status") == "done")
