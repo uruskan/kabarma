@@ -696,5 +696,703 @@
   ],
   "time": "2026-12-01T20:34:43Z",
   "credits": 12
+ },
+ "ses/bozuk_aci/sfx": {
+  "files": [
+   "game/assets/audio/sfx/bozuk_aci_1.mp3",
+   "game/assets/audio/sfx/bozuk_aci_2.mp3",
+   "game/assets/audio/sfx/bozuk_aci_3.mp3",
+   "game/assets/audio/sfx/bozuk_aci_4.mp3"
+  ],
+  "time": "2026-12-01T21:11:08Z",
+  "credits": 9
+ },
+ "ses/bozuk_bekleme/sfx": {
+  "files": [
+   "game/assets/audio/sfx/bozuk_bekleme_1.mp3",
+   "game/assets/audio/sfx/bozuk_bekleme_2.mp3",
+   "game/assets/audio/sfx/bozuk_bekleme_3.mp3",
+   "game/assets/audio/sfx/bozuk_bekleme_4.mp3"
+  ],
+  "time": "2026-12-01T21:11:08Z",
+  "credits": 9
+ },
+ "ses/bozuk_kabarma/sfx": {
+  "files": [
+   "game/assets/audio/sfx/bozuk_kabarma_1.mp3",
+   "game/assets/audio/sfx/bozuk_kabarma_2.mp3",
+   "game/assets/audio/sfx/bozuk_kabarma_3.mp3",
+   "game/assets/audio/sfx/bozuk_kabarma_4.mp3"
+  ],
+  "time": "2026-12-01T21:11:08Z",
+  "credits": 9
+ },
+ "ses/bozuk_patlama/sfx": {
+  "files": [
+   "game/assets/audio/sfx/bozuk_patlama_1.mp3",
+   "game/assets/audio/sfx/bozuk_patlama_2.mp3",
+   "game/assets/audio/sfx/bozuk_patlama_3.mp3",
+   "game/assets/audio/sfx/bozuk_patlama_4.mp3"
+  ],
+  "time": "2026-12-01T21:11:08Z",
+  "credits": 9
+ },
+ "ses/bozuk_saldiri/sfx": {
+  "files": [
+   "game/assets/audio/sfx/bozuk_saldiri_1.mp3",
+   "game/assets/audio/sfx/bozuk_saldiri_2.mp3",
+   "game/assets/audio/sfx/bozuk_saldiri_3.mp3",
+   "game/assets/audio/sfx/bozuk_saldiri_4.mp3"
+  ],
+  "time": "2026-12-01T21:11:08Z",
+  "credits": 9
+ },
+ "ses/bozuk_uyari/sfx": {
+  "files": [
+   "game/assets/audio/sfx/bozuk_uyari_1.mp3",
+   "game/assets/audio/sfx/bozuk_uyari_2.mp3",
+   "game/assets/audio/sfx/bozuk_uyari_3.mp3",
+   "game/assets/audio/sfx/bozuk_uyari_4.mp3"
+  ],
+  "time": "2026-12-01T21:11:08Z",
+  "credits": 9
+ },
+ "ses/cizbiz_aci/sfx": {
+  "files": [
+   "game/assets/audio/sfx/cizbiz_aci_1.mp3",
+   "game/assets/audio/sfx/cizbiz_aci_2.mp3",
+   "game/assets/audio/sfx/cizbiz_aci_3.mp3",
+   "game/assets/audio/sfx/cizbiz_aci_4.mp3"
+  ],
+  "time": "2026-12-01T21:21:25Z",
+  "credits": 17
+ },
+ "ses/cizbiz_bekleme/sfx": {
+  "files": [
+   "game/assets/audio/sfx/cizbiz_bekleme_1.mp3",
+   "game/assets/audio/sfx/cizbiz_bekleme_2.mp3",
+   "game/assets/audio/sfx/cizbiz_bekleme_3.mp3",
+   "game/assets/audio/sfx/cizbiz_bekleme_4.mp3"
+  ],
+  "time": "2026-12-01T21:21:25Z",
+  "credits": 17
+ },
+ "ses/cizbiz_kabarma/sfx": {
+  "files": [
+   "game/assets/audio/sfx/cizbiz_kabarma_1.mp3",
+   "game/assets/audio/sfx/cizbiz_kabarma_2.mp3",
+   "game/assets/audio/sfx/cizbiz_kabarma_3.mp3",
+   "game/assets/audio/sfx/cizbiz_kabarma_4.mp3"
+  ],
+  "time": "2026-12-01T21:21:25Z",
+  "credits": 17
+ },
+ "ses/cizbiz_patlama/sfx": {
+  "files": [
+   "game/assets/audio/sfx/cizbiz_patlama_1.mp3",
+   "game/assets/audio/sfx/cizbiz_patlama_2.mp3",
+   "game/assets/audio/sfx/cizbiz_patlama_3.mp3",
+   "game/assets/audio/sfx/cizbiz_patlama_4.mp3"
+  ],
+  "time": "2026-12-01T21:21:25Z",
+  "credits": 17
+ },
+ "ses/cizbiz_saldiri/sfx": {
+  "files": [
+   "game/assets/audio/sfx/cizbiz_saldiri_1.mp3",
+   "game/assets/audio/sfx/cizbiz_saldiri_2.mp3",
+   "game/assets/audio/sfx/cizbiz_saldiri_3.mp3",
+   "game/assets/audio/sfx/cizbiz_saldiri_4.mp3"
+  ],
+  "time": "2026-12-01T21:21:25Z",
+  "credits": 17
+ },
+ "ses/cizbiz_uyari/sfx": {
+  "files": [
+   "game/assets/audio/sfx/cizbiz_uyari_1.mp3",
+   "game/assets/audio/sfx/cizbiz_uyari_2.mp3",
+   "game/assets/audio/sfx/cizbiz_uyari_3.mp3",
+   "game/assets/audio/sfx/cizbiz_uyari_4.mp3"
+  ],
+  "time": "2026-12-01T21:21:25Z",
+  "credits": 17
+ },
+ "ses/dalli_aci/sfx": {
+  "files": [
+   "game/assets/audio/sfx/dalli_aci_1.mp3",
+   "game/assets/audio/sfx/dalli_aci_2.mp3",
+   "game/assets/audio/sfx/dalli_aci_3.mp3",
+   "game/assets/audio/sfx/dalli_aci_4.mp3"
+  ],
+  "time": "2026-12-01T21:05:35Z",
+  "credits": 7
+ },
+ "ses/dalli_bekleme/sfx": {
+  "files": [
+   "game/assets/audio/sfx/dalli_bekleme_1.mp3",
+   "game/assets/audio/sfx/dalli_bekleme_2.mp3",
+   "game/assets/audio/sfx/dalli_bekleme_3.mp3",
+   "game/assets/audio/sfx/dalli_bekleme_4.mp3"
+  ],
+  "time": "2026-12-01T21:05:35Z",
+  "credits": 7
+ },
+ "ses/dalli_kabarma/sfx": {
+  "files": [
+   "game/assets/audio/sfx/dalli_kabarma_1.mp3",
+   "game/assets/audio/sfx/dalli_kabarma_2.mp3",
+   "game/assets/audio/sfx/dalli_kabarma_3.mp3",
+   "game/assets/audio/sfx/dalli_kabarma_4.mp3"
+  ],
+  "time": "2026-12-01T21:08:20Z",
+  "credits": 9
+ },
+ "ses/dalli_patlama/sfx": {
+  "files": [
+   "game/assets/audio/sfx/dalli_patlama_1.mp3",
+   "game/assets/audio/sfx/dalli_patlama_2.mp3",
+   "game/assets/audio/sfx/dalli_patlama_3.mp3",
+   "game/assets/audio/sfx/dalli_patlama_4.mp3"
+  ],
+  "time": "2026-12-01T21:08:20Z",
+  "credits": 9
+ },
+ "ses/dalli_saldiri/sfx": {
+  "files": [
+   "game/assets/audio/sfx/dalli_saldiri_1.mp3",
+   "game/assets/audio/sfx/dalli_saldiri_2.mp3",
+   "game/assets/audio/sfx/dalli_saldiri_3.mp3",
+   "game/assets/audio/sfx/dalli_saldiri_4.mp3"
+  ],
+  "time": "2026-12-01T21:05:35Z",
+  "credits": 7
+ },
+ "ses/dalli_uyari/sfx": {
+  "files": [
+   "game/assets/audio/sfx/dalli_uyari_1.mp3",
+   "game/assets/audio/sfx/dalli_uyari_2.mp3",
+   "game/assets/audio/sfx/dalli_uyari_3.mp3",
+   "game/assets/audio/sfx/dalli_uyari_4.mp3"
+  ],
+  "time": "2026-12-01T21:05:35Z",
+  "credits": 7
+ },
+ "ses/findikci_aci/sfx": {
+  "files": [
+   "game/assets/audio/sfx/findikci_aci_1.mp3",
+   "game/assets/audio/sfx/findikci_aci_2.mp3",
+   "game/assets/audio/sfx/findikci_aci_3.mp3",
+   "game/assets/audio/sfx/findikci_aci_4.mp3"
+  ],
+  "time": "2026-12-01T21:13:50Z",
+  "credits": 9
+ },
+ "ses/findikci_bekleme/sfx": {
+  "files": [
+   "game/assets/audio/sfx/findikci_bekleme_1.mp3",
+   "game/assets/audio/sfx/findikci_bekleme_2.mp3",
+   "game/assets/audio/sfx/findikci_bekleme_3.mp3"
+  ],
+  "time": "2026-12-01T21:13:50Z",
+  "credits": 9
+ },
+ "ses/findikci_kabarma/sfx": {
+  "files": [
+   "game/assets/audio/sfx/findikci_kabarma_1.mp3",
+   "game/assets/audio/sfx/findikci_kabarma_2.mp3",
+   "game/assets/audio/sfx/findikci_kabarma_3.mp3",
+   "game/assets/audio/sfx/findikci_kabarma_4.mp3"
+  ],
+  "time": "2026-12-01T21:13:50Z",
+  "credits": 9
+ },
+ "ses/findikci_patlama/sfx": {
+  "files": [
+   "game/assets/audio/sfx/findikci_patlama_1.mp3",
+   "game/assets/audio/sfx/findikci_patlama_2.mp3",
+   "game/assets/audio/sfx/findikci_patlama_3.mp3",
+   "game/assets/audio/sfx/findikci_patlama_4.mp3"
+  ],
+  "time": "2026-12-01T21:13:50Z",
+  "credits": 9
+ },
+ "ses/findikci_saldiri/sfx": {
+  "files": [
+   "game/assets/audio/sfx/findikci_saldiri_1.mp3",
+   "game/assets/audio/sfx/findikci_saldiri_2.mp3",
+   "game/assets/audio/sfx/findikci_saldiri_3.mp3",
+   "game/assets/audio/sfx/findikci_saldiri_4.mp3"
+  ],
+  "time": "2026-12-01T21:13:50Z",
+  "credits": 9
+ },
+ "ses/findikci_uyari/sfx": {
+  "files": [
+   "game/assets/audio/sfx/findikci_uyari_1.mp3",
+   "game/assets/audio/sfx/findikci_uyari_2.mp3",
+   "game/assets/audio/sfx/findikci_uyari_3.mp3",
+   "game/assets/audio/sfx/findikci_uyari_4.mp3"
+  ],
+  "time": "2026-12-01T21:13:50Z",
+  "credits": 9
+ },
+ "ses/hu_aci/sfx": {
+  "files": [
+   "game/assets/audio/sfx/hu_aci_1.mp3",
+   "game/assets/audio/sfx/hu_aci_2.mp3",
+   "game/assets/audio/sfx/hu_aci_3.mp3",
+   "game/assets/audio/sfx/hu_aci_4.mp3"
+  ],
+  "time": "2026-12-01T21:08:20Z",
+  "credits": 9
+ },
+ "ses/hu_bekleme/sfx": {
+  "files": [
+   "game/assets/audio/sfx/hu_bekleme_1.mp3",
+   "game/assets/audio/sfx/hu_bekleme_2.mp3",
+   "game/assets/audio/sfx/hu_bekleme_3.mp3",
+   "game/assets/audio/sfx/hu_bekleme_4.mp3"
+  ],
+  "time": "2026-12-01T21:08:20Z",
+  "credits": 9
+ },
+ "ses/hu_kabarma/sfx": {
+  "files": [
+   "game/assets/audio/sfx/hu_kabarma_1.mp3",
+   "game/assets/audio/sfx/hu_kabarma_2.mp3",
+   "game/assets/audio/sfx/hu_kabarma_3.mp3",
+   "game/assets/audio/sfx/hu_kabarma_4.mp3"
+  ],
+  "time": "2026-12-01T21:08:20Z",
+  "credits": 9
+ },
+ "ses/hu_patlama/sfx": {
+  "files": [
+   "game/assets/audio/sfx/hu_patlama_1.mp3",
+   "game/assets/audio/sfx/hu_patlama_2.mp3",
+   "game/assets/audio/sfx/hu_patlama_3.mp3",
+   "game/assets/audio/sfx/hu_patlama_4.mp3"
+  ],
+  "time": "2026-12-01T21:08:20Z",
+  "credits": 9
+ },
+ "ses/hu_saldiri/sfx": {
+  "files": [
+   "game/assets/audio/sfx/hu_saldiri_1.mp3",
+   "game/assets/audio/sfx/hu_saldiri_2.mp3",
+   "game/assets/audio/sfx/hu_saldiri_3.mp3",
+   "game/assets/audio/sfx/hu_saldiri_4.mp3"
+  ],
+  "time": "2026-12-01T21:08:20Z",
+  "credits": 9
+ },
+ "ses/hu_uyari/sfx": {
+  "files": [
+   "game/assets/audio/sfx/hu_uyari_1.mp3",
+   "game/assets/audio/sfx/hu_uyari_2.mp3",
+   "game/assets/audio/sfx/hu_uyari_3.mp3",
+   "game/assets/audio/sfx/hu_uyari_4.mp3"
+  ],
+  "time": "2026-12-01T21:08:20Z",
+  "credits": 9
+ },
+ "ses/kiskac_aci/sfx": {
+  "files": [
+   "game/assets/audio/sfx/kiskac_aci_1.mp3",
+   "game/assets/audio/sfx/kiskac_aci_2.mp3",
+   "game/assets/audio/sfx/kiskac_aci_3.mp3",
+   "game/assets/audio/sfx/kiskac_aci_4.mp3"
+  ],
+  "time": "2026-12-01T21:17:47Z",
+  "credits": 10
+ },
+ "ses/kiskac_bekleme/sfx": {
+  "files": [
+   "game/assets/audio/sfx/kiskac_bekleme_1.mp3",
+   "game/assets/audio/sfx/kiskac_bekleme_2.mp3",
+   "game/assets/audio/sfx/kiskac_bekleme_3.mp3",
+   "game/assets/audio/sfx/kiskac_bekleme_4.mp3"
+  ],
+  "time": "2026-12-01T21:17:47Z",
+  "credits": 10
+ },
+ "ses/kiskac_kabarma/sfx": {
+  "files": [
+   "game/assets/audio/sfx/kiskac_kabarma_1.mp3",
+   "game/assets/audio/sfx/kiskac_kabarma_2.mp3",
+   "game/assets/audio/sfx/kiskac_kabarma_3.mp3",
+   "game/assets/audio/sfx/kiskac_kabarma_4.mp3"
+  ],
+  "time": "2026-12-01T21:17:47Z",
+  "credits": 10
+ },
+ "ses/kiskac_patlama/sfx": {
+  "files": [
+   "game/assets/audio/sfx/kiskac_patlama_1.mp3",
+   "game/assets/audio/sfx/kiskac_patlama_2.mp3",
+   "game/assets/audio/sfx/kiskac_patlama_3.mp3",
+   "game/assets/audio/sfx/kiskac_patlama_4.mp3"
+  ],
+  "time": "2026-12-01T21:17:47Z",
+  "credits": 10
+ },
+ "ses/kiskac_saldiri/sfx": {
+  "files": [
+   "game/assets/audio/sfx/kiskac_saldiri_1.mp3",
+   "game/assets/audio/sfx/kiskac_saldiri_2.mp3",
+   "game/assets/audio/sfx/kiskac_saldiri_3.mp3",
+   "game/assets/audio/sfx/kiskac_saldiri_4.mp3"
+  ],
+  "time": "2026-12-01T21:17:47Z",
+  "credits": 10
+ },
+ "ses/kiskac_uyari/sfx": {
+  "files": [
+   "game/assets/audio/sfx/kiskac_uyari_1.mp3",
+   "game/assets/audio/sfx/kiskac_uyari_2.mp3",
+   "game/assets/audio/sfx/kiskac_uyari_3.mp3",
+   "game/assets/audio/sfx/kiskac_uyari_4.mp3"
+  ],
+  "time": "2026-12-01T21:17:47Z",
+  "credits": 10
+ },
+ "ses/sinsi_aci/sfx": {
+  "files": [
+   "game/assets/audio/sfx/sinsi_aci_1.mp3",
+   "game/assets/audio/sfx/sinsi_aci_2.mp3",
+   "game/assets/audio/sfx/sinsi_aci_3.mp3",
+   "game/assets/audio/sfx/sinsi_aci_4.mp3"
+  ],
+  "time": "2026-12-01T21:05:35Z",
+  "credits": 7
+ },
+ "ses/sinsi_bekleme/sfx": {
+  "files": [
+   "game/assets/audio/sfx/sinsi_bekleme_1.mp3",
+   "game/assets/audio/sfx/sinsi_bekleme_2.mp3",
+   "game/assets/audio/sfx/sinsi_bekleme_3.mp3",
+   "game/assets/audio/sfx/sinsi_bekleme_4.mp3"
+  ],
+  "time": "2026-12-01T21:05:35Z",
+  "credits": 7
+ },
+ "ses/sinsi_kabarma/sfx": {
+  "files": [
+   "game/assets/audio/sfx/sinsi_kabarma_1.mp3",
+   "game/assets/audio/sfx/sinsi_kabarma_2.mp3",
+   "game/assets/audio/sfx/sinsi_kabarma_3.mp3",
+   "game/assets/audio/sfx/sinsi_kabarma_4.mp3"
+  ],
+  "time": "2026-12-01T21:05:35Z",
+  "credits": 7
+ },
+ "ses/sinsi_patlama/sfx": {
+  "files": [
+   "game/assets/audio/sfx/sinsi_patlama_1.mp3",
+   "game/assets/audio/sfx/sinsi_patlama_2.mp3",
+   "game/assets/audio/sfx/sinsi_patlama_3.mp3",
+   "game/assets/audio/sfx/sinsi_patlama_4.mp3"
+  ],
+  "time": "2026-12-01T21:05:35Z",
+  "credits": 7
+ },
+ "ses/sinsi_saldiri/sfx": {
+  "files": [
+   "game/assets/audio/sfx/sinsi_saldiri_1.mp3",
+   "game/assets/audio/sfx/sinsi_saldiri_2.mp3",
+   "game/assets/audio/sfx/sinsi_saldiri_3.mp3",
+   "game/assets/audio/sfx/sinsi_saldiri_4.mp3"
+  ],
+  "time": "2026-12-01T21:05:35Z",
+  "credits": 7
+ },
+ "ses/sinsi_uyari/sfx": {
+  "files": [
+   "game/assets/audio/sfx/sinsi_uyari_1.mp3",
+   "game/assets/audio/sfx/sinsi_uyari_2.mp3",
+   "game/assets/audio/sfx/sinsi_uyari_3.mp3",
+   "game/assets/audio/sfx/sinsi_uyari_4.mp3"
+  ],
+  "time": "2026-12-01T21:05:35Z",
+  "credits": 7
+ },
+ "ses/suluk_surusu_aci/sfx": {
+  "files": [
+   "game/assets/audio/sfx/suluk_surusu_aci_1.mp3",
+   "game/assets/audio/sfx/suluk_surusu_aci_2.mp3",
+   "game/assets/audio/sfx/suluk_surusu_aci_3.mp3",
+   "game/assets/audio/sfx/suluk_surusu_aci_4.mp3"
+  ],
+  "time": "2026-12-01T21:21:25Z",
+  "credits": 17
+ },
+ "ses/suluk_surusu_bekleme/sfx": {
+  "files": [
+   "game/assets/audio/sfx/suluk_surusu_bekleme_1.mp3",
+   "game/assets/audio/sfx/suluk_surusu_bekleme_2.mp3",
+   "game/assets/audio/sfx/suluk_surusu_bekleme_3.mp3",
+   "game/assets/audio/sfx/suluk_surusu_bekleme_4.mp3"
+  ],
+  "time": "2026-12-01T21:21:25Z",
+  "credits": 17
+ },
+ "ses/suluk_surusu_saldiri/sfx": {
+  "files": [
+   "game/assets/audio/sfx/suluk_surusu_saldiri_1.mp3",
+   "game/assets/audio/sfx/suluk_surusu_saldiri_2.mp3",
+   "game/assets/audio/sfx/suluk_surusu_saldiri_3.mp3",
+   "game/assets/audio/sfx/suluk_surusu_saldiri_4.mp3"
+  ],
+  "time": "2026-12-01T21:21:25Z",
+  "credits": 17
+ },
+ "ses/suluk_surusu_uyari/sfx": {
+  "files": [
+   "game/assets/audio/sfx/suluk_surusu_uyari_1.mp3",
+   "game/assets/audio/sfx/suluk_surusu_uyari_2.mp3",
+   "game/assets/audio/sfx/suluk_surusu_uyari_3.mp3",
+   "game/assets/audio/sfx/suluk_surusu_uyari_4.mp3"
+  ],
+  "time": "2026-12-01T21:21:25Z",
+  "credits": 17
+ },
+ "ses/tukurgen_aci/sfx": {
+  "files": [
+   "game/assets/audio/sfx/tukurgen_aci_1.mp3",
+   "game/assets/audio/sfx/tukurgen_aci_2.mp3",
+   "game/assets/audio/sfx/tukurgen_aci_3.mp3",
+   "game/assets/audio/sfx/tukurgen_aci_4.mp3"
+  ],
+  "time": "2026-12-01T21:17:47Z",
+  "credits": 10
+ },
+ "ses/tukurgen_bekleme/sfx": {
+  "files": [
+   "game/assets/audio/sfx/tukurgen_bekleme_1.mp3",
+   "game/assets/audio/sfx/tukurgen_bekleme_2.mp3",
+   "game/assets/audio/sfx/tukurgen_bekleme_3.mp3",
+   "game/assets/audio/sfx/tukurgen_bekleme_4.mp3"
+  ],
+  "time": "2026-12-01T21:17:47Z",
+  "credits": 10
+ },
+ "ses/tukurgen_kabarma/sfx": {
+  "files": [
+   "game/assets/audio/sfx/tukurgen_kabarma_1.mp3",
+   "game/assets/audio/sfx/tukurgen_kabarma_2.mp3",
+   "game/assets/audio/sfx/tukurgen_kabarma_3.mp3",
+   "game/assets/audio/sfx/tukurgen_kabarma_4.mp3"
+  ],
+  "time": "2026-12-01T21:21:25Z",
+  "credits": 17
+ },
+ "ses/tukurgen_patlama/sfx": {
+  "files": [
+   "game/assets/audio/sfx/tukurgen_patlama_1.mp3",
+   "game/assets/audio/sfx/tukurgen_patlama_2.mp3",
+   "game/assets/audio/sfx/tukurgen_patlama_3.mp3",
+   "game/assets/audio/sfx/tukurgen_patlama_4.mp3"
+  ],
+  "time": "2026-12-01T21:21:25Z",
+  "credits": 17
+ },
+ "ses/tukurgen_saldiri/sfx": {
+  "files": [
+   "game/assets/audio/sfx/tukurgen_saldiri_1.mp3",
+   "game/assets/audio/sfx/tukurgen_saldiri_2.mp3",
+   "game/assets/audio/sfx/tukurgen_saldiri_3.mp3",
+   "game/assets/audio/sfx/tukurgen_saldiri_4.mp3"
+  ],
+  "time": "2026-12-01T21:17:47Z",
+  "credits": 10
+ },
+ "ses/tukurgen_uyari/sfx": {
+  "files": [
+   "game/assets/audio/sfx/tukurgen_uyari_1.mp3",
+   "game/assets/audio/sfx/tukurgen_uyari_2.mp3",
+   "game/assets/audio/sfx/tukurgen_uyari_3.mp3",
+   "game/assets/audio/sfx/tukurgen_uyari_4.mp3"
+  ],
+  "time": "2026-12-01T21:17:47Z",
+  "credits": 10
+ },
+ "ses/vicik_aci/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vicik_aci_1.mp3",
+   "game/assets/audio/sfx/vicik_aci_2.mp3",
+   "game/assets/audio/sfx/vicik_aci_3.mp3",
+   "game/assets/audio/sfx/vicik_aci_4.mp3"
+  ],
+  "time": "2026-12-01T21:08:20Z",
+  "credits": 9
+ },
+ "ses/vicik_bekleme/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vicik_bekleme_1.mp3",
+   "game/assets/audio/sfx/vicik_bekleme_2.mp3",
+   "game/assets/audio/sfx/vicik_bekleme_3.mp3",
+   "game/assets/audio/sfx/vicik_bekleme_4.mp3"
+  ],
+  "time": "2026-12-01T21:08:20Z",
+  "credits": 9
+ },
+ "ses/vicik_kabarma/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vicik_kabarma_1.mp3",
+   "game/assets/audio/sfx/vicik_kabarma_2.mp3",
+   "game/assets/audio/sfx/vicik_kabarma_3.mp3",
+   "game/assets/audio/sfx/vicik_kabarma_4.mp3"
+  ],
+  "time": "2026-12-01T21:11:08Z",
+  "credits": 9
+ },
+ "ses/vicik_patlama/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vicik_patlama_1.mp3",
+   "game/assets/audio/sfx/vicik_patlama_2.mp3",
+   "game/assets/audio/sfx/vicik_patlama_3.mp3",
+   "game/assets/audio/sfx/vicik_patlama_4.mp3"
+  ],
+  "time": "2026-12-01T21:11:08Z",
+  "credits": 9
+ },
+ "ses/vicik_saldiri/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vicik_saldiri_1.mp3",
+   "game/assets/audio/sfx/vicik_saldiri_2.mp3",
+   "game/assets/audio/sfx/vicik_saldiri_3.mp3"
+  ],
+  "time": "2026-12-01T21:08:20Z",
+  "credits": 9
+ },
+ "ses/vicik_uyari/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vicik_uyari_1.mp3",
+   "game/assets/audio/sfx/vicik_uyari_2.mp3",
+   "game/assets/audio/sfx/vicik_uyari_3.mp3",
+   "game/assets/audio/sfx/vicik_uyari_4.mp3"
+  ],
+  "time": "2026-12-01T21:08:20Z",
+  "credits": 9
+ },
+ "ses/vizviz_aci/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vizviz_aci_1.mp3",
+   "game/assets/audio/sfx/vizviz_aci_2.mp3",
+   "game/assets/audio/sfx/vizviz_aci_3.mp3",
+   "game/assets/audio/sfx/vizviz_aci_4.mp3"
+  ],
+  "time": "2026-12-01T21:11:08Z",
+  "credits": 9
+ },
+ "ses/vizviz_bekleme/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vizviz_bekleme_1.mp3",
+   "game/assets/audio/sfx/vizviz_bekleme_2.mp3",
+   "game/assets/audio/sfx/vizviz_bekleme_3.mp3",
+   "game/assets/audio/sfx/vizviz_bekleme_4.mp3"
+  ],
+  "time": "2026-12-01T21:11:08Z",
+  "credits": 9
+ },
+ "ses/vizviz_kabarma/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vizviz_kabarma_1.mp3",
+   "game/assets/audio/sfx/vizviz_kabarma_2.mp3",
+   "game/assets/audio/sfx/vizviz_kabarma_3.mp3",
+   "game/assets/audio/sfx/vizviz_kabarma_4.mp3"
+  ],
+  "time": "2026-12-01T21:13:50Z",
+  "credits": 9
+ },
+ "ses/vizviz_patlama/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vizviz_patlama_1.mp3",
+   "game/assets/audio/sfx/vizviz_patlama_2.mp3",
+   "game/assets/audio/sfx/vizviz_patlama_3.mp3",
+   "game/assets/audio/sfx/vizviz_patlama_4.mp3"
+  ],
+  "time": "2026-12-01T21:13:50Z",
+  "credits": 9
+ },
+ "ses/vizviz_saldiri/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vizviz_saldiri_1.mp3",
+   "game/assets/audio/sfx/vizviz_saldiri_2.mp3",
+   "game/assets/audio/sfx/vizviz_saldiri_3.mp3",
+   "game/assets/audio/sfx/vizviz_saldiri_4.mp3"
+  ],
+  "time": "2026-12-01T21:11:08Z",
+  "credits": 9
+ },
+ "ses/vizviz_uyari/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vizviz_uyari_1.mp3",
+   "game/assets/audio/sfx/vizviz_uyari_2.mp3",
+   "game/assets/audio/sfx/vizviz_uyari_3.mp3",
+   "game/assets/audio/sfx/vizviz_uyari_4.mp3"
+  ],
+  "time": "2026-12-01T21:11:08Z",
+  "credits": 9
+ },
+ "ses/vrak_aci/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vrak_aci_1.mp3",
+   "game/assets/audio/sfx/vrak_aci_2.mp3",
+   "game/assets/audio/sfx/vrak_aci_3.mp3",
+   "game/assets/audio/sfx/vrak_aci_4.mp3"
+  ],
+  "time": "2026-12-01T21:13:50Z",
+  "credits": 9
+ },
+ "ses/vrak_bekleme/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vrak_bekleme_1.mp3",
+   "game/assets/audio/sfx/vrak_bekleme_2.mp3",
+   "game/assets/audio/sfx/vrak_bekleme_3.mp3",
+   "game/assets/audio/sfx/vrak_bekleme_4.mp3"
+  ],
+  "time": "2026-12-01T21:13:50Z",
+  "credits": 9
+ },
+ "ses/vrak_kabarma/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vrak_kabarma_1.mp3",
+   "game/assets/audio/sfx/vrak_kabarma_2.mp3",
+   "game/assets/audio/sfx/vrak_kabarma_3.mp3",
+   "game/assets/audio/sfx/vrak_kabarma_4.mp3"
+  ],
+  "time": "2026-12-01T21:17:47Z",
+  "credits": 10
+ },
+ "ses/vrak_patlama/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vrak_patlama_1.mp3",
+   "game/assets/audio/sfx/vrak_patlama_2.mp3",
+   "game/assets/audio/sfx/vrak_patlama_3.mp3",
+   "game/assets/audio/sfx/vrak_patlama_4.mp3"
+  ],
+  "time": "2026-12-01T21:17:47Z",
+  "credits": 10
+ },
+ "ses/vrak_saldiri/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vrak_saldiri_1.mp3",
+   "game/assets/audio/sfx/vrak_saldiri_2.mp3",
+   "game/assets/audio/sfx/vrak_saldiri_3.mp3",
+   "game/assets/audio/sfx/vrak_saldiri_4.mp3"
+  ],
+  "time": "2026-12-01T21:13:50Z",
+  "credits": 9
+ },
+ "ses/vrak_uyari/sfx": {
+  "files": [
+   "game/assets/audio/sfx/vrak_uyari_1.mp3",
+   "game/assets/audio/sfx/vrak_uyari_2.mp3",
+   "game/assets/audio/sfx/vrak_uyari_3.mp3",
+   "game/assets/audio/sfx/vrak_uyari_4.mp3"
+  ],
+  "time": "2026-12-01T21:13:50Z",
+  "credits": 9
  }
 }
