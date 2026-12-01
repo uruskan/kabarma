@@ -72,6 +72,45 @@ public class RivalryTests
         Assert.Equal(15, killer.Stacks.Sum(x => x.count));
     }
 
+    // Dost atesi (sahibin karari, 1 Aralik 2026): ortak oyunda ve Cekisme'de takim ici, varsayilan acik, yarim hasar
+    [Fact]
+    public void Friendly_fire_on_off_and_multiplier()
+    {
+        var d = D(); var ff = d.Net.FriendlyFire;
+        Assert.True(ff.Enabled);
+        Assert.Equal(0.5f, ff.Mult);
+        var w = new WorldSettings();
+        Assert.True(PlayerHitRules.FriendlyFireOn(ff, w));
+        w.FriendlyFire = false;
+        Assert.False(PlayerHitRules.FriendlyFireOn(ff, w));
+        // Ortak oyun (Cekisme kapali): herkes ayni takim.
+        var coop = new RivalryState();
+        Assert.Equal((RivalryVerdict.Allowed, 0.5f), PlayerHitRules.Decide(ff, true, d.Rivalry, coop, false, 0, 0, "", ""));
+        Assert.Equal(RivalryVerdict.Friendly, PlayerHitRules.Decide(ff, false, d.Rivalry, coop, false, 0, 0, "", "").verdict);
+        // Cekisme: takim ici dost atesi, tapuda gunduz yok; rakip tam hasar ve kendi kurallari.
+        var s = Two(d); s.OpenPvp = true;
+        Assert.Equal((RivalryVerdict.Allowed, 0.5f), PlayerHitRules.Decide(ff, true, d.Rivalry, s, false, 300, 300, "kuzey", "kuzey"));
+        Assert.Equal(RivalryVerdict.Friendly, PlayerHitRules.Decide(ff, false, d.Rivalry, s, false, 300, 300, "kuzey", "kuzey").verdict);
+        Assert.Equal(RivalryVerdict.DayProtected, PlayerHitRules.Decide(ff, true, d.Rivalry, s, false, 10, 10, "kuzey", "kuzey").verdict);
+        Assert.Equal((RivalryVerdict.Allowed, 1f), PlayerHitRules.Decide(ff, false, d.Rivalry, s, false, 300, 300, "kuzey", "guney"));
+    }
+
+    // Kayit v1 -> v2: dunyanin ortak Acik Silo'su ilk takima gecer
+    [Fact]
+    public void Save_v1_global_silo_migrates_to_first_team()
+    {
+        var s = new GameState(TestData.Load());
+        var sec = s.SaveSections().Single(x => x.Id == "rivalry");
+        var g = new SaveGame();
+        g.Sections["rivalry"] = new SaveBlob { Version = 1, Data = System.Text.Encoding.UTF8.GetBytes(
+            "{\"enabled\":true,\"silo\":{\"turnip\":4},\"siloMaya\":9,\"teams\":[{\"id\":\"a\",\"players\":[\"p0\"],\"silo\":{\"turnip\":1}},{\"id\":\"b\",\"players\":[\"n:x\"]}]}") };
+        new SaveRegistry().Add(sec).Restore(g);
+        var a = s.Rivalry.Team("a")!;
+        Assert.Equal(5, a.Silo["turnip"]);
+        Assert.Equal(9, a.SiloMaya);
+        Assert.Empty(s.Rivalry.Team("b")!.Silo);
+    }
+
     // 3. Oyuncu-oyuncu vurusu: takim arkadasi yok, takimsiz yok, acik arazi ayara bagli, tapu gunduz korunur gece serbest
     [Fact]
     public void Rule3_player_hit_verdicts()

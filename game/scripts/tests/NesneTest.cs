@@ -41,8 +41,13 @@ public partial class NesneTest : Node
         AddChild(raw); AddChild(up); // dugum yollari ve kuresel donusumler icin
         var rb = Box(raw); var ub = Box(up);
         if (ub.Size.Length() < 0.01f) _fail.Add($"{id}: gorunus bos");
-        var grow = rb.Grow(Mathf.Max(0.03f, rb.Size.Length() * 0.03f));
-        if (!grow.Encloses(ub)) _fail.Add($"{id}: kutu tasiyor yer tutucu {Fmt(rb)} model {Fmt(ub)}");
+        // Ayak izi (XZ) siki: carpisma ve yerlesim buna bagli. Boy %25 paylı: kule basi tablanin ustune oturur.
+        float pad = Mathf.Max(0.03f, rb.Size.Length() * 0.03f);
+        bool xz = ub.Position.X >= rb.Position.X - pad && ub.End.X <= rb.End.X + pad && ub.Position.Z >= rb.Position.Z - pad && ub.End.Z <= rb.End.Z + pad;
+        float top = Mathf.Max(rb.End.Y + Mathf.Max(pad, rb.Size.Y * 0.25f), rb.Position.Y + Mathf.Max(rb.Size.X, rb.Size.Z) * 0.3f + pad); // basik yer tutucuda boy serbest (NesneModels.Upgrade)
+        bool y = ub.Position.Y >= rb.Position.Y - pad && ub.End.Y <= top;
+        if (!xz || !y) _fail.Add($"{id}: kutu tasiyor yer tutucu {Fmt(rb)} model {Fmt(ub)}");
+        if (Main.Args.ContainsKey("nesne_dump")) Dump(up, up, "");
         var rn = Named(raw); var un = Named(up);
         foreach (var (name, pos) in rn)
         {
@@ -50,6 +55,13 @@ public partial class NesneTest : Node
             else if (p2.DistanceTo(pos) > 0.01f) _fail.Add($"{id}: '{name}' yer degistirdi");
         }
         raw.QueueFree(); up.QueueFree();
+    }
+
+    static void Dump(Node3D root, Node n, string ind)
+    {
+        string box = n is MeshInstance3D mi ? " " + Fmt(root.GlobalTransform.AffineInverse() * mi.GlobalTransform * mi.GetAabb()) : "";
+        GD.Print($"NESNE {ind}{n.Name} ({n.GetClass()}){box}{(n is Node3D n3 && !n3.Visible ? " gizli" : "")}");
+        foreach (var c in n.GetChildren()) Dump(root, c, ind + "  ");
     }
 
     static string Fmt(Aabb b) => $"[{b.Position.X:0.00},{b.Position.Y:0.00},{b.Position.Z:0.00} +{b.Size.X:0.00},{b.Size.Y:0.00},{b.Size.Z:0.00}]";
@@ -70,7 +82,7 @@ public partial class NesneTest : Node
     {
         var box = new Aabb();
         bool first = true;
-        foreach (var mi in root.FindChildren("*", "MeshInstance3D", true, false).OfType<MeshInstance3D>())
+        foreach (var mi in root.FindChildren("*", "MeshInstance3D", true, false).OfType<MeshInstance3D>().Prepend(root as MeshInstance3D).Where(m => m != null)) // kok tek mesh olabilir (tuzaklar)
         {
             var b = root.GlobalTransform.AffineInverse() * mi.GlobalTransform * mi.GetAabb();
             box = first ? b : box.Merge(b);

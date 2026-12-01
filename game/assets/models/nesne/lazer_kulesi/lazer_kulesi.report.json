@@ -1,0 +1,214 @@
+{
+  "name": "lazer_kulesi",
+  "label": "lazer_kulesi",
+  "input": "F:\\KabarmaUretim\\tripo\\nesne\\lazer_kulesi\\nesne__lazer_kulesi__base__export.glb",
+  "class": "makine",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "nesne__lazer_kulesi__base__export_basecolor.jpg": [
+          1024,
+          1024
+        ],
+        "nesne__lazer_kulesi__base__export_rm.jpg": [
+          1024,
+          1024
+        ],
+        "nesne__lazer_kulesi__base__export_normal.png": [
+          1024,
+          1024
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 2048
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 11634,
+      "budget": 15000,
+      "class": "makine",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": false,
+      "thin_share": 0.0489,
+      "allowed_share": 0.02,
+      "limit_m": 0.144,
+      "stick_min_t_m": 0.0002,
+      "plate_share": 0.2796,
+      "faces_measured": 11621,
+      "old_bbox_min_ratio": 0.464,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 1
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 2.4,
+      "target": 2.4,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_b01156b3-2fea-4221-ba86-baa83fd1ee8b"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1950400,
+  "welded_verts": 45080,
+  "repair_before": {
+    "fan": 2,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 4,
+      "filled_faces": 2,
+      "fan": 1,
+      "boundary": 4,
+      "wire": 0,
+      "nonmanifold_verts": 2
+    },
+    {
+      "pass": 2,
+      "deleted_slivers": 2,
+      "filled_faces": 2,
+      "fan": 1,
+      "boundary": 4,
+      "wire": 0,
+      "nonmanifold_verts": 2
+    },
+    {
+      "pass": 3,
+      "deleted_slivers": 10,
+      "filled_faces": 2,
+      "fan": 0,
+      "boundary": 4,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    },
+    {
+      "pass": 4,
+      "deleted_slivers": 0,
+      "filled_faces": 4,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 1024,
+  "tris": 11634,
+  "size_m": [
+    1.113,
+    1.113,
+    2.4
+  ],
+  "parts": 1,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 9.7,
+    "share": [
+      {
+        "color": "neutral.dark_grey",
+        "hex": "3B3F4A",
+        "share": 0.661
+      },
+      {
+        "color": "tones.rock",
+        "hex": "9C909B",
+        "share": 0.101
+      },
+      {
+        "color": "tones.blue_dark",
+        "hex": "2E5580",
+        "share": 0.082
+      },
+      {
+        "color": "tones.turnip_body",
+        "hex": "E1DACD",
+        "share": 0.067
+      },
+      {
+        "color": "neutral.coop_blue",
+        "hex": "3E78B2",
+        "share": 0.045
+      },
+      {
+        "color": "tones.rock_dark",
+        "hex": "827488",
+        "share": 0.022
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\lazer_kulesi\\lazer_kulesi_icon.png",
+  "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\lazer_kulesi\\lazer_kulesi.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 11634,
+      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\lazer_kulesi\\lazer_kulesi.glb",
+      "tex": 1024
+    },
+    {
+      "level": 1,
+      "ratio": 0.5,
+      "tris": 5642,
+      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\lazer_kulesi\\lazer_kulesi_lod1.glb",
+      "tex": 512,
+      "census": {
+        "fan": 0,
+        "boundary": 0,
+        "wire": 0
+      }
+    },
+    {
+      "level": 2,
+      "ratio": 0.2,
+      "tris": 2256,
+      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\lazer_kulesi\\lazer_kulesi_lod2.glb",
+      "tex": 256,
+      "census": {
+        "fan": 0,
+        "boundary": 0,
+        "wire": 0
+      }
+    }
+  ],
+  "hull": {
+    "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\lazer_kulesi\\lazer_kulesi_hull.tres",
+    "points": 63,
+    "volume_m3": 2.2332,
+    "mesh_volume_m3": 0.5457,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": false
+}

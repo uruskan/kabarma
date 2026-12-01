@@ -1,0 +1,187 @@
+{
+  "name": "mayin",
+  "label": "mayin",
+  "input": "F:\\KabarmaUretim\\tripo\\nesne\\mayin\\nesne__mayin__model__export.glb",
+  "class": "esya_kaya",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "nesne__mayin__model__export_basecolor.jpg": [
+          512,
+          512
+        ],
+        "nesne__mayin__model__export_rm.jpg": [
+          512,
+          512
+        ],
+        "nesne__mayin__model__export_normal.png": [
+          512,
+          512
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 1024
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 4364,
+      "budget": 6000,
+      "class": "esya_kaya",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": true,
+      "thin_share": 0.0033,
+      "allowed_share": 0.02,
+      "limit_m": 0.0672,
+      "stick_min_t_m": 0.0001,
+      "plate_share": 0.4244,
+      "faces_measured": 4358,
+      "old_bbox_min_ratio": 0.004,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 2
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 0.17,
+      "target": 0.17,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_279e95ab-8171-40fb-8f71-f5c7bc2da82c"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1970230,
+  "welded_verts": 34984,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 512,
+  "tris": 4364,
+  "size_m": [
+    1.087,
+    1.121,
+    0.17
+  ],
+  "parts": 2,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 15.4,
+    "share": [
+      {
+        "color": "neutral.dark_grey",
+        "hex": "3B3F4A",
+        "share": 0.687
+      },
+      {
+        "color": "tones.soil",
+        "hex": "81605C",
+        "share": 0.285
+      },
+      {
+        "color": "neutral.holding_red",
+        "hex": "C8372D",
+        "share": 0.018
+      },
+      {
+        "color": "neutral.warning",
+        "hex": "F2B632",
+        "share": 0.005
+      },
+      {
+        "color": "tones.rock",
+        "hex": "9C909B",
+        "share": 0.003
+      },
+      {
+        "color": "tones.wood_dark",
+        "hex": "7E5A48",
+        "share": 0.001
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\mayin\\mayin_icon.png",
+  "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\mayin\\mayin.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 4364,
+      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\mayin\\mayin.glb",
+      "tex": 512
+    },
+    {
+      "level": 1,
+      "ratio": 0.5,
+      "tris": 2116,
+      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\mayin\\mayin_lod1.glb",
+      "tex": 512,
+      "census": {
+        "fan": 0,
+        "boundary": 0,
+        "wire": 0
+      }
+    },
+    {
+      "level": 2,
+      "ratio": 0.2,
+      "tris": 843,
+      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\mayin\\mayin_lod2.glb",
+      "tex": 256,
+      "census": {
+        "fan": 0,
+        "boundary": 0,
+        "wire": 0
+      }
+    }
+  ],
+  "hull": {
+    "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\nesne-81d75d\\game\\assets\\models\\nesne\\mayin\\mayin_hull.tres",
+    "points": 64,
+    "volume_m3": 0.1147,
+    "mesh_volume_m3": 0.0663,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": true
+}

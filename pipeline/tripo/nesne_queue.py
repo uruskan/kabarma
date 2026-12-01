@@ -28,9 +28,9 @@ def lines_for(manifest):
             prio = p.get("priority", a.get("priority", m["priority"])) + OFFSET
             yield {
                 "id": gid, "tool": "tripo", "kind": p.get("kind", "text_to_3d"), "prompt": prompt,
-                "settings": GEN, "after": p.get("after"), "priority": prio,
-                "note": f"{m['group']}: {a.get('note', a['id'])}. Tripo web H3.1 metinden 3B (55), Ultra Mesh acik, 4K PBR, "
-                        "'Aydinlatmayi kaldir' acik, ucgen, poligon sayisi varsayilan (dusurme). Iskelet yok.",
+                "settings": GEN if p.get("kind", "text_to_3d") == "text_to_3d" else p.get("settings", {}), "after": p.get("after"), "priority": prio,
+                "note": p.get("note") or (f"{m['group']}: {a.get('note', a['id'])}. Tripo web H3.1 metinden 3B (55), Ultra Mesh acik, 4K PBR, "
+                        "'Aydinlatmayi kaldir' acik, ucgen, poligon sayisi varsayilan (dusurme). Iskelet yok."),
             }
             yield {
                 "id": gid + "/export", "tool": "tripo", "kind": "export", "prompt": "",
