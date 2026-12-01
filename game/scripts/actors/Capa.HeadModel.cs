@@ -28,7 +28,7 @@ public partial class Capa
         _headModelFor = Current;
         int i = (int)Current;
         if (i < 0 || i >= HeadModelIds.Length) return;
-        _headModel = NesneModels.Attach(HeadModelIds[i], HeadBox, -90f); // Tripo +X on -> namlu +Z
+        _headModel = NesneModels.Attach(HeadModelIds[i], HeadBox, float.NaN); // on yon olculur: ince uc namlu +Z
         if (_headModel != null) muzzle.AddChild(_headModel);
     }
 }
