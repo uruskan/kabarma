@@ -1,0 +1,27 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\boynuzlu_dede\\canli__boynuzlu_dede__export.2.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\boynuzlu_dede\\boynuzlu_dede.glb",
+ "bones": 37,
+ "tris_before": 18519,
+ "tris_after": 18519,
+ "unweighted_verts": 0,
+ "verts": 26215,
+ "textures": {
+  "canli__boynuzlu_dede__export_2_basecolor": [
+   2048,
+   2048
+  ],
+  "canli__boynuzlu_dede__export_2_normal": [
+   2048,
+   2048
+  ],
+  "canli__boynuzlu_dede__export_2_rm": [
+   2048,
+   2048
+  ]
+ },
+ "clips": [
+  "walk"
+ ],
+ "size_kb": 4433
+}

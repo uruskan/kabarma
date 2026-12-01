@@ -1,4 +1,4 @@
-"""canli akisi: Tripo web uretim kuyrugu (F:\\KabarmaUretim\\kuyruk\\canli.jsonl).
+﻿"""canli akisi: Tripo web uretim kuyrugu (F:\\KabarmaUretim\\kuyruk\\canli.jsonl).
 
 Kullanim:  python pipeline/tripo/canli_queue.py [--group 1,2] [--dry]
 - Yalniz dosyada henuz olmayan id'leri sona ekler (append-only, UTF-8 BOM'suz, LF). Var olan satiri degistirmez.
@@ -6,11 +6,11 @@ Kullanim:  python pipeline/tripo/canli_queue.py [--group 1,2] [--dry]
 - Ayarlar ayrica note'ta duz yaziyla (uretim oturumu okur). Istemler ASCII; "teal" yok (camgobegi cikar).
 Kurallar: CLAUDE.md "1 Aralik 2026 kararlari"; Homur pilotu .tools/tripo_web/yaratik/istemler.md.
 """
-import json, os, sys, argparse
+import json, os, re, sys, argparse
 
 QUEUE = r"F:\KabarmaUretim\kuyruk\canli.jsonl"
 
-STYLE = ("Stylised hand-painted game creature, chunky toy-like readable silhouette, soft rounded forms, "
+STYLE = ("Stylised hand-painted game creature, chunky readable silhouette, soft bevelled forms, "
          "warm natural colours, grounded believable materials, no thin spikes. "
          "Single creature, full body, one piece, mouth closed, on flat ground, no base, plain background.")
 
@@ -24,6 +24,15 @@ POSE = {
     "swarm": "Single small creature, readable at a tiny size, symmetric.",
     "blob": "Soft round shape sitting on the ground, symmetric.",
     "prop": "Single separate object, centred, nothing attached to it.",
+}
+# Stil foyu cumlesi (docs/stil/README.md; sahip 2 Aralik "B" yolunu secti). "toy-like", "cartoon", "cute chibi", "big head" YASAK.
+STYLE_SHEET = ("Stylised hand-painted game asset, grounded believable materials with subtle wear, chunky readable silhouette, "
+               "soft bevelled forms, no thin spikes, warm sunny sci-fi farm on a golden meadow moon.")
+IMG_POSE = {
+    "quad": "Full-body strict SIDE VIEW (profile, facing right) of a single four-legged animal standing ON ALL FOUR FEET on flat ground, "
+            "horizontal body, all four legs visible and clearly apart, head forward, tail straight out behind.",
+    "reptile": "Full-body strict SIDE VIEW (profile, facing right) of a single low four-legged creature standing ON ALL FOUR FEET on flat ground, "
+               "low horizontal body, four short legs visible and apart, tail straight out behind.",
 }
 STYLE_PROP = ("Stylised hand-painted game asset, grounded believable materials with subtle wear, chunky readable silhouette, "
               "soft bevelled forms, no thin spikes. One piece, plain background.")
@@ -125,8 +134,8 @@ CREATURES = [
            "a tiny forest of small green trees and moss growing on them."),
     dict(g=3, id="dede_kovan", plan="prop", chain="mesh",
          p="Small round glowing amber beehive cocoon, soft honey-orange glow from inside, wax texture, a few hexagon patterns."),
-    dict(g=3, id="kurbaga_aga", plan="quad", chain="rig", faces=30000,
-         p="Enormous baron toad boss, warty olive green skin, golden crown-like ridges on the head, huge wide mouth closed, "
+    dict(g=3, id="kurbaga_aga", plan="quad", chain="rig", faces=30000, rev=2,
+         p="Enormous baron toad boss crouching low like a real toad, front legs under the chest, never upright, warty olive green skin, golden crown-like ridges on the head, huge wide mouth closed, "
            "big bulging yellow eyes, pale yellow belly, thick front legs, big webbed back feet."),
     dict(g=3, id="aga_kese", plan="prop", chain="mesh",
          p="Round glowing yeast sac, translucent soft violet skin, bubbling lavender dough inside, small veins."),
@@ -167,7 +176,7 @@ CREATURES = [
     dict(g=3, id="azman_hamur", plan="blob", chain="mesh",
          p="Huge angry sourdough blob, lavender-cream dough, big violet yeast bubbles, glowing violet core visible inside, "
            "angry eyes and wide mouth."),
-    dict(g=3, id="kostebek_bey", plan="biped", chain="humanoid",
+    dict(g=3, id="kostebek_bey", plan="biped", chain="humanoid", m="H3.5", rev=2,
          p="Lord mole, plump dark grey velvet fur, pink star-shaped nose, huge pink digging claws, small round spectacles, "
            "tiny brown waistcoat, short legs.",
          anims={"idle": "The plump mole stands, sniffs the air with its nose, shifts its weight, idle, seamless loop",
@@ -178,7 +187,7 @@ CREATURES = [
          p="Single small round cave bat, dark brown-grey fur, wide leathery wings spread open, big ears, tiny fangs."),
     dict(g=3, id="ana_yarasa", plan="swarm", chain="mesh",
          p="Large plump queen cave bat, dark violet-grey fur, wings folded around the body, big pointed ears, glowing pale eyes."),
-    dict(g=3, id="camur_devi", plan="biped", chain="humanoid",
+    dict(g=3, id="camur_devi", plan="biped", chain="humanoid", m="H3.5", rev=2,
          p="Hulking swamp mud golem, wet dark brown mud body, cracked dry light brown patches, reeds and small stones stuck in it, "
            "huge arms, short thick legs, two glowing yellow eyes.",
          anims={"idle": "The heavy mud golem stands and breathes slowly, mud dripping, idle, seamless loop",
@@ -191,8 +200,19 @@ CREATURES = [
     dict(g=3, id="buz_aynasi", plan="prop", chain="mesh",
          p="Tall magical ice mirror set in a frozen wall, oval frame of thick light blue ice, shiny silver-blue reflective centre, "
            "frost crystals around the frame."),
+    # ---- H3.5 dort ayak denemesi (ana oturum, 1 Aralik): dort ayakli cikarsa dort ayaklilar H3.5'e gecer ----
+    dict(g=3, id="sinsi", plan="quad", chain="rig", m="H3.5", rev="_v35b", pri=5,
+         p="Sly long-bodied night thief, fox and marten hybrid, dusky violet-grey fur, dark grey bandit mask over amber eyes, "
+           "tall pointed ears, huge bushy tail with a cream tip, pale cream belly, small dark paws in the same dark grey as the mask."),
+    # ---- IPTAL (ana oturum, 2 Aralik): "toy-like" stil denemesi; kuyrukta 'skipped'. Yerine B yolu (B_IDS) ----
+    dict(g=9, id="azman_bozuk", plan="quad", chain="rig", rev="_img", pri=5,
+         p="", img=("Full-body strict SIDE VIEW (profile, facing right) of a single huge stylised cartoon forest bear monster standing ON ALL FOUR FEET "
+                    "on flat ground, horizontal body, all four legs visible and apart. Chunky toy-like game creature, oversized head, big round "
+                    "glowing violet eyes with an angry frown, short thick stubby legs, big round paws with pale claws, soft rounded shapes, "
+                    "dark brown shaggy fur with a frosted grey hump on the shoulders, tan muzzle, small round ears, green moss and a few broken "
+                    "branches on its back, bold readable markings. Hand-painted stylised look, not realistic. Plain pure white background, no shadow, no text.")),
     # ---- Grup 4: Bereket Holding birimleri ve Mudur (insan bicimli Mixamo iskelet: oyuncu klipleri Blender'da aynen tasinir) ----
-    *[dict(g=4, id=f"holding_{k}", plan="biped", chain="humanoid", anims={}, faces=15000, p=HOLDING_BASE + extra) for k, extra in [
+    *[dict(g=4, id=f"holding_{k}", plan="biped", chain="humanoid", anims={}, faces=15000, m="H3.5", rev=2, p=HOLDING_BASE + extra) for k, extra in [
         ("isci", " A small yellow hard hat on the helmet, a pickaxe-shaped tool holster on the belt, sturdy work belt with pouches."),
         ("bekci", " A dark red riot vest with shoulder pads, a security badge on the chest, a short visor rim."),
         ("ustabasi", " Heavy dark red armour plates on chest and shoulders, gold trims, a commander antenna on the helmet, broad stance."),
@@ -203,18 +223,51 @@ CREATURES = [
 ]
 
 
+# ---- B yolu (sahip 2 Aralik): Tripo Image yandan dort ayak gorseli -> H3.5 gorselden 3B -> retopo -> rig. Yeni kimlik ".b" ----
+# Grup 6: kalan uc Azman once, sonra ilk alti H3.1 yaratigi (eskiler oyunda kalir, yenileri kapidan gecene dek).
+B_IDS = ["azman_bozuk", "azman_kizgin", "surubasi", "dalli", "bozuk", "vicik", "tosun", "vrak"]  # sinsi: B zaten var (export_v35img)
+
+
+def _b_entry(cid, k):
+    src = next(c for c in CREATURES if c["id"] == cid and c["g"] < 9)
+    desc = re.sub(r",?\s*toy-like", "", src["p"]).strip()
+    img = f"{IMG_POSE[src['plan']]} {desc} {STYLE_SHEET} Plain pure white background, no shadow, no text."
+    return dict(g=6, id=cid, plan=src["plan"], chain="rig", faces=src.get("faces", 20000), rev="b", pri=6 + (0 if k < 3 else 1),
+                p="", img=img)
+
+
+CREATURES += [_b_entry(cid, k) for k, cid in enumerate(B_IDS)]
+
+
 def lines_for(c):
     cid, plan, chain, g = c["id"], c["plan"], c["chain"], c["g"]
     pri = 10 * g
     base = f"canli/{cid}"
-    rv = f".{c['rev']}" if c.get("rev") else ""  # yeniden deneme: yeni id (ayni id asla iki kez uretilmez)
-    prompt = f"{c['p']} {POSE[plan]} {STYLE_PROP if plan == 'prop' else STYLE}"
+    rev = c.get("rev")  # yeniden deneme: yeni id (ayni id asla iki kez uretilmez); "_x" bicimi aynen eklenir
+    rv = rev if isinstance(rev, str) and rev.startswith("_") else (f".{rev}" if rev else "")
+    pri = c.get("pri", pri)
+    gen_model = c.get("m", "H3.1")
+    if plan == "quad":  # dort ayak cumlesi istemin basinda (H3.1/H3.5 dik uretiyordu)
+        prompt = f"{POSE[plan]} {c['p']} {STYLE}"
+    else:
+        prompt = f"{c['p']} {POSE[plan]} {STYLE_PROP if plan == 'prop' else STYLE}"
     out = []
     model = f"{base}/model{rv}"
-    out.append(dict(id=model, tool="tripo", kind="text_to_3d", prompt=prompt,
-                    settings={"model": "H3.1", "ultra_mesh": True, "texture": "4K PBR", "remove_lighting": True,
+    if c.get("img"):  # gorsel yolu: Tripo Image (ucretsiz) yandan gorsel -> H3.5 gorselden 3B (ana oturum, 2 Aralik)
+        img = f"{base}/image{rv}"
+        out.append(dict(id=img, tool="tripo", kind="text_to_image", prompt=c["img"], settings={"model": "latest"},
+                        after=None, priority=pri,
+                        note="Tripo Image sekmesi (Nano Banana, ucretsiz hak). KAPI: yandan, dort ayak ustunde, tek yaratik; degilse 'kapi KALDI' ve zinciri birak."))
+        out.append(dict(id=model, tool="tripo", kind="image_to_3d", prompt="",
+                        settings={"model": "H3.5", "image": img, "ultra_mesh": True, "texture": "4K PBR", "remove_lighting": True,
+                                  "mesh": "triangle", "polycount": "default"},
+                        after=img, priority=pri, note=f"{cid}: H3.5 gorselden 3B (60). DUR KAPISI: dort ayak ustunde degilse 'kapi KALDI'."))
+        prev = model
+    else:
+        out.append(dict(id=model, tool="tripo", kind="text_to_3d", prompt=prompt,
+                    settings={"model": gen_model, "ultra_mesh": True, "texture": "4K PBR", "remove_lighting": True,
                               "mesh": "triangle", "polycount": "default"},
-                    after=None, priority=pri, note=f"{cid} ({plan}). {GEN}"))
+                    after=None, priority=pri, note=f"{cid} ({plan}). {GEN.replace('H3.1 metinden 3B (55)', gen_model + ' metinden 3B (' + ('60' if gen_model == 'H3.5' else '55') + ')')}"))
     prev = model
     if chain in ("rig", "retopo", "probe", "humanoid"):
         rid = f"{base}/retopo{rv}"
@@ -267,7 +320,7 @@ def lines_for(c):
     return out
 
 
-# ---- Grup 5: oyuncunun eksik klipleri (player_anims.json placeholder + SANAT-SES §3.1'in listede olmayan 10'u) ve 12 jest ----
+# ---- Grup 5: oyuncunun eksik klipleri (player_anims.json placeholder + SANAT-SES Â§3.1'in listede olmayan 10'u) ve 12 jest ----
 # Var olan kolonist iskeletine uygulanir (19 Kasim, 13613 ucgen, Mixamo 65 kemik). Asla yeniden uretilmez.
 PLAYER_CLIPS = [
     ("idle_2", "The character stands relaxed, breathes and slowly looks around left and right, idle, seamless loop"),
@@ -324,7 +377,7 @@ def player_lines():
     return out
 
 
-COST = {"text_to_3d": 55, "retopo": 35, "rig_quadruped": 20, "rig_humanoid": 20, "anim": 20, "export": 0, "segment": 0}
+COST = {"text_to_image": 0, "image_to_3d": 60, "text_to_3d": 55, "retopo": 35, "rig_quadruped": 20, "rig_humanoid": 20, "anim": 20, "export": 0, "segment": 0}
 
 
 def main():
