@@ -29,6 +29,7 @@ public partial class MainMenu : RustMenu
     public override void _Ready()
     {
         UiTheme.Load(_data.Ui);
+        if (MusicDirector.MenuPlayer(_data.Audio) is { } menuMusic) AddChild(menuMusic); // ses akisi: menu muzigi (ses.json music2.menu)
         Input.MouseMode = Input.MouseModeEnum.Visible;
         Build("Kabarma", Loc.T("menu.subtitle"), dimBackground: false);
         var latest = _store.Latest();

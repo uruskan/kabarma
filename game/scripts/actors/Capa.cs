@@ -94,6 +94,7 @@ public partial class Capa : Node3D
     public void Process(float dt, bool fire, bool firePressed)
     {
         var p = _d.Player;
+        ShowHeadModel(); // nesne akisi: basligin Tripo modeli (Capa.HeadModel.cs)
         var muzzle = p.Muzzle.GlobalPosition;
         GlobalPosition = muzzle;
         _spray.GlobalPosition = muzzle;

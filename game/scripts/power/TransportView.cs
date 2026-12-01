@@ -78,6 +78,7 @@ public partial class TransportView : Node3D
                 var mi = Make(_items, k++, ItemMesh);
                 mi.Visible = true;
                 mi.MaterialOverride = Mat(it.Item, ItemColor(it.Item));
+                if (NesneModelsItems.Look(it.Item, ItemColor(it.Item)) is { } look) { mi.Mesh = look.mesh; mi.MaterialOverride = look.mat; } else mi.Mesh = ItemMesh; // nesne akisi: esya ailesinin modeli
                 mi.GlobalPosition = new Vector3(n.X + dx * it.T, y, n.Z + dz * it.T);
             }
         }

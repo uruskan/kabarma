@@ -118,6 +118,8 @@ public partial class PlotView : Node3D
         {
             _cropMat = MeshKit.NewLiveMaterial();
             _cropMesh = CropVisuals.Make(Plot.Crop!, _cropMat);
+            if (Plot.Alaca == null && NesneModels.Upgrade(_cropMesh, "ekin_" + Plot.Crop) is { } up && up.HasMeta("nesne")) // nesne akisi: Tripo ekini, koddaki boya
+            { _cropMesh = up; _cropMat = null; _cropSw = new Swellable(up, 6f); }
             _cropMesh.Rotation = new Vector3(0, (float)GD.RandRange(0, Mathf.Tau), 0);
         }
         else if (model != null)

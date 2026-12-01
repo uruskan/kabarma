@@ -76,6 +76,11 @@ public partial class ModelLineup : Node3D
         yield return new("yemlik", () => PlaceableVisuals.Make(P("yemlik")), PZ);
         yield return new("folluk", () => PlaceableVisuals.Make(P("folluk")), PZ);
         yield return new("kargo_kasasi", G("placeables/kargo_kasasi.glb"), PZ);
+        // nesne akisi: Tripo modeli gelen yerlestirilebilirler, istasyonlar ve araclar (NesneModels; on yon +Z)
+        foreach (var p in _data.Tool.Placeables.Where(p => NesneModels.Has(p.Id)))
+            yield return new("nesne_" + p.Id, () => p.Station != null ? Station.MakeVisual(p) : PlaceableVisuals.Make(p), PZ);
+        foreach (var v in _data.Vehicles.Vehicles.Where(v => NesneModels.Has(v.Id)))
+            yield return new("nesne_" + v.Id, () => VehicleBodies.Build(v, new Node3D[8]), PZ);
         // Aletler ve arac
         yield return new("capa", G("capa/capa.glb"), PX);
         yield return new("kova", G("kova/kova.glb"), PX);
