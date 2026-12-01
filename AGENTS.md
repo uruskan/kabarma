@@ -1,3 +1,5 @@
+> **Kabarma projesi: önce bunu oku.** Proje kuralları `GEMINI.md`, `CLAUDE.md` ve `docs/KARARLAR.md` dosyalarındadır ve aşağıdaki Genex sözleşmesiyle çeliştikleri yerde **onlar geçerlidir**. Özellikle aşağıdaki madde 4 ("izin sormadan üret") bu projede **geçersizdir**: Genex kredisi sahibin açık onayı olmadan harcanmaz. Madde 1 (sahibin dosyasını silme) aynen geçerlidir. Devir durumu `docs/DEVIR.md` dosyasındadır.
+
 <!-- genex:contract:begin (managed by genex — edits inside this block are overwritten on sync) -->
 # Genex Tools (always in effect in this folder)
 
