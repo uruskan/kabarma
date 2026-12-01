@@ -163,7 +163,7 @@ public static class PowerVisuals
         var body = kit.Instance();
         body.Name = "body";
         root.AddChild(body);
-        return root;
+        return NesneModels.Upgrade(root, id); // nesne akisi: Tripo govdesi (rotor, knob, bulb dugumleri kalir)
     }
 
     /// <summary>
