@@ -72,6 +72,23 @@ public class RivalryTests
         Assert.Equal(15, killer.Stacks.Sum(x => x.count));
     }
 
+    // 3. Oyuncu-oyuncu vurusu: takim arkadasi yok, takimsiz yok, acik arazi ayara bagli, tapu gunduz korunur gece serbest
+    [Fact]
+    public void Rule3_player_hit_verdicts()
+    {
+        var d = D(); var s = Two(d);
+        Assert.Equal(RivalryVerdict.Friendly, RivalryRules.CanHitPlayer(d.Rivalry, s, true, 300, 300, "guney", "guney"));
+        Assert.Equal(RivalryVerdict.PvpClosed, RivalryRules.CanHitPlayer(d.Rivalry, s, true, 300, 300, "", "guney"));
+        Assert.Equal(RivalryVerdict.PvpClosed, RivalryRules.CanHitPlayer(d.Rivalry, s, true, 300, 300, "kuzey", "guney"));
+        s.OpenPvp = true;
+        Assert.Equal(RivalryVerdict.Allowed, RivalryRules.CanHitPlayer(d.Rivalry, s, false, 300, 300, "kuzey", "guney"));
+        // Kuzey'in tapusunda Guney'in baskincisi: sahibi gunduz vuramaz, gece vurur.
+        Assert.Equal(RivalryVerdict.DayProtected, RivalryRules.CanHitPlayer(d.Rivalry, s, false, 10, 10, "kuzey", "guney"));
+        Assert.Equal(RivalryVerdict.Allowed, RivalryRules.CanHitPlayer(d.Rivalry, s, true, 10, 10, "kuzey", "guney"));
+        s.Teams[0].Offline = true;
+        Assert.Equal(RivalryVerdict.Offline, RivalryRules.CanHitPlayer(d.Rivalry, s, true, 10, 10, "guney", "kuzey"));
+    }
+
     // 4. Kabarma herkese ayni anda: gece tapu korumasi askida
     [Fact]
     public void Rule4_night_comes_to_everyone_and_suspends_plot_protection()

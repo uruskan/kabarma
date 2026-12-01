@@ -12,7 +12,7 @@ namespace Kabarma.Game;
 /// enkaz kurma yalniz host'ta isler; istemci istek yollar. Durum "rivalry" ag bolumu ve kayit bolumuyle tasinir.
 /// Tek oyuncuda ve Cekisme kapaliyken hicbir sey yapmaz (State.Rivalry.Enabled false).
 /// </summary>
-public sealed class RivalrySystem
+public sealed partial class RivalrySystem
 {
     readonly Director _d;
     KabarmaNight _wiredNight;
@@ -232,7 +232,7 @@ public sealed class RivalrySystem
     }
 
     /// <summary>Yerel oyuncunun takimi (tek oyuncu / host).</summary>
-    public string LocalTeam => S.TeamOf(HostKey)?.Id ?? "";
+    public string LocalTeam => S.TeamOf(LocalKey)?.Id ?? "";
 
     // ------------------------------------------------------------------ gece ve gunun akisi
 
@@ -280,6 +280,7 @@ public sealed class RivalrySystem
             if (target != null && _d.Net?.Forward("rivalry_silo", w => w.Str(target)) != true) LootSilo(target, team, me, _d.State.Backpack);
         }
         if (_d.NetClient) return;
+        TickPvp(); // RivalrySystem.Pvp.cs: kural 3 oldurme yagmasi
         _presenceT -= dt;
         if (_presenceT <= 0)
         {
@@ -353,9 +354,12 @@ public sealed class RivalrySystem
             looter.Bag.Remove("turnip", 5); looter.Bag.Remove("maya", 7); // sinama artigi
         }
         tb.Silo.Clear();
+        NightOverride = false; // kural 3 gunduz acik arazide
+        var pvp = PvpProbe(peers, b);
         NightOverride = null;
         _d.Net.Flush();
-        return $"ok teams=2 day=blocked night=destroyed ruins={S.Ruins.Count} silo=a_to_b";
+        if (!pvp.StartsWith("ok")) return pvp;
+        return $"ok teams=2 day=blocked night=destroyed ruins={S.Ruins.Count} silo=a_to_b {pvp}";
     }
 
     // ------------------------------------------------------------------ ag
@@ -367,6 +371,7 @@ public sealed class RivalrySystem
     {
         var net = _d.Net;
         if (net == null) return;
+        BindPvp(net); // RivalrySystem.Pvp.cs: kural 3
         net.Register("rivalry", false,
             (w, peer) => w.Str(JsonSerializer.Serialize(S, Json)),
             r => _d.State.ReplaceRivalry(JsonSerializer.Deserialize<RivalryState>(r.Str(), Json)));

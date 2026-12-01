@@ -117,6 +117,25 @@ public static class RivalryRules
         return changed;
     }
 
+    // ------------------------------------------------------------------ kural 3: oyuncu-oyuncu vurusu
+
+    /// <summary>
+    /// Bir oyuncu baska bir oyuncuya vurabilir mi (kural 2, 3). Ayni takim hic vurmaz; acik arazide yalniz ayar acikken;
+    /// tapu icinde yapi gibi (gunduz dokunulmaz, gece Kabarma'da serbest, cevrimdisi/muhur korunur).
+    /// </summary>
+    public static RivalryVerdict CanHitPlayer(RivalryFile d, RivalryState s, bool night, float x, float z, string attackerTeam, string victimTeam)
+    {
+        if (!s.Enabled) return RivalryVerdict.NotRivalry;
+        if (attackerTeam.Length > 0 && attackerTeam == victimTeam) return RivalryVerdict.Friendly;
+        if (attackerTeam.Length == 0) return RivalryVerdict.PvpClosed; // takimsiz oyuncu (henuz atanmadi) vuramaz
+        var plot = PlotAt(s, x, z);
+        if (plot == null) return s.OpenPvp ? RivalryVerdict.Allowed : RivalryVerdict.PvpClosed;
+        // Tapu icinde: sahibi de baskinciya ancak gece vurur (gunduz tapu herkes icin dokunulmaz).
+        if (plot.Offline) return RivalryVerdict.Offline;
+        if (plot.KazanToppled) return RivalryVerdict.Sealed;
+        return night ? RivalryVerdict.Allowed : RivalryVerdict.DayProtected;
+    }
+
     // ------------------------------------------------------------------ kural 3: oldurme yagmasi
 
     /// <summary>Acik arazide olen oyuncunun cantasindan rastgele PvpLootStacks yigin katile gecer. Donen: tasinanlar (id, adet).</summary>
