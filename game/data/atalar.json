@@ -123,9 +123,9 @@
       "rig": { "plan": "quadruped",
         "model": "res://assets/models/kurbaga_aga/kurbaga_aga.glb",
         "height": 3.4,
-        "yaw": -69,
+        "yaw": 0,
         "triBudget": 30000,
-        "bones": {"root": "tripo::Root", "spine": "tripo::0_Left_Limb_0", "top": "tripo::0_Left_Limb_0", "head": "tripo::Head_0", "back_l": "tripo::0_Left_Limb_0", "backlow_l": "tripo::0_Left_Limb_1", "tail": "bone_6"},
+        "bones": {"root": "tripo::Root", "spine": "tripo::0_Left_Limb_0", "top": "tripo::0_Left_Limb_1", "head": "tripo::Spine_0", "back_l": "bone_6", "backlow_l": "bone_7", "back_r": "tripo::Head_0", "backlow_r": "bone_4", "front_l": "tripo::0_Left_Limb_2", "frontlow_l": "tripo::0_Left_Limb_3", "front_r": "bone_10", "frontlow_r": "bone_11"},
         "clips": {"idle": "pose", "walk": "glb:walk", "run": "glb:walk", "attack1": "pose", "attack2": "pose", "hit": "pose", "eat": "pose", "rest": "pose"},
         "clipSpeed": {"run": 2.2},
         "placeholder": ["idle", "attack1", "attack2", "hit", "eat", "rest"] }
@@ -204,7 +204,16 @@
         "ulti": "",
         "pendingUlti": "zaman_durdu",
         "unlocks": ["recipe:capa_mk6"]
-      }
+      },
+      "rig": { "plan": "quadruped",
+        "model": "res://assets/models/buz_tosunu/buz_tosunu.glb",
+        "height": 3.4,
+        "yaw": 0,
+        "triBudget": 30000,
+        "bones": {"root": "tripo::Root", "spine": "tripo::Root", "top": "tripo::Spine_3", "head": "tripo::Head_1", "front_l": "tripo::0_Left_Limb_0", "frontlow_l": "tripo::0_Left_Limb_1", "front_r": "tripo::0_Right_Limb_0", "frontlow_r": "tripo::0_Right_Limb_1", "back_l": "tripo::1_Left_Limb_0", "backlow_l": "tripo::1_Left_Limb_1", "back_r": "tripo::1_Right_Limb_0", "backlow_r": "tripo::1_Right_Limb_1", "ear_r": "bone_3", "tail": "bone_43"},
+        "clips": {"idle": "pose", "walk": "glb:walk", "run": "glb:walk", "attack1": "pose", "attack2": "pose", "hit": "pose", "eat": "pose", "rest": "pose"},
+        "clipSpeed": {"run": 2.2},
+        "placeholder": ["idle", "attack1", "attack2", "hit", "eat", "rest"] }
     },
     {
       "id": "ana_maya",

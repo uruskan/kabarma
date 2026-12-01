@@ -1,4 +1,4 @@
-"""canli akisi: Tripo web uretim kuyrugu (F:\\KabarmaUretim\\kuyruk\\canli.jsonl).
+﻿"""canli akisi: Tripo web uretim kuyrugu (F:\\KabarmaUretim\\kuyruk\\canli.jsonl).
 
 Kullanim:  python pipeline/tripo/canli_queue.py [--group 1,2] [--dry]
 - Yalniz dosyada henuz olmayan id'leri sona ekler (append-only, UTF-8 BOM'suz, LF). Var olan satiri degistirmez.
@@ -6,11 +6,11 @@ Kullanim:  python pipeline/tripo/canli_queue.py [--group 1,2] [--dry]
 - Ayarlar ayrica note'ta duz yaziyla (uretim oturumu okur). Istemler ASCII; "teal" yok (camgobegi cikar).
 Kurallar: CLAUDE.md "1 Aralik 2026 kararlari"; Homur pilotu .tools/tripo_web/yaratik/istemler.md.
 """
-import json, os, sys, argparse
+import json, os, re, sys, argparse
 
 QUEUE = r"F:\KabarmaUretim\kuyruk\canli.jsonl"
 
-STYLE = ("Stylised hand-painted game creature, chunky toy-like readable silhouette, soft rounded forms, "
+STYLE = ("Stylised hand-painted game creature, chunky readable silhouette, soft bevelled forms, "
          "warm natural colours, grounded believable materials, no thin spikes. "
          "Single creature, full body, one piece, mouth closed, on flat ground, no base, plain background.")
 
@@ -24,6 +24,15 @@ POSE = {
     "swarm": "Single small creature, readable at a tiny size, symmetric.",
     "blob": "Soft round shape sitting on the ground, symmetric.",
     "prop": "Single separate object, centred, nothing attached to it.",
+}
+# Stil foyu cumlesi (docs/stil/README.md; sahip 2 Aralik "B" yolunu secti). "toy-like", "cartoon", "cute chibi", "big head" YASAK.
+STYLE_SHEET = ("Stylised hand-painted game asset, grounded believable materials with subtle wear, chunky readable silhouette, "
+               "soft bevelled forms, no thin spikes, warm sunny sci-fi farm on a golden meadow moon.")
+IMG_POSE = {
+    "quad": "Full-body strict SIDE VIEW (profile, facing right) of a single four-legged animal standing ON ALL FOUR FEET on flat ground, "
+            "horizontal body, all four legs visible and clearly apart, head forward, tail straight out behind.",
+    "reptile": "Full-body strict SIDE VIEW (profile, facing right) of a single low four-legged creature standing ON ALL FOUR FEET on flat ground, "
+               "low horizontal body, four short legs visible and apart, tail straight out behind.",
 }
 STYLE_PROP = ("Stylised hand-painted game asset, grounded believable materials with subtle wear, chunky readable silhouette, "
               "soft bevelled forms, no thin spikes. One piece, plain background.")
@@ -195,8 +204,8 @@ CREATURES = [
     dict(g=3, id="sinsi", plan="quad", chain="rig", m="H3.5", rev="_v35b", pri=5,
          p="Sly long-bodied night thief, fox and marten hybrid, dusky violet-grey fur, dark grey bandit mask over amber eyes, "
            "tall pointed ears, huge bushy tail with a cream tip, pale cream belly, small dark paws in the same dark grey as the mask."),
-    # ---- Gorsel + H3.5 stil denemesi (ana oturum, 2 Aralik): H3.1 Bozuk ailesi gibi okunursa Kizgin ve Surubasi da bu yoldan ----
-    dict(g=3, id="azman_bozuk", plan="quad", chain="rig", rev="_img", pri=5,
+    # ---- IPTAL (ana oturum, 2 Aralik): "toy-like" stil denemesi; kuyrukta 'skipped'. Yerine B yolu (B_IDS) ----
+    dict(g=9, id="azman_bozuk", plan="quad", chain="rig", rev="_img", pri=5,
          p="", img=("Full-body strict SIDE VIEW (profile, facing right) of a single huge stylised cartoon forest bear monster standing ON ALL FOUR FEET "
                     "on flat ground, horizontal body, all four legs visible and apart. Chunky toy-like game creature, oversized head, big round "
                     "glowing violet eyes with an angry frown, short thick stubby legs, big round paws with pale claws, soft rounded shapes, "
@@ -212,6 +221,22 @@ CREATURES = [
                   "a gold visor, polished black boots, arrogant stance."),
     ]],
 ]
+
+
+# ---- B yolu (sahip 2 Aralik): Tripo Image yandan dort ayak gorseli -> H3.5 gorselden 3B -> retopo -> rig. Yeni kimlik ".b" ----
+# Grup 6: kalan uc Azman once, sonra ilk alti H3.1 yaratigi (eskiler oyunda kalir, yenileri kapidan gecene dek).
+B_IDS = ["azman_bozuk", "azman_kizgin", "surubasi", "dalli", "bozuk", "vicik", "tosun", "vrak"]  # sinsi: B zaten var (export_v35img)
+
+
+def _b_entry(cid, k):
+    src = next(c for c in CREATURES if c["id"] == cid and c["g"] < 9)
+    desc = re.sub(r",?\s*toy-like", "", src["p"]).strip()
+    img = f"{IMG_POSE[src['plan']]} {desc} {STYLE_SHEET} Plain pure white background, no shadow, no text."
+    return dict(g=6, id=cid, plan=src["plan"], chain="rig", faces=src.get("faces", 20000), rev="b", pri=6 + (0 if k < 3 else 1),
+                p="", img=img)
+
+
+CREATURES += [_b_entry(cid, k) for k, cid in enumerate(B_IDS)]
 
 
 def lines_for(c):
@@ -295,7 +320,7 @@ def lines_for(c):
     return out
 
 
-# ---- Grup 5: oyuncunun eksik klipleri (player_anims.json placeholder + SANAT-SES §3.1'in listede olmayan 10'u) ve 12 jest ----
+# ---- Grup 5: oyuncunun eksik klipleri (player_anims.json placeholder + SANAT-SES Â§3.1'in listede olmayan 10'u) ve 12 jest ----
 # Var olan kolonist iskeletine uygulanir (19 Kasim, 13613 ucgen, Mixamo 65 kemik). Asla yeniden uretilmez.
 PLAYER_CLIPS = [
     ("idle_2", "The character stands relaxed, breathes and slowly looks around left and right, idle, seamless loop"),
