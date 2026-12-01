@@ -1,0 +1,38 @@
+{
+  "group": "8 biyom susleri (M4 biyomlari, biyom basina en gorunur 6-8 parca)",
+  "priority": 56,
+  "_not": "Kimlik biomes.json decor/node kimligidir; World.Decor bu modeli tonlu eski modelin yerine yukler (ton kalkar). Tek nesne, zemin ve taban yok.",
+  "assets": [
+    { "id": "sazlik_kamis", "parts": [ { "part": "model", "prompt": "A marsh reed clump, about 2 m tall: dense thick green-gold reed stalks with long blades and fluffy brown cattail heads, faint warm glow specks at the tips. Isolated plant only, no ground, no water." } ] },
+    { "id": "sazlik_cicek", "parts": [ { "part": "model", "prompt": "A marsh flower clump, about 0.6 m tall: broad wet green leaves with several big pale cream-violet glowing bell flowers. Isolated plant only, no ground." } ] },
+    { "id": "sazlik_agac", "parts": [ { "part": "model", "prompt": "A swamp tree, about 6 m tall: a twisted trunk standing on arching thick roots, drooping curtains of dull green leaves with hanging moss, small glowing pale yellow fruit pods. Semi-realistic hand-painted look, layered leaf clusters with depth. Isolated tree only, no ground, no water." } ] },
+    { "id": "sazlik_mantar", "parts": [ { "part": "model", "prompt": "A tall marsh mushroom cluster, about 1.2 m tall: three slim tall mushrooms with wide flat olive-brown caps and pale glowing gills. Isolated, no ground." } ] },
+    { "id": "kukurt", "parts": [ { "part": "model", "prompt": "A sulphur deposit rock, about 1.2 m wide: a grey volcanic rock crusted with bright yellow sulphur crystals and small steaming vents. Isolated, no ground." } ] },
+    { "id": "turba", "parts": [ { "part": "model", "prompt": "A peat bank mound, about 1.6 m wide and 0.6 m tall: layered dark brown fibrous peat with moss on top and cut block faces on one side. Isolated, no ground." } ] },
+    { "id": "isil_yosun", "parts": [ { "part": "model", "prompt": "A glowing moss boulder, about 1 m wide: a rounded wet stone thickly covered in cushions of moss with softly glowing pale green-yellow tips. Isolated, no ground." } ] },
+
+    { "id": "kanyon_mesa", "parts": [ { "part": "model", "prompt": "A red sandstone mesa rock formation, about 6 m wide and 5 m tall: layered horizontal red, orange and cream rock strata, flat top, eroded vertical cliff sides. Isolated, no ground." } ] },
+    { "id": "kanyon_kaya", "parts": [ { "part": "model", "prompt": "A low red desert boulder, about 2.5 m wide and 1.2 m tall: rounded wind-worn red sandstone with orange strata lines. Isolated, no ground." } ] },
+    { "id": "kanyon_cali", "parts": [ { "part": "model", "prompt": "A dry desert shrub, about 1 m wide: a rounded tumbleweed-like bush of thick twisted grey-brown twigs with sparse small olive leaves and tiny orange flowers. Isolated plant only, no ground." } ] },
+    { "id": "kanyon_agac", "parts": [ { "part": "model", "prompt": "A desert tree, about 4 m tall: a thick gnarled orange-brown trunk splitting into a flat umbrella-shaped canopy of small olive-green leaves. Semi-realistic hand-painted look. Isolated tree only, no ground." } ] },
+    { "id": "kuvars", "parts": [ { "part": "model", "prompt": "A quartz crystal cluster on a red rock, about 1 m wide: thick milky white and pale pink hexagonal quartz crystals with blunt tips. Isolated, no ground." } ] },
+    { "id": "titan", "parts": [ { "part": "model", "prompt": "A titanium ore boulder, about 1.2 m wide: a dark grey rock with veins of bright silvery metallic ore and a few blue-grey metal nuggets. Isolated, no ground." } ] },
+    { "id": "tuz", "parts": [ { "part": "model", "prompt": "A salt deposit, about 1.2 m wide: stacked blocky white and pale pink salt crystals forming a crusty mound. Isolated, no ground." } ] },
+
+    { "id": "ayaz_koknar", "parts": [ { "part": "model", "prompt": "A snowy fir tree, about 6 m tall: a dense conical dark green fir with thick layered branches heavy with snow on top. Semi-realistic hand-painted look, layered needle clusters with depth. Isolated tree only, no ground." } ] },
+    { "id": "ayaz_kaya", "parts": [ { "part": "model", "prompt": "A frosty grey granite boulder, about 2 m wide: rounded stone with snow caps on top and frost in the cracks. Isolated, no ground." } ] },
+    { "id": "ayaz_buz", "parts": [ { "part": "model", "prompt": "A block of glacier ice, about 1.8 m tall: chunky translucent pale blue ice shards fused together with blunt rounded edges and trapped bubbles. Isolated, no ground." } ] },
+    { "id": "ayaz_kristali", "parts": [ { "part": "model", "prompt": "A frost crystal node, about 1 m wide: a cluster of thick pale icy blue glowing crystal shafts growing from a snowy grey rock, blunt tips. Isolated, no ground." } ] },
+    { "id": "ayaz_cali", "parts": [ { "part": "model", "prompt": "A small frozen alpine shrub, about 0.8 m wide: a low dense bush of tiny dark green leaves covered in frost and snow clumps, a few red berries. Isolated plant only, no ground." } ] },
+
+    { "id": "gobek_mantar", "parts": [ { "part": "model", "prompt": "A giant leaven mushroom, about 3 m tall: a thick pale dough-like stem and a huge puffy cream cap with soft violet glowing spots, bubbly surface. Isolated, no ground." } ] },
+    { "id": "gobek_hamur", "parts": [ { "part": "model", "prompt": "A rising dough mound, about 3 m wide and 1.5 m tall: a big puffy cream-beige dough blob with bubbles, stretched skin and faint violet glowing veins. Isolated, no ground." } ] },
+    { "id": "gobek_kristal", "parts": [ { "part": "model", "prompt": "A leaven crystal formation, about 1.8 m tall: thick translucent violet crystal pillars glowing softly from inside, growing from a doughy pale base. Isolated, no ground." } ] },
+    { "id": "gobek_egrelti", "parts": [ { "part": "model", "prompt": "A crater fern, about 1.4 m wide: a fan of big thick curling fern fronds in pale olive with violet glowing undersides. Isolated plant only, no ground." } ] },
+    { "id": "ham_maya", "parts": [ { "part": "model", "prompt": "A raw leaven deposit, about 1.4 m wide: a bubbling mound of sticky cream-violet dough oozing from cracked dark rock. Isolated, no ground." } ] },
+    { "id": "obsidyen", "parts": [ { "part": "model", "prompt": "An obsidian outcrop, about 1.4 m wide: glossy black volcanic glass shards with smooth curved fracture faces, blunt edges, on a dark rock base. Isolated, no ground." } ] },
+    { "id": "isil_cevher", "parts": [ { "part": "model", "prompt": "A glowing ore boulder, about 1.3 m wide: a dark grey rock split with veins of warm golden glowing ore. Isolated, no ground." } ] },
+
+    { "id": "kemik_yigini", "parts": [ { "part": "model", "prompt": "A pile of big old bleached creature bones, about 1.5 m wide: thick rounded rib bones, a large skull of a fluffy beast and long leg bones half sunk together. Isolated, no ground." } ] }
+  ]
+}

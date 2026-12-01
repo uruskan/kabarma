@@ -12,7 +12,9 @@ public static class PlaceableVisuals
 {
     public const string Dir = "res://assets/models/placeables";
 
-    public static Node3D Make(PlaceableDef def)
+    public static Node3D Make(PlaceableDef def) => NesneModels.Upgrade(MakeRaw(def), def.Id); // nesne akisi: Tripo modeli varsa yer tutucunun yerine
+
+    static Node3D MakeRaw(PlaceableDef def)
     {
         if (PowerVisuals.Has(def.Id)) return PowerVisuals.Make(def.Id); // guc akisi: koddan modeller (power/PowerVisuals.cs)
         switch (def.Id)
