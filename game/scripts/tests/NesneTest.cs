@@ -41,8 +41,11 @@ public partial class NesneTest : Node
         AddChild(raw); AddChild(up); // dugum yollari ve kuresel donusumler icin
         var rb = Box(raw); var ub = Box(up);
         if (ub.Size.Length() < 0.01f) _fail.Add($"{id}: gorunus bos");
-        var grow = rb.Grow(Mathf.Max(0.03f, rb.Size.Length() * 0.03f));
-        if (!grow.Encloses(ub)) _fail.Add($"{id}: kutu tasiyor yer tutucu {Fmt(rb)} model {Fmt(ub)}");
+        // Ayak izi (XZ) siki: carpisma ve yerlesim buna bagli. Boy %25 paylı: kule basi tablanin ustune oturur.
+        float pad = Mathf.Max(0.03f, rb.Size.Length() * 0.03f);
+        bool xz = ub.Position.X >= rb.Position.X - pad && ub.End.X <= rb.End.X + pad && ub.Position.Z >= rb.Position.Z - pad && ub.End.Z <= rb.End.Z + pad;
+        bool y = ub.Position.Y >= rb.Position.Y - pad && ub.End.Y <= rb.End.Y + Mathf.Max(pad, rb.Size.Y * 0.25f);
+        if (!xz || !y) _fail.Add($"{id}: kutu tasiyor yer tutucu {Fmt(rb)} model {Fmt(ub)}");
         if (Main.Args.ContainsKey("nesne_dump")) Dump(up, up, "");
         var rn = Named(raw); var un = Named(up);
         foreach (var (name, pos) in rn)
