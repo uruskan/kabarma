@@ -68,6 +68,9 @@ public partial class NetSync : Node
         return true;
     }
 
+    /// <summary>Host: bir es koptu (ayrildi ya da atildi); es kimligi bir sonraki oyuncuya verilebilir, es basina durum temizlenmeli.</summary>
+    public event Action<byte> PeerDropped;
+
     public string PeerAddress(byte peer) => _conn.TryGetValue(peer, out var c) ? _tx.PeerAddress(c) : "";
 
     public NetSync(Director d) { D = d; }
@@ -117,6 +120,7 @@ public partial class NetSync : Node
 
     void Fail(string why)
     {
+        if (Failed) return; // ilk neden kalir (Reject, ardindan gelen baglanti kopmasi onu ezmesin)
         Failed = true;
         Status = why;
         GD.PrintErr($"NET fail {why}");
@@ -305,6 +309,7 @@ public partial class NetSync : Node
         if (!_byConn.Remove(conn, out var peer)) return;
         _conn.Remove(peer);
         Actors.Remove(peer);
+        PeerDropped?.Invoke(peer);
         Sections.Forget(peer);
         DespawnAvatar(peer);
         RebuildRoster();
@@ -371,6 +376,7 @@ public partial class NetSync : Node
                 if (seed != D.State.Seed) { Fail($"tohum farklı {seed} ≠ {D.State.Seed}"); return; }
                 Joined = true;
                 Status = $"bağlı · {_tx.Address}";
+                if (_rejoin) SendRestore(); // NetSync.Handover.cs: devirden sonra canta ve el kuyrugu yeni host'a
                 SendHost(new[] { (byte)NetMsg.Ready });
                 GD.Print($"NET welcome peer={LocalPeer}");
                 break;
