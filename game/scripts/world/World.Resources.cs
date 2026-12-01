@@ -100,7 +100,9 @@ public partial class World
                 {
                     int units = node.Units.Count >= 2 ? brng.RandiRange(node.Units[0], node.Units[1]) : 1;
                     float size = brng.RandfRange(node.Size[0], node.Size.Count > 1 ? node.Size[1] : node.Size[0]);
-                    var rock = new Rock(units, size, seed++, node.Item, node.Model, node.Tint) { Name = $"{id}_{node.Id}_{seed}" };
+                    var sw = NesneModels.Swap(node.Id, node.Model); // nesne akisi: dugumun kendi Tripo modeli (ton kalkar)
+                    var rock = sw is { } nm ? new Rock(units, size * nm.ratio, seed++, node.Item, nm.path, "") { Name = $"{id}_{node.Id}_{seed}" }
+                        : new Rock(units, size, seed++, node.Item, node.Model, node.Tint) { Name = $"{id}_{node.Id}_{seed}" };
                     AddChild(rock);
                     rock.GlobalPosition = Ground(s) + Vector3.Down * node.Sink * size;
                     _rocks.Add(rock);

@@ -57,7 +57,7 @@ public static class NesneModels
     public static bool Has(string id) => ResourceLoader.Exists($"{Dir}/{id}/{id}.glb");
 
     /// <summary>Yer tutucu gorunusu (kokun altindaki agac) gercek modelle degistirir; model yoksa ayni dugumu dondurur.</summary>
-    public static Node3D Upgrade(Node3D vis, string id)
+    public static Node3D Upgrade(Node3D vis, string id, float defaultYaw = -90f)
     {
         if (Disabled || vis == null || vis.HasMeta("nesne")) return vis;
         var body = LoadPart(id, null);
@@ -69,7 +69,7 @@ public static class NesneModels
         var statics = Meshes(vis).Where(mi => !UnderMoving(mi, vis) && !mi.FindChildren("*", "", true, false).Any(IsMoving)).ToList();
         if (!BoxOf(vis, statics, out var box)) box = new Aabb(new Vector3(-0.5f, 0, -0.5f), Vector3.One);
         foreach (var mi in statics) Drop(mi);
-        vis.AddChild(Fit(body, box, id, CfgFloat(id, "yaw", -90f), null));
+        vis.AddChild(Fit(body, box, id, CfgFloat(id, "yaw", defaultYaw), null));
 
         // Hareketli parcalar: kendi glb'si varsa yerel kutusuna; nesne.json "hide" listesindekiler (tek parca uretilen) gizlenir
         var hide = Cfg(id) is { } c && c.TryGetProperty("hide", out var h) ? h.EnumerateArray().Select(x => x.GetString()).ToHashSet() : new HashSet<string>();
@@ -90,6 +90,46 @@ public static class NesneModels
         return vis;
     }
 
+    static readonly Dictionary<string, float> _heights = new();
+
+    /// <summary>Modelin boyu (kokten en yuksek nokta; onbellekli).</summary>
+    static float HeightOf(string path)
+    {
+        if (_heights.TryGetValue(path, out var h)) return h;
+        var n = Assets.Load(path);
+        h = n != null && BoxOf(n, Meshes(n).ToList(), out var b) ? Mathf.Max(0.01f, b.End.Y) : 1f;
+        n?.Free();
+        return _heights[path] = h;
+    }
+
+    /// <summary>
+    /// Biyom susu ve kaynak dugumu: Tripo modeli varsa yolu ve boy orani (eski modelin boyu / yeninin boyu; biomes.json
+    /// olcek araliklari eski modele gore ayarli). Yoksa null.
+    /// </summary>
+    public static (string path, float ratio)? Swap(string id, string oldPath)
+    {
+        if (Disabled || string.IsNullOrEmpty(id) || !Has(id)) return null;
+        string path = $"{Dir}/{id}/{id}.glb";
+        float ratio = string.IsNullOrEmpty(oldPath) ? 1f : HeightOf(oldPath) / HeightOf(path);
+        return (path, ratio * CfgFloat(id, "scale", 1f));
+    }
+
+    /// <summary>Mesh'in koselerini k ile olcekler (cokmus kopya; decor coklu mesh'i icin).</summary>
+    public static ArrayMesh Scaled(Mesh src, float k)
+    {
+        var dst = new ArrayMesh();
+        for (int i = 0; i < src.GetSurfaceCount(); i++)
+        {
+            var arr = src.SurfaceGetArrays(i);
+            var v = (Vector3[])arr[(int)Mesh.ArrayType.Vertex];
+            for (int j = 0; j < v.Length; j++) v[j] *= k;
+            arr[(int)Mesh.ArrayType.Vertex] = v;
+            dst.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arr);
+            dst.SurfaceSetMaterial(i, src.SurfaceGetMaterial(i));
+        }
+        return dst;
+    }
+
     /// <summary>Arac tekerlegini (Wheel dugumu) teker varligiyla degistirir; aks X ekseni.</summary>
     public static void UpgradeWheel(Node3D wheel, string vehicle)
     {
@@ -107,7 +147,14 @@ public static class NesneModels
     /// Modeli hedef kutuya esit olcekle sigdirir: once on yonu (yaw) ya da ince ekseni (axis: x|y|z, modelin en ince ekseni
     /// oraya cevrilir), sonra en dar oranla olcek, XZ merkezine ve tabana oturtma.
     /// </summary>
-    static Node3D Fit(Node3D model, Aabb target, string key, float yawDeg, string axis)
+    /// <summary>Serbest takilan model (Capa basligi): kutunun ortasina sigdirilmis kopya; model yoksa null.</summary>
+    public static Node3D Attach(string id, Aabb box, float yawDeg)
+    {
+        if (Disabled || LoadPart(id, null) is not { } m) return null;
+        return Fit(m, box, id, CfgFloat(id, "yaw", yawDeg), null, true);
+    }
+
+    static Node3D Fit(Node3D model, Aabb target, string key, float yawDeg, string axis, bool middle = false)
     {
         var holder = new Node3D { Name = "nesne_" + key };
         holder.AddChild(model);
@@ -130,7 +177,7 @@ public static class NesneModels
         var fitted = new Transform3D(basis.Scaled(Vector3.One * sc), Vector3.Zero);
         var fb = fitted * mb;
         var c = target.GetCenter();
-        bool centerY = axis != null; // teker ve rotor kutunun ortasina; govde tabana
+        bool centerY = middle || axis != null; // teker, rotor ve baslik kutunun ortasina; govde tabana
         var off = new Vector3(c.X - fb.GetCenter().X, centerY ? c.Y - fb.GetCenter().Y : target.Position.Y - fb.Position.Y, c.Z - fb.GetCenter().Z);
         model.Transform = new Transform3D(fitted.Basis, off);
         return holder;

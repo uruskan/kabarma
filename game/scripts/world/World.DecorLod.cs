@@ -40,7 +40,7 @@ public partial class World
         var meshes = new List<Mesh>();
         for (int lod = 1; lod <= 2; lod++)
         {
-            var path = def.Model.Replace(".glb", $"_lod{lod}.glb");
+            var path = (NesneModels.Swap(def.Id, def.Model)?.path ?? def.Model).Replace(".glb", $"_lod{lod}.glb"); // nesne akisi: Tripo modelinin LOD'u
             if (!ResourceLoader.Exists(path)) break;
             var mesh = LodMesh(path, def, height);
             if (mesh == null) break;
@@ -89,6 +89,7 @@ public partial class World
         var node = Assets.Load(path);
         var src = Assets.FirstMesh(node);
         node?.Free();
+        if (src != null && NesneModels.Swap(def.Id, def.Model) is { } sw && Mathf.Abs(sw.ratio - 1f) > 0.01f) src = NesneModels.Scaled(src, sw.ratio); // nesne akisi
         if (src == null || def.Wind <= 0 || src is not ArrayMesh am) return src;
         var mesh = (ArrayMesh)am.Duplicate();
         for (int i = 0; i < mesh.GetSurfaceCount(); i++)
