@@ -18,6 +18,12 @@ public sealed class RivalryFile
     public bool OpenPvpDefault { get; set; }
     /// <summary>Acik arazide oldurulenden dusen rastgele yigin sayisi.</summary>
     public int PvpLootStacks { get; set; } = 3;
+    /// <summary>Kural 3: host'un kabul ettigi tek oyuncu vurusunun ust siniri (hile siniri).</summary>
+    public float PvpMaxDamage { get; set; } = 400f;
+    /// <summary>Kural 3: saldiran ile vurulan arasindaki en buyuk uzaklik (m).</summary>
+    public float PvpReach { get; set; } = 160f;
+    /// <summary>Kural 3: son vurustan bu kadar sn icinde bayilan oyuncu "olduruldu" sayilir ve yagmalanir.</summary>
+    public float PvpKillWindow { get; set; } = 5f;
     /// <summary>Gecenin Maya'sinin Acik Silo'ya giren payi.</summary>
     public float SiloMayaShare { get; set; } = 0.3f;
     /// <summary>Enkaz planini tek tusla kurmanin bedel orani.</summary>

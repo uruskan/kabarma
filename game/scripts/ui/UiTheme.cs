@@ -119,13 +119,15 @@ public static class UiTheme
         font.Antialiasing = TextServer.FontAntialiasing.Gray;
         font.GenerateMipmaps = false;
         font.AllowSystemFallback = true;
+        // M6 dil: Barlow yalniz Latin; Kiril ve CJK icin acik sistem yedekleri (Windows, Linux).
+        font.Fallbacks = new Godot.Collections.Array<Font> { new SystemFont { FontNames = new[] { "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "Yu Gothic UI", "Meiryo", "Malgun Gothic", "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans CJK KR", "Noto Sans", "DejaVu Sans" } } };
         return font;
     }
 
     // ---------- Metin ----------
 
     /// <summary>Turkce buyuk harf: i -> İ, ı -> I (ToUpperInvariant "Çivi"yi "ÇIVI" yapardi).</summary>
-    public static string Upper(string s) => string.IsNullOrEmpty(s) ? s ?? "" : s.Replace('i', 'İ').Replace('ı', 'I').ToUpperInvariant();
+    public static string Upper(string s) => string.IsNullOrEmpty(s) ? s ?? "" : Loc.Language != "tr" ? s.ToUpperInvariant() : s.Replace('i', 'İ').Replace('ı', 'I').ToUpperInvariant(); // M6 dil: i -> İ yalniz Turkcede
 
     /// <summary>Yer tutucu ikon tonu: esya kimliginden, oyunun paletinden (yeni renk yok). Modelden ikon varlik hattinda.</summary>
     public static Color ItemTone(string id)

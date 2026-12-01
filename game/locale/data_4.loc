@@ -1,0 +1,167 @@
+key,tr,en,de,fr,es,pt_BR,ru,zh_CN,ja,ko
+data.creatures.creatures.dalli.name,Dallı,Dallı,Dallı,Dallı,Dallı,Dallı,Dallı,Dallı,Dallı,Dallı
+data.creatures.creatures.hu.name,Hu,Hu,Hu,Hu,Hu,Hu,Hu,Hu,Hu,Hu
+data.creatures.creatures.vicik.name,Vıcık,Vıcık,Vıcık,Vıcık,Vıcık,Vıcık,Vıcık,Vıcık,Vıcık,Vıcık
+data.creatures.creatures.bozuk.name,Bozuk,Bozuk,Bozuk,Bozuk,Bozuk,Bozuk,Bozuk,Bozuk,Bozuk,Bozuk
+data.creatures.creatures.vizviz.name,Vızvız,Vızvız,Vızvız,Vızvız,Vızvız,Vızvız,Vızvız,Vızvız,Vızvız,Vızvız
+data.creatures.creatures.findikci.name,Fındıkçı,Fındıkçı,Fındıkçı,Fındıkçı,Fındıkçı,Fındıkçı,Fındıkçı,Fındıkçı,Fındıkçı,Fındıkçı
+data.creatures.creatures.vrak.name,Vrak,Vrak,Vrak,Vrak,Vrak,Vrak,Vrak,Vrak,Vrak,Vrak
+data.creatures.creatures.kiskac.name,Kıskaç,Kıskaç,Kıskaç,Kıskaç,Kıskaç,Kıskaç,Kıskaç,Kıskaç,Kıskaç,Kıskaç
+data.creatures.creatures.tukurgen.name,Tükürgen,Tükürgen,Tükürgen,Tükürgen,Tükürgen,Tükürgen,Tükürgen,Tükürgen,Tükürgen,Tükürgen
+data.creatures.creatures.cizbiz.name,Cızbız,Cızbız,Cızbız,Cızbız,Cızbız,Cızbız,Cızbız,Cızbız,Cızbız,Cızbız
+data.creatures.creatures.suluk_surusu.name,Sülük Sürüsü,Leech Swarm,Blutegelschwarm,Essaim de sangsues,Enjambre de sanguijuelas,Enxame de sanguessugas,Рой пиявок,水蛭群,ヒルの群れ,거머리 떼
+data.creatures.creatures.kosar.name,Koşar,Koşar,Koşar,Koşar,Koşar,Koşar,Koşar,Koşar,Koşar,Koşar
+data.creatures.creatures.kivrik.name,Kıvrık,Kıvrık,Kıvrık,Kıvrık,Kıvrık,Kıvrık,Kıvrık,Kıvrık,Kıvrık,Kıvrık
+data.creatures.creatures.kizgin.name,Kızgın,Kızgın,Kızgın,Kızgın,Kızgın,Kızgın,Kızgın,Kızgın,Kızgın,Kızgın
+data.creatures.creatures.lesci.name,Leşçi,Leşçi,Leşçi,Leşçi,Leşçi,Leşçi,Leşçi,Leşçi,Leşçi,Leşçi
+data.creatures.creatures.dehliz.name,Dehliz,Dehliz,Dehliz,Dehliz,Dehliz,Dehliz,Dehliz,Dehliz,Dehliz,Dehliz
+data.creatures.creatures.tosun.name,Tosun,Tosun,Tosun,Tosun,Tosun,Tosun,Tosun,Tosun,Tosun,Tosun
+data.creatures.creatures.ayaz_kurdu.name,Ayaz Kurdu,Ayaz Kurdu,Ayaz Kurdu,Ayaz Kurdu,Ayaz Kurdu,Ayaz Kurdu,Ayaz Kurdu,Ayaz Kurdu,Ayaz Kurdu,Ayaz Kurdu
+data.creatures.creatures.paytak.name,Paytak,Paytak,Paytak,Paytak,Paytak,Paytak,Paytak,Paytak,Paytak,Paytak
+data.creatures.creatures.billur.name,Billur,Billur,Billur,Billur,Billur,Billur,Billur,Billur,Billur,Billur
+data.creatures.creatures.hamurcuk.name,Hamurcuk,Hamurcuk,Hamurcuk,Hamurcuk,Hamurcuk,Hamurcuk,Hamurcuk,Hamurcuk,Hamurcuk,Hamurcuk
+data.crops.crops.flax.name,Lifotu,Flax,Flachs,Lin,Lino,Linho,Лён,亚麻,亜麻,아마
+data.crops.genetics.alaca.benekli.name,Benekli,Speckled,Gesprenkelt,Tacheté,Moteado,Malhado,Пёстрый,斑点,まだら,얼룩
+data.crops.genetics.alaca.altin.name,Altın,Golden,Golden,Doré,Dorado,Dourado,Золотой,金色,黄金,황금
+data.crops.genetics.alaca.aurora.name,Aurora,Aurora,Aurora,Aurora,Aurora,Aurora,Aurora,Aurora,Aurora,Aurora
+data.holding.sites.0.name,1. Kamp,Camp 1,Lager 1,Camp 1,Campamento 1,Acampamento 1,Лагерь 1,1号营地,第1キャンプ,1번 캠프
+data.holding.sites.1.name,2. Kamp,Camp 2,Lager 2,Camp 2,Campamento 2,Acampamento 2,Лагерь 2,2号营地,第2キャンプ,2번 캠프
+data.holding.sites.2.name,3. Kamp,Camp 3,Lager 3,Camp 3,Campamento 3,Acampamento 3,Лагерь 3,3号营地,第3キャンプ,3번 캠프
+data.holding.sites.3.name,Genel Merkez,Headquarters,Hauptquartier,Siège social,Sede central,Sede central,Штаб-квартира,总部,本社,본사
+data.holding.camp.structures.atolye.name,Atölye,Workshop,Werkstatt,Atelier,Taller,Oficina,Мастерская,工坊,工房,작업장
+data.holding.camp.structures.ahir.name,Ahır,Stable,Stall,Étable,Establo,Estábulo,Хлев,畜棚,畜舎,축사
+data.holding.camp.structures.cekirdek.name,Şube Çekirdeği,Branch Core,Filialkern,Noyau de succursale,Núcleo de sucursal,Núcleo da filial,Ядро филиала,分部核心,支社コア,지점 코어
+data.holding.units.isci.name,İşçi,Worker,Arbeiter,Ouvrier,Obrero,Operário,Рабочий,工人,作業員,작업자
+data.holding.units.bekci.name,Bekçi,Watchman,Wächter,Gardien,Vigilante,Vigia,Сторож,守卫,番人,경비원
+data.holding.units.ustabasi.name,Ustabaşı,Foreman,Vorarbeiter,Contremaître,Capataz,Capataz,Прораб,工头,現場監督,작업반장
+data.holding.units.mekanik.name,Mekanik,Mechanic,Mechaniker,Mécanicien,Mecánico,Mecânico,Механик,机械师,整備士,정비사
+data.holding.units.mudur.name,Müdür,Director,Direktor,Directeur,Director,Diretor,Директор,总监,取締役,이사
+data.husbandry.forms.gidak.name,Koç Gıdak,Ram Gıdak,Widder-Gıdak,Gıdak bélier,Gıdak carnero,Gıdak carneiro,Баран Gıdak,公羊 Gıdak,雄羊 Gıdak,숫양 Gıdak
+data.husbandry.forms.pofuduk.name,Yastık,Cushion,Kissen,Coussin,Cojín,Almofada,Подушка,软垫,クッション,쿠션
+data.husbandry.forms.homur.name,Koçbaşı,Battering Ram,Rammbock,Bélier,Ariete,Aríete,Таран,攻城锤,破城槌,공성추
+data.husbandry.forms.dalli.name,Orman Arabası,Forest Cart,Waldwagen,Chariot forestier,Carro del bosque,Carroça da floresta,Лесная телега,林间车,森の荷車,숲 수레
+data.husbandry.forms.hu.name,Gözcü,Lookout,Späher,Guetteur,Vigía,Sentinela,Дозорный,瞭望者,見張り,망꾼
+data.husbandry.forms.vicik.name,Kaydırak,Slider,Rutsche,Glissoire,Tobogán,Escorregador,Горка,滑梯,スライダー,미끄럼틀
+data.husbandry.forms.bozuk.name,Dağ,Mountain,Berg,Montagne,Montaña,Montanha,Гора,山岳,山,산
+data.husbandry.forms.vizviz.name,Öfkeli Kovan,Angry Hive,Zorniger Bienenstock,Ruche furieuse,Colmena furiosa,Colmeia furiosa,Разъярённый улей,愤怒蜂巢,怒れる巣箱,분노한 벌통
+data.husbandry.roles.uretici.name,Üretici,Producer,Erzeuger,Producteur,Productor,Produtor,Производитель,生产者,生産役,생산자
+data.husbandry.roles.bekci.name,Bekçi,Guard,Wächter,Garde,Guardián,Guarda,Страж,守卫,番犬役,경비
+data.husbandry.roles.binek.name,Binek,Mount,Reittier,Monture,Montura,Montaria,Скакун,坐骑,騎乗,탈것
+data.husbandry.roles.yuk.name,Yük,Pack Animal,Packtier,Bête de somme,Animal de carga,Animal de carga,Вьючное,驮兽,荷役,짐꾼
+data.husbandry.roles.isci.name,İşçi,Worker,Arbeiter,Ouvrier,Trabajador,Trabalhador,Работник,劳工,作業役,일꾼
+data.husbandry.roles.savasci.name,Savaşçı,Fighter,Kämpfer,Combattant,Combatiente,Combatente,Боец,战士,戦闘役,전사
+data.husbandry.commands.izle.name,İzle,Follow,Folgen,Suivre,Seguir,Seguir,Следовать,跟随,ついてくる,따라오기
+data.husbandry.commands.bekle.name,Bekle,Stay,Warten,Attendre,Esperar,Esperar,Ждать,等待,待機,대기
+data.husbandry.commands.saldir.name,Saldır,Attack,Angreifen,Attaquer,Atacar,Atacar,Атаковать,攻击,攻撃,공격
+data.husbandry.commands.don.name,Dön,Return,Zurückkehren,Revenir,Volver,Voltar,Вернуться,返回,戻る,복귀
+data.husbandry.species.gidak.name,Gıdak,Gıdak,Gıdak,Gıdak,Gıdak,Gıdak,Gıdak,Gıdak,Gıdak,Gıdak
+data.husbandry.species.pofuduk.name,Pofuduk,Pofuduk,Pofuduk,Pofuduk,Pofuduk,Pofuduk,Pofuduk,Pofuduk,Pofuduk,Pofuduk
+data.husbandry.species.homur.name,Homur,Homur,Homur,Homur,Homur,Homur,Homur,Homur,Homur,Homur
+data.husbandry.species.dalli.name,Dallı,Dallı,Dallı,Dallı,Dallı,Dallı,Dallı,Dallı,Dallı,Dallı
+data.husbandry.species.hu.name,Hu,Hu,Hu,Hu,Hu,Hu,Hu,Hu,Hu,Hu
+data.husbandry.species.vicik.name,Vıcık,Vıcık,Vıcık,Vıcık,Vıcık,Vıcık,Vıcık,Vıcık,Vıcık,Vıcık
+data.husbandry.species.bozuk.name,Bozuk,Bozuk,Bozuk,Bozuk,Bozuk,Bozuk,Bozuk,Bozuk,Bozuk,Bozuk
+data.husbandry.species.vizviz.name,Vızvız,Vızvız,Vızvız,Vızvız,Vızvız,Vızvız,Vızvız,Vızvız,Vızvız,Vızvız
+data.kabarma.full.elites.zirhli.name,Zırhlı,Armored,Gepanzert,Blindé,Blindado,Blindado,Бронированный,装甲,装甲,장갑
+data.kabarma.full.elites.hizli.name,Hızlı,Fast,Schnell,Rapide,Veloz,Veloz,Быстрый,迅捷,俊足,신속
+data.kabarma.full.elites.bolunen.name,Bölünen,Splitting,Teilend,Fissile,Divisible,Divisível,Делящийся,分裂,分裂,분열
+data.kabarma.full.elites.patlayan.name,Patlayan,Exploding,Explosiv,Explosif,Explosivo,Explosivo,Взрывной,爆裂,爆発,폭발
+data.kabarma.full.elites.sifaci.name,Şifacı,Healer,Heiler,Guérisseur,Sanador,Curandeiro,Целитель,治愈者,癒し手,치유사
+data.kabarma.full.elites.miknatis.name,Mıknatıs,Magnet,Magnet,Aimant,Imán,Ímã,Магнит,磁铁,磁石,자석
+data.kabarma.full.elites.dev.name,Dev,Giant,Riese,Géant,Gigante,Gigante,Великан,巨人,巨人,거인
+data.market.categories.tahil.name,Tahıl,Grain,Getreide,Céréales,Cereales,Grãos,Зерно,谷物,穀物,곡물
+data.market.categories.kok.name,Kök ve Kabakgil,Roots and Squash,Wurzeln und Kürbisse,Racines et courges,Raíces y calabazas,Raízes e abóboras,Корнеплоды и тыквенные,根茎与瓜类,根菜とウリ類,뿌리채소와 호박류
+data.market.categories.meyve.name,Meyve,Fruit,Obst,Fruits,Fruta,Frutas,Фрукты,水果,果物,과일
+data.market.categories.baharat.name,Baharat ve Çay,Spices and Tea,Gewürze und Tee,Épices et thé,Especias y té,Especiarias e chá,Специи и чай,香料与茶,香辛料と茶,향신료와 차
+data.market.categories.mantar.name,Mantar,Mushrooms,Pilze,Champignons,Hongos,Cogumelos,Грибы,蘑菇,キノコ,버섯
+data.market.categories.yag.name,Yağ ve Yakıt,Oil and Fuel,Öl und Brennstoff,Huile et combustible,Aceite y combustible,Óleo e combustível,Масло и топливо,油与燃料,油と燃料,기름과 연료
+data.market.categories.lif.name,Lif ve Kumaş,Fiber and Cloth,Faser und Stoff,Fibre et tissu,Fibra y tela,Fibra e tecido,Волокно и ткань,纤维与布料,繊維と布,섬유와 천
+data.market.categories.sut.name,"Süt, Yumurta, Bal","Milk, Eggs, Honey","Milch, Eier, Honig","Lait, œufs, miel","Leche, huevos, miel","Leite, ovos, mel","Молоко, яйца, мёд",奶、蛋、蜂蜜,乳・卵・蜂蜜,"우유, 달걀, 꿀"
+data.market.categories.et.name,Et ve Deri,Meat and Hide,Fleisch und Leder,Viande et cuir,Carne y cuero,Carne e couro,Мясо и кожа,肉与皮革,肉と皮,고기와 가죽
+data.market.categories.maden.name,Maden ve Külçe,Ore and Ingots,Erz und Barren,Minerai et lingots,Mineral y lingotes,Minério e lingotes,Руда и слитки,矿石与锭,鉱石とインゴット,광석과 주괴
+data.market.categories.islenmis.name,İşlenmiş Mal,Processed Goods,Verarbeitete Waren,Produits transformés,Bienes procesados,Bens processados,Переработанные товары,加工品,加工品,가공품
+data.mastery.branches.kazi.name,Kazı,Mining,Bergbau,Extraction,Minería,Mineração,Добыча,采矿,採掘,채굴
+data.mastery.branches.hasat.name,Hasat,Harvest,Ernte,Récolte,Cosecha,Colheita,Сбор урожая,采收,収穫,수확
+data.mastery.branches.ciftcilik.name,Çiftçilik,Farming,Ackerbau,Agriculture,Agricultura,Agricultura,Земледелие,农耕,農業,농사
+data.mastery.branches.hayvancilik.name,Hayvancılık,Animal Husbandry,Tierhaltung,Élevage,Ganadería,Pecuária,Животноводство,畜牧,畜産,축산
+data.mastery.branches.muhendislik.name,Mühendislik,Engineering,Technik,Ingénierie,Ingeniería,Engenharia,Инженерия,工程,工学,공학
+data.mastery.branches.ascilik.name,Aşçılık,Cooking,Kochen,Cuisine,Cocina,Culinária,Кулинария,烹饪,料理,요리
+data.mastery.branches.savas.name,Savaş,Combat,Kampf,Combat,Combate,Combate,Бой,战斗,戦闘,전투
+data.mastery.branches.surus.name,Sürüş,Driving,Fahren,Conduite,Conducción,Condução,Вождение,驾驶,運転,운전
+data.mastery.perks.kazi_10a_cift_damla.name,Çift Damla,Double Drop,Doppelter Drop,Double butin,Doble botín,Drop duplo,Двойная добыча,双倍掉落,ダブルドロップ,이중 드롭
+data.mastery.perks.kazi_10a_cift_damla.text,cevher +%15,ore +15%,Erz +15 %,minerai +15 %,mineral +15 %,minério +15%,руда +15%,矿石 +15%,鉱石 +15%,광석 +15%
+data.mastery.perks.kazi_10b_hizli_matkap.name,Hızlı Matkap,Fast Drill,Schnellbohrer,Foret rapide,Taladro rápido,Broca rápida,Быстрый бур,快速钻头,高速ドリル,고속 드릴
+data.mastery.perks.kazi_10b_hizli_matkap.text,kazı hızı +%20,mining speed +20%,Abbautempo +20 %,vitesse d'extraction +20 %,velocidad de minado +20 %,velocidade de mineração +20%,скорость добычи +20%,采矿速度 +20%,採掘速度 +20%,채굴 속도 +20%
+data.mastery.perks.kazi_20a_damar_kokusu.name,Damar Kokusu,Vein Scent,Adernwitterung,Flair de filon,Olfato de veta,Faro de veio,Чутьё на жилу,矿脉嗅觉,鉱脈の嗅覚,광맥 후각
+data.mastery.perks.kazi_20a_damar_kokusu.text,yakın cevher pusulada,nearby ore shows on the compass,Nahes Erz erscheint auf dem Kompass,le minerai proche apparaît sur la boussole,el mineral cercano aparece en la brújula,minério próximo aparece na bússola,ближайшая руда отмечается на компасе,附近矿石显示在罗盘上,近くの鉱石がコンパスに表示される,근처 광석이 나침반에 표시됨
+data.mastery.perks.kazi_20b_saglam_sirt.name,Sağlam Sırt,Sturdy Back,Starker Rücken,Dos solide,Espalda fuerte,Costas fortes,Крепкая спина,结实的背,丈夫な背中,튼튼한 등
+data.mastery.perks.kazi_20b_saglam_sirt.text,cevher yığını 100,ore stack size 100,Erzstapel 100,pile de minerai 100,pila de mineral 100,pilha de minério 100,стопка руды 100,矿石堆叠上限 100,鉱石のスタック数 100,광석 묶음 100
+data.mastery.perks.kazi_30a_kristal_goz.name,Kristal Göz,Crystal Eye,Kristallauge,Œil de cristal,Ojo de cristal,Olho de cristal,Кристальный глаз,水晶之眼,クリスタルの目,수정 눈
+data.mastery.perks.kazi_30a_kristal_goz.text,nadir damla ×2,rare drops ×2,seltene Drops ×2,butins rares ×2,botín raro ×2,drops raros ×2,редкая добыча ×2,稀有掉落 ×2,レアドロップ ×2,희귀 드롭 ×2
+data.mastery.perks.kazi_30b_patlatmaci.name,Patlatmacı,Blaster,Sprengmeister,Dynamiteur,Dinamitero,Detonador,Подрывник,爆破手,発破師,발파공
+data.mastery.perks.kazi_30b_patlatmaci.text,kazıda alan etkisi,mining hits an area,Abbau trifft einen Bereich,l'extraction touche une zone,el minado golpea un área,a mineração atinge uma área,добыча бьёт по площади,采矿造成范围效果,採掘が範囲に及ぶ,채굴이 범위에 적용됨
+data.mastery.perks.kazi_40a_derin_cep.name,Derin Cep,Deep Pocket,Tiefe Tasche,Poche profonde,Bolsillo hondo,Bolso fundo,Глубокий карман,深口袋,深いポケット,깊은 주머니
+data.mastery.perks.kazi_40a_derin_cep.text,maden için +4 yuva,+4 slots for ore,+4 Plätze für Erz,+4 emplacements pour le minerai,+4 casillas para mineral,+4 espaços para minério,+4 ячейки для руды,矿石 +4 格,鉱石用に +4 スロット,광석용 +4칸
+data.mastery.perks.kazi_40b_ucuz_sondaj.name,Ucuz Sondaj,Cheap Drilling,Günstige Bohrung,Forage économique,Sondeo barato,Sondagem barata,Дешёвое бурение,廉价钻探,安上がりな掘削,저렴한 시추
+data.mastery.perks.kazi_40b_ucuz_sondaj.text,Sondaj Kulesi gücü −%40,Drilling Tower power −40%,Bohrturm-Leistung −40 %,puissance de la tour de forage −40 %,potencia de la torre de perforación −40 %,energia da torre de perfuração −40%,мощность буровой вышки −40%,钻井塔功率 −40%,掘削タワーの電力 −40%,시추탑 전력 −40%
+data.mastery.perks.kazi_50a_usta_madenci.name,Usta Madenci,Master Miner,Meisterbergmann,Maître mineur,Maestro minero,Mestre mineiro,Мастер-шахтёр,矿工大师,熟練鉱夫,숙련 광부
+data.mastery.perks.kazi_50a_usta_madenci.text,Zengin Yatak elle de kazılır,Rich Deposits can be mined by hand,Reiche Vorkommen lassen sich von Hand abbauen,les gisements riches se minent à la main,los yacimientos ricos se pueden minar a mano,jazidas ricas podem ser mineradas à mão,богатые месторождения можно добывать вручную,富矿脉可以徒手开采,豊かな鉱床を手で掘れる,풍부한 광맥을 손으로 캘 수 있음
+data.mastery.perks.kazi_50b_altin_damar.name,Altın Damar,Golden Vein,Goldader,Veine d'or,Veta de oro,Veio de ouro,Золотая жила,金脉,金の鉱脈,황금 광맥
+data.mastery.perks.kazi_50b_altin_damar.text,her 50. damla altın külçe,every 50th drop is a gold ingot,jeder 50. Drop ist ein Goldbarren,un butin sur 50 est un lingot d'or,cada 50.º botín es un lingote de oro,"a cada 50 drops, um lingote de ouro",каждая 50-я добыча — золотой слиток,每第 50 次掉落为金锭,50 回目のドロップは金のインゴット,50번째 드롭마다 금 주괴
+data.mastery.perks.hasat_10a_oduncu.name,Oduncu,Woodcutter,Holzfäller,Bûcheron,Leñador,Lenhador,Дровосек,伐木工,木こり,나무꾼
+data.mastery.perks.hasat_10a_oduncu.text,odun +%20,wood +20%,Holz +20 %,bois +20 %,madera +20 %,madeira +20%,дерево +20%,木材 +20%,木材 +20%,목재 +20%
+data.mastery.perks.hasat_10b_toplayici.name,Toplayıcı,Gatherer,Sammler,Cueilleur,Recolector,Coletor,Собиратель,采集者,採集者,채집가
+data.mastery.perks.hasat_10b_toplayici.text,yabani bitki ×2,wild plants ×2,wilde Pflanzen ×2,plantes sauvages ×2,plantas silvestres ×2,plantas silvestres ×2,дикие растения ×2,野生植物 ×2,野生の植物 ×2,야생 식물 ×2
+data.mastery.perks.hasat_20a_tohum_avcisi.name,Tohum Avcısı,Seed Hunter,Samenjäger,Chasseur de graines,Cazador de semillas,Caçador de sementes,Охотник за семенами,寻种者,種ハンター,씨앗 사냥꾼
+data.mastery.perks.hasat_20a_tohum_avcisi.text,yabani tohum genleri +1,wild seeds reveal +1 gene,wilde Samen zeigen +1 Gen,les graines sauvages révèlent +1 gène,las semillas silvestres revelan +1 gen,sementes silvestres revelam +1 gene,дикие семена показывают +1 ген,野生种子显示基因 +1,野生の種の遺伝子 +1,야생 씨앗 유전자 +1
+data.mastery.perks.hasat_20b_genis_bicim.name,Geniş Biçim,Wide Sweep,Weiter Schwung,Fauche large,Barrido amplio,Corte amplo,Широкий взмах,广域挥砍,広い刈り幅,넓게 베기
+data.mastery.perks.hasat_20b_genis_bicim.text,Biçme alanı +%30,Reaping area +30%,Mähbereich +30 %,zone de fauchage +30 %,área de siega +30 %,área de ceifa +30%,область Жатвы +30%,收割范围 +30%,刈り取り範囲 +30%,베기 범위 +30%
+data.mastery.perks.hasat_30a_fidan_eli.name,Fidan Eli,Sapling Hand,Setzlingshand,Main de pépiniériste,Mano de retoño,Mão de muda,Рука садовода,育苗之手,苗木の手,묘목 손
+data.mastery.perks.hasat_30a_fidan_eli.text,ağaç yarı sürede yenilenir,trees regrow in half the time,Bäume wachsen in halber Zeit nach,les arbres repoussent deux fois plus vite,los árboles rebrotan en la mitad de tiempo,árvores renascem na metade do tempo,деревья отрастают вдвое быстрее,树木再生时间减半,木が半分の時間で再生する,나무가 절반의 시간에 재생됨
+data.mastery.perks.hasat_30b_recine_ustasi.name,Reçine Ustası,Resin Master,Harzmeister,Maître résinier,Maestro de la resina,Mestre da resina,Мастер смолы,树脂大师,樹脂の達人,수지 장인
+data.mastery.perks.hasat_30b_recine_ustasi.text,reçine ve kauçuk ×2,resin and rubber ×2,Harz und Kautschuk ×2,résine et caoutchouc ×2,resina y caucho ×2,resina e borracha ×2,смола и каучук ×2,树脂和橡胶 ×2,樹脂とゴム ×2,수지와 고무 ×2
+data.mastery.perks.hasat_40a_doga_dostu.name,Doğa Dostu,Nature's Friend,Naturfreund,Ami de la nature,Amigo de la naturaleza,Amigo da natureza,Друг природы,自然之友,自然の友,자연의 친구
+data.mastery.perks.hasat_40a_doga_dostu.text,yabaniler geç ürker,wild creatures take longer to spook,Wildtiere erschrecken später,les créatures sauvages s'effraient plus tard,las criaturas salvajes se asustan más tarde,criaturas selvagens demoram a se assustar,дикие существа пугаются позже,野生生物更晚才会受惊,野生の生き物が驚きにくい,야생 생물이 늦게 놀람
+data.mastery.perks.hasat_40b_balta_girmemis.name,Balta Girmemiş,Untouched Forest,Unberührter Wald,Forêt vierge,Bosque virgen,Floresta virgem,Нетронутый лес,原始森林,手つかずの森,손길 닿지 않은 숲
+data.mastery.perks.hasat_40b_balta_girmemis.text,sert odun ×2,hardwood ×2,Hartholz ×2,bois dur ×2,madera dura ×2,madeira de lei ×2,твёрдая древесина ×2,硬木 ×2,硬木 ×2,단단한 나무 ×2
+data.mastery.perks.hasat_50a_orman_bekcisi.name,Orman Bekçisi,Forest Warden,Waldhüter,Gardien de la forêt,Guardabosques,Guardião da floresta,Лесной страж,森林守护者,森の番人,숲지기
+data.mastery.perks.hasat_50a_orman_bekcisi.text,tapudaki ağaçlar meyve verir,trees on your claim bear fruit,Bäume auf deinem Grundstück tragen Früchte,les arbres de ta parcelle donnent des fruits,los árboles de tu parcela dan fruto,árvores do seu terreno dão frutos,деревья на твоём участке плодоносят,领地内的树木会结果,所有地の木が実をつける,소유지의 나무가 열매를 맺음
+data.mastery.perks.hasat_50b_kokunden.name,Kökünden,Root and All,Mit Stumpf und Stiel,Tout d'un coup,De raíz,Pela raiz,С корнем,连根拔起,根こそぎ,뿌리째
+data.mastery.perks.hasat_50b_kokunden.text,tek vuruşta devirme şansı %25,25% chance to fell in one hit,"25 % Chance, mit einem Schlag zu fällen",25 % de chances d'abattre en un coup,25 % de probabilidad de talar de un golpe,25% de chance de derrubar em um golpe,25% шанс повалить одним ударом,25% 几率一击砍倒,25% の確率で一撃で伐採,25% 확률로 한 방에 벌목
+data.mastery.perks.ciftcilik_10a_bol_hasat.name,Bol Hasat,Bountiful Harvest,Reiche Ernte,Récolte abondante,Cosecha abundante,Colheita farta,Богатый урожай,大丰收,豊作,풍성한 수확
+data.mastery.perks.ciftcilik_10a_bol_hasat.text,verim +%10,yield +10%,Ertrag +10 %,rendement +10 %,rendimiento +10 %,rendimento +10%,урожайность +10%,产量 +10%,収量 +10%,수확량 +10%
+data.mastery.perks.ciftcilik_10b_cabuk_filiz.name,Çabuk Filiz,Quick Sprout,Schneller Spross,Pousse rapide,Brote veloz,Broto rápido,Быстрый росток,速生芽,早生えの芽,빠른 새싹
+data.mastery.perks.ciftcilik_10b_cabuk_filiz.text,büyüme +%10,growth +10%,Wachstum +10 %,croissance +10 %,crecimiento +10 %,crescimento +10%,рост +10%,生长 +10%,成長 +10%,성장 +10%
+data.mastery.perks.ciftcilik_20a_su_bilgisi.name,Su Bilgisi,Water Wisdom,Wasserwissen,Savoir de l'eau,Saber del agua,Saber da água,Знание воды,水之智慧,水の知恵,물의 지혜
+data.mastery.perks.ciftcilik_20a_su_bilgisi.text,nem tüketimi −%30,moisture use −30%,Feuchtigkeitsverbrauch −30 %,consommation d'humidité −30 %,consumo de humedad −30 %,consumo de umidade −30%,расход влаги −30%,水分消耗 −30%,水分消費 −30%,수분 소모 −30%
+data.mastery.perks.ciftcilik_20b_gubreci.name,Gübreci,Fertilizer Hand,Düngerprofi,Fertilisateur,Abonador,Adubador,Знаток удобрений,施肥能手,肥料名人,비료 장인
+data.mastery.perks.ciftcilik_20b_gubreci.text,"kompost etkisi ×1,5",compost effect ×1.5,"Komposteffekt ×1,5","effet du compost ×1,5","efecto del compost ×1,5","efeito do composto ×1,5","эффект компоста ×1,5",堆肥效果 ×1.5,コンポスト効果 ×1.5,퇴비 효과 ×1.5
+data.mastery.perks.ciftcilik_30a_mutasyon_eli.name,Mutasyon Eli,Mutation Hand,Mutationshand,Main de mutation,Mano de mutación,Mão de mutação,Рука мутаций,突变之手,変異の手,돌연변이 손
+data.mastery.perks.ciftcilik_30a_mutasyon_eli.text,"mutasyon şansı ×1,3",mutation chance ×1.3,"Mutationschance ×1,3","chance de mutation ×1,3","probabilidad de mutación ×1,3","chance de mutação ×1,3","шанс мутации ×1,3",突变几率 ×1.3,変異確率 ×1.3,돌연변이 확률 ×1.3
+data.mastery.perks.ciftcilik_30b_munavebe_ustasi.name,Münavebe Ustası,Rotation Master,Fruchtfolge-Meister,Maître de la rotation,Maestro de la rotación,Mestre da rotação,Мастер севооборота,轮作大师,輪作の達人,윤작 장인
+data.mastery.perks.ciftcilik_30b_munavebe_ustasi.text,münavebe primi %20,rotation bonus 20%,Fruchtfolge-Bonus 20 %,bonus de rotation 20 %,bonificación de rotación 20 %,bônus de rotação 20%,бонус севооборота 20%,轮作加成 20%,輪作ボーナス 20%,윤작 보너스 20%
+data.mastery.perks.ciftcilik_40a_alaca_goz.name,Alaca Göz,Alaca Eye,Alaca-Auge,Œil d'Alaca,Ojo de Alaca,Olho de Alaca,Глаз Alaca,Alaca之眼,Alacaの目,Alaca의 눈
+data.mastery.perks.ciftcilik_40a_alaca_goz.text,"Alaca şansı ×1,5",Alaca chance ×1.5,"Alaca-Chance ×1,5","chance d'Alaca ×1,5","probabilidad de Alaca ×1,5","chance de Alaca ×1,5","шанс Alaca ×1,5",Alaca几率 ×1.5,Alacaの確率 ×1.5,Alaca 확률 ×1.5
+data.mastery.perks.ciftcilik_40b_dev_yetistirici.name,Dev Yetiştirici,Giant Grower,Riesenzüchter,Cultivateur de géants,Cultivador de gigantes,Cultivador de gigantes,Выращиватель гигантов,巨型种植者,巨大栽培家,거대 재배가
+data.mastery.perks.ciftcilik_40b_dev_yetistirici.text,boy puanı +1,size score +1,Größenpunkt +1,point de taille +1,punto de tamaño +1,ponto de tamanho +1,очко размера +1,体型点数 +1,サイズポイント +1,크기 점수 +1
+data.mastery.perks.ciftcilik_50a_cifte_kabarma.name,Çifte Kabarma,Double Swelling,Doppelte Kabarma,Double Kabarma,Doble Kabarma,Dupla Kabarma,Двойная Kabarma,双重膨胀,二重の膨張,이중 부풀기
+data.mastery.perks.ciftcilik_50a_cifte_kabarma.text,kabaran ekinin %10'u iki ürün verir,10% of swollen crops give two yields,10 % der aufgeblähten Pflanzen liefern zwei Erträge,10 % des cultures gonflées donnent deux récoltes,el 10 % de los cultivos hinchados da dos cosechas,10% das plantações inchadas dão duas colheitas,10% набухших культур дают два урожая,10% 的膨胀作物产出两份,膨らんだ作物の 10% が 2 つ実る,부푼 작물의 10%가 두 배로 수확됨
+data.mastery.perks.ciftcilik_50b_sonmez.name,Sönmez,Never Fades,Unvergänglich,Ne fane jamais,No se apaga,Não murcha,Не угасает,不消退,しぼまない,시들지 않음
+data.mastery.perks.ciftcilik_50b_sonmez.text,kabarık ürün 3 gün sönmez,swollen crops don't deflate for 3 days,aufgeblähte Pflanzen schrumpfen 3 Tage nicht,les cultures gonflées ne dégonflent pas pendant 3 jours,los cultivos hinchados no se deshinchan durante 3 días,plantações inchadas não murcham por 3 dias,набухшие культуры не спадают 3 дня,膨胀作物 3 天内不会消退,膨らんだ作物は 3 日間しぼまない,부푼 작물이 3일간 시들지 않음
+data.mastery.perks.hayvancilik_10a_tatli_dil.name,Tatlı Dil,Sweet Talk,Süße Worte,Paroles douces,Palabras dulces,Papo doce,Ласковое слово,甜言蜜语,甘い言葉,달콤한 말솜씨
+data.mastery.perks.hayvancilik_10a_tatli_dil.text,"evcilleştirme ×1,5",taming ×1.5,"Zähmung ×1,5","apprivoisement ×1,5","domesticación ×1,5","domesticação ×1,5","приручение ×1,5",驯化 ×1.5,手なずけ ×1.5,길들이기 ×1.5
+data.mastery.perks.hayvancilik_10b_bol_yem.name,Bol Yem,Plentiful Feed,Reichlich Futter,Fourrage abondant,Pienso abundante,Ração farta,Обильный корм,饲料充足,たっぷりの飼料,넉넉한 사료
+data.mastery.perks.hayvancilik_10b_bol_yem.text,yem tüketimi −%25,feed use −25%,Futterverbrauch −25 %,consommation de fourrage −25 %,consumo de pienso −25 %,consumo de ração −25%,расход корма −25%,饲料消耗 −25%,飼料消費 −25%,사료 소모 −25%
+data.mastery.perks.hayvancilik_20a_saglam_eyer.name,Sağlam Eyer,Sturdy Saddle,Robuster Sattel,Selle solide,Silla robusta,Sela robusta,Прочное седло,结实的马鞍,頑丈な鞍,튼튼한 안장
+data.mastery.perks.hayvancilik_20a_saglam_eyer.text,binek hızı +%15,mount speed +15%,Reittiertempo +15 %,vitesse de monture +15 %,velocidad de montura +15 %,velocidade da montaria +15%,скорость скакуна +15%,坐骑速度 +15%,騎乗速度 +15%,탈것 속도 +15%
+data.mastery.perks.hayvancilik_20b_dolu_heybe.name,Dolu Heybe,Full Saddlebag,Volle Satteltasche,Besace pleine,Alforja llena,Alforje cheio,Полная сумка,满载鞍囊,満杯の鞍袋,가득 찬 안장 가방
+data.mastery.perks.hayvancilik_20b_dolu_heybe.text,yük +%50,carry +50%,Traglast +50 %,charge +50 %,carga +50 %,carga +50%,грузоподъёмность +50%,载重 +50%,積載量 +50%,적재량 +50%
+data.mastery.perks.hayvancilik_30a_cins_bilgisi.name,Cins Bilgisi,Breed Knowledge,Rassenkunde,Connaissance des races,Conocimiento de razas,Conhecimento de raças,Знание пород,品种知识,品種の知識,품종 지식
+data.mastery.perks.hayvancilik_30a_cins_bilgisi.text,yavrunun genleri doğmadan görünür,offspring genes are visible before birth,Gene der Jungen sind vor der Geburt sichtbar,les gènes du petit sont visibles avant la naissance,los genes de la cría son visibles antes de nacer,os genes do filhote ficam visíveis antes do nascimento,гены потомства видны до рождения,幼崽的基因在出生前可见,子の遺伝子が生まれる前に見える,새끼의 유전자가 태어나기 전에 보임
+data.mastery.perks.hayvancilik_30b_ikiz.name,İkiz,Twins,Zwillinge,Jumeaux,Gemelos,Gêmeos,Близнецы,双胞胎,双子,쌍둥이
+data.mastery.perks.hayvancilik_30b_ikiz.text,ikiz şansı %20,20% twin chance,20 % Zwillingschance,20 % de chances de jumeaux,20 % de probabilidad de gemelos,20% de chance de gêmeos,20% шанс двойни,20% 几率生双胞胎,20% の確率で双子,쌍둥이 확률 20%
+data.mastery.perks.hayvancilik_40a_sadik_suru.name,Sadık Sürü,Loyal Herd,Treue Herde,Troupeau fidèle,Rebaño leal,Rebanho leal,Верное стадо,忠诚兽群,忠実な群れ,충성스러운 무리
+data.mastery.perks.hayvancilik_40a_sadik_suru.text,komut hep dinlenir,commands are always obeyed,Befehle werden immer befolgt,les ordres sont toujours suivis,las órdenes siempre se obedecen,as ordens são sempre obedecidas,команды всегда выполняются,命令必定服从,命令を必ず聞く,명령을 항상 따름
+data.mastery.perks.hayvancilik_40b_bereketli_ahir.name,Bereketli Ahır,Fruitful Stable,Ertragreicher Stall,Étable prospère,Establo fructífero,Estábulo fértil,Плодородный хлев,丰饶畜棚,実り豊かな畜舎,풍요로운 축사
+data.mastery.perks.hayvancilik_40b_bereketli_ahir.text,ürün +%25,produce +25%,Ertrag +25 %,production +25 %,producción +25 %,produção +25%,продукция +25%,产出 +25%,生産物 +25%,생산물 +25%
+data.mastery.perks.hayvancilik_50a_suru_lideri.name,Sürü Lideri,Herd Leader,Herdenführer,Chef de troupeau,Líder de la manada,Líder do rebanho,Вожак стада,兽群首领,群れのリーダー,무리의 지도자

@@ -33,8 +33,8 @@ public static class ActText
             if (ev is InputEventMouseButton mb)
                 return mb.ButtonIndex switch
                 {
-                    MouseButton.Left => "Sol tık",
-                    MouseButton.Right => "Sağ tık",
+                    MouseButton.Left => Loc.T("input.mouse_left"),
+                    MouseButton.Right => Loc.T("input.mouse_right"),
                     MouseButton.WheelUp or MouseButton.WheelDown => "Tekerlek",
                     _ => mb.ButtonIndex.ToString(),
                 };

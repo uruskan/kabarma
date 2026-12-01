@@ -494,7 +494,7 @@ public partial class AzmanActor : Node3D, IAtaTarget
         var p = _d.Player;
         if (p.Down) return;
         _fireHurt += AzmanRules.FireDamage(f, Def, p.GlobalPosition.X, p.GlobalPosition.Z, dt);
-        if (_fireHurt >= 4f) { p.Hurt(_fireHurt, p.GlobalPosition); _fireHurt = 0; Fx.Text3D(p.GlobalPosition + Vector3.Up * 2f, "YANIK", Palette.Accent, 56, 0.8f, 0.8f); }
+        if (_fireHurt >= 4f) { p.Hurt(_fireHurt, p.GlobalPosition); _fireHurt = 0; Fx.Text3D(p.GlobalPosition + Vector3.Up * 2f, Loc.T("azman.burn_tag"), Palette.Accent, 56, 0.8f, 0.8f); }
     }
 
     void Step(Vector3 by) => GlobalPosition = _d.World.Ground(GlobalPosition + by);
@@ -592,7 +592,7 @@ public partial class AzmanActor : Node3D, IAtaTarget
         int full = Mathf.RoundToInt(f.Body.Fraction * 10);
         string st = f.Body.Statuses.Count > 0 ? "  " + string.Join(" ", f.Body.Statuses.Select(s => s.Kind switch
         {
-            StatusKind.Burn => "Yanık", StatusKind.Freeze => "Donma", StatusKind.Lock => "Kilit", StatusKind.Stun => "Sersem", _ => "Zehir",
+            StatusKind.Burn => Loc.T("status.burn"), StatusKind.Freeze => Loc.T("status.freeze"), StatusKind.Lock => Loc.T("status.lock"), StatusKind.Stun => Loc.T("status.stun"), _ => Loc.T("status.poison"),
         })) : "";
         _bar.Text = $"{Def.Name}\n{new string('█', full)}{new string('░', 10 - full)} {Mathf.CeilToInt(f.Body.Hp)}{st}";
         _bar.Modulate = CombatSystem.Tint(f.Body) * (f.Body.ShieldT > 0 ? new Color(0.7f, 0.7f, 0.7f) : Colors.White);

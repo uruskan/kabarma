@@ -94,7 +94,7 @@ public partial class AzmanSystem : Node
         var def = Data.Get(azmanId);
         var fight = AzmanRules.Spawn(Progress, Data, def, ks, TeamSize, _d.State.Ids.New(), at.X, at.Z);
         GD.Print($"AZMAN summon {def.Id} ks={ks} hp={fight.Body.MaxHp:0} at=({at.X:0},{at.Z:0})");
-        _d.Hud?.Say($"{def.Name} geliyor!");
+        _d.Hud?.Say(Loc.T("ata.arriving", def.Name));
         Sfx.Play("gokyuzu_dalga", at, 2f, 0.8f);
         return Spawn(fight, arriving: true);
     }
@@ -249,8 +249,8 @@ public partial class AzmanSystem : Node
         var at = a.Center;
         int left = AzmanRules.Reward(Progress, f, def, _d.State.Backpack);
         foreach (var it in def.Reward.Items) Fx.FlyTo(at, () => _d.Player.BackpackPoint.GlobalPosition, Palette.Warning, 0.2f);
-        if (left > 0) _d.Hud?.Hint($"Çanta dolu: {left} ödül yere düşmedi", 3f);
-        _d.Hud?.Say($"{def.Name} yenildi!");
+        if (left > 0) _d.Hud?.Hint(Loc.T("azman.bag_full", left), 3f);
+        _d.Hud?.Say(Loc.T("ata.defeated", def.Name));
         Events.RaiseAzmanDefeated(def.Id, def.Reward.Oz, at.X, at.Z); // Oz'u gece akisi (kabarma3) bu olayla yere birakir
         a.OnDefeated();
         _actors.Remove(f.Id);
