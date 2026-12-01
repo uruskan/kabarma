@@ -96,7 +96,7 @@ CREATURES = [
     dict(g=2, id="kivrik", plan="arthropod", chain="retopo",
          p="Eight-legged desert scorpion, rust-red chitin plates, curled segmented tail with a rounded dark stinger, two pincers, "
            "thick legs, small dark eyes."),
-    dict(g=2, id="kizgin", plan="quad", chain="rig",
+    dict(g=2, id="kizgin", plan="quad", chain="rig", rev=2,
          p="Stocky fire lizard-dog, dark red scaly skin with glowing orange cracks, ember-orange belly, short horns that are thick and rounded, "
            "wide mouth closed, sturdy legs, thick tail with a glowing tip."),
     dict(g=2, id="lesci", plan="bird", chain="mesh",
