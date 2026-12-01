@@ -187,3 +187,4 @@ Sahip ElevenLabs web kredisini serbest bıraktı (CLAUDE.md "1 Aralık 2026 kara
 | 02.12.2026 | ElevenLabs web (sahibin hesabi, uretim oturumu Brave'den) | ses.json/ses_al.py, ayrinti progress/varlik/ses/alindi.json | sfx: 24 is, 96 dosya; 636 kredi (defter) | betikli denetimden gecti; dinleme sahipte |
 | 02.12.2026 | ElevenLabs web (sahibin hesabi, uretim oturumu Brave'den) | ses.json/ses_al.py, ayrinti progress/varlik/ses/alindi.json | sfx: 24 is, 96 dosya; 276 kredi (defter) | betikli denetimden gecti; dinleme sahipte |
 | 02.12.2026 | ElevenLabs web (sahibin hesabi, uretim oturumu Brave'den) | ses.json/ses_al.py, ayrinti progress/varlik/ses/alindi.json | sfx: 24 is, 96 dosya; 408 kredi (defter) | betikli denetimden gecti; dinleme sahipte |
+| 02.12.2026 | ElevenLabs web (sahibin hesabi, uretim oturumu Brave'den) | ses.json/ses_al.py, ayrinti progress/varlik/ses/alindi.json | sfx: 18 is, 69 dosya; 552 kredi (defter) | betikli denetimden gecti; dinleme sahipte |
