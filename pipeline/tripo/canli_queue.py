@@ -23,7 +23,10 @@ POSE = {
     "legless": "Body lying straight on the ground, tail straight out behind, symmetric.",
     "swarm": "Single small creature, readable at a tiny size, symmetric.",
     "blob": "Soft round shape sitting on the ground, symmetric.",
+    "prop": "Single separate object, centred, nothing attached to it.",
 }
+STYLE_PROP = ("Stylised hand-painted game asset, grounded believable materials with subtle wear, chunky readable silhouette, "
+              "soft bevelled forms, no thin spikes. One piece, plain background.")
 
 GATE = ("DUR KAPISI: retopodan once modele bak. Renk yanlis (ornegin pembe), bacaklar kaynasmis, fazla uzuv ya da "
         "eksik parca varsa zinciri defterde 'skipped' yap ve ana akisa (canli) yaz; yeniden deneme icin canli yeni id ile istek yazar.")
@@ -103,6 +106,84 @@ CREATURES = [
          p="Six-legged crystal beetle, pale grey-violet shell, cluster of light blue crystals growing on the back, thick short legs, small dark eyes."),
     dict(g=2, id="hamurcuk", plan="blob", chain="mesh",
          p="Small living sourdough blob, soft lavender-cream dough body, a few violet yeast bubbles, two small dark eyes, tiny mouth."),
+    # ---- Grup 3: Atalar (zayif noktalar ayri model: kod ayri dugum olarak takar), Azmanlar, Oyuk koruyuculari ----
+    dict(g=3, id="koca_pofuduk", plan="quad", chain="rig", faces=30000,
+         p="Colossal fluffy woolly ram-sheep boss, huge round body covered in thick cream wool clumps, small angry dark grey face, "
+           "two big curled horns that are thick and rounded, in light brown, stubby dark grey legs."),
+    dict(g=3, id="boynuzlu_dede", plan="quad", chain="rig", faces=30000,
+         p="Ancient tall stag elder WITHOUT antlers, moss-covered dark brown fur, long white lichen beard hanging from the chin, "
+           "tall thick legs, wise glowing amber eyes, small flat bumps on the head where the antlers attach."),
+    dict(g=3, id="dede_boynuz", plan="prop", chain="mesh",
+         p="Pair of enormous branching stag antlers joined at the base, thick and rounded like tree branches, light grey-brown, "
+           "a tiny forest of small green trees and moss growing on them."),
+    dict(g=3, id="dede_kovan", plan="prop", chain="mesh",
+         p="Small round glowing amber beehive cocoon, soft honey-orange glow from inside, wax texture, a few hexagon patterns."),
+    dict(g=3, id="kurbaga_aga", plan="quad", chain="rig", faces=30000,
+         p="Enormous baron toad boss, warty olive green skin, golden crown-like ridges on the head, huge wide mouth closed, "
+           "big bulging yellow eyes, pale yellow belly, thick front legs, big webbed back feet."),
+    dict(g=3, id="aga_kese", plan="prop", chain="mesh",
+         p="Round glowing yeast sac, translucent soft violet skin, bubbling lavender dough inside, small veins."),
+    dict(g=3, id="aga_nilufer", plan="prop", chain="mesh",
+         p="Large round water lily pad, flat thick green leaf with a notch, a single pink lotus flower at the edge."),
+    dict(g=3, id="ciyan_bas", plan="prop", chain="mesh",
+         p="Head segment of a giant armoured centipede, red-brown chitin plate, pale yellow thick mandibles, small golden helmet on top, "
+           "two thick black legs at the sides, open flat back end where the next segment joins."),
+    dict(g=3, id="ciyan_bogum", plan="prop", chain="mesh",
+         p="Single body segment of a giant armoured centipede, round red-brown chitin ring plate, two thick black legs at the sides, "
+           "open flat front and back ends where the other segments join."),
+    dict(g=3, id="ciyan_kuyruk", plan="prop", chain="mesh",
+         p="Tail end segment of a giant armoured centipede, red-brown chitin plate tapering to two short thick rounded black tail prongs, "
+           "open flat front end where the previous segment joins."),
+    dict(g=3, id="buz_tosunu", plan="quad", chain="rig", faces=30000,
+         p="Huge frost tusk beast, shaggy grey-blue fur with a few small ice shards, two enormous curved icicle tusks that are thick and rounded, "
+           "glowing pale blue eyes, massive legs, flat broad back."),
+    dict(g=3, id="tosunu_buzul", plan="prop", chain="mesh",
+         p="Chunk of glacier ice shaped like a saddle, light blue translucent ice blocks, snow on top, flat underside."),
+    dict(g=3, id="ana_maya", plan="blob", chain="mesh",
+         p="Giant living sourdough mass, lavender-cream dough with violet yeast bubbles, many small bubbling mouths and eyes, "
+           "glowing violet core in the middle of the chest, rounded massive shape."),
+    dict(g=3, id="azman_homur", plan="quad", chain="rig",
+         p="Monstrous giant armoured wild boar, dark brown-grey bristly fur, scarred, huge cream tusks that are thick and rounded, "
+           "red leather saddle with iron rings on its back, glowing violet eyes, dark hooves."),
+    dict(g=3, id="azman_bozuk", plan="quad", chain="rig",
+         p="Monstrous giant forest bear, dark brown shaggy fur with moss and broken branches on its back, glowing violet eyes, "
+           "huge paws with pale claws, hunched powerful shoulders."),
+    dict(g=3, id="azman_kiskac", plan="arthropod", chain="retopo",
+         p="Monstrous giant six-legged crab beetle, very thick dark slate-blue armour plates, glowing violet cracks, "
+           "two huge rounded pincers, thick legs, soft pale pink spot on its back plate."),
+    dict(g=3, id="azman_kizgin", plan="quad", chain="rig",
+         p="Monstrous giant fire lizard-dog, dark red scaly skin with bright orange glowing cracks, thick rounded horns, "
+           "smoke vents on the back, glowing violet eyes, thick tail with a flaming tip."),
+    dict(g=3, id="surubasi", plan="quad", chain="rig",
+         p="Huge alpha frost wolf pack leader, thick pale grey-white fur with a dark grey mane, light icy blue tips, "
+           "scarred face, glowing violet eyes, strong legs, bushy tail."),
+    dict(g=3, id="azman_hamur", plan="blob", chain="mesh",
+         p="Huge angry sourdough blob, lavender-cream dough, big violet yeast bubbles, glowing violet core visible inside, "
+           "angry eyes and wide mouth."),
+    dict(g=3, id="kostebek_bey", plan="biped", chain="humanoid",
+         p="Lord mole, plump dark grey velvet fur, pink star-shaped nose, huge pink digging claws, small round spectacles, "
+           "tiny brown waistcoat, short legs.",
+         anims={"idle": "The plump mole stands, sniffs the air with its nose, shifts its weight, idle, seamless loop",
+                "walk": "The plump mole waddles forward on two short legs, claws swinging, in place, seamless loop",
+                "dig": "The mole dives forward and digs down into the ground with both claws fast",
+                "stun": "The mole is dazed, sways and wobbles with its head spinning, then shakes it off"}),
+    dict(g=3, id="yarasa", plan="swarm", chain="mesh",
+         p="Single small round cave bat, dark brown-grey fur, wide leathery wings spread open, big ears, tiny fangs."),
+    dict(g=3, id="ana_yarasa", plan="swarm", chain="mesh",
+         p="Large plump queen cave bat, dark violet-grey fur, wings folded around the body, big pointed ears, glowing pale eyes."),
+    dict(g=3, id="camur_devi", plan="biped", chain="humanoid",
+         p="Hulking swamp mud golem, wet dark brown mud body, cracked dry light brown patches, reeds and small stones stuck in it, "
+           "huge arms, short thick legs, two glowing yellow eyes.",
+         anims={"idle": "The heavy mud golem stands and breathes slowly, mud dripping, idle, seamless loop",
+                "walk": "The heavy mud golem stomps forward slowly with heavy steps, arms swinging, in place, seamless loop",
+                "slam": "The mud golem raises both fists high and slams them down onto the ground hard",
+                "hit": "The mud golem staggers back from a heavy hit and recovers"}),
+    dict(g=3, id="kuvars_akrebi", plan="arthropod", chain="retopo",
+         p="Giant quartz scorpion, armour made of pale pink and clear quartz crystal plates, curled segmented tail with a thick rounded stinger, "
+           "two big pincers, eight thick legs."),
+    dict(g=3, id="buz_aynasi", plan="prop", chain="mesh",
+         p="Tall magical ice mirror set in a frozen wall, oval frame of thick light blue ice, shiny silver-blue reflective centre, "
+           "frost crystals around the frame."),
 ]
 
 
@@ -110,7 +191,7 @@ def lines_for(c):
     cid, plan, chain, g = c["id"], c["plan"], c["chain"], c["g"]
     pri = 10 * g
     base = f"canli/{cid}"
-    prompt = f"{c['p']} {POSE[plan]} {STYLE}"
+    prompt = f"{c['p']} {POSE[plan]} {STYLE_PROP if plan == 'prop' else STYLE}"
     out = []
     model = f"{base}/model"
     out.append(dict(id=model, tool="tripo", kind="text_to_3d", prompt=prompt,
@@ -120,8 +201,9 @@ def lines_for(c):
     prev = model
     if chain in ("rig", "retopo", "probe", "humanoid"):
         rid = f"{base}/retopo"
-        out.append(dict(id=rid, tool="tripo", kind="retopo", prompt="", settings={"mesh": "triangle", "mode": "smart", "faces": 20000},
-                        after=prev, priority=pri, note=f"{RETOPO} {GATE}"))
+        faces = c.get("faces", 20000)
+        out.append(dict(id=rid, tool="tripo", kind="retopo", prompt="", settings={"mesh": "triangle", "mode": "smart", "faces": faces},
+                        after=prev, priority=pri, note=f"{RETOPO.replace('20000', str(faces))} {GATE}"))
         prev = rid
     clips = []
     if chain in ("rig", "probe"):
@@ -139,8 +221,8 @@ def lines_for(c):
         out.append(dict(id=rg, tool="tripo", kind="rig_humanoid", prompt="", settings={"type": "humanoid"},
                         after=prev, priority=pri, note="Rig: insan bicimli (20, Mixamo 65 kemik). Klipler sonraki anim satirlarinda."))
         prev = rg
-        anims = {
-            "walk": f"The small {cid} creature walks forward on two legs with a quick bouncy step, tail bobbing, in place, seamless loop",
+        anims = c.get("anims") or {
+            "walk": "The small creature walks forward on two legs with a quick bouncy step, tail bobbing, in place, seamless loop",
             "run": "The small creature scurries forward fast on two legs, leaning forward, arms tucked, in place, seamless loop",
             "idle": "The small creature stands on two legs, breathes, looks around nervously, cheeks twitch, idle, seamless loop",
             "steal": "The small creature quickly bends down, grabs something from the ground with both hands and stuffs it into its cheeks",
@@ -150,10 +232,11 @@ def lines_for(c):
             out.append(dict(id=aid, tool="tripo", kind="anim", prompt=a, settings={"anim": a, "name": k},
                             after=rg, priority=pri, note=f"AI klip (20): adi '{k}'."))
             clips.append(k)
-        prev = f"{base}/anim_steal"
+            prev = aid
     ex = f"{base}/export"
     if clips:
-        note = EXPQ if chain != "humanoid" else EXPQ.replace("Animasyon Sayisi = 1", "Animasyon Sayisi = 4 (walk, run, idle, steal)")
+        note = EXPQ if chain != "humanoid" else EXPQ.replace(
+            "Animasyon Sayisi = 1", f"Animasyon Sayisi = {len(clips)} ({', '.join(clips)}; tek seferde en cok 4)")
     else:
         note = EXPS
     if chain == "probe":
