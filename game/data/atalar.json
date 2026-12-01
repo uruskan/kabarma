@@ -74,7 +74,16 @@
         "seal": "derin_kok",
         "ulti": "dev_mod",
         "unlocks": ["recipe:capa_mk3", "card:dikenli_cit"]
-      }
+      },
+      "rig": { "plan": "quadruped",
+        "model": "res://assets/models/boynuzlu_dede/boynuzlu_dede.glb",
+        "height": 4.2,
+        "yaw": -90,
+        "triBudget": 30000,
+        "bones": {"root": "tripo::Root", "spine": "tripo::Spine_4", "top": "tripo::Spine_4", "head": "tripo::Head_0", "front_l": "tripo::0_Left_Limb_0", "frontlow_l": "tripo::0_Left_Limb_1", "front_r": "tripo::0_Right_Limb_0", "frontlow_r": "tripo::0_Right_Limb_1", "back_l": "tripo::1_Left_Limb_0", "backlow_l": "tripo::1_Left_Limb_1", "back_r": "tripo::1_Right_Limb_0", "backlow_r": "tripo::1_Right_Limb_1", "ear_r": "tripo::Head_2", "tail": "bone_34"},
+        "clips": {"idle": "pose", "walk": "glb:walk", "run": "glb:walk", "attack1": "pose", "attack2": "pose", "hit": "pose", "eat": "pose", "rest": "pose"},
+        "clipSpeed": {"run": 2.2},
+        "placeholder": ["idle", "attack1", "attack2", "hit", "eat", "rest"] }
     },
     {
       "id": "kurbaga_aga",
@@ -110,7 +119,16 @@
         "seal": "islak_zemin",
         "ulti": "",
         "unlocks": ["slot:guc_2", "recipe:capa_mk4"]
-      }
+      },
+      "rig": { "plan": "quadruped",
+        "model": "res://assets/models/kurbaga_aga/kurbaga_aga.glb",
+        "height": 3.4,
+        "yaw": -69,
+        "triBudget": 30000,
+        "bones": {"root": "tripo::Root", "spine": "tripo::0_Left_Limb_0", "top": "tripo::0_Left_Limb_0", "head": "tripo::Head_0", "back_l": "tripo::0_Left_Limb_0", "backlow_l": "tripo::0_Left_Limb_1", "tail": "bone_6"},
+        "clips": {"idle": "pose", "walk": "glb:walk", "run": "glb:walk", "attack1": "pose", "attack2": "pose", "hit": "pose", "eat": "pose", "rest": "pose"},
+        "clipSpeed": {"run": 2.2},
+        "placeholder": ["idle", "attack1", "attack2", "hit", "eat", "rest"] }
     },
     {
       "id": "ciyan_pasa",

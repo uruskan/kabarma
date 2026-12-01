@@ -195,6 +195,13 @@ CREATURES = [
     dict(g=3, id="sinsi", plan="quad", chain="rig", m="H3.5", rev="_v35b", pri=5,
          p="Sly long-bodied night thief, fox and marten hybrid, dusky violet-grey fur, dark grey bandit mask over amber eyes, "
            "tall pointed ears, huge bushy tail with a cream tip, pale cream belly, small dark paws in the same dark grey as the mask."),
+    # ---- Gorsel + H3.5 stil denemesi (ana oturum, 2 Aralik): H3.1 Bozuk ailesi gibi okunursa Kizgin ve Surubasi da bu yoldan ----
+    dict(g=3, id="azman_bozuk", plan="quad", chain="rig", rev="_img", pri=5,
+         p="", img=("Full-body strict SIDE VIEW (profile, facing right) of a single huge stylised cartoon forest bear monster standing ON ALL FOUR FEET "
+                    "on flat ground, horizontal body, all four legs visible and apart. Chunky toy-like game creature, oversized head, big round "
+                    "glowing violet eyes with an angry frown, short thick stubby legs, big round paws with pale claws, soft rounded shapes, "
+                    "dark brown shaggy fur with a frosted grey hump on the shoulders, tan muzzle, small round ears, green moss and a few broken "
+                    "branches on its back, bold readable markings. Hand-painted stylised look, not realistic. Plain pure white background, no shadow, no text.")),
     # ---- Grup 4: Bereket Holding birimleri ve Mudur (insan bicimli Mixamo iskelet: oyuncu klipleri Blender'da aynen tasinir) ----
     *[dict(g=4, id=f"holding_{k}", plan="biped", chain="humanoid", anims={}, faces=15000, m="H3.5", rev=2, p=HOLDING_BASE + extra) for k, extra in [
         ("isci", " A small yellow hard hat on the helmet, a pickaxe-shaped tool holster on the belt, sturdy work belt with pouches."),
@@ -221,7 +228,18 @@ def lines_for(c):
         prompt = f"{c['p']} {POSE[plan]} {STYLE_PROP if plan == 'prop' else STYLE}"
     out = []
     model = f"{base}/model{rv}"
-    out.append(dict(id=model, tool="tripo", kind="text_to_3d", prompt=prompt,
+    if c.get("img"):  # gorsel yolu: Tripo Image (ucretsiz) yandan gorsel -> H3.5 gorselden 3B (ana oturum, 2 Aralik)
+        img = f"{base}/image{rv}"
+        out.append(dict(id=img, tool="tripo", kind="text_to_image", prompt=c["img"], settings={"model": "latest"},
+                        after=None, priority=pri,
+                        note="Tripo Image sekmesi (Nano Banana, ucretsiz hak). KAPI: yandan, dort ayak ustunde, tek yaratik; degilse 'kapi KALDI' ve zinciri birak."))
+        out.append(dict(id=model, tool="tripo", kind="image_to_3d", prompt="",
+                        settings={"model": "H3.5", "image": img, "ultra_mesh": True, "texture": "4K PBR", "remove_lighting": True,
+                                  "mesh": "triangle", "polycount": "default"},
+                        after=img, priority=pri, note=f"{cid}: H3.5 gorselden 3B (60). DUR KAPISI: dort ayak ustunde degilse 'kapi KALDI'."))
+        prev = model
+    else:
+        out.append(dict(id=model, tool="tripo", kind="text_to_3d", prompt=prompt,
                     settings={"model": gen_model, "ultra_mesh": True, "texture": "4K PBR", "remove_lighting": True,
                               "mesh": "triangle", "polycount": "default"},
                     after=None, priority=pri, note=f"{cid} ({plan}). {GEN.replace('H3.1 metinden 3B (55)', gen_model + ' metinden 3B (' + ('60' if gen_model == 'H3.5' else '55') + ')')}"))
@@ -334,7 +352,7 @@ def player_lines():
     return out
 
 
-COST = {"text_to_3d": 55, "retopo": 35, "rig_quadruped": 20, "rig_humanoid": 20, "anim": 20, "export": 0, "segment": 0}
+COST = {"text_to_image": 0, "image_to_3d": 60, "text_to_3d": 55, "retopo": 35, "rig_quadruped": 20, "rig_humanoid": 20, "anim": 20, "export": 0, "segment": 0}
 
 
 def main():
