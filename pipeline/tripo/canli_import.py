@@ -95,67 +95,90 @@ def map_mixamo(bones):
 
 
 def map_tripo_quad(bones, roles):
-    """Tripo 'Diger' iskeleti (tripo::Root, Spine_n, Head_n, <i>_Left/Right_Limb_n, bone_nn). Homur'da elle yapilan esleme."""
+    """Tripo 'Diger' iskeleti (tripo::Root, Spine_n, Head_n, <i>_Left/Right_Limb_n, bone_nn) -> rol eslemesi ve Y donusu.
+    Model dosyada egik durabilir (Sinsi ~45 derece): butun yonler govde cercevesinde (ileri = arka bacak koklerinden on bacak
+    koklerine, sol = yukari x ileri). On bacaklar Tripo'da bas zincirine asilir: 'head' bacak tasimayan ilk Head_k'dir."""
     by = {b["name"]: b for b in bones}
     kids = {}
     for b in bones:
         kids.setdefault(b["parent"], []).append(b["name"])
     def h(n): return by[n]["head"]
-    heads = sorted([n for n in by if re.search(r"Head_\d+$", n)], key=lambda n: int(n.rsplit("_", 1)[1]))
-    spines = sorted([n for n in by if re.search(r"Spine_\d+$", n)], key=lambda n: int(n.rsplit("_", 1)[1]))
+    def sub(n):
+        out, st = [], [n]
+        while st:
+            x = st.pop(); out.append(x); st.extend(kids.get(x, []))
+        return out
     root = next((n for n in by if n.endswith("Root")), next(b["name"] for b in bones if not b["parent"]))
-    # ileri yon (Blender XY): koktan bas zincirine
-    hx = sum(h(n)[0] for n in heads) / max(1, len(heads)); hy = sum(h(n)[1] for n in heads) / max(1, len(heads))
-    sp = spines[0] if spines else root
-    fx, fy = hx - h(sp)[0], hy - h(sp)[1]
-    L = math.hypot(fx, fy) or 1.0
-    fx, fy = fx / L, fy / L
-    def fwd(n): return h(n)[0] * fx + h(n)[1] * fy
-    m = {"root": root}
-    head0_parent = by[heads[0]]["parent"] if heads else sp
-    m["spine"] = head0_parent if head0_parent in by else sp
-    m["top"] = spines[-1] if len(spines) > 1 else m["spine"]
-    if heads:
-        m["head"] = max(heads, key=lambda n: (len(kids.get(n, [])), -heads.index(n)))
-    # bacaklar: <i>_Left_Limb_0 gruplari; one yakin grup on
     groups = {}
     for n in by:
         mm = re.search(r"(\d+)_(Left|Right)_Limb_(\d+)$", n)
         if mm:
             groups.setdefault(mm.group(1), {}).setdefault(mm.group(2), {})[int(mm.group(3))] = n
-    order = sorted(groups, key=lambda g: -fwd(groups[g].get("Left", groups[g].get("Right"))[0]))
-    plan = [("front", "frontlow"), ("back", "backlow")]
-    for gi, g in enumerate(order[:2]):
-        up, low = plan[gi]
+    limbs = {n for g in groups.values() for ch in g.values() for n in ch.values()}
+    heads = sorted([n for n in by if re.search(r"Head_\d+$", n)], key=lambda n: int(n.rsplit("_", 1)[1]))
+    spines = sorted([n for n in by if re.search(r"Spine_\d+$", n)], key=lambda n: int(n.rsplit("_", 1)[1]))
+    head_sub0 = set(sub(heads[0])) if heads else set()
+    # govde cercevesi: on bacak grubu bas zincirinde olandir
+    def gc(g): return [h(c[0]) for c in groups[g].values() if 0 in c]
+    def centroid(ps): return [sum(p[i] for p in ps) / len(ps) for i in range(3)]
+    gl = list(groups)
+    front_g = next((g for g in gl if any(c[0] in head_sub0 for c in groups[g].values() if 0 in c)), None)
+    back_g = next((g for g in gl if g != front_g), None)
+    if front_g is not None and back_g is not None:
+        fc, bc = centroid(gc(front_g)), centroid(gc(back_g))
+        fx, fy = fc[0] - bc[0], fc[1] - bc[1]
+    else:
+        hc = centroid([h(n) for n in heads]) if heads else h(root)
+        fx, fy = hc[0] - h(root)[0], hc[1] - h(root)[1]
+    L = math.hypot(fx, fy) or 1.0
+    fx, fy = fx / L, fy / L
+    lx, ly = -fy, fx  # sol (Blender, +Z yukari): Homur'da ileri -Y -> sol +X
+    def fwd(p): return p[0] * fx + p[1] * fy
+    def lat(p, o): return (p[0] - o[0]) * lx + (p[1] - o[1]) * ly
+    m = {"root": root}
+    sp = spines[0] if spines else root
+    m["spine"] = by[heads[0]]["parent"] if heads and by[heads[0]]["parent"] in by else sp
+    m["top"] = spines[-1] if len(spines) > 1 else m["spine"]
+    head = next((n for n in heads if not (set(sub(n)) & limbs)), heads[-1] if heads else None)
+    if head:
+        m["head"] = head
+    for g, (up, low) in ((front_g, ("front", "frontlow")), (back_g, ("back", "backlow"))):
+        if g is None:
+            continue
         for side, s in (("Left", "l"), ("Right", "r")):
-            chain = groups[g].get(side)
-            if chain and 0 in chain:
-                m[f"{up}_{s}"] = chain[0]
-                if 1 in chain:
-                    m[f"{low}_{s}"] = chain[1]
-    # kulaklar: bas kemiginin tripo olmayan cocuklari, en yuksek iki yanal
-    if "head" in m:
-        ch = [n for n in kids.get(m["head"], []) if not n.startswith("tripo::")]
+            ch = groups[g].get(side)
+            if ch and 0 in ch:
+                m[f"{up}_{s}"] = ch[0]
+                if 1 in ch:
+                    m[f"{low}_{s}"] = ch[1]
+    # Tripo Left/Right ile govde solu uyusmuyorsa (ayna) degistir
+    if "front_l" in m and "front_r" in m and lat(h(m["front_l"]), h(m["front_r"])) < 0:
+        for a in ("front", "frontlow", "back", "backlow"):
+            if f"{a}_l" in m and f"{a}_r" in m:
+                m[f"{a}_l"], m[f"{a}_r"] = m[f"{a}_r"], m[f"{a}_l"]
+    # kulaklar: bas alt agacinda (bas haric, bacaksiz) en yuksek iki zincir basi, sola ve saga
+    if head:
+        hp = h(head)
+        cand = [n for n in sub(head) if n != head and by[n]["parent"] in sub(head) and n not in limbs]
+        starts = [n for n in cand if by[n]["parent"] == head or by[n]["parent"] in [x for x in sub(head) if re.search(r"Head_\d+$", x)]]
         size = max(abs(x) for b in bones for x in b["head"][:2]) or 1.0
-        lat = [n for n in ch if abs(h(n)[0]) > 0.15 * size]
-        left = sorted([n for n in lat if h(n)[0] > 0], key=lambda n: -h(n)[2])
-        right = sorted([n for n in lat if h(n)[0] < 0], key=lambda n: -h(n)[2])
+        left = sorted([n for n in starts if lat(h(n), hp) > 0.08 * size], key=lambda n: -max(h(n)[2], by[n]["tail"][2]))
+        right = sorted([n for n in starts if lat(h(n), hp) < -0.08 * size], key=lambda n: -max(h(n)[2], by[n]["tail"][2]))
         if left: m["ear_l"] = left[0]
         if right: m["ear_r"] = right[0]
-    # kuyruk: govde/kok zincirinden cikan, en arkadaki tripo olmayan kemik zincirinin ilki
-    cand = [n for n in by if not n.startswith("tripo::") and by[n]["parent"] in set(spines + [root])]
-    if cand:
-        t = min(cand, key=fwd)
-        if fwd(t) < fwd(m["spine"]):
+    # kuyruk: bas alt agaci ve bacak tasiyan kemikler disinda, zincir basi olan en arkadaki kemik
+    used = set(m.values())
+    cand = [n for n in by if n not in head_sub0 and n not in limbs and n not in used and n not in spines and n != root
+            and not (set(sub(n)) & limbs)]
+    starts = [n for n in cand if by[n]["parent"] not in cand]
+    if starts:
+        t = min(starts, key=lambda n: fwd(h(n)))
+        if fwd(h(t)) < fwd(h(m["spine"])):
             m["tail"] = t
-            k2 = [c for c in kids.get(t, [])]
-            if "tail2" in roles and k2:
-                m["tail2"] = k2[0]
-    yaw = -math.degrees(math.atan2(fx, -fy))  # Blender ileri (fx,fy) -> glTF (x, -y) = Godot (x, z)
-    yaw = round(yaw / 90.0) * 90 % 360
-    if yaw > 180: yaw -= 360
+            if "tail2" in roles and kids.get(t):
+                m["tail2"] = kids[t][0]
+    yaw = round(-math.degrees(math.atan2(fx, -fy)))  # Blender ileri (fx,fy) -> Godot (x, z=-y)
     return {k: v for k, v in m.items() if k in roles}, yaw
-
 
 # ---------- creatures.json: turun rig blogunu metinle degistir ----------
 

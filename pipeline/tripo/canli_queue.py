@@ -15,7 +15,7 @@ STYLE = ("Stylised hand-painted game creature, chunky toy-like readable silhouet
          "Single creature, full body, one piece, mouth closed, on flat ground, no base, plain background.")
 
 POSE = {
-    "quad": "Neutral standing pose on all four legs, legs straight and clearly apart from each other, head forward, tail straight out behind.",
+    "quad": "Standing ON ALL FOUR FEET touching the ground like a real animal, never upright, never on hind legs. Neutral standing pose on all four legs, legs straight and clearly apart from each other, head forward, tail straight out behind.",
     "reptile": "Low body, four short legs sprawled out and clearly apart, tail straight out behind, head forward.",
     "biped": "Standing upright on two legs in a T-pose, arms straight out to the sides, legs straight and slightly apart.",
     "bird": "Standing on two legs, wings folded against the body, both legs visible and apart, head forward.",
@@ -69,8 +69,8 @@ CREATURES = [
     dict(g=1, id="tosun", plan="quad", chain="rig",
          p="Giant woolly mountain ox, thick cream-white wool, dark brown face, two huge curved ivory tusks that are thick and rounded, "
            "massive dark brown hooves, gentle dark eyes, broad heavy body."),
-    dict(g=1, id="vrak", plan="quad", chain="rig",
-         p="Chubby round swamp frog, dark green skin, soft light green glowing spots on its back, pale cream belly, big yellow bulging eyes, "
+    dict(g=1, id="vrak", plan="quad", chain="rig", rev=2,
+         p="Chubby round swamp frog crouching low ON ALL FOUR FEET touching the ground like a real frog, never upright, never standing on hind legs, front legs under the chest. Chubby round swamp frog, dark green skin, soft light green glowing spots on its back, pale cream belly, big yellow bulging eyes, "
            "wide pink mouth closed, short thick legs, toy-like."),
     # ---- Grup 2: kalan yaratiklar ve evcil turler ----
     dict(g=2, id="cekirge", plan="swarm", chain="mesh",
