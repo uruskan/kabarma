@@ -258,7 +258,7 @@ public partial class BuildSystem : Node3D
         if (p == null)
         {
             var b = new Basis(Vector3.Up, Mathf.DegToRad(_rotStep * RotateStepDeg));
-            p = new BuildPlacement { Def = def, Xf = new Transform3D(b, hit), Mode = "free", Valid = false, Reason = "yuva yok" };
+            p = new BuildPlacement { Def = def, Xf = new Transform3D(b, hit), Mode = "free", Valid = false, Reason = Loc.T("build.no_socket") };
         }
         _current = p;
         UpdateGhost();
@@ -393,7 +393,7 @@ public partial class BuildSystem : Node3D
         bool ok = GroundFit(def, ref xf, out string why, adjustY: true);
         var p = Evaluate(def, xf, "ground", material);
         if (!ok) { p.Valid = false; p.Reason = why; }
-        else if (p.Valid && Overlaps(def, xf)) { p.Valid = false; p.Reason = "çakışıyor"; }
+        else if (p.Valid && Overlaps(def, xf)) { p.Valid = false; p.Reason = Loc.T("build.overlap"); }
         return p;
     }
 
@@ -401,7 +401,7 @@ public partial class BuildSystem : Node3D
     bool GroundFit(PieceDef def, ref Transform3D xf, out string why, bool adjustY)
     {
         why = "";
-        if (def.Ground == null) { why = "araziye konmaz"; return false; }
+        if (def.Ground == null) { why = Loc.T("build.not_on_ground"); return false; }
         if (_heightAt == null) return true;
         var mn = def.BoundsMin;
         var mx = def.BoundsMax;
@@ -420,14 +420,14 @@ public partial class BuildSystem : Node3D
         {
             float y = adjustY ? hi + g.Clearance : xf.Origin.Y;
             if (adjustY) xf.Origin = new Vector3(xf.Origin.X, y, xf.Origin.Z);
-            if (y - lo > g.Depth) { why = "arazi çok eğimli / boşlukta"; return false; }
-            if (hi > y + 0.25f) { why = "toprağa gömülüyor"; return false; }
+            if (y - lo > g.Depth) { why = Loc.T("build.steep_or_void"); return false; }
+            if (hi > y + 0.25f) { why = Loc.T("build.buried"); return false; }
             return true;
         }
         float avg = sum / pts.Length;
         if (adjustY) xf.Origin = new Vector3(xf.Origin.X, avg, xf.Origin.Z);
-        if (hi - lo > g.Spread) { why = "arazi çok eğimli"; return false; }
-        if (!adjustY && Mathf.Abs(avg - xf.Origin.Y) > 0.6f) { why = "zemine değmiyor"; return false; }
+        if (hi - lo > g.Spread) { why = Loc.T("build.steep"); return false; }
+        if (!adjustY && Mathf.Abs(avg - xf.Origin.Y) > 0.6f) { why = Loc.T("build.not_touching"); return false; }
         return true;
     }
 
@@ -630,7 +630,7 @@ public partial class BuildSystem : Node3D
     {
         var def = Kit[id];
         material = Data.Build.SetMaterialOf(id) ?? material; // Cam seti kendi malzemesiyle (M4)
-        reason = def == null ? "parça yok" : "";
+        reason = def == null ? Loc.T("build.no_piece") : "";
         if (def == null) return null;
         var p = Evaluate(def, xf, "snap", material);
         // Ortak oyun istemcisi: host dogruladi; yalniz dolu yuva reddedilir (plan ve malzeme "pieces.state" ile gelir).

@@ -1,0 +1,11 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\billur\\canli__billur__export.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\billur\\billur.glb",
+ "body": "billur",
+ "tris_before": 18354,
+ "tris_after": 8000,
+ "heat_failed": true,
+ "unweighted_fixed": 11071,
+ "bones": 17,
+ "size_kb": 2294
+}

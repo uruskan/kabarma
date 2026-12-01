@@ -36,6 +36,9 @@ public sealed class RivalryTeam
     public bool Offline { get; set; }
     /// <summary>Ihracata hazir isaretli mallar (kural 5): Acik Silo'ya girer.</summary>
     public SortedDictionary<string, int> ExportReady { get; set; } = new(StringComparer.Ordinal);
+    /// <summary>Takimin kendi Acik Silo'su (kural 5): safakta dolar, yalniz rakipler yagmalar.</summary>
+    public SortedDictionary<string, int> Silo { get; set; } = new(StringComparer.Ordinal);
+    public int SiloMaya { get; set; }
     public int Score => CollectedMaya + Exports;
 }
 
@@ -63,12 +66,10 @@ public sealed class RivalryState
     public List<RivalryTeam> Teams { get; set; } = new();
     public List<RuinPlan> Ruins { get; set; } = new();
     public int NextRuin { get; set; } = 1;
-    /// <summary>Acik Silo (kural 5): gecenin payi + ihracata hazir mallar; yagmalanir.</summary>
-    public SortedDictionary<string, int> Silo { get; set; } = new(StringComparer.Ordinal);
-    public int SiloMaya { get; set; }
 
     public RivalryTeam? Team(string id) => Teams.FirstOrDefault(t => t.Id == id);
     public RivalryTeam? TeamOf(string player) => Teams.FirstOrDefault(t => t.Players.Contains(player));
+    public int SiloMayaTotal => Teams.Sum(t => t.SiloMaya);
 }
 
 public sealed partial class GameState
@@ -76,11 +77,30 @@ public sealed partial class GameState
     /// <summary>Cekisme dunyasi: ayar, takimlar, enkaz, Acik Silo, sezon (GDD 22.2).</summary>
     public RivalryState Rivalry { get; private set; } = new();
 
-    [SaveSection("rivalry", 1, Order = SaveOrder.State, Covers = new[] { nameof(Rivalry) })]
+    [SaveSection("rivalry", 2, Order = SaveOrder.State, Covers = new[] { nameof(Rivalry) })]
     RivalryState RivalrySection
     {
         get => Rivalry;
         set { Rivalry = value ?? new RivalryState(); }
+    }
+
+    /// <summary>
+    /// v1 -> v2 (M6 dilcekisme): Acik Silo dunyadan takimlara tasindi. Eski ortak silonun sahibi bilinmez; icerik ilk takimin
+    /// silosuna gecer (takim yoksa atilir).
+    /// </summary>
+    [SaveMigration("rivalry", 1)]
+    static void RivalryFrom1(System.Text.Json.Nodes.JsonObject o)
+    {
+        var silo = o["silo"] as System.Text.Json.Nodes.JsonObject;
+        int maya = o["siloMaya"]?.GetValue<int>() ?? 0;
+        o.Remove("silo"); o.Remove("siloMaya");
+        if (o["teams"] is not System.Text.Json.Nodes.JsonArray teams || teams.Count == 0 || teams[0] is not System.Text.Json.Nodes.JsonObject t) return;
+        var dst = t["silo"] as System.Text.Json.Nodes.JsonObject ?? new System.Text.Json.Nodes.JsonObject();
+        if (silo != null)
+            foreach (var (k, v) in silo.ToList())
+                dst[k] = (dst[k]?.GetValue<int>() ?? 0) + (v?.GetValue<int>() ?? 0);
+        t["silo"] = dst;
+        t["siloMaya"] = (t["siloMaya"]?.GetValue<int>() ?? 0) + maya;
     }
 
     /// <summary>Ag bolumu ve kurulum: Cekisme durumunu yerine koyar (olay yaymaz).</summary>

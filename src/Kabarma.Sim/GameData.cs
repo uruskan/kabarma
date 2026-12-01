@@ -48,6 +48,8 @@ public sealed partial class GameData
     {
         var d = new GameData();
         foreach (var (prop, files) in Sources) prop.SetValue(d, Parse(prop.PropertyType, read, files));
+        if (Localize != null) DataLoc.Apply(d, Localize); // M6 dil: veri metinleri secili dilde (DataLoc.cs)
+        Loaded?.Invoke(d);
         return d;
     }
 

@@ -1,0 +1,167 @@
+key,tr,en,de,fr,es,pt_BR,ru,zh_CN,ja,ko
+data.catalog.entries.kozmetik_canta_bayrak.name,Bayrak (çanta süsü),Flag (bag charm),Flagge (Taschenanhänger),Drapeau (charme de sac),Bandera (adorno de mochila),Bandeira (enfeite de mochila),Флаг (украшение рюкзака),旗帜 (背包挂饰),旗 (バッグ飾り),깃발 (가방 장식)
+data.catalog.entries.kozmetik_canta_firildak.name,Rüzgâr Fırıldağı (çanta süsü),Pinwheel (bag charm),Windrad (Taschenanhänger),Moulin à vent (charme de sac),Molinillo de viento (adorno de mochila),Cata-vento (enfeite de mochila),Ветряная вертушка (украшение рюкзака),风车 (背包挂饰),風車 (バッグ飾り),바람개비 (가방 장식)
+data.catalog.entries.kozmetik_canta_saksi.name,Saksı (çanta süsü),Flowerpot (bag charm),Blumentopf (Taschenanhänger),Pot de fleurs (charme de sac),Maceta (adorno de mochila),Vaso de planta (enfeite de mochila),Цветочный горшок (украшение рюкзака),花盆 (背包挂饰),植木鉢 (バッグ飾り),화분 (가방 장식)
+data.catalog.entries.kozmetik_canta_maya_kavanozu.name,Maya Kavanozu (çanta süsü),Maya Jar (bag charm),Maya-Glas (Taschenanhänger),Bocal de Maya (charme de sac),Frasco de Maya (adorno de mochila),Pote de Maya (enfeite de mochila),Банка Maya (украшение рюкзака),Maya罐 (背包挂饰),Mayaの瓶 (バッグ飾り),Maya 병 (가방 장식)
+data.catalog.entries.kozmetik_capa_pasli.name,Paslı (Çapa kaplaması),Rusty (Çapa skin),Rostig (Çapa-Skin),Rouillé (skin de Çapa),Oxidado (aspecto de Çapa),Enferrujado (skin da Çapa),Ржавая (скин Çapa),生锈 (Çapa涂装),錆びた (Çapaスキン),녹슨 (Çapa 외형)
+data.catalog.entries.kozmetik_capa_ahsap_sapli.name,Ahşap Saplı (Çapa kaplaması),Wooden Handle (Çapa skin),Holzgriff (Çapa-Skin),Manche en bois (skin de Çapa),Mango de madera (aspecto de Çapa),Cabo de madeira (skin da Çapa),Деревянная рукоять (скин Çapa),木柄 (Çapa涂装),木の柄 (Çapaスキン),나무 손잡이 (Çapa 외형)
+data.catalog.entries.kozmetik_capa_sari_siyah.name,Sarı-Siyah (Çapa kaplaması),Yellow-Black (Çapa skin),Gelb-Schwarz (Çapa-Skin),Jaune-noir (skin de Çapa),Amarillo y negro (aspecto de Çapa),Amarelo e preto (skin da Çapa),Жёлто-чёрная (скин Çapa),黄黑 (Çapa涂装),黄色と黒 (Çapaスキン),노랑-검정 (Çapa 외형)
+data.catalog.entries.kozmetik_capa_cicekli.name,Çiçekli (Çapa kaplaması),Flowery (Çapa skin),Blumig (Çapa-Skin),Fleuri (skin de Çapa),Florido (aspecto de Çapa),Florido (skin da Çapa),Цветочная (скин Çapa),花朵 (Çapa涂装),花柄 (Çapaスキン),꽃무늬 (Çapa 외형)
+data.catalog.entries.kozmetik_jest_alkis.name,Alkış (jest),Applause (emote),Applaus (Geste),Applaudissements (geste),Aplauso (gesto),Aplauso (gesto),Аплодисменты (жест),鼓掌 (手势),拍手 (ジェスチャー),박수 (제스처)
+data.catalog.entries.kozmetik_jest_halay.name,Halay (jest),Halay (emote),Halay (Geste),Halay (geste),Halay (gesto),Halay (gesto),Халай (жест),哈莱舞 (手势),ハライ (ジェスチャー),할라이 (제스처)
+data.chips.chips.hiz.name,Hız,Speed,Tempo,Vitesse,Velocidad,Velocidade,Скорость,速度,スピード,속도
+data.chips.chips.hiz.text,Atış ve iş hızı,Fire and work rate,Feuer- und Arbeitsgeschwindigkeit,Cadence de tir et de travail,Cadencia de disparo y de trabajo,Cadência de tiro e de trabalho,Скорострельность и скорость работы,射速与工作速度,連射と作業の速さ,발사 및 작업 속도
+data.chips.chips.hiz.legendary.text,Dolum +%20,Reload +20%,Nachladen +20 %,Rechargement +20 %,Recarga +20 %,Recarga +20%,Перезарядка +20%,装填 +20%,リロード +20%,재장전 +20%
+data.chips.chips.menzil.name,Menzil,Range,Reichweite,Portée,Alcance,Alcance,Дальность,射程,射程,사거리
+data.chips.chips.menzil.text,Menzil,Range,Reichweite,Portée,Alcance,Alcance,Дальность,射程,射程,사거리
+data.chips.chips.menzil.legendary.text,Mermi hızı +%20,Projectile speed +20%,Projektilgeschwindigkeit +20 %,Vitesse des projectiles +20 %,Velocidad de proyectil +20 %,Velocidade do projétil +20%,Скорость снарядов +20%,弹速 +20%,弾速 +20%,투사체 속도 +20%
+data.chips.chips.guc.name,Güç,Power,Kraft,Puissance,Potencia,Poder,Сила,力量,パワー,힘
+data.chips.chips.guc.text,Hasar ve iş gücü,Damage and work power,Schaden und Arbeitskraft,Dégâts et puissance de travail,Daño y fuerza de trabajo,Dano e força de trabalho,Урон и мощность работы,伤害与工作力度,ダメージと作業力,피해 및 작업 위력
+data.chips.chips.guc.legendary.text,Kritik hasarı +%25,Crit damage +25%,Kritischer Schaden +25 %,Dégâts critiques +25 %,Daño crítico +25 %,Dano crítico +25%,Крит. урон +25%,暴击伤害 +25%,クリティカルダメージ +25%,치명타 피해 +25%
+data.chips.chips.genis_agiz.name,Geniş Ağız,Wide Mouth,Weite Mündung,Large gueule,Boca ancha,Boca larga,Широкое жерло,宽口,ワイドマウス,넓은 입구
+data.chips.chips.genis_agiz.text,Etki alanı ve genişlik,Area of effect and width,Wirkungsbereich und Breite,Zone d'effet et largeur,Área de efecto y anchura,Área de efeito e largura,Область действия и ширина,作用范围与宽度,効果範囲と幅,효과 범위와 너비
+data.chips.chips.genis_agiz.legendary.text,Süpürme açısı +%20,Sweep angle +20%,Schwenkwinkel +20 %,Angle de balayage +20 %,Ángulo de barrido +20 %,Ângulo de varredura +20%,Угол взмаха +20%,挥扫角度 +20%,スイープ角度 +20%,휘두르기 각도 +20%
+data.chips.chips.miknatis.name,Mıknatıs,Magnet,Magnet,Aimant,Imán,Ímã,Магнит,磁铁,マグネット,자석
+data.chips.chips.miknatis.text,Toplama yarıçapı,Pickup radius,Aufsammelradius,Rayon de ramassage,Radio de recogida,Raio de coleta,Радиус подбора,拾取半径,回収範囲,수집 반경
+data.chips.chips.miknatis.legendary.text,Maya çekimi +%50,Maya pull +50%,Maya-Anziehung +50 %,Attraction de Maya +50 %,Atracción de Maya +50 %,Atração de Maya +50%,Притяжение Maya +50%,Maya吸引 +50%,Maya吸引 +50%,Maya 끌어당김 +50%
+data.chips.chips.verim.name,Verim,Yield,Ertrag,Rendement,Rendimiento,Rendimento,Выход,产量,収量,수확량
+data.chips.chips.verim.text,Başlığın işinden verim,Yield from the head's work,Ertrag aus der Arbeit des Aufsatzes,Rendement du travail de la tête,Rendimiento del trabajo del cabezal,Rendimento do trabalho da cabeça,Выход от работы насадки,从工具头作业中获得的产量,ヘッドの作業から得られる収量,헤드 작업에서 얻는 수확량
+data.chips.chips.verim.legendary.text,%10 çift verim,10% double yield,10 % doppelter Ertrag,10 % de rendement double,10 % de rendimiento doble,10% de rendimento duplo,10% шанс двойного выхода,10%双倍产量,10%で収量2倍,10% 확률로 수확량 2배
+data.chips.chips.hafif.name,Hafif,Light,Leicht,Léger,Ligero,Leve,Лёгкость,轻盈,軽量,경량
+data.chips.chips.hafif.text,Taşıma gücü (Çekim),Carry strength (Pull),Tragkraft (Zug),Force de portage (Attraction),Fuerza de carga (Atracción),Força de carga (Atração),Грузоподъёмность (Притяжение),搬运力 (牵引),運搬力 (引き寄せ),운반력 (끌어당김)
+data.chips.chips.hafif.legendary.text,Dayanıklılık toparlanması +%15,Stamina recovery +15%,Ausdauererholung +15 %,Récupération d'endurance +15 %,Recuperación de aguante +15 %,Recuperação de vigor +15%,Восстановление выносливости +15%,耐力恢复 +15%,スタミナ回復 +15%,스태미나 회복 +15%
+data.chips.chips.tasarruf.name,Tasarruf,Thrift,Sparsamkeit,Économie,Ahorro,Economia,Бережливость,节约,節約,절약
+data.chips.chips.tasarruf.text,Cephane ve şarj tasarrufu,Ammo and charge savings,Munitions- und Ladungsersparnis,Économie de munitions et de charge,Ahorro de munición y carga,Economia de munição e carga,Экономия боеприпасов и заряда,节省弹药与电量,弾薬とチャージの節約,탄약 및 충전 절약
+data.chips.chips.tasarruf.legendary.text,%10 bedava atış,10% free shots,10 % Gratisschüsse,10 % de tirs gratuits,10 % de disparos gratis,10% de tiros grátis,10% бесплатных выстрелов,10%免费射击,10%で弾を消費しない,10% 확률로 무료 발사
+data.chips.chips.cift_namlu.name,Çift Namlu,Double Barrel,Doppellauf,Double canon,Doble cañón,Cano duplo,Двустволка,双管,二連銃身,쌍발
+data.chips.chips.cift_namlu.text,Ek mermi şansı,Extra projectile chance,Chance auf Extraprojektil,Chance de projectile supplémentaire,Probabilidad de proyectil extra,Chance de projétil extra,Шанс доп. снаряда,额外弹丸几率,追加弾の確率,추가 투사체 확률
+data.chips.chips.cift_namlu.legendary.text,Ek mermi şansı +%10,Extra projectile chance +10%,Chance auf Extraprojektil +10 %,Chance de projectile supplémentaire +10 %,Probabilidad de proyectil extra +10 %,Chance de projétil extra +10%,Шанс доп. снаряда +10%,额外弹丸几率 +10%,追加弾の確率 +10%,추가 투사체 확률 +10%
+data.chips.chips.kritik.name,Kritik,Critical,Kritisch,Critique,Crítico,Crítico,Крит,暴击,クリティカル,치명타
+data.chips.chips.kritik.text,Kritik şansı,Crit chance,Kritische Trefferchance,Chance de coup critique,Probabilidad de crítico,Chance de crítico,Шанс крита,暴击几率,クリティカル確率,치명타 확률
+data.chips.chips.kritik.legendary.text,Kritik hasarı +%30,Crit damage +30%,Kritischer Schaden +30 %,Dégâts critiques +30 %,Daño crítico +30 %,Dano crítico +30%,Крит. урон +30%,暴击伤害 +30%,クリティカルダメージ +30%,치명타 피해 +30%
+data.chips.chips.delici.name,Delici,Piercing,Durchschlag,Perforant,Perforante,Perfurante,Пробивающий,穿透,貫通,관통
+data.chips.chips.delici.text,Delip geçme şansı,Pierce-through chance,Chance auf Durchschlag,Chance de transpercer,Probabilidad de atravesar,Chance de perfurar,Шанс пробить насквозь,穿透几率,貫通確率,관통 확률
+data.chips.chips.delici.legendary.text,Delince hasar korunur +%30,Damage kept on pierce +30%,Schaden bleibt beim Durchschlag erhalten +30 %,Dégâts conservés après perforation +30 %,Daño conservado al atravesar +30 %,Dano mantido ao perfurar +30%,Урон сохраняется при пробитии +30%,穿透后保留伤害 +30%,貫通時にダメージを維持 +30%,관통 시 피해 유지 +30%
+data.chips.chips.seken.name,Seken,Ricochet,Abpraller,Ricochet,Rebote,Ricochete,Рикошет,弹跳,跳弾,도탄
+data.chips.chips.seken.text,Sekme şansı,Bounce chance,Abprallchance,Chance de rebond,Probabilidad de rebote,Chance de ricochete,Шанс рикошета,弹跳几率,跳弾確率,도탄 확률
+data.chips.chips.seken.legendary.text,+1 sekme,+1 bounce,+1 Abpraller,+1 rebond,+1 rebote,+1 ricochete,+1 рикошет,+1 次弹跳,跳弾 +1,도탄 +1
+data.chips.chips.yakici.name,Yakıcı,Scorching,Brennend,Brûlant,Abrasador,Abrasador,Жгучий,灼烧,灼熱,작열
+data.chips.chips.yakici.text,Yanık bırakma şansı,Burn chance,Chance auf Brennen,Chance de brûlure,Probabilidad de quemar,Chance de queimar,Шанс поджога,灼烧几率,炎上確率,화상 확률
+data.chips.chips.yakici.legendary.text,Yanık yayılır,Burn spreads,Brand breitet sich aus,La brûlure se propage,La quemadura se propaga,A queimadura se espalha,Горение распространяется,灼烧会扩散,炎上が広がる,화상이 번진다
+data.chips.chips.ayaz.name,Ayaz,Frost,Frost,Gel,Escarcha,Geada,Мороз,霜冻,霜,서리
+data.chips.chips.ayaz.text,Dondurma şansı,Freeze chance,Chance auf Einfrieren,Chance de gel,Probabilidad de congelar,Chance de congelar,Шанс заморозки,冰冻几率,凍結確率,빙결 확률
+data.chips.chips.ayaz.legendary.text,Donma süresi +%30,Freeze duration +30%,Einfrierdauer +30 %,Durée de gel +30 %,Duración de congelación +30 %,Duração do congelamento +30%,Длительность заморозки +30%,冰冻时长 +30%,凍結時間 +30%,빙결 지속시간 +30%
+data.chips.chips.akim.name,Akım,Current,Strom,Courant,Corriente,Corrente,Ток,电流,電流,전류
+data.chips.chips.akim.text,Şok şansı,Shock chance,Chance auf Schock,Chance de choc,Probabilidad de descarga,Chance de choque,Шанс шока,电击几率,感電確率,감전 확률
+data.chips.chips.akim.legendary.text,Şok +1 hedefe sıçrar,Shock jumps to +1 target,Schock springt auf +1 Ziel über,Le choc saute sur +1 cible,La descarga salta a +1 objetivo,O choque salta para +1 alvo,Шок перескакивает на +1 цель,电击额外弹跳至 +1 个目标,感電が+1体に連鎖,감전이 대상 +1에게 튄다
+data.chips.chips.zehirli.name,Zehirli,Venomous,Giftig,Venimeux,Venenoso,Venenoso,Ядовитый,剧毒,毒性,맹독
+data.chips.chips.zehirli.text,Zehirleme şansı,Poison chance,Chance auf Vergiftung,Chance d'empoisonnement,Probabilidad de envenenar,Chance de envenenar,Шанс отравления,中毒几率,毒の確率,중독 확률
+data.chips.chips.zehirli.legendary.text,Zehir birikir +%30,Poison stacks +30%,Gift stapelt sich +30 %,Le poison s'accumule +30 %,El veneno se acumula +30 %,O veneno acumula +30%,Яд накапливается +30%,毒素叠加 +30%,毒が蓄積 +30%,독 누적 +30%
+data.chips.chips.vampir.name,Vampir,Vampire,Vampir,Vampire,Vampiro,Vampiro,Вампир,吸血鬼,吸血鬼,흡혈귀
+data.chips.chips.vampir.text,Verilen hasardan can,Health from damage dealt,Leben aus verursachtem Schaden,Vie tirée des dégâts infligés,Vida a partir del daño infligido,Vida a partir do dano causado,Здоровье от нанесённого урона,从造成的伤害中回复生命,与えたダメージから回復,입힌 피해로 체력 회복
+data.chips.chips.vampir.legendary.text,Öldürünce %5 can,5% health on kill,5 % Leben beim Töten,5 % de vie à chaque mise à mort,5 % de vida al matar,5% de vida ao matar,5% здоровья за убийство,击杀时回复5%生命,倒した時に体力5%回復,처치 시 체력 5% 회복
+data.chips.chips.otomatik_nisan.name,Otomatik Nişan,Auto Aim,Zielautomatik,Visée automatique,Apuntado automático,Mira automática,Автонаведение,自动瞄准,オートエイム,자동 조준
+data.chips.chips.otomatik_nisan.text,Nişan yardımı,Aim assist,Zielhilfe,Aide à la visée,Ayuda de puntería,Auxílio de mira,Помощь в прицеливании,瞄准辅助,エイムアシスト,조준 보조
+data.chips.chips.otomatik_nisan.legendary.text,Nişan menzili +%30,Aim range +30%,Zielreichweite +30 %,Portée de visée +30 %,Alcance de puntería +30 %,Alcance da mira +30%,Дальность наведения +30%,瞄准范围 +30%,エイム射程 +30%,조준 범위 +30%
+data.chips.chips.itici.name,İtici,Thruster,Schubkraft,Propulseur,Empuje,Propulsor,Отталкивающий,推进,押し出し,밀치기
+data.chips.chips.itici.text,Geri itme,Knockback,Rückstoß,Recul,Empuje hacia atrás,Repulsão,Отбрасывание,击退,ノックバック,넉백
+data.chips.chips.itici.legendary.text,%15 sersemletme,15% stun,15 % Betäubung,15 % d'étourdissement,15 % de aturdimiento,15% de atordoamento,15% шанс оглушения,15%眩晕,15%でスタン,15% 기절
+data.chips.chips.patlayici_uc.name,Patlayıcı Uç,Explosive Tip,Sprengspitze,Pointe explosive,Punta explosiva,Ponta explosiva,Взрывной наконечник,爆炸尖端,爆発チップ,폭발 탄두
+data.chips.chips.patlayici_uc.text,İsabette patlama alanı,Explosion area on hit,Explosionsbereich beim Treffer,Zone d'explosion à l'impact,Área de explosión al impactar,Área de explosão ao acertar,Область взрыва при попадании,命中时的爆炸范围,命中時の爆発範囲,명중 시 폭발 범위
+data.chips.chips.patlayici_uc.legendary.text,Patlama alanı +%30,Explosion area +30%,Explosionsbereich +30 %,Zone d'explosion +30 %,Área de explosión +30 %,Área de explosão +30%,Область взрыва +30%,爆炸范围 +30%,爆発範囲 +30%,폭발 범위 +30%
+data.chips.chips.damar_goren.name,Damar Gören,Vein Seer,Aderseher,Voyant de filon,Vidente de vetas,Vidente de veios,Зоркий к жилам,矿脉洞察,鉱脈の目,광맥 탐지
+data.chips.chips.damar_goren.text,Kazma: yakın damar pusulada,Pickaxe: nearby veins show on the compass,Spitzhacke: nahe Adern erscheinen auf dem Kompass,Pioche : les filons proches s'affichent sur la boussole,Pico: las vetas cercanas aparecen en la brújula,Picareta: veios próximos aparecem na bússola,Кирка: ближайшие жилы видны на компасе,镐: 附近矿脉显示在指南针上,つるはし: 近くの鉱脈がコンパスに表示,곡괭이: 가까운 광맥이 나침반에 표시
+data.chips.chips.damar_goren.legendary.text,Damar menzili +%50,Vein range +50%,Aderreichweite +50 %,Portée des filons +50 %,Alcance de vetas +50 %,Alcance de veios +50%,Радиус жил +50%,矿脉范围 +50%,鉱脈の範囲 +50%,광맥 범위 +50%
+data.chips.chips.nazik_el.name,Nazik El,Gentle Hand,Sanfte Hand,Main douce,Mano suave,Mão gentil,Бережная рука,轻柔之手,やさしい手,섬세한 손
+data.chips.chips.nazik_el.text,Biçme: tohum şansı,Reaping: seed chance,Mähen: Samenchance,Fauchage : chance de graines,Siega: probabilidad de semillas,Ceifa: chance de sementes,Жатва: шанс семян,收割: 种子几率,刈り取り: 種の確率,베기: 씨앗 확률
+data.chips.chips.nazik_el.legendary.text,Hasat kalitesi +%10,Harvest quality +10%,Erntequalität +10 %,Qualité de récolte +10 %,Calidad de cosecha +10 %,Qualidade da colheita +10%,Качество урожая +10%,收获品质 +10%,収穫の品質 +10%,수확 품질 +10%
+data.chips.chips.uzun_hortum.name,Uzun Hortum,Long Hose,Langer Schlauch,Long tuyau,Manguera larga,Mangueira longa,Длинный шланг,长水管,ロングホース,긴 호스
+data.chips.chips.uzun_hortum.text,Sulama: menzil,Watering: range,Bewässerung: Reichweite,Arrosage : portée,Riego: alcance,Irrigação: alcance,Полив: дальность,浇水: 射程,水やり: 射程,물주기: 사거리
+data.chips.chips.uzun_hortum.legendary.text,Su tasarrufu +%25,Water savings +25%,Wasserersparnis +25 %,Économie d'eau +25 %,Ahorro de agua +25 %,Economia de água +25%,Экономия воды +25%,节水 +25%,節水 +25%,물 절약 +25%
+data.chips.chips.usta_eli.name,Usta Eli,Master's Hand,Meisterhand,Main de maître,Mano maestra,Mão de mestre,Рука мастера,大师之手,名匠の手,장인의 손
+data.chips.chips.usta_eli.text,İnşa: uzaktan ve hızlı kurma,Build: remote and fast placing,Bauen: Fernplatzierung und schnelles Aufstellen,Construction : pose à distance et rapide,Construcción: colocación remota y rápida,Construção: instalação remota e rápida,Строительство: установка издалека и быстро,建造: 远程快速放置,建築: 遠隔かつ高速で設置,건설: 원거리 고속 설치
+data.chips.chips.usta_eli.legendary.text,Kurma menzili +%50,Placing range +50%,Platzierreichweite +50 %,Portée de pose +50 %,Alcance de colocación +50 %,Alcance de instalação +50%,Дальность установки +50%,放置范围 +50%,設置範囲 +50%,설치 범위 +50%
+data.climate.hazards.cold.name,Soğuk,Cold,Kälte,Froid,Frío,Frio,Холод,寒冷,寒さ,추위
+data.climate.hazards.heat.name,Sıcak,Heat,Hitze,Chaleur,Calor,Calor,Жара,炎热,暑さ,더위
+data.climate.hazards.toxic_gas.name,Zehirli gaz,Toxic gas,Giftgas,Gaz toxique,Gas tóxico,Gás tóxico,Ядовитый газ,有毒气体,有毒ガス,유독 가스
+data.climate.hazards.maya_burn.name,Maya yanığı,Maya burn,Maya-Verbrennung,Brûlure de Maya,Quemadura de Maya,Queimadura de Maya,Ожог Maya,Maya灼伤,Maya火傷,Maya 화상
+data.combat.types.darbe.name,Darbe,Blunt,Wucht,Contondant,Contundente,Contusão,Удар,钝击,打撃,타격
+data.combat.types.kesme.name,Kesme,Slash,Hieb,Tranchant,Corte,Corte,Рубящий,斩击,斬撃,베기
+data.combat.types.ates.name,Ateş,Fire,Feuer,Feu,Fuego,Fogo,Огонь,火焰,炎,불
+data.combat.types.sok.name,Şok,Shock,Schock,Choc,Descarga,Choque,Шок,电击,感電,감전
+data.combat.types.zehir.name,Zehir,Poison,Gift,Poison,Veneno,Veneno,Яд,毒素,毒,독
+data.cosmetics.cosmetics.kask_standart.name,Standart,Standard,Standard,Standard,Estándar,Padrão,Стандартный,标准,スタンダード,기본
+data.cosmetics.cosmetics.kask_hasir.name,Hasır Şapkalı,Straw Hat,Strohhut,Chapeau de paille,Sombrero de paja,Chapéu de palha,Соломенная шляпа,草帽,麦わら帽子,밀짚모자
+data.cosmetics.cosmetics.kask_kasket.name,Kasketli,Flat Cap,Schiebermütze,Casquette,Gorra plana,Boina,Кепка,鸭舌帽,ハンチング帽,헌팅캡
+data.cosmetics.cosmetics.kask_takke.name,Takkeli,Skullcap,Gebetskappe,Calotte,Gorro de casquete,Solidéu,Тюбетейка,圆顶小帽,タッケ帽,타케
+data.cosmetics.cosmetics.kask_sera_cami.name,Sera Camı,Greenhouse Glass,Gewächshausglas,Verre de serre,Cristal de invernadero,Vidro de estufa,Тепличное стекло,温室玻璃,温室ガラス,온실 유리
+data.cosmetics.cosmetics.kask_dalgic.name,Dalgıç,Diver,Taucher,Plongeur,Buceador,Mergulhador,Водолаз,潜水员,ダイバー,잠수부
+data.cosmetics.cosmetics.kask_arici_tulu.name,Arıcı Tülü,Beekeeper's Veil,Imkerschleier,Voile d'apiculteur,Velo de apicultor,Véu de apicultor,Сетка пасечника,养蜂人面纱,養蜂家のベール,양봉가 베일
+data.cosmetics.cosmetics.kask_kaynakci.name,Kaynakçı,Welder,Schweißer,Soudeur,Soldador,Soldador,Сварщик,焊工,溶接工,용접공
+data.cosmetics.cosmetics.kask_boynuzlu.name,Boynuzlu,Horned,Gehörnt,Cornu,Cornudo,Chifrudo,Рогатый,长角,角つき,뿔 달린
+data.cosmetics.cosmetics.kask_yumurta_kabugu.name,Yumurta Kabuğu,Eggshell,Eierschale,Coquille d'œuf,Cascarón,Casca de ovo,Яичная скорлупа,蛋壳,卵の殻,달걀 껍데기
+data.cosmetics.cosmetics.kask_aurora.name,Aurora,Aurora,Aurora,Aurore,Aurora,Aurora,Аврора,极光,オーロラ,오로라
+data.cosmetics.cosmetics.kask_holding_muduru.name,Holding Müdürü,Holding Director,Holding-Direktor,Directeur du Holding,Director del Holding,Diretor do Holding,Директор Holding,Holding总监,Holdingの取締役,Holding 이사
+data.cosmetics.cosmetics.vizor_nokta_goz.name,Nokta Göz,Dot Eyes,Punktaugen,Yeux points,Ojos de punto,Olhos de ponto,Глаза-точки,圆点眼,点目,점 눈
+data.cosmetics.cosmetics.vizor_uykulu.name,Uykulu,Sleepy,Verschlafen,Endormi,Somnoliento,Sonolento,Сонный,困倦,眠たげ,졸린
+data.cosmetics.cosmetics.vizor_sasirmis.name,Şaşkın,Startled,Verblüfft,Surpris,Sorprendido,Surpreso,Ошарашенный,惊讶,驚き,놀란
+data.cosmetics.cosmetics.vizor_kizgin.name,Kızgın,Angry,Wütend,Fâché,Enfadado,Bravo,Злой,愤怒,怒り,화난
+data.cosmetics.cosmetics.vizor_tek_kas.name,Tek Kaş,Single Brow,Einzelbraue,Sourcil unique,Una ceja,Sobrancelha única,Одна бровь,单眉,片眉,외눈썹
+data.cosmetics.cosmetics.vizor_kalp.name,Kalp,Heart,Herz,Cœur,Corazón,Coração,Сердце,爱心,ハート,하트
+data.cosmetics.cosmetics.vizor_yildiz.name,Yıldız,Star,Stern,Étoile,Estrella,Estrela,Звезда,星星,スター,별
+data.cosmetics.cosmetics.vizor_piksel.name,Piksel,Pixel,Pixel,Pixel,Píxel,Pixel,Пиксель,像素,ピクセル,픽셀
+data.cosmetics.cosmetics.vizor_biyikli.name,Bıyıklı,Mustachioed,Schnurrbart,Moustachu,Bigotudo,Bigodudo,Усатый,小胡子,ヒゲ,콧수염
+data.cosmetics.cosmetics.vizor_gozluklu.name,Gözlüklü,Bespectacled,Brillenträger,À lunettes,Con gafas,De óculos,В очках,戴眼镜,メガネ,안경
+data.cosmetics.cosmetics.vizor_aglamakli.name,Ağlamaklı,Teary,Den Tränen nah,Au bord des larmes,Lloroso,Chorão,Плаксивый,泪汪汪,泣きそう,울먹이는
+data.cosmetics.cosmetics.vizor_bos_ekran.name,Boş Ekran,Blank Screen,Leerer Bildschirm,Écran vide,Pantalla en blanco,Tela em branco,Пустой экран,空白屏幕,空白の画面,빈 화면
+data.cosmetics.cosmetics.tulum_kooperatif_mavisi.name,Kooperatif Mavisi,Co-op Blue,Genossenschaftsblau,Bleu coopérative,Azul cooperativa,Azul cooperativa,Синий кооператива,合作社蓝,協同組合ブルー,협동조합 파랑
+data.cosmetics.cosmetics.tulum_camurlu.name,Çamurlu,Muddy,Schlammig,Boueux,Embarrado,Enlameado,Грязный,泥泞,泥だらけ,진흙투성이
+data.cosmetics.cosmetics.tulum_ekose.name,Ekose,Plaid,Karo,Écossais,Cuadros,Xadrez,Клетка,格纹,チェック,체크무늬
+data.cosmetics.cosmetics.tulum_cizgili.name,Çizgili,Striped,Gestreift,Rayé,Rayas,Listrado,Полосатый,条纹,ストライプ,줄무늬
+data.cosmetics.cosmetics.tulum_benekli.name,Benekli,Spotted,Gepunktet,Tacheté,Moteado,Pintado,Пятнистый,斑点,まだら,점박이
+data.cosmetics.cosmetics.tulum_altin.name,Altın,Gold,Gold,Or,Oro,Ouro,Золото,黄金,ゴールド,금
+data.cosmetics.cosmetics.tulum_kamuflaj.name,Kamuflaj,Camouflage,Tarnmuster,Camouflage,Camuflaje,Camuflagem,Камуфляж,迷彩,迷彩,위장
+data.cosmetics.cosmetics.tulum_sazlik_moru.name,Sazlık Moru,Reedbed Purple,Schilfviolett,Violet de roselière,Violeta del juncal,Roxo do juncal,Фиолетовый тростниковый,芦苇紫,葦原パープル,갈대밭 보라
+data.cosmetics.cosmetics.tulum_kanyon_kizili.name,Kanyon Kızılı,Canyon Red,Canyon-Rot,Rouge canyon,Rojo cañón,Vermelho cânion,Красный каньон,峡谷红,キャニオンレッド,협곡 빨강
+data.cosmetics.cosmetics.tulum_ayaz_beyazi.name,Ayaz Beyazı,Frost White,Frostweiß,Blanc givre,Blanco escarcha,Branco geada,Морозный белый,霜白,霜の白,서리 흰색
+data.cosmetics.cosmetics.tulum_aurora.name,Aurora,Aurora,Aurora,Aurore,Aurora,Aurora,Аврора,极光,オーロラ,오로라
+data.cosmetics.cosmetics.tulum_holding_kirmizisi.name,Holding Kırmızısı,Holding Red,Holding-Rot,Rouge Holding,Rojo Holding,Vermelho Holding,Красный Holding,Holding红,Holdingレッド,Holding 빨강
+data.cosmetics.cosmetics.canta_tencere.name,Tencere,Cooking Pot,Kochtopf,Marmite,Olla,Panela,Кастрюля,锅,鍋,냄비
+data.cosmetics.cosmetics.canta_tava.name,Tava,Frying Pan,Pfanne,Poêle,Sartén,Frigideira,Сковорода,平底锅,フライパン,프라이팬
+data.cosmetics.cosmetics.canta_surahi.name,Sürahi,Pitcher,Krug,Carafe,Jarra,Jarra,Кувшин,水壶,水差し,주전자
+data.cosmetics.cosmetics.canta_kurek.name,Kürek,Shovel,Schaufel,Pelle,Pala,Pá,Лопата,铲子,シャベル,삽
+data.cosmetics.cosmetics.canta_gidak_pelusu.name,Gıdak Peluşu,Gıdak Plush,Gıdak-Plüschtier,Peluche Gıdak,Peluche de Gıdak,Pelúcia de Gıdak,Плюшевый Gıdak,Gıdak毛绒玩具,Gıdakのぬいぐるみ,Gıdak 인형
+data.cosmetics.cosmetics.canta_bayrak.name,Bayrak,Flag,Flagge,Drapeau,Bandera,Bandeira,Флаг,旗帜,旗,깃발
+data.cosmetics.cosmetics.canta_firildak.name,Rüzgâr Fırıldağı,Pinwheel,Windrad,Moulin à vent,Molinillo de viento,Cata-vento,Ветряная вертушка,风车,風車,바람개비
+data.cosmetics.cosmetics.canta_caydanlik.name,Çaydanlık,Teapot,Teekanne,Théière,Tetera,Chaleira,Чайник,茶壶,ティーポット,찻주전자
+data.cosmetics.cosmetics.canta_ata_rozeti.name,Ata Rozeti,Ata Badge,Ata-Abzeichen,Badge d'Ata,Insignia de Ata,Emblema de Ata,Значок Ata,Ata徽章,Ataのバッジ,Ata 배지
+data.cosmetics.cosmetics.canta_maya_kavanozu.name,Maya Kavanozu,Maya Jar,Maya-Glas,Bocal de Maya,Frasco de Maya,Pote de Maya,Банка Maya,Maya罐,Mayaの瓶,Maya 병
+data.cosmetics.cosmetics.capa_fabrika.name,Fabrika,Factory,Fabrik,Usine,Fábrica,Fábrica,Заводская,出厂,工場出荷,공장
+data.cosmetics.cosmetics.capa_pasli.name,Paslı,Rusty,Rostig,Rouillé,Oxidado,Enferrujado,Ржавая,生锈,錆びた,녹슨
+data.cosmetics.cosmetics.capa_krom.name,Krom,Chrome,Chrom,Chrome,Cromo,Cromo,Хром,镀铬,クローム,크롬
+data.cosmetics.cosmetics.capa_ahsap_sapli.name,Ahşap Saplı,Wooden Handle,Holzgriff,Manche en bois,Mango de madera,Cabo de madeira,Деревянная рукоять,木柄,木の柄,나무 손잡이
+data.cosmetics.cosmetics.capa_sari_siyah.name,Sarı-Siyah,Yellow-Black,Gelb-Schwarz,Jaune-noir,Amarillo y negro,Amarelo e preto,Жёлто-чёрная,黄黑,黄色と黒,노랑-검정
+data.cosmetics.cosmetics.capa_cicekli.name,Çiçekli,Flowery,Blumig,Fleuri,Florido,Florido,Цветочная,花朵,花柄,꽃무늬
+data.cosmetics.cosmetics.capa_altin.name,Altın,Gold,Gold,Or,Oro,Ouro,Золото,黄金,ゴールド,금
+data.cosmetics.cosmetics.capa_kristal.name,Kristal,Crystal,Kristall,Cristal,Cristal,Cristal,Кристалл,水晶,クリスタル,크리스탈
+data.cosmetics.cosmetics.capa_aurora.name,Aurora,Aurora,Aurora,Aurore,Aurora,Aurora,Аврора,极光,オーロラ,오로라
+data.cosmetics.cosmetics.capa_holding.name,Holding,Holding,Holding,Holding,Holding,Holding,Holding,Holding,Holding,Holding
+data.cosmetics.cosmetics.capa_eksi_maya.name,Ekşi Maya,Sourdough,Sauerteig,Levain,Masa madre,Fermento natural,Закваска,酸面团,サワードウ,사워도우
+data.cosmetics.cosmetics.jest_el_salla.name,El Salla,Wave,Winken,Salut de la main,Saludar,Acenar,Помахать,挥手,手を振る,손 흔들기
+data.cosmetics.cosmetics.jest_alkis.name,Alkış,Applause,Applaus,Applaudissements,Aplauso,Aplauso,Аплодисменты,鼓掌,拍手,박수
+data.cosmetics.cosmetics.jest_halay.name,Halay,Halay,Halay,Halay,Halay,Halay,Халай,哈莱舞,ハライ,할라이
+data.cosmetics.cosmetics.jest_zafer.name,Zafer,Victory,Sieg,Victoire,Victoria,Vitória,Победа,胜利,勝利,승리
+data.cosmetics.cosmetics.jest_omuz_silk.name,Omuz Silk,Shoulder Brush,Schulterklopfer,Épaule dépoussiérée,Sacudir el hombro,Espanar o ombro,Стряхнуть с плеча,拂肩,肩の埃を払う,어깨 털기
+data.cosmetics.cosmetics.jest_otur.name,Otur,Sit,Sitzen,S'asseoir,Sentarse,Sentar,Сесть,坐下,座る,앉기
+data.cosmetics.cosmetics.jest_uzan.name,Uzan,Lie Down,Hinlegen,S'allonger,Tumbarse,Deitar,Лечь,躺下,寝そべる,눕기
+data.cosmetics.cosmetics.jest_parmak_salla.name,Parmak Salla,Finger Wag,Finger wedeln,Doigt qui se balance,Mover el dedo,Balançar o dedo,Погрозить пальцем,摇手指,指を振る,손가락 흔들기
+data.cosmetics.cosmetics.jest_cay_ic.name,Çay İç,Sip Tea,Tee trinken,Boire du thé,Beber té,Tomar chá,Пить чай,喝茶,お茶を飲む,차 마시기
+data.cosmetics.cosmetics.jest_islik.name,Islık,Whistle,Pfeifen,Sifflement,Silbido,Assobio,Свист,吹口哨,口笛,휘파람
+data.cosmetics.cosmetics.jest_reveranz.name,Reveranz,Curtsy,Knicks,Révérence,Reverencia,Reverência,Реверанс,屈膝礼,カーテシー,커트시
+data.cosmetics.cosmetics.jest_gobek_at.name,Göbek At,Belly Dance,Bauchtanz,Danse du ventre,Danza del vientre,Dança do ventre,Танец живота,肚皮舞,ベリーダンス,벨리댄스
+data.creatures.creatures.zipzip.name,Zıpzıp,Zıpzıp,Zıpzıp,Zıpzıp,Zıpzıp,Zıpzıp,Zıpzıp,Zıpzıp,Zıpzıp,Zıpzıp
+data.creatures.creatures.gidak.name,Gıdak,Gıdak,Gıdak,Gıdak,Gıdak,Gıdak,Gıdak,Gıdak,Gıdak,Gıdak
+data.creatures.creatures.pofuduk.name,Pofuduk,Pofuduk,Pofuduk,Pofuduk,Pofuduk,Pofuduk,Pofuduk,Pofuduk,Pofuduk,Pofuduk
+data.creatures.creatures.homur.name,Homur,Homur,Homur,Homur,Homur,Homur,Homur,Homur,Homur,Homur
+data.creatures.creatures.cekirge.name,Çekirge Sürüsü,Locust Swarm,Heuschreckenschwarm,Nuée de sauterelles,Plaga de langostas,Nuvem de gafanhotos,Рой саранчи,蝗虫群,イナゴの群れ,메뚜기 떼
+data.creatures.creatures.sinsi.name,Sinsi,Sinsi,Sinsi,Sinsi,Sinsi,Sinsi,Sinsi,Sinsi,Sinsi,Sinsi

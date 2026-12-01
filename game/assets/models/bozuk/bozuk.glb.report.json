@@ -1,0 +1,27 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\bozuk\\canli__bozuk__export.2.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\bozuk\\bozuk.glb",
+ "bones": 17,
+ "tris_before": 18712,
+ "tris_after": 12000,
+ "unweighted_verts": 0,
+ "verts": 16845,
+ "textures": {
+  "canli__bozuk__export_2_basecolor": [
+   2048,
+   2048
+  ],
+  "canli__bozuk__export_2_normal": [
+   2048,
+   2048
+  ],
+  "canli__bozuk__export_2_rm": [
+   2048,
+   2048
+  ]
+ },
+ "clips": [
+  "walk"
+ ],
+ "size_kb": 3029
+}

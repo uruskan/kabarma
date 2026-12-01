@@ -72,6 +72,62 @@ public class RivalryTests
         Assert.Equal(15, killer.Stacks.Sum(x => x.count));
     }
 
+    // Dost atesi (sahibin karari, 1 Aralik 2026): ortak oyunda ve Cekisme'de takim ici, varsayilan acik, yarim hasar
+    [Fact]
+    public void Friendly_fire_on_off_and_multiplier()
+    {
+        var d = D(); var ff = d.Net.FriendlyFire;
+        Assert.True(ff.Enabled);
+        Assert.Equal(0.5f, ff.Mult);
+        var w = new WorldSettings();
+        Assert.True(PlayerHitRules.FriendlyFireOn(ff, w));
+        w.FriendlyFire = false;
+        Assert.False(PlayerHitRules.FriendlyFireOn(ff, w));
+        // Ortak oyun (Cekisme kapali): herkes ayni takim.
+        var coop = new RivalryState();
+        Assert.Equal((RivalryVerdict.Allowed, 0.5f), PlayerHitRules.Decide(ff, true, d.Rivalry, coop, false, 0, 0, "", ""));
+        Assert.Equal(RivalryVerdict.Friendly, PlayerHitRules.Decide(ff, false, d.Rivalry, coop, false, 0, 0, "", "").verdict);
+        // Cekisme: takim ici dost atesi, tapuda gunduz yok; rakip tam hasar ve kendi kurallari.
+        var s = Two(d); s.OpenPvp = true;
+        Assert.Equal((RivalryVerdict.Allowed, 0.5f), PlayerHitRules.Decide(ff, true, d.Rivalry, s, false, 300, 300, "kuzey", "kuzey"));
+        Assert.Equal(RivalryVerdict.Friendly, PlayerHitRules.Decide(ff, false, d.Rivalry, s, false, 300, 300, "kuzey", "kuzey").verdict);
+        Assert.Equal(RivalryVerdict.DayProtected, PlayerHitRules.Decide(ff, true, d.Rivalry, s, false, 10, 10, "kuzey", "kuzey").verdict);
+        Assert.Equal((RivalryVerdict.Allowed, 1f), PlayerHitRules.Decide(ff, false, d.Rivalry, s, false, 300, 300, "kuzey", "guney"));
+    }
+
+    // Kayit v1 -> v2: dunyanin ortak Acik Silo'su ilk takima gecer
+    [Fact]
+    public void Save_v1_global_silo_migrates_to_first_team()
+    {
+        var s = new GameState(TestData.Load());
+        var sec = s.SaveSections().Single(x => x.Id == "rivalry");
+        var g = new SaveGame();
+        g.Sections["rivalry"] = new SaveBlob { Version = 1, Data = System.Text.Encoding.UTF8.GetBytes(
+            "{\"enabled\":true,\"silo\":{\"turnip\":4},\"siloMaya\":9,\"teams\":[{\"id\":\"a\",\"players\":[\"p0\"],\"silo\":{\"turnip\":1}},{\"id\":\"b\",\"players\":[\"n:x\"]}]}") };
+        new SaveRegistry().Add(sec).Restore(g);
+        var a = s.Rivalry.Team("a")!;
+        Assert.Equal(5, a.Silo["turnip"]);
+        Assert.Equal(9, a.SiloMaya);
+        Assert.Empty(s.Rivalry.Team("b")!.Silo);
+    }
+
+    // 3. Oyuncu-oyuncu vurusu: takim arkadasi yok, takimsiz yok, acik arazi ayara bagli, tapu gunduz korunur gece serbest
+    [Fact]
+    public void Rule3_player_hit_verdicts()
+    {
+        var d = D(); var s = Two(d);
+        Assert.Equal(RivalryVerdict.Friendly, RivalryRules.CanHitPlayer(d.Rivalry, s, true, 300, 300, "guney", "guney"));
+        Assert.Equal(RivalryVerdict.PvpClosed, RivalryRules.CanHitPlayer(d.Rivalry, s, true, 300, 300, "", "guney"));
+        Assert.Equal(RivalryVerdict.PvpClosed, RivalryRules.CanHitPlayer(d.Rivalry, s, true, 300, 300, "kuzey", "guney"));
+        s.OpenPvp = true;
+        Assert.Equal(RivalryVerdict.Allowed, RivalryRules.CanHitPlayer(d.Rivalry, s, false, 300, 300, "kuzey", "guney"));
+        // Kuzey'in tapusunda Guney'in baskincisi: sahibi gunduz vuramaz, gece vurur.
+        Assert.Equal(RivalryVerdict.DayProtected, RivalryRules.CanHitPlayer(d.Rivalry, s, false, 10, 10, "kuzey", "guney"));
+        Assert.Equal(RivalryVerdict.Allowed, RivalryRules.CanHitPlayer(d.Rivalry, s, true, 10, 10, "kuzey", "guney"));
+        s.Teams[0].Offline = true;
+        Assert.Equal(RivalryVerdict.Offline, RivalryRules.CanHitPlayer(d.Rivalry, s, true, 10, 10, "guney", "kuzey"));
+    }
+
     // 4. Kabarma herkese ayni anda: gece tapu korumasi askida
     [Fact]
     public void Rule4_night_comes_to_everyone_and_suspends_plot_protection()
@@ -93,17 +149,21 @@ public class RivalryTests
         k.NightMaya = 100f;
         RivalryRules.MarkExportReady(k, "turnip", 8);
         RivalryRules.Dawn(d.Rivalry, s);
-        Assert.Equal(30, s.SiloMaya);
+        Assert.Equal(30, k.SiloMaya);
         Assert.Equal(70, k.CollectedMaya);
-        Assert.Equal(8, s.Silo["turnip"]);
+        Assert.Equal(8, k.Silo["turnip"]);
         Assert.Equal(8, k.Exports);
         // Yagma
         var bag = new Inventory(20, id => 99);
-        var (items, maya) = RivalryRules.LootSilo(s, "guney", bag);
+        var own = RivalryRules.LootSilo(s, "kuzey", "kuzey", new Inventory(20, id => 99)); // kendi silosunu yagmalayamaz
+        Assert.Equal((0, 0), own);
+        var (items, maya) = RivalryRules.LootSilo(s, "kuzey", "guney", bag);
         Assert.Equal(8, items); Assert.Equal(30, maya);
         Assert.Equal(30, bag.Count("maya")); Assert.Equal(8, bag.Count("turnip"));
         Assert.Equal(30, s.Team("guney")!.CollectedMaya);
-        Assert.Empty(s.Silo);
+        Assert.Empty(k.Silo);
+        Assert.Equal(0, k.SiloMaya);
+        Assert.Equal((0, 0), RivalryRules.LootSilo(s, "guney", "guney", bag)); // baska takimin silosuna dokunmaz: guney'in silosu ayri
         // Yagmalanabilirlik
         Assert.True(RivalryRules.Lootable(d.Rivalry, s, true, "swollen_crop", 5, 5, "guney"));
         Assert.False(RivalryRules.Lootable(d.Rivalry, s, false, "swollen_crop", 5, 5, "guney"));
@@ -147,6 +207,8 @@ public class RivalryTests
         RivalryRules.ToppleKazan(s, "kuzey");
         Assert.Equal(RivalryVerdict.Sealed, RivalryRules.CanHit(d.Rivalry, s, true, 10, 10, "guney"));
         RivalryRules.Dawn(d.Rivalry, s);
+        Assert.Equal(RivalryVerdict.Sealed, RivalryRules.CanHit(d.Rivalry, s, true, 10, 10, "guney")); // muhur gece kalani boyunca
+        RivalryRules.ClearSeals(s); // yeni gun
         Assert.Equal(RivalryVerdict.Allowed, RivalryRules.CanHit(d.Rivalry, s, true, 10, 10, "guney"));
     }
 
@@ -227,13 +289,13 @@ public class RivalryTests
     {
         var d = D();
         var rv = Two(d);
-        rv.Silo["turnip"] = 3; rv.SiloMaya = 12;
+        rv.Team("kuzey")!.Silo["turnip"] = 3; rv.Team("kuzey")!.SiloMaya = 12;
         rv.Ruins.Add(new RuinPlan { Id = 4, Team = "kuzey", Shape = "kare_temel" });
         rv.Team("kuzey")!.ExportReady["egg"] = 2;
         var json = JsonSerializer.Serialize(rv);
         var back = JsonSerializer.Deserialize<RivalryState>(json)!;
         Assert.Equal(JsonSerializer.Serialize(back), json);
-        Assert.Equal(12, back.SiloMaya);
+        Assert.Equal(12, back.Team("kuzey")!.SiloMaya);
         Assert.Equal(2, back.Team("kuzey")!.ExportReady["egg"]);
     }
 }

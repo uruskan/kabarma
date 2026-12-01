@@ -37,7 +37,7 @@ public partial class Director
         w.Unlocked += (kind, id) =>
         {
             var name = kind == "member" ? Data.Members.Member(id)?.Name : Data.Cosmetics.Get(id)?.Name;
-            if (!string.IsNullOrEmpty(name)) Hud?.Hint($"Dolap: {name} açıldı (K)", 3.5f);
+            if (!string.IsNullOrEmpty(name)) Hud?.Hint(Loc.T("dolap.unlocked", name), 3.5f);
         };
         AddChild(new DolapInput(this) { Name = "DolapInput" });
         WireProgress4(); // Director.Ilerleme4.cs: zincir odulleri ve yeni is emri olculeri
@@ -97,24 +97,21 @@ public partial class Director
 
     // ---------------- menu ----------------
 
-    static readonly (string slot, string title)[] Slots =
-    {
-        ("kask", "Kask"), ("vizor", "Vizör yüzü"), ("tulum", "Tulum deseni"), ("canta", "Çanta süsü"), ("capa", "Çapa kaplaması"), ("jest", "Jest"),
-    };
+    static (string slot, string title)[] Slots => new[] { "kask", "vizor", "tulum", "canta", "capa", "jest" }.Select(s => (s, Loc.T($"dolap.slot_{s}"))).ToArray();
 
     public void OpenWardrobe()
     {
         var w = State.Wardrobe;
-        var items = new List<Hud.MenuItem> { new($"Üye tipi: {w.ActiveDef?.Name}  ({w.Members.Count}/{Data.Members.Members.Count})", () => true, OpenMembers) };
+        var items = new List<Hud.MenuItem> { new(Loc.T("dolap.member_row", w.ActiveDef?.Name, w.Members.Count, Data.Members.Members.Count), () => true, OpenMembers) };
         foreach (var (slot, title) in Slots)
         {
-            string cur = Data.Cosmetics.Get(w.Equipped(slot))?.Name ?? "yok";
+            string cur = Data.Cosmetics.Get(w.Equipped(slot))?.Name ?? Loc.T("dolap.none");
             var s = slot;
             int owned = Data.Cosmetics.Cosmetics.Count(c => c.Slot == s && w.HasCosmetic(c.Id));
             items.Add(new($"{title}: {cur}  ({owned}/{Data.Cosmetics.Cosmetics.Count(c => c.Slot == s)})", () => true, () => OpenSlot(s, title)));
         }
-        items.Add(new("Jest oyna (J)", () => true, () => { Hud.HideMenu(); PlayGesture(); }));
-        Hud.ShowMenu("Dolap", items, "{act:interact} / {act:ui_cancel}: kapat");
+        items.Add(new(Loc.T("dolap.play_gesture"), () => true, () => { Hud.HideMenu(); PlayGesture(); }));
+        Hud.ShowMenu(Loc.T("dolap.title"), items, Loc.T("dolap.footer_close"));
     }
 
     void OpenMembers()
@@ -126,10 +123,10 @@ public partial class Director
             var mm = m;
             bool has = w.HasMember(m.Id);
             string mark = w.Active == m.Id ? "● " : has ? "" : "🔒 ";
-            string tail = has ? m.Passive + (m.LiveKeys.Count > 0 ? "" : " (etkisi sonra)") : m.Unlock;
+            string tail = has ? m.Passive + (m.LiveKeys.Count > 0 ? "" : " " + Loc.T("dolap.effect_later")) : m.Unlock;
             items.Add(new($"{mark}{m.Name}: {tail}", () => has, () => { w.SetMember(mm.Id); OpenMembers(); }));
         }
-        Hud.ShowMenu("Dolap · Üye tipi", items, "Üye pasifi ve Kabarma'ya başladığı kart seçilince değişir  ·  {act:ui_cancel}: geri");
+        Hud.ShowMenu(Loc.T("dolap.title") + " · " + Loc.T("dolap.member_type"), items, Loc.T("dolap.members_footer"));
     }
 
     void OpenSlot(string slot, string title)
@@ -137,13 +134,13 @@ public partial class Director
         var w = State.Wardrobe;
         var items = new List<Hud.MenuItem>();
         if (slot is not "kask" and not "vizor" and not "tulum" and not "capa" and not "jest")
-            items.Add(new("Çıkar (yok)", () => w.Equipped(slot) != "", () => { w.Unequip(slot); OpenSlot(slot, title); }));
+            items.Add(new(Loc.T("dolap.unequip"), () => w.Equipped(slot) != "", () => { w.Unequip(slot); OpenSlot(slot, title); }));
         foreach (var c in Data.Cosmetics.Cosmetics.Where(c => c.Slot == slot))
         {
             var cc = c;
             bool has = w.HasCosmetic(c.Id);
             string mark = w.Equipped(slot) == c.Id ? "● " : has ? "" : "🔒 ";
-            string how = has ? "" : c.Source switch { "catalog" => $"  (Katalog, {c.Price} Kredi)", "order" => "  (iş emri)", "wheel" => "  (Tohum Çarkı)", "hq" => "  (Genel Merkez)", _ => "" };
+            string how = has ? "" : c.Source switch { "catalog" => "  " + Loc.T("dolap.src_catalog", c.Price), "order" => "  " + Loc.T("dolap.src_order"), "wheel" => "  " + Loc.T("dolap.src_wheel"), "hq" => "  " + Loc.T("dolap.src_hq"), _ => "" };
             items.Add(new($"{mark}{c.Name}{how}", () => has, () =>
             {
                 w.Equip(cc.Id);
@@ -151,7 +148,7 @@ public partial class Director
                 OpenSlot(slot, title);
             }));
         }
-        Hud.ShowMenu($"Dolap · {title}", items, "{act:ui_cancel}: geri");
+        Hud.ShowMenu(Loc.T("dolap.title") + " · " + title, items, Loc.T("dolap.footer_back"));
     }
 
     /// <summary>Takili jesti oynatir (mevcut klip ya da poz; hareket edince kesilir).</summary>

@@ -176,12 +176,14 @@ public partial class World
     Mesh DecorMesh(DecorDef def, out float height)
     {
         height = 1f;
-        var node = Assets.Load(def.Model);
+        var swap = NesneModels.Swap(def.Id, def.Model); // nesne akisi: biyomun kendi Tripo modeli (ton kalkar)
+        var node = Assets.Load(swap?.path ?? def.Model);
         var src = Assets.FirstMesh(node);
         node?.Free();
         if (src == null) return null;
+        if (swap is { } sw && Mathf.Abs(sw.ratio - 1f) > 0.01f) src = NesneModels.Scaled(src, sw.ratio);
         height = Mathf.Max(0.05f, src.GetAabb().End.Y);
-        bool tinted = !string.IsNullOrEmpty(def.Tint);
+        bool tinted = swap == null && !string.IsNullOrEmpty(def.Tint);
         if ((def.Wind <= 0 && !tinted) || src is not ArrayMesh am) return src;
         var mesh = (ArrayMesh)am.Duplicate();
         if (tinted) TintMesh(mesh, new Color(def.Tint));

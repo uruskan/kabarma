@@ -57,7 +57,7 @@ public static class NesneModels
     public static bool Has(string id) => ResourceLoader.Exists($"{Dir}/{id}/{id}.glb");
 
     /// <summary>Yer tutucu gorunusu (kokun altindaki agac) gercek modelle degistirir; model yoksa ayni dugumu dondurur.</summary>
-    public static Node3D Upgrade(Node3D vis, string id)
+    public static Node3D Upgrade(Node3D vis, string id, float defaultYaw = -90f)
     {
         if (Disabled || vis == null || vis.HasMeta("nesne")) return vis;
         var body = LoadPart(id, null);
@@ -69,7 +69,7 @@ public static class NesneModels
         var statics = Meshes(vis).Where(mi => !UnderMoving(mi, vis) && !mi.FindChildren("*", "", true, false).Any(IsMoving)).ToList();
         if (!BoxOf(vis, statics, out var box)) box = new Aabb(new Vector3(-0.5f, 0, -0.5f), Vector3.One);
         foreach (var mi in statics) Drop(mi);
-        vis.AddChild(Fit(body, box, id, CfgFloat(id, "yaw", -90f), null));
+        vis.AddChild(Fit(body, box, id, CfgFloat(id, "yaw", defaultYaw), null));
 
         // Hareketli parcalar: kendi glb'si varsa yerel kutusuna; nesne.json "hide" listesindekiler (tek parca uretilen) gizlenir
         var hide = Cfg(id) is { } c && c.TryGetProperty("hide", out var h) ? h.EnumerateArray().Select(x => x.GetString()).ToHashSet() : new HashSet<string>();
@@ -82,12 +82,80 @@ public static class NesneModels
             if (name is "head" or "plate" or "leaf_l" or "leaf_r" or "rotor" && LoadPart(id, part) is { } pm)
             {
                 if (!BoxOf(node, own.Where(m => m != node).ToList(), out var pb)) { pm.Free(); continue; }
+                if (name == "head") // kule basi donme tablasinin ustune oturur; yer tutucunun basik kutusu boyu sinirlamasin (en/derinlik sinirlar)
+                    pb = new Aabb(new Vector3(pb.Position.X, 0f, pb.Position.Z), new Vector3(pb.Size.X, Mathf.Max(pb.Size.Y, Mathf.Max(pb.Size.X, pb.Size.Z) * 0.8f), pb.Size.Z));
                 foreach (var mi in own) if (mi != node) Drop(mi);
-                float yaw = CfgFloat($"{id}_{part}", "yaw", part == "head" ? 90f : -90f) + (name == "leaf_r" ? 180f : 0f);
+                float yaw = CfgFloat($"{id}_{part}", "yaw", part == "head" ? AutoYaw(pm, -1) : -90f) + (name == "leaf_r" ? 180f : 0f);
                 node.AddChild(Fit(pm, pb, $"{id}_{part}", yaw, CfgString($"{id}_{part}", "axis")));
             }
         }
         return vis;
+    }
+
+    static readonly Dictionary<string, float> _heights = new();
+
+    /// <summary>Modelin boyu (kokten en yuksek nokta; onbellekli).</summary>
+    static float HeightOf(string path)
+    {
+        if (_heights.TryGetValue(path, out var h)) return h;
+        var n = Assets.Load(path);
+        h = n != null && BoxOf(n, Meshes(n).ToList(), out var b) ? Mathf.Max(0.01f, b.End.Y) : 1f;
+        n?.Free();
+        return _heights[path] = h;
+    }
+
+    /// <summary>
+    /// Biyom susu ve kaynak dugumu: Tripo modeli varsa yolu ve boy orani (eski modelin boyu / yeninin boyu; biomes.json
+    /// olcek araliklari eski modele gore ayarli). Yoksa null.
+    /// </summary>
+    public static (string path, float ratio)? Swap(string id, string oldPath)
+    {
+        if (Disabled || string.IsNullOrEmpty(id) || !Has(id)) return null;
+        string path = $"{Dir}/{id}/{id}.glb";
+        float ratio = string.IsNullOrEmpty(oldPath) ? 1f : HeightOf(oldPath) / HeightOf(path);
+        return (path, ratio * CfgFloat(id, "scale", 1f));
+    }
+
+    /// <summary>Mesh'in koselerini k ile olcekler (cokmus kopya; decor coklu mesh'i icin).</summary>
+    public static ArrayMesh Scaled(Mesh src, float k)
+    {
+        var dst = new ArrayMesh();
+        for (int i = 0; i < src.GetSurfaceCount(); i++)
+        {
+            var arr = src.SurfaceGetArrays(i);
+            var v = (Vector3[])arr[(int)Mesh.ArrayType.Vertex];
+            for (int j = 0; j < v.Length; j++) v[j] *= k;
+            arr[(int)Mesh.ArrayType.Vertex] = v;
+            dst.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arr);
+            dst.SurfaceSetMaterial(i, src.SurfaceGetMaterial(i));
+        }
+        return dst;
+    }
+
+    /// <summary>
+    /// Parcali (segment) arac govdesinde Tripo'nun kendi tekerleklerini atar: kutusunun merkezi bir Wheel dugumune
+    /// yaricapindan yakin ve boyu tekerlek capini cok asmayan parca. Tekerlekler koddaki donen dugumlerden cizilir.
+    /// </summary>
+    public static void DropBodyWheels(Node3D root, Node3D[] wheels, int count)
+    {
+        if (Disabled || !root.HasMeta("nesne")) return;
+        var body = root.GetChildren().OfType<Node3D>().FirstOrDefault(n => n.Name.ToString().StartsWith("nesne_"));
+        if (body == null) return;
+        var parts = Meshes(body).ToList();
+        if (parts.Count < 2) return; // parcalanmamis govde: tekerlek ayrilamaz
+        foreach (var mi in parts)
+        {
+            var b = Rel(root, mi) * mi.GetAabb();
+            for (int i = 0; i < count; i++)
+            {
+                var w = wheels[i];
+                if (w == null) continue;
+                float r = Mathf.Max(0.1f, w.Position.Y); // tekerlek merkezi yerden yaricap yukarida
+                var c = b.GetCenter();
+                if (new Vector2(c.X - w.Position.X, c.Z - w.Position.Z).Length() < r * 0.9f && Mathf.Abs(c.Y - w.Position.Y) < r * 0.9f
+                    && Mathf.Max(b.Size.X, Mathf.Max(b.Size.Y, b.Size.Z)) < r * 2.8f) { Drop(mi); break; }
+            }
+        }
     }
 
     /// <summary>Arac tekerlegini (Wheel dugumu) teker varligiyla degistirir; aks X ekseni.</summary>
@@ -107,7 +175,52 @@ public static class NesneModels
     /// Modeli hedef kutuya esit olcekle sigdirir: once on yonu (yaw) ya da ince ekseni (axis: x|y|z, modelin en ince ekseni
     /// oraya cevrilir), sonra en dar oranla olcek, XZ merkezine ve tabana oturtma.
     /// </summary>
-    static Node3D Fit(Node3D model, Aabb target, string key, float yawDeg, string axis)
+    /// <summary>Serbest takilan model (Capa basligi): kutunun ortasina sigdirilmis kopya; model yoksa null.</summary>
+    public static Node3D Attach(string id, Aabb box, float yawDeg)
+    {
+        if (Disabled || LoadPart(id, null) is not { } m) return null;
+        return Fit(m, box, id, CfgFloat(id, "yaw", float.IsNaN(yawDeg) ? AutoYaw(m, +1) : yawDeg), null, true);
+    }
+
+    /// <summary>
+    /// Namlulu parca (kule basi, Capa basligi) icin on yon: uzun yatay ekseni Z'ye cevirir, ince ucu (namlu) 'front'
+    /// yonune (-1: -Z, +1: +Z) bakar. Tripo'nun on yonu modelden modele degistigi icin elle aci yerine olculur.
+    /// nesne.json'da "yaw" yazilirsa o kazanir.
+    /// </summary>
+    static float AutoYaw(Node3D model, int front)
+    {
+        var pts = new List<Vector3>();
+        foreach (var mi in Meshes(model))
+        {
+            if (mi.Mesh == null) continue;
+            var xf = Rel(model, mi);
+            for (int s = 0; s < mi.Mesh.GetSurfaceCount(); s++)
+            {
+                var v = (Vector3[])mi.Mesh.SurfaceGetArrays(s)[(int)Mesh.ArrayType.Vertex];
+                for (int j = 0; j < v.Length; j += 7) pts.Add(xf * v[j]);
+            }
+        }
+        if (pts.Count < 10) return 0f;
+        float minX = pts.Min(p => p.X), maxX = pts.Max(p => p.X), minZ = pts.Min(p => p.Z), maxZ = pts.Max(p => p.Z);
+        bool alongX = maxX - minX > maxZ - minZ;
+        // uclardaki %20'lik dilimin enine yayilimi: dar uc namludur
+        float Spread(bool lowEnd)
+        {
+            float lo = alongX ? minX : minZ, hi = alongX ? maxX : maxZ, cut = (hi - lo) * 0.2f;
+            var sl = pts.Where(p => { float a = alongX ? p.X : p.Z; return lowEnd ? a < lo + cut : a > hi - cut; }).ToList();
+            if (sl.Count == 0) return 0f;
+            float w = sl.Max(p => alongX ? p.Z : p.X) - sl.Min(p => alongX ? p.Z : p.X);
+            float h = sl.Max(p => p.Y) - sl.Min(p => p.Y);
+            return w * h;
+        }
+        bool barrelLow = Spread(true) < Spread(false); // namlu eksenin eksi ucunda mi
+        // namlu yonu (yerel): alongX ? (barrelLow ? -X : +X) : (barrelLow ? -Z : +Z); hedef: front * Z
+        // Y etrafinda donus: +X -> -Z icin +90, -X -> -Z icin -90, +Z -> -Z icin 180, -Z -> -Z icin 0
+        float toNegZ = alongX ? (barrelLow ? -90f : 90f) : (barrelLow ? 0f : 180f);
+        return front < 0 ? toNegZ : toNegZ + 180f;
+    }
+
+    static Node3D Fit(Node3D model, Aabb target, string key, float yawDeg, string axis, bool middle = false)
     {
         var holder = new Node3D { Name = "nesne_" + key };
         holder.AddChild(model);
@@ -130,7 +243,7 @@ public static class NesneModels
         var fitted = new Transform3D(basis.Scaled(Vector3.One * sc), Vector3.Zero);
         var fb = fitted * mb;
         var c = target.GetCenter();
-        bool centerY = axis != null; // teker ve rotor kutunun ortasina; govde tabana
+        bool centerY = middle || axis != null; // teker, rotor ve baslik kutunun ortasina; govde tabana
         var off = new Vector3(c.X - fb.GetCenter().X, centerY ? c.Y - fb.GetCenter().Y : target.Position.Y - fb.Position.Y, c.Z - fb.GetCenter().Z);
         model.Transform = new Transform3D(fitted.Basis, off);
         return holder;

@@ -35,8 +35,14 @@ public partial class CreatureTest
         // 1) bas - kuyruk; 2) ayak ucu - bilek (cift ayakli; dinlenmede ayak bilegin altindaysa yatay fark yoktur);
         // 3) sol-sag kemik cifti: model +Z'ye bakarken sol +X'tedir, on = (sol - sag) x Yukari.
         if (BoneRest(rig, "head", frame, out var head) && BoneRest(rig, "tail", frame, out var tail) && Flat(head - tail) is { } a) return a;
+        // canli: T durusundaki Tripo/Mixamo insansisinda diz-bilek yatay farki gurultudur (Findikci 150 derece); sol-sag
+        // cifti ona ters dusuyorsa cift kazanir.
+        Vector3? pairDir = null;
+        foreach (var pair in new[] { "thigh", "upperarm" })
+            if (pairDir == null && BoneRest(rig, pair + "_l", frame, out var pl) && BoneRest(rig, pair + "_r", frame, out var pr)) pairDir = Flat((pl - pr).Cross(Vector3.Up));
         foreach (var (foot, knee) in new[] { ("foot_l", "calf_l"), ("foot_l", "shin_l") })
-            if (BoneRest(rig, foot, frame, out var f) && BoneRest(rig, knee, frame, out var k) && Flat(f - k) is { } b) return b;
+            if (BoneRest(rig, foot, frame, out var f) && BoneRest(rig, knee, frame, out var k) && Flat(f - k) is { } b)
+                return pairDir is { } pd && pd.Dot(b) < 0f ? pd : b;
         foreach (var pair in new[] { "thigh", "upperarm", "back", "front", "wing" })
             if (BoneRest(rig, pair + "_l", frame, out var l) && BoneRest(rig, pair + "_r", frame, out var r) && Flat((l - r).Cross(Vector3.Up)) is { } c) return c;
         return null;

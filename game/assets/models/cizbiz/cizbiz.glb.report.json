@@ -1,0 +1,11 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\cizbiz\\canli__cizbiz__export.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\cizbiz\\cizbiz.glb",
+ "body": "cizbiz",
+ "tris_before": 17395,
+ "tris_after": 7999,
+ "heat_failed": true,
+ "unweighted_fixed": 9635,
+ "bones": 5,
+ "size_kb": 1560
+}

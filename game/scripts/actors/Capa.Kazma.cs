@@ -32,7 +32,7 @@ public partial class Capa
                 _d.State.Backpack.Add(item, 1);
                 FeelHit("toplama", _d.Player.BackpackPoint.GlobalPosition, Palette.Rock);
                 Events.RaiseGathered(item, 1);
-            });
+            }, item); // nesne akisi: esya ailesinin modeli
         }
         if (rock.Stones <= 0) _d.World.RemoveRock(rock);
     }
