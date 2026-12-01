@@ -116,9 +116,10 @@ CREATURES = [
     dict(g=3, id="koca_pofuduk", plan="quad", chain="rig", faces=30000,
          p="Colossal fluffy woolly ram-sheep boss, huge round body covered in thick cream wool clumps, small angry dark grey face, "
            "two big curled horns that are thick and rounded, in light brown, stubby dark grey legs."),
-    dict(g=3, id="boynuzlu_dede", plan="quad", chain="rig", faces=30000,
-         p="Ancient tall stag elder WITHOUT antlers, moss-covered dark brown fur, long white lichen beard hanging from the chin, "
-           "tall thick legs, wise glowing amber eyes, small flat bumps on the head where the antlers attach."),
+    dict(g=3, id="boynuzlu_dede", plan="quad", chain="rig", faces=30000, rev=2,
+         p="Old hornless elk-like deer animal walking on FOUR HOOVES with a horizontal body like a horse, never upright, "
+           "bare smooth head with NO antlers and NO horns, moss-covered dark brown fur, long white lichen beard hanging from the chin, "
+           "tall thick legs, wise glowing amber eyes."),
     dict(g=3, id="dede_boynuz", plan="prop", chain="mesh",
          p="Pair of enormous branching stag antlers joined at the base, thick and rounded like tree branches, light grey-brown, "
            "a tiny forest of small green trees and moss growing on them."),
