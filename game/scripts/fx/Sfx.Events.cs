@@ -16,5 +16,23 @@ public static partial class Sfx
         Events.Dawn += () => Play("safak_sonme");                                                         // safakta sonme
         Events.Produced += (_, _) => Play("ui_onay");                                                     // onay: uretim bitti
         Events.StepChanged += (_, _) => Play("ui_onay");                                                  // onay: adim tamam
+        // Tam liste (1 Aralik 2026): dosyasi gelen ses calar, gelmeyen sessiz gecer (PlayIf).
+        Events.WildActed += (sp, what, x, z) =>                                                           // yaratik: uyari, saldiri, patlama...
+        {
+            if (!_a.Wild.TryGetValue(what, out var role)) return;
+            var at = new Vector3(x, d.World?.HeightAt(x, z) ?? 0f, z) + Vector3.Up * 0.6f;
+            PlayIf($"{sp}_{role}", at);
+        };
+        Events.CreatureKilled += (id, swollen) => PlayIf(swollen ? $"{id}_patlama" : $"{id}_aci", d.Player?.GlobalPosition); // gece Kabaran'i
+        Events.AtaPhase += (id, phase) => { if (phase > 0) PlayIf($"{id}_evre"); };                         // Ata evresi
+        Events.AtaDefeated += id => PlayIf($"{id}_yenilgi");                                                // Ata yenildi (ses)
+        Events.AzmanDefeated += (id, _, x, z) => PlayIf($"{id}_yenilgi", new Vector3(x, d.World?.HeightAt(x, z) ?? 0f, z));
+        Events.Sold += (_, _, _) => PlayIf("ui_satis");                                                     // satis
+        Events.AnimalTamed += _ => PlayIf("ui_basari", null, -6f);                                          // evcillestirme
+        Events.HoldingAmbushed += _ => PlayIf("holding_alarm");                                             // Holding pususu
+        Events.HoldingCoreDestroyed += _ => PlayIf("ata_yenilgi");                                          // Holding cekirdegi dustu
+        Events.OyukCleared += _ => PlayIf("ui_basari");                                                     // Oyuk temizlendi
+        Events.PlanCompleted += _ => PlayIf("ui_basari", null, -6f);                                        // plan tamam
+        Events.NightStarted += () => PlayIf("takvim_can");                                                  // Kabarma gecesi: can
     }
 }

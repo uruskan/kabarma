@@ -120,6 +120,7 @@ public static class Vfx
     /// <summary>Tek seferlik efekt: parcacik (varsa), halka (varsa), isik ve sarsinti.</summary>
     public static void Play(string id, Vector3 pos, Vector3? dir = null, Color? tint = null, float scale = 1f)
     {
+        Sfx.FromVfx(id, pos); // ses akisi: efektin sesi (ses.json "vfx")
         if (Root == null || !_f.Effects.TryGetValue(id, out var def)) return;
         Played++; PlayedIds.Add(id);
         if (def.Count > 0 && !string.IsNullOrEmpty(def.Text))
@@ -163,7 +164,7 @@ public static class Vfx
     public static void Head(string head, string kind, Vector3 pos, Color? tint = null, Vector3? dir = null)
     {
         string id = $"head.{head}.{kind}";
-        if (!Has(id)) id = $"head.default.{kind}";
+        if (!Has(id)) { Sfx.FromVfx(id, pos); id = $"head.default.{kind}"; } // ses akisi: basligin kendi sesi
         Play(id, pos, dir, Has($"head.{head}.{kind}") ? null : tint);
     }
 
@@ -189,6 +190,7 @@ public static class Vfx
     public static void Power(string id, Vector3 pos, Vector3? dir = null)
     {
         string k = "power." + id;
+        if (!Has(k)) Sfx.FromVfx(k, pos); // ses akisi: gucun kendi sesi tarifsiz de calar
         Play(Has(k) ? k : "power.default", pos, dir);
     }
 

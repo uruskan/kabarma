@@ -1,0 +1,15 @@
+{
+  "group": "9 kaynak esyasi aileleri (aile basina tek model; esyalar ton varyantiyla)",
+  "priority": 58,
+  "_not": "Esyalar oyunda bant, teleferik ve toplama ucusunda gorunur (TransportView, Fx.FlyTo). Her aile bir model, esya rengi ton olarak verilir. Tek nesne, ~0.25 m.",
+  "assets": [
+    { "id": "esya_cevher", "parts": [ { "part": "model", "prompt": "A single chunk of raw ore, about 25 cm wide: a rough grey rock lump with veins of light neutral metallic ore, rounded chunky shape." } ] },
+    { "id": "esya_kulce", "parts": [ { "part": "model", "prompt": "A single metal ingot bar, about 25 cm long: a trapezoid cast ingot with soft bevelled edges and a stamped mark on top, light neutral grey metal." } ] },
+    { "id": "esya_kereste", "parts": [ { "part": "model", "prompt": "A small bundle of three thick wooden planks tied with rope, about 30 cm long, pale wood." } ] },
+    { "id": "esya_cuval", "parts": [ { "part": "model", "prompt": "A small tied burlap sack bulging with grain, about 25 cm tall, pale beige cloth." } ] },
+    { "id": "esya_sise", "parts": [ { "part": "model", "prompt": "A chunky glass bottle with a cork, about 25 cm tall, filled with a pale neutral liquid, thick glass." } ] },
+    { "id": "esya_kristal", "parts": [ { "part": "model", "prompt": "A single cut crystal gem cluster, about 20 cm tall: three thick hexagonal pale crystals with blunt tips on a small rock base." } ] },
+    { "id": "esya_lif", "parts": [ { "part": "model", "prompt": "A coiled bundle of plant fibre rope tied in the middle, about 25 cm wide, pale straw colour." } ] },
+    { "id": "esya_organik", "parts": [ { "part": "model", "prompt": "A small heap of farm produce in a shallow woven basket: round vegetables and a bunch of leaves, about 25 cm wide, warm neutral colours." } ] }
+  ]
+}

@@ -15,7 +15,7 @@ namespace Kabarma.Game;
 /// </summary>
 public partial class MusicDirector : Node
 {
-    public enum State { Silence, Day, Kabarma }
+    public enum State { Silence, Day, Kabarma, Fight }
 
     /// <summary>Gece bilgisi: dalga sirasi (alarmda -1), dalga sayisi, Gosteri ve sinirlari.</summary>
     public readonly record struct NightInfo(int Wave, int WaveCount, float Gosteri, float GosteriMin, float GosteriMax);
@@ -62,6 +62,8 @@ public partial class MusicDirector : Node
             () =>
             {
                 var n = d.Night;
+                m._fightKey = m.FightKey(d);
+                if (m._fightKey != null) return State.Fight;
                 if (m._requested) return State.Kabarma;
                 if (d.Phase == Director.Act.Night && n != null && n.Phase != NightPhase.Dawn) return State.Kabarma;
                 if (d.Phase == Director.Act.Dusk) return State.Silence;
@@ -74,6 +76,16 @@ public partial class MusicDirector : Node
                 var g = d.Data.Kabarma.Gosteri;
                 return new NightInfo(n.Phase == NightPhase.Waves ? n.WaveIndex : -1, d.Data.Kabarma.FirstNight.Waves.Count, n.Gosteri, g.Min, g.Max);
             });
+        m._dayKey = () =>
+        {
+            var p = d.Player;
+            if (p == null || d.World?.Map == null) return null;
+            string biome = d.World.BiomeAt(p.GlobalPosition);
+            return (d.State.Calendar.IsNight ? "gece:" : "gunduz:") + biome;
+        };
+        Events.Dawn += () => { if (IsInstanceValid(m)) { m._dawnPending = true; m.Stinger("safak"); } };
+        Events.AtaDefeated += _ => { if (IsInstanceValid(m)) m.Stinger("ata"); };
+        Events.PlanCompleted += _ => { if (IsInstanceValid(m)) m.Stinger("is_emri"); };
         return m;
     }
 
@@ -110,8 +122,9 @@ public partial class MusicDirector : Node
 
         var target = _target();
         if (target != Current) Enter(target);
-        if (Current == State.Day) TickDay(dt);
+        if (Current == State.Day) { TickDay(dt); TickAmbience(); }
         else if (Current == State.Kabarma) TickKabarma(now);
+        else if (Current == State.Fight) TickFight();
     }
 
     void Enter(State to)
@@ -122,20 +135,23 @@ public partial class MusicDirector : Node
         float af = _a.Ambience.FadeSeconds;
         if (from == State.Day && _day.Playing) Fade(_day, Silent, xf, stop: true);
         if (from == State.Kabarma) foreach (var l in _layers) if (l.Playing) Fade(l, Silent, xf, stop: true);
+        if (from == State.Fight) StopFight(xf);
         _dayPlaying = false;
 
         Ambient(_ambDay, to == State.Day, af);
-        Ambient(_ambNight, to == State.Kabarma, af);
+        Ambient(_ambNight, to == State.Kabarma || (to == State.Fight && _night() != null), af);
+        _ambKey = null;
 
         if (to == State.Day) _dayWait = _a.Music.Day.StartDelaySeconds;
         if (to == State.Kabarma) StartKabarma(xf);
+        if (to == State.Fight) StartFight(xf);
         GD.Print($"MUSIC {from} -> {to}");
     }
 
     void Ambient(AudioStreamPlayer p, bool on, float fade)
     {
         if (p?.Stream == null) return;
-        var def = Sfx.Find(p == _ambDay ? _a.Ambience.Day : _a.Ambience.Night);
+        var def = Sfx.Find(p == _ambDay ? (_ambDayId ?? _a.Ambience.Day) : _a.Ambience.Night);
         float db = def?.VolumeDb ?? 0f;
         if (on)
         {
@@ -160,9 +176,11 @@ public partial class MusicDirector : Node
         }
         _dayWait -= dt;
         if (_dayWait > 0 || double.IsInfinity(_dayWait)) return;
+        PickDayTrack(); // MusicDirector.States.cs: biyom, saat, safak
+        if (_day.Stream == null) return;
         _day.VolumeDb = Silent;
         _day.Play();
-        Fade(_day, _a.Music.Day.VolumeDb, _a.Music.CrossfadeSeconds);
+        Fade(_day, _dayDb, _a.Music.CrossfadeSeconds);
         _dayPlaying = true;
     }
 
