@@ -28,6 +28,31 @@ public partial class Bot
     bool _amFightDone, _amFightOk;
     string _amFightMsg = "";
 
+    /// <summary>Zincirin su an kapsadigi Atalar (bolum eklendikce buyur; hedef: alti Ata, Ana Maya'ya dek).</summary>
+    static readonly string[] AmChainAtas = { "koca_pofuduk" };
+    readonly Dictionary<AmStage, int> _amStageHeals = new();
+    string _amSig = "";
+    float _amStallT;
+    AmStage _amSigStage;
+
+    /// <summary>
+    /// Kopma bekcisi: asamanin ilerleme imzasi (canta toplami, istasyon, sunulan adak, Ata cani) 600 oyun-sn degismezse
+    /// RESULT fail. Gece ve safak sayilmaz (Kabarma suresince bolum isi durur).
+    /// </summary>
+    bool AmWatchdog(float dt)
+    {
+        if (_d.Phase == Director.Act.Night || _d.Phase == Director.Act.Dawn) { _amStallT = 0; return false; }
+        var bag = _d.State.Backpack;
+        var sys = _d.Atalar;
+        string bagSig = string.Join(",", bag.Contents.Select(c => $"{c.id}{c.count}"));
+        var pp = P.GlobalPosition;
+        string sig = $"{_amStage}|{bagSig}|{Mathf.RoundToInt(pp.X / 20f)},{Mathf.RoundToInt(pp.Z / 20f)}|{_d.Stations.Count}|{sys?.Progress.Records.Sum(r => r.Offered.Values.Sum())}|{sys?.Fight?.Hp:0}|{_d.State.Research.Veri}|{_d.State.Farm.Plots.Count(p => p.Swollen != null)}";
+        if (sig != _amSig || _amStage != _amSigStage) { _amSig = sig; _amSigStage = _amStage; _amStallT = 0; return false; }
+        _amStallT += dt * (float)Engine.TimeScale;
+        if (_amStallT > 600f) { AmFail($"kopma: asama {_amStage} 600 oyun-sn ilerlemedi ({sig})"); return true; }
+        return false;
+    }
+
     /// <summary>Zincir bolumu bitti mi (yuruyus bolumu ona gore baslar).</summary>
     bool AmChainDone => _amStage == AmStage.Bitti;
 
@@ -39,7 +64,9 @@ public partial class Bot
         float dt = (float)GetProcessDeltaTime();
         _amNoteT -= dt;
         _menuT -= dt;
-        if (P.Down || P.Hp < 40f) { P.Hp = 100f; _amHeals++; }
+        // Gevsetme: gunduz is sirasinda can yenilenir (sayilir); Ata dovusunde ASLA (yenilgi gercek).
+        if (_amStage != AmStage.Dovus && (P.Down || P.Hp < 40f)) { P.Hp = 100f; _amHeals++; _amStageHeals[_amStage] = _amStageHeals.GetValueOrDefault(_amStage) + 1; }
+        if (AmWatchdog(dt)) return false;
         // Gece: Kabarma'yi savun (StepNight), gunduz bolum isi.
         if (_d.Phase == Director.Act.Night || _d.Phase == Director.Act.Dusk && false) { Engine.TimeScale = 1; StepNight(); return false; }
         if (_d.Phase == Director.Act.Dawn) { P.MoveOverride = Vector3.Zero; if (_d.Hud.ReportOpen) { if (_stepT > 1.5f) { CloseReport(); _stepT = 0; } } Engine.TimeScale = 3; return false; }
@@ -97,7 +124,7 @@ public partial class Bot
         if (bag.Count(item) >= n) return true;
         var r = _d.Data.Tool.RecipeFor(item);
         if (r == null || r.Load) { EnsureItem(item, n); return false; }
-        if (!_d.State.Craft.IsUnlocked(r) && !(StationOf(r.Station)?.Queue.IsUnlocked(r) ?? false)) { AmNote($"KILITLI tarif {item}: {r.UnlockOn}"); P.MoveOverride = Vector3.Zero; return false; }
+        if (!_d.State.Craft.IsUnlocked(r) && !(StationOf(r.Station)?.Queue.IsUnlocked(r) ?? false)) { AmFail($"KILITLI tarif {item}: {r.UnlockOn}"); return false; }
         foreach (var (k, v) in r.In)
             if (bag.Count(k) < v) { AmMake(k, v); return false; }
         var st = StationOf(r.Station);
@@ -117,6 +144,7 @@ public partial class Bot
     }
 
     int _amPlaced;
+    bool _amEDown;
 
     // ---------- 4. Kabarik urun ----------
 
@@ -183,7 +211,9 @@ public partial class Bot
         var spot = altar + toArena.Normalized() * 1.2f;
         Aim(sys.StonePos(def) + Vector3.Up * 2f);
         AmNote($"adak: {sys.OfferingText(def)}");
-        if (MoveTo(spot, 1.6f) && _menuT <= 0) { sys.Offer(def); _menuT = 1.5f; }
+        // Gercek E: AtaSystem._Process yakindayken "interact" basisini okur (AtaTest.Altar gibi).
+        if (_amEDown) { Input.ActionRelease("interact"); _amEDown = false; return; }
+        if (MoveTo(spot, 1.6f) && _menuT <= 0) { Input.ActionPress("interact"); _amEDown = true; _menuT = 1.5f; }
     }
 
     // ---------- 6. Dovus ----------

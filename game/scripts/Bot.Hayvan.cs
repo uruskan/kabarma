@@ -124,9 +124,23 @@ public partial class Bot
             }
             var ey = empty.GlobalPosition with { Y = 0 };
             var standY = _d.World.Ground(ey + (c - ey).Normalized() * 1.2f);
+            // E en yakin nesneye gider (RanchSystem.Interact): ac hayvan Yemlik'in dibinde durursa E onu okşar, Yemlik dolmaz.
+            // Oyuncu gibi Yemlik'e hayvandan daha yakin, agilin icinde bir noktaya gec (Ana Maya botu, 1 Aralik).
+            var animalAt = ag.Host.GlobalPosition with { Y = 0 };
+            Vector3? better = null; float bestScore = float.MinValue;
+            for (int k = 0; k < 12; k++)
+            {
+                var dir = Vector3.Forward.Rotated(Vector3.Up, k * Mathf.Tau / 12f);
+                var q = ey + dir * 0.8f;
+                if (_d.Pens.PenAt(q) == null) continue;
+                float score = q.DistanceTo(animalAt) - 0.8f;
+                if (score > bestScore) { bestScore = score; better = q; }
+            }
+            if (better != null && bestScore > 0.15f) standY = _d.World.Ground(better.Value);
             if (_hayvanLog > 4.9f) GD.Print($"BOT hayvan fill p={P.GlobalPosition} stand={standY} yemlik={empty.GlobalPosition} pen={penNow.Area:0} inpen={_d.Pens.PenAt(P.GlobalPosition) != null} gate={gate.Open} vel={P.Velocity.Length():0.0} menu={_d.Hud.MenuOpen}");
             Aim(empty.GlobalPosition + Vector3.Up * 0.4f);
-            if (MoveRouted(standY, 0.3f) && _menuT <= 0) { Use(); _menuT = 0.8f; GD.Print($"BOT hayvan fill yemlik food={_d.Pens.FoodFor(empty)}"); }
+            bool animalCloser = ag.Host.GlobalPosition.DistanceTo(P.GlobalPosition) < empty.GlobalPosition.DistanceTo(P.GlobalPosition);
+            if (MoveRouted(standY, 0.3f) && _menuT <= 0 && !animalCloser) { Use(); _menuT = 0.8f; GD.Print($"BOT hayvan fill yemlik food={_d.Pens.FoodFor(empty)}"); }
             return;
         }
         // 5. Urun: Pofuduk'un yanina (agilin icine) git, E ile al
