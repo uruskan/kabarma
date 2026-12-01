@@ -219,6 +219,7 @@ Sahip 19 Kasım'daki aradan sonra işi yeniden başlattı. Bu bölüm, çelişti
 - **ElevenLabs:** sahip serbest kullanım izni verdi (web kredisi, `uretim` oturumu tarayıcıdan üretir; `ses` akışı kuyruğa istek yazar). `.env` içindeki API anahtarı 1 Aralık'ta geçersizdi ve kullanılmaz.
 - **Hâlâ sorulanlar:** `git push`, yayın ve mağaza işleri, sahibin dosyasını silmek.
 - **Makine:** aynı anda en çok 4–5 akış ve 2 Godot. C: diski dar: worktree'ler işi bitince arşivlenir.
+- **Temizlik (sahibin isteği, 1 Aralık 2026):** ham Tripo ve ses dosyası C:'ye kopyalanmaz, F:'de kalır. Repoya yalnız hattan geçmiş model girer (doku en çok 2K, LOD'lu). Akış kendi geçici loglarını, ekran görüntüsü denemelerini ve `progress/` dışındaki ara dosyalarını commit'ten önce siler. Eski arşivler `F:\KabarmaArsiv\` altındadır: `.tools/tripo_web` GLB'leri ve Godot şablon indirmesi. Ana oturum disk durumunu düzenli denetler.
 
 | Akış | Model | Kaynak dal | Sahip olduğu dosyalar ve işler |
 |---|---|---|---|
