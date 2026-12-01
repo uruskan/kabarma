@@ -86,7 +86,7 @@ public partial class BoynuzluDede : AtaActor
                 _branchTips.Add(tip);
             }
             // Kovan: alt catalda (Tirpan'in erisebilecegi yukseklik), asama 2'de isir.
-            var hive = new AtaHive(this, _hives.Count) { Name = "Kovan", Position = a1 + new Vector3(s * 0.05f, -0.15f, 0.2f) };
+            var hive = new AtaHive(this, _hives.Count) { Name = "Kovan", ModelId = "dede_kovan", Position = a1 + new Vector3(s * 0.05f, -0.15f, 0.2f) };
             _antlers.AddChild(hive);
             _hives.Add(hive);
         }
@@ -130,7 +130,6 @@ public partial class BoynuzluDede : AtaActor
         if (CanliBonePos("head", Visual) is Vector3 hp) _head.Position = hp + Vector3.Up * 0.25f;
         var model = CreatureModels.FitBox("dede_boynuz", CreatureModels.Bounds(antlerMesh));
         if (model != null) { antlerMesh.Visible = false; _antlers.AddChild(model); }
-        foreach (var h in _hives) h.ModelId = "dede_kovan";
     }
 
     protected override void WalkAnim(float dt, float speed) { if (!CanliAnim(true, speed)) CodeWalk(dt, speed); }
@@ -279,11 +278,14 @@ public partial class AtaHive : Node3D, IAtaTarget
             _mesh.Mesh = null;
             _mesh.AddChild(model);
             bandNode.Visible = false;
+            HasModel = true;
         }
     }
 
-    /// <summary>canli: Tripo kovan modeli (bos: kod kapsulu).</summary>
-    public string ModelId { get; set; } = "";
+    /// <summary>canli: Tripo kovan modeli (bos: kod kapsulu). _Ready'den once (kurucu ilklendiricisinde) verilir.</summary>
+    public string ModelId { get; init; } = "";
+    /// <summary>canli: Tripo kovani takildi (test).</summary>
+    public bool HasModel { get; private set; }
     StandardMaterial3D _glow;
 
     public void SetActive(bool on)
