@@ -22,7 +22,7 @@ public partial class Director
     public int TutorialPending => _tutQueue.Count;
 
     /// <summary>Suna replik dili: --lang ya da tr (dil akisi gelince oyuncu ayari buraya baglanir).</summary>
-    public string SunaLang => Main.Args.TryGetValue("lang", out var l) && l == "en" ? "en" : "tr";
+    public string SunaLang => Loc.Language == "tr" ? "tr" : "en"; // M6 dil: secili dil (oteki diller line.<kimlik> ile)
 
     void InitOgretici()
     {
