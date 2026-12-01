@@ -17,6 +17,8 @@
   "runtimeFile": "server_runtime.json",
   "_files": "stateFile: her saniye durum satiri (durum, oyuncu sayisi, gun); commandFile: satir satir komut kuyrugu (okununca bosaltilir); resultFile: komut sonuclari; runtimeFile: yasak listesi ve sifre (yeniden baslayinca korunur).",
   "stdin": true,
+  "_friendlyFire": "GDD 22.1 (sahibin karari, 1 Aralik 2026): oyuncu-oyuncu dost atesi. null: dunya ayari, o da yoksa net.json friendlyFire.enabled (acik). true/false sunucuda zorlar.",
+  "friendlyFire": null,
   "ping": {
     "_not": "Sunucu listesi: ENet doğrudan bağlantı için kayıtlı sunucular user://servers.json'da; Steam sunucu tarayıcısı Steam açıksa listeler.",
     "listFile": "user://servers.json",

@@ -519,7 +519,7 @@ Hasar türleri: Darbe, Kesme, Ateş, Buz, Şok, Zehir, Maya. Her yaratığın za
 
 - **Zırh:** `azaltma = zırh / (zırh + 100)`.
 - **Zayıf nokta:** Kabarmış yaratıklarda parlayan maya kesesi; vuruş ×2.
-- **Dost ateşi** kapalıdır (dünya ayarı). İtme, fırlatma ve ezilme her zaman açıktır.
+- **Dost ateşi** (sahibin kararı, 1 Aralık 2026: "takım arkadaşlarının birbirine zarar verebilmesi her zaman eğlenceli oynanış yaratır") oyuncular arasında **varsayılan açıktır**: bir oyuncunun Çapa başlığı ya da silahı takım arkadaşına yarım hasar (×0,5) verir ve iter. Dünya ayarıdır (dünya kurulurken seçilir, adanmış sunucuda `server.json`). Kuleler, tuzaklar ve yaratıklar takım arkadaşına hiç vurmaz; yaratıklar arası dost ateşi kapalı kalır. İtme, fırlatma ve ezilme her zaman açıktır. Sayılar `data/net.json` `friendlyFire`.
 - **M3 uygulaması:** Sayılar `data/combat.json`'da, kural `src/Kabarma.Sim/Combat.cs` ve `Status.cs`'te; bağlanma [TEKNIK.md](TEKNIK.md) §3.1'de.
   - Azaltma sırası: türün zayıflık ya da direnç çarpanı → zırh → kalkan ve dost ateşi.
   - Yanık ve zehir hasarını zırh azaltmaz.
@@ -715,10 +715,11 @@ Yukarıdaki kuralların belgede açık kalan yerleri; sayılar `game/data/holdin
 - **Dünyayı devret:** Host, dünya kaydını oyun içinden bir ekip üyesine gönderir; host çevrimdışıyken ekip oynamaya devam eder.
 - Yakınlık sesli sohbeti, uzak mesafe için telsiz tuşu, işaret çarkı, 12 jest.
 - Düşman sayısı ve Ata canı ekip boyuna göre ölçeklenir.
+- **Dost ateşi** (sahibin kararı, 1 Aralık 2026) ortak oyunda ve Çekişme'de varsayılan açıktır: takım arkadaşının Çapa vuruşu yarım hasar verir ve iter; vurulan oyuncu "Dost ateşi" uyarısı görür. Dünya ayarıdır: dünya kurulurken seçilir, adanmış sunucuda `server.json` `friendlyFire` ile değişir. Karar host'tadır (menzil ve hasar sınırı denetlenir). Tek oyuncuda etkisi yoktur.
 
 ### 22.2 Çekişme (PvP dünyası)
 
-Ayrı bir dünya türüdür; ortak oyun dünyalarında PvP yoktur.
+Ayrı bir dünya türüdür; ortak oyun dünyalarında ekipler arası PvP yoktur (ekip içi dost ateşi §22.1).
 
 1. 2–4 ekip, ekip başına 1–4 oyuncu. Her ekibin kendi Ocak'ı vardır; Ocaklar arası en az 500 m.
 2. **Gündüz tapu dokunulmazdır:** tapu içinde oyuncu, hayvan ve yapı hasar almaz.

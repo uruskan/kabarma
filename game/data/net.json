@@ -39,6 +39,12 @@
     "mow": 0.15,
     "place": 0.12
   },
+  "friendlyFire": {
+    "_not": "GDD 16.1, 22.1 (sahibin karari, 1 Aralik 2026): oyuncu-oyuncu dost atesi varsayilan acik; dunya ayari (WorldSettings.FriendlyFire, sunucuda server.json friendlyFire). mult: takim arkadasina hasar carpani; knockback: vurulan itilir mi. Kuleler, tuzaklar ve yaratiklar takim arkadasina vurmaz. Otomatik kosular (--test, --bot) kapali baslar; --ff=1 acar.",
+    "enabled": true,
+    "mult": 0.5,
+    "knockback": true
+  },
   "downed": {
     "_not": "GDD 3.6: ortak oyunda can sifirlaninca 30 sn baygin; arkadas sok tokadiyla (E basili, 1,5 sn) %30 canla kaldirir; sure dolarsa olur. Tek oyuncu: gecede bir kez ikinci nefes, %40.",
     "seconds": 30,

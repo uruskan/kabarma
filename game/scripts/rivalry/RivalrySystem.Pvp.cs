@@ -14,7 +14,7 @@ namespace Kabarma.Game;
 /// </summary>
 public sealed partial class RivalrySystem
 {
-    readonly Dictionary<byte, (uint seq, float total, float x, float z)> _pvpHurt = new();
+    readonly Dictionary<byte, (uint seq, float total, float x, float z, bool ff)> _pvpHurt = new();
     readonly Dictionary<byte, (byte killer, double t)> _pvpLast = new();
     bool _pvpHurtInit;
     float _pvpHurtApplied;
@@ -51,9 +51,40 @@ public sealed partial class RivalrySystem
     /// Mermi dogru parcasi bir uzak oyuncuya degdi mi. Degdiyse vurus host'a gider (ya da host'ta islenir) ve true doner
     /// (mermi biter). Cekisme kapali, PvP kapaliyken ya da takim arkadasina false (mermi gecer). skip: delici mermi bir kez vurur.
     /// </summary>
+    // ------------------------------------------------------------------ dost atesi (GDD 16.1, 22.1; sahibin karari 1 Aralik 2026)
+
+    bool _ffNet; bool? _ffForce;
+    static readonly bool FfAutomated = OS.GetCmdlineUserArgs().Any(a => a.TrimStart('-').Split('=')[0] is "test" or "bot" or "shots" or "quit_after");
+    static readonly bool FfArgOn = OS.GetCmdlineUserArgs().Any(a => a.TrimStart('-') == "ff=1");
+
+    /// <summary>
+    /// Dunyanin oyuncu-oyuncu dost atesi. Host: sinama zorlamasi, otomatik kosuda kapali (--ff=1 acar; bot ve coop kararli kalsin),
+    /// adanmis sunucuda server.json friendlyFire, yoksa dunya ayari, yoksa net.json varsayilani (acik). Istemci: host'un "friendly_fire" bolumu.
+    /// </summary>
+    public bool FriendlyFireOn
+    {
+        get
+        {
+            if (_ffForce is bool f) return f;
+            if (_d.NetClient) return _ffNet;
+            if (FfAutomated) return FfArgOn;
+            if (_d.Net?.Dedicated == true && _d.Data.Server.FriendlyFire is bool sv) return sv;
+            return PlayerHitRules.FriendlyFireOn(_d.Data.Net.FriendlyFire, _d.State.Settings);
+        }
+    }
+
+    FriendlyFireDef FF => _d.Data.Net.FriendlyFire;
+
+    /// <summary>Oyuncu-oyuncu vurus karari ve hasar carpani (Sim: PlayerHitRules.Decide). Ortak oyunda herkes ayni takim.</summary>
+    (RivalryVerdict v, float mult) DecideHit(float x, float z, string attackerTeam, string victimTeam) =>
+        PlayerHitRules.Decide(FF, FriendlyFireOn, F, S, Night, x, z, attackerTeam, victimTeam);
+
+    /// <summary>Oyuncu vurusu bu dunyada mumkun mu: Cekisme ya da dost atesi.</summary>
+    bool PvpPossible => Enabled || FriendlyFireOn;
+
     public bool PvpSegmentHit(Vector3 from, Vector3 to, float radius, float dmg, HashSet<byte> skip = null)
     {
-        if (!Enabled || _d.Net == null || dmg <= 0) return false;
+        if (!PvpPossible || _d.Net == null || dmg <= 0) return false;
         string myTeam = LocalTeam;
         foreach (var av in _d.Net.Avatars.Values)
         {
@@ -61,8 +92,9 @@ public sealed partial class RivalrySystem
             var c = av.GlobalPosition + Vector3.Up * 0.9f;
             if (SegDist(from, to, c) > radius + 0.5f) continue;
             string victimTeam = S.TeamOf(KeyOfPeer(av.Peer))?.Id ?? "";
-            if (RivalryRules.CanHitPlayer(F, S, Night, c.X, c.Z, myTeam, victimTeam) != RivalryVerdict.Allowed) continue;
+            if (DecideHit(c.X, c.Z, myTeam, victimTeam).v != RivalryVerdict.Allowed) continue;
             skip?.Add(av.Peer);
+            if (!Enabled || myTeam == victimTeam) _d.Hud?.Hint(Loc.T("ff.you_hit"), 1.5f); // dost atesi uyarisi (vuran)
             byte target = av.Peer;
             if (_d.Net.Forward("pvp_hit", w => { w.U8(target); w.F32(dmg); }) != true)
                 HostPvpHit(_d.Net.LocalPeer, _d.Player.GlobalPosition, target, dmg);
@@ -74,22 +106,27 @@ public sealed partial class RivalrySystem
     /// <summary>Host: bir oyuncu vurusunu dogrular ve uygular. Donen: karar (Allowed ise hasar islendi).</summary>
     public RivalryVerdict HostPvpHit(byte attacker, Vector3 attackerPos, byte victim, float dmg)
     {
-        if (!Enabled || _d.Net == null || !_d.Net.IsHost) return RivalryVerdict.NotRivalry;
+        if (!PvpPossible || _d.Net == null || !_d.Net.IsHost) return RivalryVerdict.NotRivalry;
         if (attacker == victim || dmg <= 0 || dmg > F.PvpMaxDamage) return RivalryVerdict.PvpClosed;
         var vp = PeerPos(victim);
         if (vp == null || attackerPos.DistanceTo(vp.Value) > F.PvpReach || PeerDown(victim)) return RivalryVerdict.PvpClosed;
-        var v = RivalryRules.CanHitPlayer(F, S, Night, vp.Value.X, vp.Value.Z, S.TeamOf(KeyOfPeer(attacker))?.Id ?? "", S.TeamOf(KeyOfPeer(victim))?.Id ?? "");
+        string at = S.TeamOf(KeyOfPeer(attacker))?.Id ?? "", vt = S.TeamOf(KeyOfPeer(victim))?.Id ?? "";
+        var (v, mult) = DecideHit(vp.Value.X, vp.Value.Z, at, vt);
         if (v != RivalryVerdict.Allowed) return v;
+        bool ff = !Enabled || at == vt; // takim arkadasi: dost atesi
+        dmg *= mult;
+        // Itme kapaliysa kaynak vurulanin kendisi (Player.Hurt yatay itme vermez).
+        var from = ff && !FF.Knockback ? vp.Value : attackerPos;
         PvpHits++;
-        _pvpLast[victim] = (attacker, NetSync.Now);
-        if (victim == _d.Net.LocalPeer) _d.Player.Hurt(dmg, attackerPos);
+        if (!ff) _pvpLast[victim] = (attacker, NetSync.Now); // oldurme yagmasi yalniz rakibe (kural 3)
+        if (victim == _d.Net.LocalPeer) { _d.Player.Hurt(dmg, from); if (ff) _d.Hud?.Hint(Loc.T("ff.hit"), 1.5f); }
         else
         {
             var h = _pvpHurt.GetValueOrDefault(victim);
-            _pvpHurt[victim] = (h.seq + 1, h.total + dmg, attackerPos.X, attackerPos.Z);
+            _pvpHurt[victim] = (h.seq + 1, h.total + dmg, from.X, from.Z, ff);
             _d.Net.Flush();
         }
-        GD.Print($"RIVALRY pvp hit {attacker}->{victim} dmg={dmg:0.#}");
+        GD.Print($"RIVALRY pvp hit {attacker}->{victim} dmg={dmg:0.#}{(ff ? " ff" : "")}");
         return v;
     }
 
@@ -120,16 +157,22 @@ public sealed partial class RivalrySystem
     void BindPvp(NetSync net)
     {
         net.Register("rivalry_hurt", true,
-            (w, peer) => { var h = _pvpHurt.GetValueOrDefault((byte)peer); w.VarU(h.seq); w.F32(h.total); w.F32(h.x); w.F32(h.z); },
+            (w, peer) => { var h = _pvpHurt.GetValueOrDefault((byte)peer); w.VarU(h.seq); w.F32(h.total); w.F32(h.x); w.F32(h.z); w.U8(h.ff ? (byte)1 : (byte)0); },
             r =>
             {
-                uint seq = r.VarU(); float total = r.F32(), x = r.F32(), z = r.F32();
+                uint seq = r.VarU(); float total = r.F32(), x = r.F32(), z = r.F32(); bool ff = r.U8() != 0;
                 if (net.IsHost) return;
-                _pvpHurt[net.LocalPeer] = (seq, total, x, z); // istemci son aldigini yazar: ozet esit kalir
+                _pvpHurt[net.LocalPeer] = (seq, total, x, z, ff); // istemci son aldigini yazar: ozet esit kalir
                 if (!_pvpHurtInit) { _pvpHurtInit = true; _pvpHurtApplied = total; return; } // katilmadan onceki hasar sayilmaz
-                if (total > _pvpHurtApplied + 0.01f) _d.Player.Hurt(total - _pvpHurtApplied, new Vector3(x, _d.Player.GlobalPosition.Y, z));
+                if (total > _pvpHurtApplied + 0.01f)
+                {
+                    _d.Player.Hurt(total - _pvpHurtApplied, new Vector3(x, _d.Player.GlobalPosition.Y, z));
+                    if (ff) _d.Hud?.Hint(Loc.T("ff.hit"), 1.5f);
+                }
                 _pvpHurtApplied = Mathf.Max(_pvpHurtApplied, total);
             });
+        // Dost atesi dunya ayari host'tan (istemci mermisi takim arkadasina deger mi bilsin).
+        net.Register("friendly_fire", false, (w, peer) => w.U8(FriendlyFireOn ? (byte)1 : (byte)0), r => { bool on = r.U8() != 0; if (!net.IsHost) _ffNet = on; });
         net.On("pvp_hit", (actor, r) =>
         {
             byte target = r.U8(); float dmg = r.F32();
@@ -165,7 +208,23 @@ public sealed partial class RivalrySystem
         if (fail == null && !PvpSegmentHit(fc - dir * 1.5f, fc + dir * 0.2f, 0.1f, 5f)) fail = "segment missed foe";
         if (fail == null && PvpHits != hits0 + 1) fail = "open pvp refused";
         if (fail == null && _pvpHurt.GetValueOrDefault(foe.Peer).total < before + 4.9f) fail = "hurt not queued";
+        _ffForce = false;
         if (fail == null && mate != null && HostPvpHit(host, hp, mate.Peer, 5f) != RivalryVerdict.Friendly) fail = "teammate hit";
+        // Dost atesi acik: takim arkadasina hasar x mult, oldurme yagmasi kaydi yok.
+        string ffRes = "ff=skipped";
+        if (fail == null && mate != null)
+        {
+            _ffForce = true;
+            float m0 = _pvpHurt.GetValueOrDefault(mate.Peer).total; int h0 = PvpHits;
+            var fv = HostPvpHit(host, hp, mate.Peer, 10f);
+            float got = _pvpHurt.GetValueOrDefault(mate.Peer).total - m0;
+            if (fv != RivalryVerdict.Allowed || PvpHits != h0 + 1) fail = $"ff refused verdict={fv}";
+            else if (Mathf.Abs(got - 10f * FF.Mult) > 0.01f) fail = $"ff dmg={got:0.##} want={10f * FF.Mult:0.##}";
+            else if (_pvpLast.ContainsKey(mate.Peer)) fail = "ff kill tracked";
+            else if (!_pvpHurt.GetValueOrDefault(mate.Peer).ff) fail = "ff flag missing";
+            ffRes = $"ff=x{FF.Mult:0.##}";
+        }
+        _ffForce = null;
         int loot = 0; List<(string id, int count, int stars)> victimBefore = null;
         if (fail == null)
         {
@@ -179,7 +238,7 @@ public sealed partial class RivalrySystem
         foreach (var (t, x) in saved) t.OcakX = x;
         S.OpenPvp = pvp0;
         _d.Net.Flush();
-        return fail != null ? "fail pvp " + fail : $"ok pvp=closed/allowed/friendly loot={loot}";
+        return fail != null ? "fail pvp " + fail : $"ok pvp=closed/allowed/friendly loot={loot} {ffRes}";
     }
 
     static float SegDist(Vector3 a, Vector3 b, Vector3 p)

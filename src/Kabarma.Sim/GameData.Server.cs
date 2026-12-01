@@ -32,6 +32,8 @@ public sealed class ServerFile
     public string ResultFile { get; set; } = "server_results.log";
     public string RuntimeFile { get; set; } = "server_runtime.json";
     public bool Stdin { get; set; } = true;
+    /// <summary>Oyuncu-oyuncu dost atesi (GDD 22.1). null: dunya ayari, o da yoksa net.json friendlyFire.enabled.</summary>
+    public bool? FriendlyFire { get; set; }
     public ServerPingDef Ping { get; set; } = new();
     public ServerSteamDef Steam { get; set; } = new();
 }
