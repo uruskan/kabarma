@@ -41,7 +41,7 @@ dilcekisme (Çekişme bağlantısı, 10 dil, dost ateşi) bitti ve arşivlendi.
 
 ## 4. Bütçe (ayrıntı ve güncel değer: `F:\KabarmaUretim\bakiye.md`)
 
-- **Tripo web:** başlangıç 26.735. 2 Aralık 00:20'de bakiye 22.365. Paylar:
+- **Tripo web:** başlangıç 26.735. 2 Aralık 02:10'da bakiye 20.300; harcamanın ~4.450'si canli'nin, ~1.500'ü nesne'nin. Devirde açık iş yok. Başlamamış onaylı işler: azman_bozuk `.b`, Köstebek ve Çamur `.3`. Paylar:
   - canli 8.000 (yaklaşık 5.000'i harcandı);
   - nesne 16.500;
   - yedek 2.235.
