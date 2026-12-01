@@ -44,9 +44,26 @@ public partial class HoldingUnitActor : Node3D
         var tint = Color.FromString("#" + (Def.Tint.Length > 0 ? Def.Tint : "B83A2A"), Palette.HoldingRed);
         var clips = _w.D.Data.PlayerAnims;
         string path = string.IsNullOrEmpty(clips.Model) ? "res://assets/models/player/player.glb" : clips.Model;
+        // canli: birimin kendi Tripo modeli (oyuncuyla ayni kemik adlari, pipeline/holding_rig.py); klipler oyuncudan takilir.
+        string own = Def.Role switch { "worker" => "holding_isci", "guard" => "holding_bekci", "elite" => "holding_ustabasi", "mechanic" => "holding_mekanik", "boss" => "holding_mudur", _ => "" };
+        bool ownModel = CreatureModels.Has(own) && ResourceLoader.Exists(path);
         if (ResourceLoader.Exists(path) && GD.Load<PackedScene>(path) is PackedScene scene)
         {
-            var model = scene.Instantiate<Node3D>();
+            var model = ownModel ? GD.Load<PackedScene>(CreatureModels.PathFor(own)).Instantiate<Node3D>() : scene.Instantiate<Node3D>();
+            if (ownModel)
+            {
+                var src = scene.Instantiate<Node3D>();
+                var srcAnim = src.FindChildren("*", "AnimationPlayer", true, false).OfType<AnimationPlayer>().FirstOrDefault();
+                var dst = model.FindChildren("*", "AnimationPlayer", true, false).OfType<AnimationPlayer>().FirstOrDefault();
+                if (dst == null) { dst = new AnimationPlayer { Name = "AnimationPlayer" }; model.AddChild(dst); }
+                if (srcAnim != null)
+                    foreach (var ln in srcAnim.GetAnimationLibraryList())
+                    {
+                        if (dst.HasAnimationLibrary(ln)) dst.RemoveAnimationLibrary(ln);
+                        dst.AddAnimationLibrary(ln, (AnimationLibrary)srcAnim.GetAnimationLibrary(ln).Duplicate(true));
+                    }
+                src.Free();
+            }
             _visual.AddChild(model);
             var meshes = model.FindChildren("*", "MeshInstance3D", true, false).OfType<MeshInstance3D>().ToList();
             Aabb? box = null;
@@ -55,7 +72,7 @@ public partial class HoldingUnitActor : Node3D
             if (box is Aabb a && a.Size.Y > 0.5f && a.Size.Y < 5f) { float s = h / a.Size.Y; model.Scale = Vector3.One * s; model.Position = new Vector3(0, -a.Position.Y * s, 0); }
             // Holding kirmizisi: modelin ustune yari saydam boya (yer tutucu; gercek tulum modeli uretim isteginde).
             var overlay = new StandardMaterial3D { AlbedoColor = new Color(tint, 0.55f), Transparency = BaseMaterial3D.TransparencyEnum.Alpha, ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded };
-            foreach (var mi in meshes) mi.MaterialOverlay = overlay;
+            if (!ownModel) foreach (var mi in meshes) mi.MaterialOverlay = overlay;
             _anim = model.FindChildren("*", "AnimationPlayer", true, false).OfType<AnimationPlayer>().FirstOrDefault();
             if (_anim != null) foreach (var c in clips.Clips) if (c.Loop && _anim.HasAnimation(c.Id)) _anim.GetAnimation(c.Id).LoopMode = Animation.LoopModeEnum.Linear;
         }

@@ -23,7 +23,8 @@ public partial class KocaPofuduk : AtaActor
         _frame = new Node3D { Name = "Frame" };
         Visual.AddChild(_frame);
         var def = D.Data.Creature("pofuduk");
-        _rig = CreatureRig.Load(def, D.Poses, _frame);
+        // canli: kendi Tripo govdesi (atalar.json rig) varsa o; yoksa olceklenmis Pofuduk.
+        _rig = CreatureModels.LoadRig("ata_" + Def.Id, Def.Rig, def.Swell, D.Poses, _frame) ?? CreatureRig.Load(def, D.Poses, _frame);
         _box = new Aabb(new Vector3(-0.5f, 0, -0.6f), new Vector3(1f, 1f, 1.2f));
         if (_rig != null)
         {

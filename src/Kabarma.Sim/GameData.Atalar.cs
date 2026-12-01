@@ -211,6 +211,8 @@ public sealed class AtaDef
     public float PowerSeconds { get; set; }
     public List<AtaPhaseDef> Phases { get; set; } = new();
     public AtaRewardDef Reward { get; set; } = new();
+    /// <summary>canli: Tripo govdesi (creatures.json rig bicimi). Yoksa ya da dosya yoksa koddan govde.</summary>
+    public RigDef? Rig { get; set; }
 }
 
 public sealed class AtalarFile

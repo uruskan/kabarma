@@ -138,6 +138,8 @@ public sealed class AzmanDef
     public string Decor { get; set; } = "";
     public string Color { get; set; } = "";
     public AzmanRewardDef Reward { get; set; } = new();
+    /// <summary>canli: Azman'in kendi Tripo govdesi (creatures.json rig bicimi). Yoksa Base turun govdesi ve kod susleri.</summary>
+    public RigDef? Rig { get; set; }
 }
 
 public sealed class AzmanFile
