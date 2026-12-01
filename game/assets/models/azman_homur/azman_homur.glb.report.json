@@ -1,0 +1,27 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\azman_homur\\canli__azman_homur__export.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\azman_homur\\azman_homur.glb",
+ "bones": 51,
+ "tris_before": 18912,
+ "tris_after": 11999,
+ "unweighted_verts": 0,
+ "verts": 19117,
+ "textures": {
+  "canli__azman_homur__export_basecolor": [
+   2048,
+   2048
+  ],
+  "canli__azman_homur__export_normal": [
+   2048,
+   2048
+  ],
+  "canli__azman_homur__export_rm": [
+   2048,
+   2048
+  ]
+ },
+ "clips": [
+  "walk"
+ ],
+ "size_kb": 3827
+}
