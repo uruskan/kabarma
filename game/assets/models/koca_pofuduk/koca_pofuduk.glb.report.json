@@ -1,0 +1,27 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\koca_pofuduk\\canli__koca_pofuduk__export.glb",
+ "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\koca_pofuduk\\koca_pofuduk.glb",
+ "bones": 37,
+ "tris_before": 18840,
+ "tris_after": 18840,
+ "unweighted_verts": 0,
+ "verts": 22572,
+ "textures": {
+  "canli__koca_pofuduk__export_basecolor": [
+   2048,
+   2048
+  ],
+  "canli__koca_pofuduk__export_normal": [
+   2048,
+   2048
+  ],
+  "canli__koca_pofuduk__export_rm": [
+   2048,
+   2048
+  ]
+ },
+ "clips": [
+  "walk"
+ ],
+ "size_kb": 3768
+}

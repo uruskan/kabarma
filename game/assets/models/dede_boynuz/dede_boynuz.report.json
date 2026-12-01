@@ -1,0 +1,214 @@
+{
+  "name": "dede_boynuz",
+  "label": "dede_boynuz",
+  "input": "F:\\KabarmaUretim\\tripo\\canli\\dede_boynuz\\canli__dede_boynuz__export.glb",
+  "class": "orta_yaratik",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "canli__dede_boynuz__export_basecolor.jpg": [
+          1024,
+          1024
+        ],
+        "canli__dede_boynuz__export_rm.jpg": [
+          1024,
+          1024
+        ],
+        "canli__dede_boynuz__export_normal.png": [
+          1024,
+          1024
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 2048
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 7740,
+      "budget": 8000,
+      "class": "orta_yaratik",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": true,
+      "thin_share": 0.0168,
+      "allowed_share": 0.02,
+      "limit_m": 0.0779,
+      "stick_min_t_m": 0.0012,
+      "plate_share": 0.5509,
+      "faces_measured": 7739,
+      "old_bbox_min_ratio": 0.394,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 1
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_886a77d3-6316-4d47-8544-e0a81e732bce"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1983540,
+  "welded_verts": 47429,
+  "repair_before": {
+    "fan": 2,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 4,
+      "filled_faces": 4,
+      "fan": 2,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 6
+    },
+    {
+      "pass": 2,
+      "deleted_slivers": 4,
+      "filled_faces": 4,
+      "fan": 2,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 6
+    },
+    {
+      "pass": 3,
+      "deleted_slivers": 21,
+      "filled_faces": 5,
+      "fan": 1,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 4
+    },
+    {
+      "pass": 4,
+      "deleted_slivers": 9,
+      "filled_faces": 5,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 2
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 1024,
+  "tris": 7740,
+  "size_m": [
+    1.298,
+    0.512,
+    1.0
+  ],
+  "parts": 1,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 16.0,
+    "share": [
+      {
+        "color": "tones.wood_dark",
+        "hex": "7E5A48",
+        "share": 0.375
+      },
+      {
+        "color": "tones.soil",
+        "hex": "81605C",
+        "share": 0.305
+      },
+      {
+        "color": "tones.plant_dark",
+        "hex": "60845A",
+        "share": 0.184
+      },
+      {
+        "color": "altin_cayir.plant",
+        "hex": "7FA650",
+        "share": 0.123
+      },
+      {
+        "color": "tones.turnip_body",
+        "hex": "E1DACD",
+        "share": 0.004
+      },
+      {
+        "color": "tones.ground_dark",
+        "hex": "A88A52",
+        "share": 0.003
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\dede_boynuz\\dede_boynuz_icon.png",
+  "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\dede_boynuz\\dede_boynuz.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 7740,
+      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\dede_boynuz\\dede_boynuz.glb",
+      "tex": 1024
+    },
+    {
+      "level": 1,
+      "ratio": 0.5,
+      "tris": 3752,
+      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\dede_boynuz\\dede_boynuz_lod1.glb",
+      "tex": 512,
+      "census": {
+        "fan": 0,
+        "boundary": 0,
+        "wire": 0
+      }
+    },
+    {
+      "level": 2,
+      "ratio": 0.2,
+      "tris": 1500,
+      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\dede_boynuz\\dede_boynuz_lod2.glb",
+      "tex": 256,
+      "census": {
+        "fan": 0,
+        "boundary": 0,
+        "wire": 0
+      }
+    }
+  ],
+  "hull": {
+    "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\dede_boynuz\\dede_boynuz_hull.tres",
+    "points": 64,
+    "volume_m3": 0.3324,
+    "mesh_volume_m3": 0.0382,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": true
+}
