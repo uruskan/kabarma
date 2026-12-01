@@ -7,6 +7,27 @@
 
 Sahibin kararı 24 (18 Kasım 2026): ana oturum M2'den M7'ye sormadan ilerler; akışlar CLAUDE.md "M2 akışları" tablosunda. Sıra URETIM §6: M2 çekirdek sandbox → M3 Kabarma ve savaş → M4 dünya ve içerik → M5 çok oyunculu → M6 cila → M7 çıkış.
 
+### Durum (1 Aralık 2026): yeniden başlama
+
+- **Kararlar:** CLAUDE.md "1 Aralık 2026 kararları" (sahibin kararı 26): Tripossible programıyla Tripo'nun üretebildiği her varlık üretilir; ElevenLabs serbest; kodlama akışları Opus medium, ayak işi Sonnet.
+- **Akışlar:** dilcekisme, anamaya, canli, nesne, ses.
+- **Engel (sahipte):** Tripo API anahtarı (`tripo doctor`: 401) ve `.env` içindeki ElevenLabs anahtarı (401) geçersiz. Yenilenene dek akışlar istem, manifest ve hat hazırlar, harcama yapmaz.
+- **Varlık envanteri (main `1f80431`):** 47 `assets.json` satırının 44'ü yer tutucu, ama çoğunun gerçek .glb'si var. Kodla kurulan: 26 yaratığın 19'u ve 3 türün gövdesi, 6 Ata, 6 Azman, 5 Oyuk koruyucusu, 5 kule ve 4 tuzak (öteki 3+4 Blender betiği yer tutucusu), 6 aracın hepsi, 24 ekinin 23'ü, 174 yerleştirilebilirin yaklaşık 150'si. Kozmetik, Çapa başlığı ve Holding birimlerinin modeli denetlenmedi.
+
+### Durum (19 Kasım 2026, öğlen): sahip çalışmayı haftaya kadar durdurdu
+
+- **Yer:** main `ec84400`, origin'e push edildi. İki yarım iş origin'de ayrı dalda:
+  - `wip/ana-maya-botu`: Ana Maya zincir botu, 1. bölüm.
+  - `wip/dil-cekisme`: dil altyapısı, 10 dilde eşya adları, arayüz taşıma yarım. Çekişme'nin dört açığının düzeltmesi de burada; `coop` koşulmadı.
+- **M4:** 13 akışın hepsi main'de. URETIM M4 kabulündeki adet ve RecipeGraph maddeleri tamam. Başlangıçtan Ana Maya'ya hediyesiz bot eksik: yalnız Ata Taşı'na yürüyen bot var, tamamı WIP dalında. Sahibin her biyomu 30 dk oynaması bekliyor.
+- **M5:** sunucu, cekisme ve sekiz main'de. Opus bakışının bulduğu iki açık düzeltildi: yönetici kimliği ve devirde silinen çanta. Çekişme'nin on kuralı oyun yoluna yalnız WIP dalında bağlandı; haftaya ilk iş bu.
+- **M6:** arayuz, ogretici, steam ve denge main'de, dil WIP. Ses, müzik ve Suna seslendirmesi Kredi kuyruğunda (ElevenLabs, sahibin onayı). Performans turu en sonda.
+- **M7:** başlamadı. Mağaza, yayın ve demo işleri sahibin onayıyla.
+- **Görünüş:** ana karakter Tripo'dan (insan biçimli iskelet). Yaratıkların, Ataların, istasyonların ve araçların çoğu hâlâ kodla yapılmış yer tutucu.
+  - Homur pilotu hattı `pipeline/yaratik_rig.py` ile çalışıyor; tür başına yaklaşık 110 Tripo web kredisi, bakiye 1705.
+  - Öncelik: Sinsi, Dallı, Hu, Bozuk, Fındıkçı, Vıcık, Tosun, Vrak; sonra Atalar.
+- **Test düzeni:** akışlar yalnız `-Only build,sim` ve kendi Godot testlerini koşar. Tam koşu nöbetçi oturumun işi. Son tam koşuda bilinen kırmızı yok; `coop` yük altında ara ara sapıyor.
+- **Haftalık kullanım:** durdurulurken yaklaşık %70.
 ### Durum (18 Kasım 2026, öğleden sonra)
 
 - **M1:** main `9dd245a` sonrası. Teslimlerin çoğu main'de (Çapa elde, kemer ve Rust Üretim paneli, İnşa Planı, El Arabası iki elle, Suna'nın sesi, 75 ikon). Açık: `input_kbm`/`input_pad` testleri Taş Fırın ve Çivi adımında kırmızı (girdi); Taş Fırın ve ağaç modelleri (Tripo web, sahibin girişi); El Arabası LOD, çarpışma kabuğu ve rapor eski modeli anlatıyor, üçgen 14.747 > 14.000 (varlik); `kazma_isini_2` ~20 dB sessiz (ses); kapsül rampası pedin 0,4 m üstünde. 👤 his, 30 dk oynama, FPS, Megascans lisansı, ElevenLabs'teki 6 tasarlanmış ses.
@@ -38,6 +59,7 @@ Sahibin kararı 24 (18 Kasım 2026): ana oturum M2'den M7'ye sormadan ilerler; a
 
 | İstek | Hat | Adet | Tahmin | Durum |
 |---|---|---|---|---|
+| Suna M6 replikleri (ogretici), 12 adet, ElevenLabs, sahibin onayi. Kimlik, metin (TR ve EN) ve ton: `game/data/suna.json` `lines` (ornek: `tut_biyom_sis_korusu`, `tut_otomasyon_ilk`); dosya `assets/audio/voice/{dil}/{kimlik}.mp3` | ElevenLabs | 12 × 2 dil | — | sahibin onayi bekliyor (her kullanimda ayri onay; ses yokken altyazi calisir) |
 | Ağaçlar (meşe, huş, turuncu, koru, ladin, çalı) | Tripo web | 7 iş + 1 yeniden doku | 405 | üretildi (18 Kasım). Ham dosyalar `.tools/tripo_web/agaclar/`; bitki oturumu hattan geçirip bağlıyor |
 | Dalga 1: dev mantar, kütük, demir, reçine, güherçile, yuva, enkaz, oyuk ağzı | Tripo web | 8 iş + 1 yeniden doku | 460 | üretildi (18 Kasım). Ham dosyalar `.tools/tripo_web/dalga1/`, istemler `istemler.md`; bitki bağlıyor |
 | Homur (yaratık denemesi) | Tripo web | 1 iş + iskelet | 55 + ? | model üretildi, iskelet ve yaratik2 doğrulaması bekliyor; öteki 6 tür ve Atalar bundan sonra |
@@ -134,3 +156,5 @@ Ortak oyun (koşul 4) ve kayıt (koşul 5) M2 teslimidir. M1'deki hiçbir özell
 - 2026-11-19 ilerleme4: 24 is emri zinciri (#13-24, #37-48; 36/48), olcu kaynaklari (9 bagli, 15 sistem bekliyor), zincir odulleri dolaba ve kartlara bagli, katalog (23 tohum, 36 kozmetik), cark kozmetik odulu.
 
 - 2026-11-19 arayuz (M6): ayarlar sayfasi (arayuz boyu, renk korlugu suzgeci, sarsinti, altyazi ve boyu, tus atamalari), fotograf modu (P / Esc menusu), eski paneller tek Rust dilinde (UiPanels, Hud.Box). Renk korlugu: Machado tabanli daltonizasyon (gorsel dogrulama yalniz sahibin gozunde).
+
+- 2026-11-19 ogretici (M6): data/suna.json (12 replik TR ve EN, ceviri anahtari suna.<kimlik>, ton), Director.Ogretici.cs (8 sistem tetikleyicisi, bir kez, kayitta saklanir), SayLine suna.json'a duser. Ses: Kredi kuyrugunda.

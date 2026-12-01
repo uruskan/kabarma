@@ -11,13 +11,14 @@ Bu bölüm sahibin kurallarıdır ve yukarıdaki Genex sözleşmesiyle çelişti
 - Sıra: **önce belge, sonra veri, sonra kod** (URETIM §7). Belgeyle çelişen bir şey gerekiyorsa koda geçmeden önce dur ve raporla.
 - Kurallar motordan bağımsız `src/Kabarma.Sim` içinde ve testli; sayılar `game/data/*.json` içinde, kodda sihirli sayı yok.
 - Kilometre taşı sırası URETIM §6'dadır, ama **M1 kapısı kalktı** (sahibin kararı, 18 Kasım 2026, URETIM M1 kararı 22): oyunun tamamı hızla yapılır, sahip sonda oynar ve düzeltme ister. Efor yalnız medium/high (xhigh ve üstü yasak); test hafif, raporlar kısa.
-- **Sormadan ilerle (sahibin kararı, 18 Kasım 2026):** ana oturum taşları (M2 → M7) sahibe "devam edeyim mi" diye sormadan sırayla yapar; sahip sonda oynar. Sorulan yalnız şunlar: kredi tutarı, `git push`/yayın, sahibin dosyasını silmek. Model (sahibin kararı, 19 Kasım 2026, kullanım limiti): **varsayılan Sonnet 5.5**, akışlar ve alt ajanlar dahil; **Opus 5.5 medium** yalnız Sonnet'in takıldığı zor tasarım işinde; **Opus 5.5 high** yalnız ağ/ortak oyun, kayıt, yapı dengesi, yol bulma. Danışman (advisor) Fable kalır.
+- **Sormadan ilerle (sahibin kararı, 18 Kasım 2026):** ana oturum taşları (M2 → M7) sahibe "devam edeyim mi" diye sormadan sırayla yapar; sahip sonda oynar. Sorulan yalnız şunlar: `git push`/yayın, sahibin dosyasını silmek (1 Aralık 2026'dan beri kredi tutarı sorulmaz, bkz. "1 Aralık 2026 kararları"). Model (sahibin kararı 26, 1 Aralık 2026; 19 Kasım'daki "varsayılan Sonnet" kuralının yerine): **kodlama ve tasarım işi yapan akışlar Opus 5.5 medium**; zekâ gerektirmeyen ayak işi (test koşusu, log taraması, veri girişi, tarayıcı sürme, indirme, dosya taşıma, `integrate.ps1`) **Sonnet 5.5 medium/high** alt ajanında. Danışman (advisor) Fable kalır.
 - "Bitti" = PLAN §7.2'nin altı koşulu. Raporda her koşulu ayrı yaz: geçti / kısmen / yok / M2'de (ortak oyun yarısı ve kayıt, URETIM §6 M1 kapsamı). Sahibin yargısına kalanları (his, dinleme, 30 dk oynama, RTX 2070S FPS) asla "geçti" diye yazma; "sahibin onayını bekliyor" yaz.
 - M1 kapsamı ve kararları: `docs/URETIM.md` §6 "M1 kapsamı ayrıntısı" ve "M1 kararları" tabloları. Önce bunları oku.
 - Yer tutucu varlıklar `data/` içinde işaretlenir (URETIM §3).
 
 ## Para ve dış dünya
 
+- **1 Aralık 2026'dan beri Tripo ve ElevenLabs için bu madde ve altındaki ElevenLabs maddesi yerine "1 Aralık 2026 kararları" geçerlidir** (sahibin kararı 26). Genex için eski kural sürer.
 - **Kredi harcayan hiçbir üretimi sahibin o tutara açık onayı olmadan başlatma** (Genex, Tripo API, Tripo web, ElevenLabs). Önce ne, kaç adet, hangi havuz, kaç kredi; sonra onay. Alt oturumlar ve alt ajanlar **hiç kredi harcamaz**; ihtiyacı listeleyip ana oturuma bildirir. **İstisna (sahibin kararı, 19 Kasım 2026):** onaylı Tripo web bakiyesi içindeki tarayıcı üretimini ana oturumun başlattığı bir Sonnet alt ajanı yapar; ana oturum adedi ve tavanı verir, harcamayı izler.
 - `.env` içindeki ElevenLabs anahtarı her kullanımda ayrı onay ister. Alt oturumlar `.env`'i okumaz. Anahtar hiçbir çıktıya yazılmaz.
 - `git push`, yayınlama, mağaza işlemleri yalnızca sahibin açık onayıyla.
@@ -201,3 +202,30 @@ M6 (URETIM §6): cila. Yeni oynanış içeriği yok. Kurallar M5 ile aynı. Kred
 | ogretici | Sonnet 5.5 | Öğretici ve Suna'nın bütün replikleri (TR ve EN metin; ses kaydı kredi kuyruğuna). Dosyalar: `scenario.json`, `Director.Scenario.cs`, yeni `data/suna.json` |
 | steam | Sonnet 5.5 | Başarımlar (Steam), Steam Cloud, zengin durum bilgisi; Steam yokken sessizce geçer. Dosyalar: yeni `game/scripts/steam/`, `achievements.json`'a satır |
 | denge | Sonnet 5.5 high | Simülasyonla denge turu (ekonomi, Kabarma KS eğrisi, yaratık ve Ata canları); sayılar `data/*.json`'da, gerekçe `docs/` altında bir denge notunda |
+
+**Steam bağlanma notu (steam, M6):** `game/scripts/steam/SteamService.cs` Director'ın çocuğudur (`Director.Progress.cs` bir satır). Başarım: `State.Achievements.UnlockedEvent` → yerel defter `user://steam_state.json` (Steam olsun olmasın, otomasyonda `user://test/`), Steam açıkken `SteamUserStats.SetAchievement(id)` (API adı = `achievements.json` id'si, `steam.json` `achievements.apiPrefix`); yeni başarım eklemek `achievements.json`'a bir satırdır, kod gerekmez. Bulut: kayıt kökü altındaki yuva ve karakter dosyaları (yedekler hariç) her kayıttan sonra bulutta güncellenir, açılışta daha yeni olan iner (`SteamService.PullOnBoot`, `Main._Ready` bir satır; kural `SteamCloudRules`). Zengin durum 15 sn'de bir: biyom · KS · oyuncu · gündüz/gece (`steam.json` `presence`). Steam yoksa hiçbiri hata vermez. Test: `--test=steamsvc` (`-Only steamsvc`); Steam açıkken elle `--steam_on` ile.
+
+## 1 Aralık 2026 kararları (sahibin kararı 26) ve varlık akışları
+
+Sahip 19 Kasım'daki aradan sonra işi yeniden başlattı. Bu bölüm, çeliştiği yerde yukarıdaki kuralların yerine geçer.
+
+- **Yönetim:** kod tabanının amacı ve yapısı ana oturumun kararıdır ("this codebase is yours"). Ana oturum yönetir; iş akışlarda yürür. Sahip sonda oynar ve düzeltme ister.
+- **Tripo (Tripossible programı):** Tripo'nun üretebildiği **her** varlık Tripo'ya üretilir: yaratıklar, evcil hayvanlar, Atalar, Azmanlar, koruyucular, Holding birimleri, oyuncu ve kozmetik klipleri, istasyonlar, yerleştirilebilirler, kuleler, tuzaklar, araçlar, ekinler, Çapa başlıkları, kozmetik modelleri, kaynak eşyaları, biyom süsleri. Harcama önceden onaylı. Ana oturumun verdiği adet ve kredi tavanı içinde akışlar ve alt ajanlar da harcar.
+  - **Defter:** her iş `pipeline/tripo/ledger_<akış>.jsonl` dosyasına bir satır yazar: varlık kimliği, istem, görev kimliği, havuz, kredi, durum. Yarım iş görev kimliğiyle sürdürülür (`tripo task`), **asla yeniden gönderilmez**, çünkü yeniden göndermek iki kez faturalanır.
+  - **Sıra:** önce `--dry-run`; API'de `tripo batch` manifestleri (`pipeline/tripo/*.yaml`) kullanılır. Tripo web'de aynı anda tek tarayıcı sürücüsü olur (sıra: canli, sonra nesne). Sahibin İndirilenler klasöründe yalnız kendi dışa aktardığın dosyaya dokunulur; dosya üçgen sayısıyla ya da görüntüyle doğrulanır.
+  - **Ham çıktılar:** `F:\KabarmaTripo\<akış>\<grup>\` altına gider, C: diskine gitmez (C: dolu). Oyuna giren dosyalar hattan (`clean_asset.py`, `yaratik_rig.py`) geçer.
+  - **Oyun geometrisi değişmez:** yeni model, yerine geçtiği yer tutucunun ayak izini, çarpışmasını ve etkileşim noktalarını korur. Hareketli parçalar (kule başı, kapak, kol) `tripo mesh segment` ile ayrılır.
+  - **Tripo'ya gitmeyenler (gerekçeli):** 112 parçalı yapı seti (tam ölçülü, birbirine oturan parçalar; Blender betiği), arazi, su ve gökyüzü shader'ları, efektler (shader ve parçacık), arayüz ikonları (modelden çizilir), döşenen dokular (`F:\Assets` kitaplığı).
+- **ElevenLabs:** sahip serbest kullanım izni verdi. `ses` akışı `.env` anahtarını okuyabilir, başka akış okumaz. Anahtar hiçbir çıktıya yazılmaz.
+- **Hâlâ sorulanlar:** `git push`, yayın ve mağaza işleri, sahibin dosyasını silmek.
+- **Makine:** aynı anda en çok 4–5 akış ve 2 Godot. C: diski dar: worktree'ler işi bitince arşivlenir.
+
+| Akış | Model | Kaynak dal | Sahip olduğu dosyalar ve işler |
+|---|---|---|---|
+| dilcekisme | Opus medium | `wip/dil-cekisme` | Çekişme'nin on kuralının oyun yoluna bağlanması ve `--test=coop`; 10 dil (TEKNIK §12): `Loc*.cs`, `game/locale/`, `Rivalry*`, arayüz metinlerinin anahtara taşınması. Bütün arayüz metnine dokunduğu için **ilk yeşil noktada erken** main'e alınır |
+| anamaya | Opus medium | `wip/ana-maya-botu` | M4 kabul botu: başlangıçtan Ana Maya'ya hediyesiz bot (`Bot.AnaMaya*.cs`, AtaTest gömülü mod) |
+| canli | Opus medium | main | Tripo ile bütün canlılar: ICERIK §3 yaratıklar ve Holding birimleri, 8 evcil tür, §4 Atalar, Azmanlar ve Oyuk koruyucuları, oyuncunun eksik klipleri ve jestler; model, iskelet, klip, yerine geçirme. Dosyalar: `pipeline/tripo/` (canli manifestleri), `yaratik_rig.py`, `rig_bird.py`, `game/assets/models/creatures/`, `creatures.json`/`atalar.json`/`azman.json`/`oyuk.json`/`holding.json` model satırları, gövde kuran kod (`CreatureBody`, `bodies.json`, Ata ve Azman görünüşü), `data/assets.json` satırları |
+| nesne | Opus medium | main | Tripo ile cansız her şey: ICERIK §11 istasyonlar, §12 parçalar ve `placeables.json`'daki yerleştirilebilirler, §13 kuleler ve tuzaklar, §14 araçlar ve eklentiler, §5 ekinler (büyüme evreleri), §6 Çapa başlıkları, §16 kozmetik modelleri, §2 kaynak eşyaları, dört yeni biyomun süsleri. Dosyalar: `pipeline/tripo/` (nesne manifestleri), `clean_asset.py`, `game/assets/models/` (creatures hariç), `Station.Visuals*.cs`, `VehicleBodies.cs`, `FarmView.Meshes*`, kule ve tuzak görünüşü, `data/assets.json` satırları |
+| ses | Opus medium | main | ElevenLabs ile bütün ses: SANAT-SES ses listesi (çeşitlemeli SFX), müzik (biyom, gece, Ata, katmanlar), Suna'nın bütün replikleri TR ve EN, yaratık ve Ata sesleri. Dosyalar: `Sfx.cs`, `data/audio.json`, `pipeline/eleven.py`, `pipeline/audio_qc.py`, `pipeline/licenses.md`, `assets/audio/` |
+
+`canli` ve `nesne` aynı dosyaya (`data/assets.json`, `pipeline/tripo/`) yalnız satır ekleyerek ve kendi adlı dosyalarıyla dokunur. Sonraki işler sırayla: tam test nöbetçisi (Sonnet), performans turu (en son), M7 (mağaza ve yayın sahibin onayıyla).
