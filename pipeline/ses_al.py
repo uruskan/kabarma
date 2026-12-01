@@ -114,7 +114,7 @@ def target(job_id):
     if kind == "music":
         name = asset.removeprefix("muzik_")
         return "music", AUDIO / "music", name, name
-    if kind == "tts":
+    if kind.startswith("tts"):  # tts2...: yeniden uretim (ayni hedef)
         if asset == "suna_probe":
             return "probe", None, None, asset
         _, lang, line = asset.split("_", 2)

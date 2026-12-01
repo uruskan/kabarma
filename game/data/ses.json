@@ -442,8 +442,9 @@
    "volumeDb": -6,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 1
+   "placeholder": false,
+   "batch": 1,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ui_panel_ac",
@@ -455,8 +456,9 @@
    "volumeDb": -6,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 1
+   "placeholder": false,
+   "batch": 1,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ui_sec",

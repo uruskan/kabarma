@@ -1,0 +1,190 @@
+{
+ "ses/suna_en_tut_arac_ilk/tts": {
+  "files": [
+   "game/assets/audio/voice/en/tut_arac_ilk.mp3"
+  ],
+  "time": "2026-12-01T19:55:03Z",
+  "credits": 90
+ },
+ "ses/suna_en_tut_ata_ilk/tts": {
+  "files": [
+   "game/assets/audio/voice/en/tut_ata_ilk.mp3"
+  ],
+  "time": "2026-12-01T19:55:03Z",
+  "credits": 90
+ },
+ "ses/suna_en_tut_biyom_ayaz_yaylasi/tts": {
+  "files": [
+   "game/assets/audio/voice/en/tut_biyom_ayaz_yaylasi.mp3"
+  ],
+  "time": "2026-12-01T19:48:48Z",
+  "credits": 25
+ },
+ "ses/suna_en_tut_biyom_gobek/tts": {
+  "files": [
+   "game/assets/audio/voice/en/tut_biyom_gobek.mp3"
+  ],
+  "time": "2026-12-01T19:52:18Z",
+  "credits": 129
+ },
+ "ses/suna_en_tut_biyom_isil_sazlik/tts": {
+  "files": [
+   "game/assets/audio/voice/en/tut_biyom_isil_sazlik.mp3"
+  ],
+  "time": "2026-12-01T19:48:48Z",
+  "credits": 25
+ },
+ "ses/suna_en_tut_biyom_kizil_kanyon/tts": {
+  "files": [
+   "game/assets/audio/voice/en/tut_biyom_kizil_kanyon.mp3"
+  ],
+  "time": "2026-12-01T19:48:48Z",
+  "credits": 25
+ },
+ "ses/suna_en_tut_biyom_sis_korusu/tts": {
+  "files": [
+   "game/assets/audio/voice/en/tut_biyom_sis_korusu.mp3"
+  ],
+  "time": "2026-12-01T19:40:47Z",
+  "credits": 0
+ },
+ "ses/suna_en_tut_cekisme_ilk/tts": {
+  "files": [
+   "game/assets/audio/voice/en/tut_cekisme_ilk.mp3"
+  ],
+  "time": "2026-12-01T19:56:22Z",
+  "credits": 90
+ },
+ "ses/suna_en_tut_istasyon_ilk/tts": {
+  "files": [
+   "game/assets/audio/voice/en/tut_istasyon_ilk.mp3"
+  ],
+  "time": "2026-12-01T19:52:18Z",
+  "credits": 129
+ },
+ "ses/suna_en_tut_ks_2/tts": {
+  "files": [
+   "game/assets/audio/voice/en/tut_ks_2.mp3"
+  ],
+  "time": "2026-12-01T19:55:03Z",
+  "credits": 90
+ },
+ "ses/suna_en_tut_otomasyon_ilk/tts": {
+  "files": [
+   "game/assets/audio/voice/en/tut_otomasyon_ilk.mp3"
+  ],
+  "time": "2026-12-01T19:52:18Z",
+  "credits": 129
+ },
+ "ses/suna_en_tut_tuzuk_ilk/tts": {
+  "files": [
+   "game/assets/audio/voice/en/tut_tuzuk_ilk.mp3"
+  ],
+  "time": "2026-12-01T19:56:22Z",
+  "credits": 90
+ },
+ "ses/suna_probe/tts": {
+  "files": [
+   "F:\\KabarmaUretim\\ses\\ses\\suna_probe\\ses__suna_probe__tts.mp3"
+  ],
+  "time": "2026-12-01T19:17:08Z",
+  "note": "Suna ses denemesi"
+ },
+ "ses/suna_tr_tut_arac_ilk/tts": {
+  "files": [
+   "game/assets/audio/voice/tr/tut_arac_ilk.mp3"
+  ],
+  "time": "2026-12-01T19:52:18Z",
+  "credits": 129
+ },
+ "ses/suna_tr_tut_ata_ilk/tts": {
+  "files": [
+   "game/assets/audio/voice/tr/tut_ata_ilk.mp3"
+  ],
+  "time": "2026-12-01T19:55:03Z",
+  "credits": 90
+ },
+ "ses/suna_tr_tut_biyom_gobek/tts": {
+  "files": [
+   "game/assets/audio/voice/tr/tut_biyom_gobek.mp3"
+  ],
+  "time": "2026-12-01T19:48:48Z",
+  "credits": 25
+ },
+ "ses/suna_tr_tut_biyom_isil_sazlik/tts": {
+  "files": [
+   "game/assets/audio/voice/tr/tut_biyom_isil_sazlik.mp3"
+  ],
+  "time": "2026-12-01T19:44:58Z",
+  "credits": 0
+ },
+ "ses/suna_tr_tut_biyom_kizil_kanyon/tts": {
+  "files": [
+   "game/assets/audio/voice/tr/tut_biyom_kizil_kanyon.mp3"
+  ],
+  "time": "2026-12-01T19:48:48Z",
+  "credits": 25
+ },
+ "ses/suna_tr_tut_biyom_sis_korusu/tts": {
+  "files": [
+   "game/assets/audio/voice/tr/tut_biyom_sis_korusu.mp3"
+  ],
+  "time": "2026-12-01T19:40:09Z",
+  "credits": 0
+ },
+ "ses/suna_tr_tut_cekisme_ilk/tts": {
+  "files": [
+   "game/assets/audio/voice/tr/tut_cekisme_ilk.mp3"
+  ],
+  "time": "2026-12-01T19:56:22Z",
+  "credits": 90
+ },
+ "ses/suna_tr_tut_istasyon_ilk/tts": {
+  "files": [
+   "game/assets/audio/voice/tr/tut_istasyon_ilk.mp3"
+  ],
+  "time": "2026-12-01T19:52:18Z",
+  "credits": 129
+ },
+ "ses/suna_tr_tut_ks_2/tts": {
+  "files": [
+   "game/assets/audio/voice/tr/tut_ks_2.mp3"
+  ],
+  "time": "2026-12-01T19:55:03Z",
+  "credits": 90
+ },
+ "ses/suna_tr_tut_otomasyon_ilk/tts": {
+  "files": [
+   "game/assets/audio/voice/tr/tut_otomasyon_ilk.mp3"
+  ],
+  "time": "2026-12-01T19:52:18Z",
+  "credits": 129
+ },
+ "ses/suna_tr_tut_tuzuk_ilk/tts": {
+  "files": [
+   "game/assets/audio/voice/tr/tut_tuzuk_ilk.mp3"
+  ],
+  "time": "2026-12-01T19:55:03Z",
+  "credits": 90
+ },
+ "ses/ui_panel_ac/sfx": {
+  "files": [
+   "game/assets/audio/sfx/ui_panel_ac_1.mp3",
+   "game/assets/audio/sfx/ui_panel_ac_2.mp3",
+   "game/assets/audio/sfx/ui_panel_ac_3.mp3",
+   "game/assets/audio/sfx/ui_panel_ac_4.mp3"
+  ],
+  "time": "2026-12-01T20:12:08Z",
+  "credits": 8
+ },
+ "ses/ui_tik/sfx": {
+  "files": [
+   "game/assets/audio/sfx/ui_tik_1.mp3",
+   "game/assets/audio/sfx/ui_tik_2.mp3",
+   "game/assets/audio/sfx/ui_tik_3.mp3",
+   "game/assets/audio/sfx/ui_tik_4.mp3"
+  ],
+  "time": "2026-12-01T20:02:32Z",
+  "credits": 8
+ }
+}
