@@ -19,11 +19,14 @@ public partial class NetSync
     readonly Dictionary<byte, CraftQueue> _hand = new();
     readonly Dictionary<StationQueue, byte> _stationOwner = new();
     const float ChestTol = 0.3f;
+    uint _feastSeq, _feastSeen;
+    string _feastFood = "";
 
     void RegisterStations()
     {
         Register("craft", true, WriteCraft, ReadCraft);
         Register("chests", false, WriteChests, ReadChests);
+        Register("feast", false, WriteFeast, ReadFeast);
         On("craft", HostCraft);
         On("craftcancel", HostCraftCancel);
         On("stcancel", HostStationCancel);
@@ -176,10 +179,42 @@ public partial class NetSync
         else a.Bag.MoveTo(f.Storage, item, n);
     }
 
+    /// <summary>Kooperatif Ziyafeti ("table" yemegi): host tum ekibe ayni yemegi yayar.</summary>
+    public void BroadcastFeast(string foodId)
+    {
+        if (!IsHost || string.IsNullOrEmpty(foodId)) return;
+        _feastSeq++;
+        _feastFood = foodId;
+        Flush();
+    }
+
+    void WriteFeast(NetWriter w, int peer) { w.VarU(_feastSeq); w.Str(_feastFood); }
+
+    void ReadFeast(NetReader r)
+    {
+        uint seq = r.VarU();
+        string id = r.Str();
+        if (seq <= _feastSeen || string.IsNullOrEmpty(id)) return;
+        _feastSeen = seq;
+        if (D.State.Wardrobe.Flag("no_food")) return;
+        var ff = T.Foods.FirstOrDefault(x => x.Id == id);
+        if (ff == null) return;
+        D.State.Food.Eat(ff, D.State.Wardrobe.Mult("food_time"));
+        D.Hud?.Big(ff.Name, Palette.Warning, 2.2f);
+    }
+
     void HostEat(NetActor a, NetReader r)
     {
         string food = r.Str();
-        if (!T.IsFood(food) || !a.Bag.Remove(food, 1)) Reject(a, "eat");
+        bool allowed = T.IsFood(food) || Director.IsRobotBattery(food);
+        if (!allowed || !a.Bag.Remove(food, 1)) { Reject(a, "eat"); return; }
+        var ff = T.Foods.FirstOrDefault(x => x.Id == food);
+        if (ff != null && ff.Effect("table") > 0f)
+        {
+            if (!D.State.Wardrobe.Flag("no_food")) D.State.Food.Eat(ff, D.State.Wardrobe.Mult("food_time"));
+            D.Hud?.Big(ff.Name, Palette.Warning, 2.2f);
+            BroadcastFeast(ff.Id);
+        }
     }
 
     // ---------------------------------------------------------------- bolumler

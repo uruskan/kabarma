@@ -47,15 +47,55 @@ public partial class Director
 
     public bool EatFood(FoodDef ff)
     {
+        if (State.Wardrobe.Flag("no_food")) { Hud.Hint(Loc.T("dir.hint_robot_no_food"), 2f); return false; } // Robot Kahya: yemek yiyemez, akuyle sarj olur
         if (State.Backpack.Count(ff.Id) <= 0) { Hud.Hint(Loc.T("dir.hint_none_left", ff.Name), 1f); return false; }
-        if (!State.Food.Eat(ff)) { Hud.Hint(Loc.T("dir.hint_food_slots_full"), 1.2f); return false; }
+        if (!State.Food.Eat(ff, State.Wardrobe.Mult("food_time"))) { Hud.Hint(Loc.T("dir.hint_food_slots_full"), 1.2f); return false; } // Asci: sure +%30
         State.Backpack.Remove(ff.Id, 1);
-        Net?.ForwardEat(ff.Id); // ortak: istemcinin cantasi host'ta
+        float chargeAdd = ff.Effect("chargeAdd");
+        if (chargeAdd > 0f) AbilityRules.AddCharge(Data.Abilities, State.Abilities.Local, chargeAdd); // Pancar Tatlisi: +25 sarj
+        Net?.ForwardEat(ff.Id); // ortak: istemcinin cantasi host'ta; "table" ise tum ekibe yayilir
+        if (ff.Effect("table") > 0f) { Net?.BroadcastFeast(ff.Id); Hud.Big(ff.Name, Palette.Warning, 2.2f); } // Kooperatif Ziyafeti
+        ApplyFoodEffects();
         Sfx.Play("pickup", null, -2f);
         Hud.Hint(Loc.T("dir.hint_ate", ff.Name), 1.5f);
         GD.Print($"ATE {ff.Id}");
         Events.RaiseAte(ff.Id);
         return true;
+    }
+
+    /// <summary>Robot Kahya'nin cantadan sarj olabildigi aku esyalari.</summary>
+    public static bool IsRobotBattery(string id) => id is "aku_hucresi" or "aku_mk1";
+
+    /// <summary>Robot Kahya uye pasifi: yemek yerine cantadaki Aku Hucresi / Aku Mk1 ile sarj olur (can, dayaniklilik, sarj ve 20 dk guc).</summary>
+    public bool ChargeRobotBattery(string itemId = "aku_hucresi")
+    {
+        if (!State.Wardrobe.Flag("no_food") || !IsRobotBattery(itemId)) return false;
+        if (State.Backpack.Count(itemId) <= 0) { Hud.Hint(Loc.T("dir.hint_none_left", ItemNames.Of(itemId)), 1.2f); return false; }
+        if (!State.Food.Eat(FoodBuffs.RobotBatteryBuff, State.Wardrobe.Mult("food_time"))) { Hud.Hint(Loc.T("dir.hint_food_slots_full"), 1.2f); return false; }
+        State.Backpack.Remove(itemId, 1);
+        Net?.ForwardEat(itemId);
+        FinishRobotCharge(itemId);
+        return true;
+    }
+
+    /// <summary>Robot Kahya: yerlestirilmis guc agi akusunden (PowerSystem, 50 Wh) ucretsiz sarj.</summary>
+    public bool ChargeRobotFromPower()
+    {
+        if (!State.Wardrobe.Flag("no_food")) return false;
+        if (!State.Food.Eat(FoodBuffs.RobotBatteryBuff, State.Wardrobe.Mult("food_time"))) { Hud.Hint(Loc.T("dir.hint_food_slots_full"), 1.2f); return false; }
+        FinishRobotCharge("power");
+        return true;
+    }
+
+    void FinishRobotCharge(string source)
+    {
+        ApplyFoodEffects();
+        if (Player != null) Player.Hp = Player.MaxHp + State.Food.BonusMaxHp;
+        State.Stamina.Refill();
+        AbilityRules.AddCharge(Data.Abilities, State.Abilities.Local, 50f);
+        Sfx.Play("pickup", null, 0f);
+        Hud.Hint(Loc.T("dir.hint_robot_charged"), 1.8f);
+        GD.Print($"ROBOT_CHARGE {source}");
     }
 
     /// <summary>Tab: envanter izgarasi (Hud.Inventory.cs; canta, kemer, 3 yemek yuvasi; ikinci sayfa Defter).</summary>

@@ -122,16 +122,16 @@ public sealed class HusbandryRules
         item == baseFood || (_crop != null && _crop.Alaca.Any(al => item == Genetics.AlacaItem(baseFood, al.Id)));
 
     /// <summary>
-    /// Sevdigi yemi yedirir (Alaca varyantlari dahil): guven 1/foodToTrust artar. Baska yem, yumurtadan cikan tur ya da tutulmamis yirtici
-    /// guven kazanmaz. Bu yemle evcillestiyse true.
+    /// Sevdigi yemi yedirir (Alaca varyantlari dahil): guven tameSpeedMult/foodToTrust artar (Coban x2). Baska yem,
+    /// yumurtadan cikan tur ya da tutulmamis yirtici guven kazanmaz. Bu yemle evcillestiyse true.
     /// </summary>
-    public bool Feed(PenAnimal a, string food)
+    public bool Feed(PenAnimal a, string food, float tameSpeedMult = 1f)
     {
         if (a.Tame) return false;
         var s = Species(a.Species);
         if (!MatchesFood(food, s.Food) || s.Tame == "egg") return false;
         if (s.Tame == "subdue" && !a.Bound) return false;
-        a.Trust = Math.Min(1f, a.Trust + 1f / Math.Max(1, s.FoodToTrust));
+        a.Trust = Math.Min(1f, a.Trust + Math.Max(1f, tameSpeedMult) / Math.Max(1, s.FoodToTrust));
         if (a.Tame && a.Role == "") a.Role = s.Roles.FirstOrDefault() ?? "";
         return a.Tame;
     }
@@ -171,11 +171,11 @@ public sealed class HusbandryRules
     /// <summary>Komutu dinleme olasiligi: obeyBase + U x obeyPerPoint (GDD 9.4: uysalligi dusuk bazen dinlemez).</summary>
     public float ObeyChance(PenAnimal a) => Math.Clamp(Def.Genes.ObeyBase + a.Genes.U * Def.Genes.ObeyPerPoint, 0f, 1f);
 
-    /// <summary>Komut verir (izle, bekle, saldir, don). Dinlediyse komut gecer ve true.</summary>
-    public bool Command(PenAnimal a, string cmd, RanchRng rng)
+    /// <summary>Komut verir (izle, bekle, saldir, don). Dinlediyse komut gecer ve true. alwaysObey: Nine pasifi.</summary>
+    public bool Command(PenAnimal a, string cmd, RanchRng rng, bool alwaysObey = false)
     {
         if (!a.Tame || Def.Commands.All(c => c.Id != cmd)) return false;
-        if (rng.Float() >= ObeyChance(a)) return false;
+        if (!alwaysObey && rng.Float() >= ObeyChance(a)) return false;
         a.Command = cmd;
         return true;
     }
@@ -218,8 +218,8 @@ public sealed class HusbandryRules
     public HappinessTier Tier(float happiness) =>
         Def.Happiness.Tiers.Where(t => happiness >= t.Min).OrderByDescending(t => t.Min).FirstOrDefault() ?? new HappinessTier();
 
-    /// <summary>Mutluluk hedefi: taban + karsilanan ihtiyaclarin agirliklari + o gunku okşama - gubre cezasi; 0-100.</summary>
-    public float Target(Needs n)
+    /// <summary>Mutluluk hedefi: taban + karsilanan ihtiyaclarin agirliklari + o gunku okşama + uye eki - gubre cezasi; 0-100.</summary>
+    public float Target(Needs n, float bonus = 0f)
     {
         var h = Def.Happiness;
         float W(string k) => h.Weights.GetValueOrDefault(k);
@@ -230,6 +230,7 @@ public sealed class HusbandryRules
         if (n.Space) t += W("space");
         if (n.Brush) t += W("brush");
         if (n.Petted) t += h.PetBonus;
+        t += bonus;
         t -= Math.Min(h.ManurePenaltyMax, n.Manure * h.ManurePenalty);
         return Math.Clamp(t, 0f, 100f);
     }

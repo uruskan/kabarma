@@ -119,6 +119,7 @@ public partial class Capa
         float dmg; bool crit;
         if (night != null) (dmg, crit) = night.RollHit(w, weak, z.Def.WeakPointMult);
         else { dmg = w.Damage; crit = false; }
+        dmg *= 1f + _d.State.Food.Effect("damage"); // yemek: Acili Ezme +%5 hasar
         dmg = ChipCombat.AdjustHit(_d.State.Chips, w.Id, dmg, ref crit, w.CritMult, _d.State.ChipRng); // Capa.Chips.cs: cip hasari ve kritigi
         if (_d.Net?.ForwardHit(z, dmg, crit, dir with { Y = 0 }, w.Knockback * s.KnockbackMult, weak, night != null && night.RollBurn() ? w.BurnSeconds : 0, night != null && night.RollFreeze() ? w.FreezeSeconds : 0) == true) { FeelHit(feel, at, crit ? Palette.Warning : color, crit, weak); return; } // ortak: istemcinin vurusu host'ta
         z.Hit(dmg, crit, dir with { Y = 0 }, w.Knockback * s.KnockbackMult, weak);
@@ -153,22 +154,35 @@ public partial class Crescent : Node3D
         _d = d; _dir = dir; _w = w; _s = s;
         _bounces = s.Bounces;
         _width = w.Width * s.SizeMult;
-        var mat = new StandardMaterial3D
+        if (d.State.Wardrobe.Flag("slipper"))
         {
-            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-            AlbedoColor = new Color(Palette.MayaTeal, 0.85f),
-            Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
-            EmissionEnabled = true, Emission = Palette.MayaTeal, EmissionEnergyMultiplier = w.Glow,
-            CullMode = BaseMaterial3D.CullModeEnum.Disabled,
-        };
-        _mesh = new MeshInstance3D
+            // dolap: Nine pasifi — Tirpan yerine donerek giden terlik firlatir (ICERIK §9)
+            var kit = new MeshKit();
+            kit.Pillow(new Vector3(0.32f, 0.08f, 0.68f) * s.SizeMult, MeshKit.At(0, 0, 0), Palette.Accent, 0.45f);
+            kit.Pillow(new Vector3(0.34f, 0.14f, 0.24f) * s.SizeMult, MeshKit.At(0, 0.08f * s.SizeMult, 0.1f * s.SizeMult), Palette.Warning, 0.45f);
+            _mesh = kit.Instance();
+            _mesh.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
+            AddChild(_mesh);
+        }
+        else
         {
-            Mesh = new TorusMesh { InnerRadius = _width * 0.42f, OuterRadius = _width * 0.5f, Rings = 16, RingSegments = 6 },
-            MaterialOverride = mat,
-            CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
-            Scale = new Vector3(1f, 0.6f, 0.45f),
-        };
-        AddChild(_mesh);
+            var mat = new StandardMaterial3D
+            {
+                ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+                AlbedoColor = new Color(Palette.MayaTeal, 0.85f),
+                Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
+                EmissionEnabled = true, Emission = Palette.MayaTeal, EmissionEnergyMultiplier = w.Glow,
+                CullMode = BaseMaterial3D.CullModeEnum.Disabled,
+            };
+            _mesh = new MeshInstance3D
+            {
+                Mesh = new TorusMesh { InnerRadius = _width * 0.42f, OuterRadius = _width * 0.5f, Rings = 16, RingSegments = 6 },
+                MaterialOverride = mat,
+                CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
+                Scale = new Vector3(1f, 0.6f, 0.45f),
+            };
+            AddChild(_mesh);
+        }
     }
 
     public override void _Ready() => LookDir();
@@ -211,11 +225,12 @@ public partial class Crescent : Node3D
                 }
             }
         }
-        _d.Wildlife?.ProjectileHit(GlobalPosition - _dir * step, GlobalPosition, _width * 0.5f + _w.HitRadius, _w.Damage * _s.SizeMult, _hitWild, _d.Data.Combat.WeaponType(_w.Id)); // yaratik2: gunduz yabanileri (Wildlife.Hits.cs)
-        _d.HoldingProjectileHit(GlobalPosition - _dir * step, GlobalPosition, _width * 0.5f + _w.HitRadius, _w.Damage * _s.SizeMult, _hitWild); // holding: kamp, birim, kervan (HoldingWorld.cs)
-        _d.Riv.PvpSegmentHit(GlobalPosition - _dir * step, GlobalPosition, _width * 0.5f + _w.HitRadius, _w.Damage * _s.SizeMult, _hitPvp); // Cekisme kural 3: delici, oyuncu basina bir kez
+        float wdmg = _w.Damage * _s.SizeMult * (1f + _d.State.Food.Effect("damage"));
+        _d.Wildlife?.ProjectileHit(GlobalPosition - _dir * step, GlobalPosition, _width * 0.5f + _w.HitRadius, wdmg, _hitWild, _d.Data.Combat.WeaponType(_w.Id)); // yaratik2: gunduz yabanileri (Wildlife.Hits.cs)
+        _d.HoldingProjectileHit(GlobalPosition - _dir * step, GlobalPosition, _width * 0.5f + _w.HitRadius, wdmg, _hitWild); // holding: kamp, birim, kervan (HoldingWorld.cs)
+        _d.Riv.PvpSegmentHit(GlobalPosition - _dir * step, GlobalPosition, _width * 0.5f + _w.HitRadius, wdmg, _hitPvp); // Cekisme kural 3: delici, oyuncu basina bir kez
         foreach (var t in _d.AtaTargetsNear(GlobalPosition, _width * 0.5f + _w.HitRadius)) if (_hitAta.Add(t)) _d.Capa.AtaWeaponHit("tirpan", _w, _s, t, t.Center, _dir, Palette.MayaTeal); // boss akisi
-        while (_d.Abilities?.GhostHitSegment(GlobalPosition - _dir * step, GlobalPosition, _width * 0.5f + _w.HitRadius, _w.Damage * _s.SizeMult, _hitGhost) == true) { } // gucler: hayaletler (abilities/AbilitySystem.cs)
+        while (_d.Abilities?.GhostHitSegment(GlobalPosition - _dir * step, GlobalPosition, _width * 0.5f + _w.HitRadius, wdmg, _hitGhost) == true) { } // gucler: hayaletler (abilities/AbilitySystem.cs)
         if (_traveled > _w.Range * _s.SizeMult * _d.TuzukNow.RangeMult) QueueFree();
     }
 }
@@ -289,11 +304,12 @@ public partial class Nail : Node3D
             QueueFree();
             return;
         }
-        if (_d.Wildlife != null && _d.Wildlife.ProjectileHit(from, GlobalPosition, _w.HitRadius * _s.SizeMult, _w.Damage * _s.SizeMult, type: _d.Data.Combat.WeaponType(_w.Id))) { QueueFree(); return; } // yaratik2: gunduz yabanileri
-        if (_d.HoldingProjectileHit(from, GlobalPosition, _w.HitRadius * _s.SizeMult, _w.Damage * _s.SizeMult)) { QueueFree(); return; } // holding: kamp, birim, kervan
-        if (_d.Riv.PvpSegmentHit(from, GlobalPosition, _w.HitRadius * _s.SizeMult, _w.Damage * _s.SizeMult)) { QueueFree(); return; } // Cekisme kural 3: oyuncu-oyuncu (RivalrySystem.Pvp.cs)
+        float ndmg = _w.Damage * _s.SizeMult * (1f + _d.State.Food.Effect("damage"));
+        if (_d.Wildlife != null && _d.Wildlife.ProjectileHit(from, GlobalPosition, _w.HitRadius * _s.SizeMult, ndmg, type: _d.Data.Combat.WeaponType(_w.Id))) { QueueFree(); return; } // yaratik2: gunduz yabanileri
+        if (_d.HoldingProjectileHit(from, GlobalPosition, _w.HitRadius * _s.SizeMult, ndmg)) { QueueFree(); return; } // holding: kamp, birim, kervan
+        if (_d.Riv.PvpSegmentHit(from, GlobalPosition, _w.HitRadius * _s.SizeMult, ndmg)) { QueueFree(); return; } // Cekisme kural 3: oyuncu-oyuncu (RivalrySystem.Pvp.cs)
         if (_d.AtaSegmentHit(from, GlobalPosition, _w.HitRadius * _s.SizeMult) is IAtaTarget ata) { _d.Capa.AtaWeaponHit("civi", _w, _s, ata, ata.Center, _dir, Palette.OffWhite); QueueFree(); return; } // boss akisi
-        if (_d.Abilities?.GhostHitSegment(from, GlobalPosition, _w.HitRadius * _s.SizeMult, _w.Damage * _s.SizeMult) == true) { QueueFree(); return; } // gucler: hayaletler
+        if (_d.Abilities?.GhostHitSegment(from, GlobalPosition, _w.HitRadius * _s.SizeMult, ndmg) == true) { QueueFree(); return; } // gucler: hayaletler
         if (GlobalPosition.Y < _d.World.HeightAt(GlobalPosition.X, GlobalPosition.Z) + _w.GroundOffset)
         {
             _d.Capa.FeelDebris("civi_zemin", GlobalPosition, Palette.Soil);

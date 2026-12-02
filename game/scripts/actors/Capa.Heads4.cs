@@ -51,7 +51,8 @@ public partial class Capa
 
     void Hit4(Node3D n, float dmg, Vector3 from, float knock, string damageType = null)
     {
-        dmg *= _d.TuzukMult(damageType); // Tuzuk Saganak: Ates etkisiz, Sok guclu (gece4)
+        dmg *= _d.TuzukMult(damageType) * (1f + _d.State.Food.Effect("damage")); // Tuzuk Saganak + yemek hasar eki (Acili Ezme)
+        knock *= _d.State.Wardrobe.Mult("push"); // dolap: Pehlivan itme +%30
         var dir = ((n.GlobalPosition - from) with { Y = 0 }).Normalized() * knock;
         if (n is Zipzip z) z.Hit(dmg, false, dir, dir.Length(), false);
         else { var k = Kabarans.Live.FirstOrDefault(x => x.Node == n); if (k != null) Kabarans.Hit(k, dmg, from, knock); }
@@ -61,6 +62,8 @@ public partial class Capa
     void HitAta4(IAtaTarget t, float dmg, Vector3 from, float knock, HeadDef def, StatusProc extraProcs = StatusProc.None)
     {
         if (t == null || !t.Alive || _d.Savas == null) return;
+        dmg *= 1f + _d.State.Food.Effect("damage");
+        knock *= _d.State.Wardrobe.Mult("push");
         var dtype = _d.Data.Combat.WeaponType(def.Id);
         var procs = extraProcs;
         if (def.BurnSeconds > 0f) procs |= StatusProc.Burn;
@@ -74,6 +77,7 @@ public partial class Capa
     /// <summary>Yabani yaratik, Holding birimi ve Cekisme/dost atesi yollarina M4 baslik isabeti.</summary>
     void HitWorld4(Vector3 from, Vector3 to, float radius, float dmg, HeadDef def)
     {
+        dmg *= 1f + _d.State.Food.Effect("damage");
         var dtype = _d.Data.Combat.WeaponType(def.Id);
         _d.Wildlife?.ProjectileHit(from, to, radius, dmg, type: dtype);
         _d.HoldingProjectileHit(from, to, radius, dmg);

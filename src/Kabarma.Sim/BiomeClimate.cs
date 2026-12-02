@@ -12,6 +12,10 @@ public sealed class ClimateContext
     public IReadOnlySet<string> Zones { get; init; } = new HashSet<string>();
     /// <summary>"shelter", "shade", "wet".</summary>
     public IReadOnlySet<string> Conditions { get; init; } = new HashSet<string>();
+    /// <summary>Robot Kahya uye pasifi: soguk, sicak, gaz ve Maya yanigindan etkilenmez.</summary>
+    public bool ClimateImmune { get; init; }
+    /// <summary>Etkin yemeklerin kismi/tam direnc toplamlari (heatResist, coldResist, poisonResist, mayaBurnResist).</summary>
+    public IReadOnlyDictionary<string, float>? FoodEffects { get; init; }
 }
 
 public readonly record struct HazardExposure(string Hazard, bool Resisted, float DrainPerSecond, bool BlocksStaminaRegen);
@@ -45,10 +49,27 @@ public sealed class BiomeClimate
             if (bh.When == "night" && !ctx.Night) continue;
             if (bh.Zone != "" && !ctx.Zones.Contains(bh.Zone)) continue;
             if (!_f.Hazards.TryGetValue(bh.Hazard, out var h)) continue;
-            bool resisted = h.Gear.Any(ctx.Gear.Contains) || h.Foods.Any(ctx.Foods.Contains) || h.Conditions.Any(ctx.Conditions.Contains);
-            list.Add(new HazardExposure(bh.Hazard, resisted, resisted ? 0f : h.DrainPerSecond, !resisted && h.BlocksStaminaRegen));
+            if (ctx.ClimateImmune) { list.Add(new HazardExposure(bh.Hazard, true, 0f, false)); continue; }
+            float foodResist = FoodResistFor(ctx.FoodEffects, bh.Hazard);
+            bool resisted = h.Gear.Any(ctx.Gear.Contains) || h.Foods.Any(ctx.Foods.Contains) || h.Conditions.Any(ctx.Conditions.Contains) || foodResist >= 1f;
+            float drain = resisted ? 0f : h.DrainPerSecond * MathF.Max(0f, 1f - foodResist);
+            list.Add(new HazardExposure(bh.Hazard, resisted, drain, !resisted && h.BlocksStaminaRegen));
         }
         return list;
+    }
+
+    static float FoodResistFor(IReadOnlyDictionary<string, float>? fx, string hazard)
+    {
+        if (fx == null) return 0f;
+        string? key = hazard switch
+        {
+            "heat" => "heatResist",
+            "cold" => "coldResist",
+            "toxic_gas" => "poisonResist",
+            "maya_burn" => "mayaBurnResist",
+            _ => null,
+        };
+        return key != null && fx.TryGetValue(key, out var v) ? Math.Clamp(v, 0f, 1f) : 0f;
     }
 
     /// <summary>Toplam can kaybi (sn basina) ve dayaniklilik yenilenmesi engelleniyor mu.</summary>

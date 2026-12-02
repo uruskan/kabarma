@@ -130,6 +130,17 @@ public partial class AudioTest : Node
         Check(cur == 0, $"radyo son istasyondan sonra kapanmadi: {cur}");
         radioNode.QueueFree();
 
+        // Suna ses dosyalari (TR ve EN): suna.json ve ses.json voiceKeys eksiksiz yuklenebilir.
+        int voiceOk = 0, voiceTotal = 0;
+        var voiceIds = data.Suna.Lines.Keys.Concat(a.VoiceKeys.Values).Distinct().ToList();
+        foreach (var lang in new[] { "tr", "en" })
+            foreach (var vid in voiceIds)
+            {
+                voiceTotal++;
+                if (ResourceLoader.Exists(a.VoicePath(lang, vid))) voiceOk++;
+                else Check(false, $"Suna sesi eksik: {lang}/{vid}");
+            }
+
         // Suna kismasi
         Sfx.Duck(true);
         await Wait(a.Radio.DuckFadeSeconds + 0.3);
@@ -139,7 +150,7 @@ public partial class AudioTest : Node
         Check(Mathf.Abs(Sfx.DuckLevel) < 0.1f, "kisma geri gelmedi");
 
         string ok = _fails.Count == 0 ? "ok" : "fail";
-        GD.Print($"AUDIO RESULT {ok} sounds={a.Sounds.Count} playable={playable} variant_files={files} buses={a.Buses.Count} layers_loaded={m.LayersLoaded}/{a.Music.Kabarma.Layers.Count} day_music={(m.DayLoaded ? "yes" : "no")}"
+        GD.Print($"AUDIO RESULT {ok} sounds={a.Sounds.Count} playable={playable} variant_files={files} buses={a.Buses.Count} layers_loaded={m.LayersLoaded}/{a.Music.Kabarma.Layers.Count} day_music={(m.DayLoaded ? "yes" : "no")} voices={voiceOk}/{voiceTotal}"
                  + (_fails.Count > 0 ? " :: " + string.Join("; ", _fails) : ""));
         // Calan sesler durmadan cikilirsa Godot cikista AudioStreamPlayback sizintisi yazar (Sfx.StopAll).
         Sfx.StopAll(GetTree().Root);

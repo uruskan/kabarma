@@ -66,6 +66,8 @@ public struct WildSense
     public bool Hit;
     public bool HasTarget;
     public float TargetX, TargetZ;
+    /// <summary>Gidak Kostumlu uye pasifi: otcul (shy/calm) yabaniler yaklasinca urkmez.</summary>
+    public bool HerbivoreCalm;
 }
 
 /// <summary>Adimin sonucu: gidilecek nokta, hiz, klip yuvasi ve olay.</summary>
@@ -181,8 +183,9 @@ public static class WildBrain
             return Out(WildMode.Flee, s.X + ax / l * 6f, s.Z + az / l * 6f, run, "run", prev != WildMode.Flee ? WildEvent.Fled : WildEvent.None);
         }
 
-        // Oyuncu cok yakin: urkek, sakin, yagmaci ve gececi kacar.
-        if (!predator && w.FleeRadius > 0 && pd < w.FleeRadius)
+        // Oyuncu cok yakin: urkek, sakin, yagmaci ve gececi kacar (Gidak Kostumlu otcullari urkutmez).
+        bool calmForPlayer = sense.HerbivoreCalm && w.Stance is WildStance.Shy or WildStance.Calm;
+        if (!predator && !calmForPlayer && w.FleeRadius > 0 && pd < w.FleeRadius)
         {
             Startle(w, h, sense.PlayerX, sense.PlayerZ);
             float ax = s.X - sense.PlayerX, az = s.Z - sense.PlayerZ;
@@ -238,7 +241,7 @@ public static class WildBrain
         }
 
         // Urkek: yakindaki oyuncuya basini kaldirip bakar.
-        if (w.AlertRadius > 0 && pd < w.AlertRadius && w.Stance is WildStance.Shy or WildStance.Raider)
+        if (w.AlertRadius > 0 && pd < w.AlertRadius && w.Stance is WildStance.Shy or WildStance.Raider && !(sense.HerbivoreCalm && w.Stance == WildStance.Shy))
             return Facing(Out(WildMode.Alert, s.X, s.Z, 0, "idle", prev != WildMode.Alert ? WildEvent.Alerted : WildEvent.None), sense.PlayerX, sense.PlayerZ);
 
         // Dolasma: suruyle yurur, varinca bekler / otlar / dinlenir.

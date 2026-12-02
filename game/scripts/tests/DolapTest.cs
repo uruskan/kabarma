@@ -101,9 +101,49 @@ public partial class DolapTest : Node
         W.Unlock("member", "arici"); W.SetMember("arici");
         Check(Mathf.IsEqualApprox(_d.Data.Crops.Genetics.MutationMult, 1.5f), "Arici: mutasyon x1,5");
         W.Unlock("member", "gidak_kostumlu"); W.SetMember("gidak_kostumlu");
-        Check(P.Glide && Mathf.IsEqualApprox(_d.Data.Crops.Genetics.MutationMult, 1f), "Gidak Kostumlu: suzulme, Arici etkisi kalkti");
+        Check(P.Glide && W.Flag("herbivore_calm") && Mathf.IsEqualApprox(_d.Data.Crops.Genetics.MutationMult, 1f), "Gidak Kostumlu: suzulme + otcul sakinligi, Arici etkisi kalkti");
+        W.Unlock("member", "coban"); W.SetMember("coban");
+        Check(Mathf.IsEqualApprox(_d.State.Ranch.HappinessBonus, 10f), $"Coban: mutluluk eki {_d.State.Ranch.HappinessBonus}");
+        FoodDef FoodOf(string id) => _d.Data.Tool.Foods.First(f => f.Id == id);
+        W.Unlock("member", "robot_kahya"); W.SetMember("robot_kahya");
+        _d.State.Backpack.Add("sebze_corbasi", 1);
+        Check(!_d.EatFood(FoodOf("sebze_corbasi")) && _d.State.Backpack.Count("sebze_corbasi") == 1, "Robot Kahya: yemek yiyemez");
+        _d.State.Backpack.Remove("sebze_corbasi", 1);
+        _d.State.Backpack.Add("aku_hucresi", 1);
+        Check(_d.ChargeRobotBattery("aku_hucresi") && _d.State.Food.Has("aku_hucresi") && _d.State.Backpack.Count("aku_hucresi") == 0, "Robot Kahya: aku hucresiyle sarj olur");
+        _d.State.Food.Load(Array.Empty<FoodSave>(), id => _d.Data.Tool.Foods.FirstOrDefault(f => f.Id == id));
+        _d.ApplyFoodEffects();
+        W.Unlock("member", "holding_firarisi"); W.SetMember("holding_firarisi");
+        Check(W.Flag("holding_day") && Mathf.IsEqualApprox(W.Mult("holding_parts"), 1.25f), "Holding Firarisi: gunduz + parca x1,25");
+        W.Unlock("member", "nine"); W.SetMember("nine");
+        Check(W.Flag("slipper") && W.Flag("animals_obey"), "Nine: terlik + itaat");
+        W.Unlock("member", "asci"); W.SetMember("asci");
+        Check(Mathf.IsEqualApprox(W.Mult("food_time"), 1.3f) && Mathf.IsEqualApprox(W.Effect("food_quality"), 1f), "Asci: sure + kalite");
         W.SetMember("cirak");
-        Check(!P.Glide, "Cirak: suzulme yok");
+        Check(!P.Glide && Mathf.IsZeroApprox(_d.State.Ranch.HappinessBonus), "Cirak: suzulme ve Coban eki kalkti");
+
+        // Yemek etkileri: gece gorusu (mantar_sote), Gosteri yavaslama (baklava), ustalik (bal_kaymak)
+        _d.State.Backpack.Add("mantar_sote", 1);
+        Check(_d.EatFood(FoodOf("mantar_sote")) && _d.World.NightVision, "Mantar Sote: gece gorusu acik");
+        _d.State.Backpack.Add("baklava", 1);
+        Check(_d.EatFood(FoodOf("baklava")) && _d.State.Food.Effect("gosteriDecaySlow") > 0f, "Baklava: Gosteri suzulme etkisi etkin");
+        _d.State.Backpack.Add("bal_kaymak", 1);
+        Check(_d.EatFood(FoodOf("bal_kaymak")) && (_d.State.Mastery.XpScale?.Invoke() ?? 0) > 1.2f, "Bal Kaymak: ustalik carpani artti");
+        _d.State.Food.Load(Array.Empty<FoodSave>(), id => _d.Data.Tool.Foods.FirstOrDefault(f => f.Id == id));
+        _d.ApplyFoodEffects();
+        Check(!_d.World.NightVision && Mathf.IsZeroApprox(_d.State.Food.Effect("gosteriDecaySlow")), "Yemekler bitince etkiler sifirlandi");
+
+        // Radyo calari: Furniture uzerinde E (Director.Props.cs -> Sfx.ToggleRadio)
+        var radioDef = _d.Data.Tool.Placeables.FirstOrDefault(f => f.Id == "radyo");
+        if (radioDef != null)
+        {
+            var rf = new Furniture(_d, radioDef);
+            _d.AddChild(rf);
+            rf.GlobalPosition = Site + Vector3.Right * 2f;
+            Check(_d.InteractProp(rf), "Radyo: E ile etkilesim");
+            int guard = 0; while (Sfx.ToggleRadio(rf) > 0 && guard++ < 12) { }
+            rf.QueueFree();
+        }
 
         // ---- 2) kozmetik ----
         var skel = P.Skeleton;

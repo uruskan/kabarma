@@ -320,8 +320,9 @@ public partial class AtaSystem : Node3D
         if (ph.ColdDps <= 0) { _cold = 0; return; }
         var p = _d.Player;
         bool near = Props(def, "warm").Any(w => new Vector2(p.GlobalPosition.X - w.pos.X, p.GlobalPosition.Z - w.pos.Z).Length() <= ph.WarmRadius);
-        if (near) { _cold = 0; return; }
-        _cold += AtaRules.ColdDamage(Fight, def, false, dt);
+        if (near || _d.State.Wardrobe.Flag("climate_immune")) { _cold = 0; return; } // Robot Kahya: soguktan etkilenmez
+        float resist = Mathf.Clamp(_d.State.Food.Effect("coldResist"), 0f, 1f); // Acili Ezme %30, Kar Cayi %60
+        _cold += AtaRules.ColdDamage(Fight, def, false, dt) * (1f - resist);
         if (_cold < 2f) return;
         p.Hurt(_cold, p.GlobalPosition);
         ColdDamageDealt += _cold;

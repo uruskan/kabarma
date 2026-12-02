@@ -211,7 +211,7 @@ public partial class HoldingWorld : Node3D
     void PushOutOfPerde(float dt)
     {
         var p = D.Player;
-        if (p == null) return;
+        if (p == null || D.State.Wardrobe.Flag("holding_day")) return; // dolap: Holding Firarisi kamplara gunduz girebilir
         foreach (var c in H.State.Camps)
         {
             if (!H.PerdeUp(c)) continue;

@@ -55,6 +55,7 @@ public partial class Station : Node3D
         };
         AddChild(_label);
         Queue.Produced += OnProduced;
+        Queue.BonusStars = r => _d.State.Wardrobe.Effect("food_quality") > 0f && _d.Data.Tool.Foods.Any(f => f.Id == r.Id) ? (int)_d.State.Wardrobe.Effect("food_quality") : 0; // dolap: Asci pisirdigi yemek +1 kalite
     }
 
     public override void _ExitTree() => Queue.Produced -= OnProduced;

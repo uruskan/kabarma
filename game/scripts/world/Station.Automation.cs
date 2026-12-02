@@ -36,7 +36,7 @@ public partial class Station
         if (m == null || _d.NetClient) return;
         string id = Def.Station;
         if (id == "montaj_makinesi") { TickAssembler(); return; }
-        _autoT += dt;
+        _autoT += dt * _d.State.Wardrobe.Mult("build_speed"); // dolap: Makinist kurma/makine hizi +%20
         if (_autoT < m.Interval) return;
         _autoT = 0;
         var farm = _d.State.Farm;

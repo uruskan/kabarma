@@ -23,6 +23,7 @@ public partial class Capa
     {
         var s = ChipCombat.Merge(_d.Night?.Stats, _d.State.Chips, head, _d.State.ChipRng);
         if (head == "tirpan_isini") s.SizeMult *= _d.State.Wardrobe.Mult("scythe_damage"); // dolap: Pehlivan Tirpan +%30
+        s.KnockbackMult *= _d.State.Wardrobe.Mult("push"); // dolap: Pehlivan itme +%30
         return s;
     }
 

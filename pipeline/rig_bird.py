@@ -31,7 +31,9 @@ args = ap.parse_args(argv)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=os.path.abspath(args.inp))
-meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
+meshes = [o for o in bpy.context.scene.objects if o.type == "MESH" and not o.name.startswith("Icosphere")]
+for o in meshes:
+    o.hide_set(False); o.hide_viewport = False
 bpy.ops.object.select_all(action="DESELECT")
 for o in meshes:
     o.select_set(True)
@@ -39,6 +41,8 @@ bpy.context.view_layer.objects.active = meshes[0]
 if len(meshes) > 1:
     bpy.ops.object.join()
 obj = bpy.context.view_layer.objects.active
+obj.modifiers.clear()
+obj.vertex_groups.clear()
 bpy.ops.object.parent_clear(type="CLEAR_KEEP_TRANSFORM")
 for o in list(bpy.context.scene.objects):
     if o != obj:
@@ -70,25 +74,29 @@ def slice_width(z0, z1):
     xs = [c.x for c in co if z0 <= c.z < z1]
     return (max(xs) - min(xs)) if xs else 0.0
 
-# Govde alti: alttan yukari dilimlerde genislik toplam genisligin %55'ini ilk gectigi yukseklik.
-step = H / 60
-body_bottom = H * 0.2
-z = 0.0
-while z < H * 0.5:
-    if slice_width(z, z + step) > 0.55 * W:
-        body_bottom = z
-        break
+# Govde alti: ayaklarin (|x| < 0.08*W bos) ustunde govdenin ortayi ilk doldurdugu yukseklik (kuyruk haric).
+step = H / 40
+body_bottom = H * 0.18
+z = H * 0.06
+while z < H * 0.55:
+    sl = [c for c in co if z <= c.z < z + step and c.y < 0.22 * D]
+    if sl:
+        w = max(c.x for c in sl) - min(c.x for c in sl)
+        mid_n = sum(1 for c in sl if abs(c.x) < 0.08 * W)
+        if w > 0.45 * W and mid_n >= max(8, int(0.05 * len(sl))):
+            body_bottom = z
+            break
     z += step
 leg = {}
 for side, sgn in (("l", 1), ("r", -1)):
-    pts = [c for c in co if c.z < body_bottom and c.x * sgn > 0]
+    pts = [c for c in co if c.z < body_bottom and c.x * sgn > 0 and c.y < 0.25 * D]
     if not pts:
         pts = [Vector((sgn * W * 0.15, 0, 0))]
     upper = [c for c in pts if c.z > body_bottom * 0.45] or pts
     lx = sum(c.x for c in upper) / len(upper)
     ly = sum(c.y for c in upper) / len(upper)
     toe = min(pts, key=lambda c: c.y)
-    leg[side] = dict(x=lx, y=ly, toe_y=toe.y, toe_z=max(toe.z, H * 0.01))
+    leg[side] = dict(x=lx, y=ly, toe_y=toe.y, toe_z=min(body_bottom * 0.15, max(toe.z, H * 0.01)))
 # Kanat: govdenin orta bandinda en dis koseler.
 mid = [c for c in co if body_bottom + 0.1 * H < c.z < 0.7 * H]
 wing = {}
@@ -105,12 +113,15 @@ top = max(co, key=lambda c: c.z)
 beak = min((c for c in co if c.z > 0.4 * H), key=lambda c: c.y)
 head_base = 0.58 * H
 body_y = sum(c.y for c in mid) / len(mid)
+head_pts = [c for c in co if c.z > 0.72 * H] or [top]
+head_y = sum(c.y for c in head_pts) / len(head_pts)
+neck_y = 0.5 * (body_y + head_y)
 comb_base = top.z - 0.14 * H
 
 J = {
     "root": (Vector((0, body_y, 0)), Vector((0, body_y, 0.12 * H))),
-    "body": (Vector((0, body_y, body_bottom + 0.06 * H)), Vector((0, body_y, head_base))),
-    "head": (Vector((0, body_y, head_base)), Vector((0, body_y, comb_base))),
+    "body": (Vector((0, body_y, body_bottom + 0.04 * H)), Vector((0, neck_y, head_base))),
+    "head": (Vector((0, neck_y, head_base)), Vector((0, head_y, comb_base))),
     "comb": (Vector((0, top.y, comb_base)), Vector((0, top.y, top.z))),
     "tail": (Vector((0, back.y - 0.25 * D, back.z - 0.02 * H)), Vector((0, back.y, back.z + 0.04 * H))),
 }
@@ -118,9 +129,9 @@ for side in ("l", "r"):
     w = wing[side]
     J[f"wing_{side}"] = (Vector((w["x_in"], w["y"], w["z_top"])), Vector((w["x_out"], w["y"], w["z_tip"])))
     L = leg[side]
-    hip = Vector((L["x"], L["y"], body_bottom + 0.08 * H))
+    hip = Vector((L["x"], L["y"], body_bottom + 0.06 * H))
     knee = Vector((L["x"], L["y"], body_bottom * 0.62))
-    ankle = Vector((L["x"], L["y"], max(L["toe_z"] + 0.02 * H, body_bottom * 0.2)))
+    ankle = Vector((L["x"], L["y"], max(L["toe_z"] + 0.01 * H, body_bottom * 0.25)))
     toe = Vector((L["x"], L["toe_y"], L["toe_z"]))
     J[f"thigh_{side}"] = (hip, knee)
     J[f"shin_{side}"] = (knee, ankle)
@@ -179,12 +190,27 @@ def geo_weights():
         ws = []
         for n in allowed:
             d = seg_dist(c, *J[n])
-            ws.append((n, 1.0 / (d + 0.02 * H) ** 4))
+            w = 1.0 / (d + 0.02 * H) ** 4
+            # Bolge sinirinda govde yumusak gecis verir ama bacak/kanat/bas bolgesinde baskin olmaz.
+            if n == "body" and (reg.startswith("wing") or reg.startswith("leg")):
+                w *= 0.15
+            if reg == "core" and c.z > head_base + 0.05 * H and n not in ("head", "comb"):
+                w *= 0.02
+            ws.append((n, w))
         if reg == "core":  # tepelik yalniz tepede, kuyruk yalniz arkada
             ws = [(n, w * (0.0 if n == "comb" and c.z < J["comb"][0].z - 0.02 * H else 1.0)) for n, w in ws]
             ws = [(n, w * (0.0 if n == "tail" and c.y < J["tail"][0].y - 0.05 * D else 1.0)) for n, w in ws]
         ws.sort(key=lambda x: -x[1])
         ws = ws[:3]
+        if reg.startswith("wing") or reg.startswith("leg"):
+            fam = FAMILY[reg]
+            dom_w = sum(w for n, w in ws if n in fam)
+            if dom_w > 0:
+                ws = [(n, w if n in fam else min(w, dom_w * 0.35)) for n, w in ws]
+        elif reg == "core" and c.z > head_base + 0.05 * H:
+            head_w = sum(w for n, w in ws if n in ("head", "comb"))
+            if head_w > 0:
+                ws = [(n, w if n in ("head", "comb") else min(w, head_w * 0.25)) for n, w in ws]
         tot = sum(w for _, w in ws) or 1.0
         for n, w in ws:
             if w / tot > 0.01:

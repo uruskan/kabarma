@@ -369,7 +369,7 @@ public partial class RanchSystem : Node
         var s = ag.Species;
         var give = Genetics.PickFoodItem(_d.Data, _d.State.Backpack, s.Food);
         if (give == null || !_d.State.Backpack.Remove(give, 1)) return;
-        bool tamed = Ranch.Rules.Feed(ag.Animal, give);
+        bool tamed = Ranch.Rules.Feed(ag.Animal, give, _d.State.Wardrobe.Mult("tame_speed")); // dolap: Coban 2x evcillestirme
         var at = ag.Host.GlobalPosition + Vector3.Up * (s.Size + 0.4f);
         Fx.Burst(at, Palette.Accent, 6, 1.5f, 0.1f, 0.8f, true, -2f);
         Fx.Text3D(at, tamed ? Loc.T("ranch.watching_you") : "♥", Palette.Accent, 72, 1.2f, 1.2f);
@@ -434,7 +434,7 @@ public partial class RanchSystem : Node
         foreach (var c in ag.Passive ? new List<NamedId>() : r.Def.Commands) // ilk gunun Gidak'i kendi yolunu yurur
             items.Add(new(Loc.T("ranch.command_item", c.Name, (a.Command == c.Id ? "  ✓" : "")), () => true, () =>
             {
-                bool ok = r.Command(a, c.Id, Ranch.Rng);
+                bool ok = r.Command(a, c.Id, Ranch.Rng, alwaysObey: _d.State.Wardrobe.Flag("animals_obey")); // dolap: Nine hayvanlar hep dinler
                 _d.Hud.Hint(ok ? $"{s.Name}: {c.Name}" : Loc.T("ranch.ignored", s.Name, a.Genes.U), 1.5f);
                 OpenPanel(ag);
             }));

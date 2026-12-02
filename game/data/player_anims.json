@@ -58,6 +58,30 @@
     { "id": "cheer", "group": "jest", "source": "library", "action": "Victory_Cheer", "inPlace": true, "note": "12 jest M4" },
     { "id": "wave", "group": "jest", "source": "library", "action": "Big_Wave_Hello", "inPlace": true, "note": "12 jest M4" },
     { "id": "getup_front_pose", "group": "kalkis", "source": "code", "note": "getup_front gelene kadar yer tutucu" },
-    { "id": "getup_back_pose", "group": "kalkis", "source": "code", "note": "getup_back gelene kadar yer tutucu" }
+    { "id": "getup_back_pose", "group": "kalkis", "source": "code", "note": "getup_back gelene kadar yer tutucu" },
+
+    { "id": "climb_ladder", "group": "tirmanma", "source": "library", "loop": true, "inPlace": true, "placeholder": true, "fallback": "walk", "request": "Tripo Grup 5: canli/oyuncu/anim_climb_ladder" },
+    { "id": "glide", "group": "suzulme", "source": "library", "loop": true, "inPlace": true, "placeholder": true, "fallback": "jump_air", "request": "Tripo Grup 5: canli/oyuncu/anim_glide" },
+    { "id": "parachute", "group": "suzulme", "source": "library", "loop": true, "inPlace": true, "placeholder": true, "fallback": "jump_air", "request": "Tripo Grup 5: canli/oyuncu/anim_parachute" },
+    { "id": "sit", "group": "oturma", "source": "library", "loop": true, "inPlace": true, "placeholder": true, "fallback": "kneel", "request": "Tripo Grup 5: canli/oyuncu/anim_sit" },
+    { "id": "drive", "group": "surus", "source": "library", "loop": true, "inPlace": true, "placeholder": true, "fallback": "kneel", "request": "Tripo Grup 5: canli/oyuncu/anim_drive" },
+    { "id": "ride", "group": "binis", "source": "library", "loop": true, "inPlace": true, "placeholder": true, "fallback": "idle", "request": "Tripo Grup 5: canli/oyuncu/anim_ride" },
+    { "id": "pet", "group": "etkilesim", "source": "library", "inPlace": true, "placeholder": true, "fallback": "kneel", "request": "Tripo Grup 5: canli/oyuncu/anim_pet" },
+    { "id": "crank", "group": "etkilesim", "source": "library", "loop": true, "inPlace": true, "placeholder": true, "fallback": "push", "request": "Tripo Grup 5: canli/oyuncu/anim_crank" },
+    { "id": "shock_slap", "group": "tepki", "source": "library", "inPlace": true, "placeholder": true, "fallback": "wave", "request": "Tripo Grup 5: canli/oyuncu/anim_shock_slap" },
+    { "id": "crawl_down", "group": "baygin", "source": "library", "loop": true, "inPlace": true, "placeholder": true, "fallback": "crouch_walk", "request": "Tripo Grup 5: canli/oyuncu/anim_crawl_down" },
+
+    { "id": "jest_el_salla", "group": "jest", "source": "library", "inPlace": true, "placeholder": true, "fallback": "wave", "fallbackSpeed": 1, "request": "Tripo Grup 5: canli/oyuncu/anim_jest_el_salla" },
+    { "id": "jest_alkis", "group": "jest", "source": "library", "inPlace": true, "placeholder": true, "fallback": "cheer", "fallbackSpeed": 1.4, "request": "Tripo Grup 5: canli/oyuncu/anim_jest_alkis" },
+    { "id": "jest_halay", "group": "jest", "source": "library", "inPlace": true, "placeholder": true, "fallback": "cheer", "fallbackSpeed": 0.8, "request": "Tripo Grup 5: canli/oyuncu/anim_jest_halay" },
+    { "id": "jest_zafer", "group": "jest", "source": "library", "inPlace": true, "placeholder": true, "fallback": "cheer", "fallbackSpeed": 1, "request": "Tripo Grup 5: canli/oyuncu/anim_jest_zafer" },
+    { "id": "jest_omuz_silk", "group": "jest", "source": "library", "inPlace": true, "placeholder": true, "fallback": "hurt", "fallbackSpeed": 0.5, "request": "Tripo Grup 5: canli/oyuncu/anim_jest_omuz_silk" },
+    { "id": "jest_otur", "group": "jest", "source": "library", "inPlace": true, "placeholder": true, "fallback": "kneel", "fallbackSpeed": 1, "request": "Tripo Grup 5: canli/oyuncu/anim_jest_otur" },
+    { "id": "jest_uzan", "group": "jest", "source": "library", "inPlace": true, "placeholder": true, "fallback": "sleep", "fallbackSpeed": 1, "request": "Tripo Grup 5: canli/oyuncu/anim_jest_uzan" },
+    { "id": "jest_parmak_salla", "group": "jest", "source": "library", "inPlace": true, "placeholder": true, "fallback": "wave", "fallbackSpeed": 2.2, "request": "Tripo Grup 5: canli/oyuncu/anim_jest_parmak_salla" },
+    { "id": "jest_cay_ic", "group": "jest", "source": "library", "inPlace": true, "placeholder": true, "fallback": "eat", "fallbackSpeed": 1, "request": "Tripo Grup 5: canli/oyuncu/anim_jest_cay_ic" },
+    { "id": "jest_islik", "group": "jest", "source": "library", "inPlace": true, "placeholder": true, "fallback": "wave", "fallbackSpeed": 0.5, "request": "Tripo Grup 5: canli/oyuncu/anim_jest_islik" },
+    { "id": "jest_reveranz", "group": "jest", "source": "library", "inPlace": true, "placeholder": true, "fallback": "kneel", "fallbackSpeed": 1.6, "request": "Tripo Grup 5: canli/oyuncu/anim_jest_reveranz" },
+    { "id": "jest_gobek_at", "group": "jest", "source": "library", "inPlace": true, "placeholder": true, "fallback": "cheer", "fallbackSpeed": 1.8, "request": "Tripo Grup 5: canli/oyuncu/anim_jest_gobek_at" }
   ]
 }

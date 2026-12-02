@@ -140,7 +140,7 @@ public partial class ZipzipMeadow : Node
         }
         var player = _d.Player;
         h.FleeT -= dt;
-        if (!player.Down && h.Members.Any(z => Kabarma.Sim.Herds.ShouldFlee(_day, z.GlobalPosition.DistanceTo(player.GlobalPosition))))
+        if (!player.Down && !_d.State.Wardrobe.Flag("herbivore_calm") && h.Members.Any(z => Kabarma.Sim.Herds.ShouldFlee(_day, z.GlobalPosition.DistanceTo(player.GlobalPosition))))
         {
             h.FleeT = _day.FleeSeconds;
             h.FleeFrom = player.GlobalPosition;

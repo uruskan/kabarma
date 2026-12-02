@@ -180,12 +180,15 @@ public sealed partial class KabarmaNight
         return Math.Max(0, due);
     }
 
+    /// <summary>Yemek/harici Gosteri dusus carpani (orn. Baklava 0.5 = yari hizda duser).</summary>
+    public float GosteriDecayScale { get; set; } = 1f;
+
     public void Tick(float dt)
     {
         TotalTime += dt;
         PhaseTime += dt;
         var g = _data.Kabarma.Gosteri;
-        Gosteri = Math.Max(g.Min, Gosteri - g.DecayPerSecond * Hand.GosteriDecayMult * dt);
+        Gosteri = Math.Max(g.Min, Gosteri - g.DecayPerSecond * Hand.GosteriDecayMult * GosteriDecayScale * dt);
         Hand.TickOffer(dt);
 
         switch (Phase)

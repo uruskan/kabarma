@@ -31,7 +31,10 @@
    "chain": "coban",
    "step": 2,
    "look": "Hasır şapka, değnek",
-   "liveKeys": []
+   "liveKeys": [
+    "tame_speed",
+    "happiness_add"
+   ]
   },
   {
    "id": "makinist",
@@ -47,7 +50,8 @@
    "step": 3,
    "look": "Sarı kask, alet kemeri",
    "liveKeys": [
-    "craft_speed"
+    "craft_speed",
+    "build_speed"
    ]
   },
   {
@@ -63,7 +67,10 @@
    "chain": "gurme",
    "step": 2,
    "look": "Önlük ve aşçı bereti",
-   "liveKeys": []
+   "liveKeys": [
+    "food_time",
+    "food_quality"
+   ]
   },
   {
    "id": "kacak",
@@ -99,6 +106,7 @@
    "look": "Kuşak ve iri omuz",
    "liveKeys": [
     "scythe_damage",
+    "push",
     "max_hp"
    ]
   },
@@ -149,7 +157,10 @@
    "chain": "gece_bekcisi",
    "step": 3,
    "look": "Başörtüsü ve hırka",
-   "liveKeys": []
+   "liveKeys": [
+    "slipper",
+    "animals_obey"
+   ]
   },
   {
    "id": "robot_kahya",
@@ -164,7 +175,10 @@
    "chain": "otomasyoncu",
    "step": 4,
    "look": "Metal gövde",
-   "liveKeys": []
+   "liveKeys": [
+    "climate_immune",
+    "no_food"
+   ]
   },
   {
    "id": "gidak_kostumlu",
@@ -180,7 +194,8 @@
    "step": 5,
    "look": "Gıdak kostümü",
    "liveKeys": [
-    "glide"
+    "glide",
+    "herbivore_calm"
    ]
   },
   {
@@ -196,7 +211,10 @@
    "chain": "holding_belasi",
    "step": 4,
    "look": "Kırmızı yaka, yırtık rozet",
-   "liveKeys": []
+   "liveKeys": [
+    "holding_day",
+    "holding_parts"
+   ]
   }
  ]
 }
