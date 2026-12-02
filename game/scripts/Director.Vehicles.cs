@@ -18,6 +18,9 @@ public partial class Director
     public readonly List<VehicleNode> Vehicles = new();
     public VehicleNode Riding { get; private set; }
     int _nextVehicleId = 1;
+    float _vehicleDistAcc;
+    Vector3 _vehicleLastPos;
+    bool _vehicleTracked;
     /// <summary>Oyuncunun arac koltuk kimligi (Sim Riders): tek oyuncuda ve host'ta 1; istemcide 100 + es.</summary>
     public int MyRiderId => Net != null && Net.IsClient ? 100 + Net.LocalPeer : 1;
 
@@ -193,13 +196,26 @@ public partial class Director
         var me = Riding;
         if (me != null && IsInstanceValid(me))
         {
+            var curPos = me.GlobalPosition;
+            if (_vehicleTracked)
+            {
+                float stepM = new Vector2(curPos.X - _vehicleLastPos.X, curPos.Z - _vehicleLastPos.Z).Length();
+                if (stepM > 0.01f && stepM < 50f)
+                {
+                    _vehicleDistAcc += stepM;
+                    int whole = (int)_vehicleDistAcc;
+                    if (whole >= 1) { _vehicleDistAcc -= whole; State.Orders.Report("vehicle_m", whole); } // Sofor zinciri
+                }
+            }
+            _vehicleLastPos = curPos;
+            _vehicleTracked = true;
             Player.MoveOverride = Vector3.Zero;
             int seat = Mathf.Max(0, me.State.Riders.IndexOf(MyRiderId));
             Player.GlobalPosition = me.SeatAt(seat);
             Player.Velocity = Vector3.Zero;
             Player.Visual.Rotation = new Vector3(0, me.State.Yaw, 0);
         }
-        else if (Riding != null) { Riding = null; Player.MoveOverride = null; }
+        else { _vehicleTracked = false; if (Riding != null) { Riding = null; Player.MoveOverride = null; } }
     }
 
     /// <summary>Surucu girdisi: W/S gaz, A/D direksiyon, Bosluk fren (hava: Shift yuksel, Bosluk alcal), L isik.</summary>

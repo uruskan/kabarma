@@ -24,6 +24,8 @@ public sealed class ResearchState
     public event Action<int, string>? VeriChanged;
     public event Action<ResearchNodeDef>? Researched;
     public event Action<int>? TierChanged;
+    /// <summary>Tarayici: ilk kez taranan yeni kayit (Ansiklopedist is emri).</summary>
+    public event Action<ScanEntryDef>? ScannedEntry;
 
     public ResearchState(ResearchFile def, ISet<string> known)
     {
@@ -117,6 +119,7 @@ public sealed class ResearchState
         if (e == null) return -1;
         if (!Scanned.Add(e.Id)) return 0;
         AddVeri(e.Veri, "tarama:" + e.Id);
+        ScannedEntry?.Invoke(e);
         return e.Veri;
     }
 }

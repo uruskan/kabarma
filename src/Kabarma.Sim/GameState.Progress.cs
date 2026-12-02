@@ -21,7 +21,24 @@ public sealed partial class GameState
         Achievements = new AchievementBook(Data.Achievements, Orders);
         MasteryRng = new Rng(Seed * 17 + 5);
         Farm.Planted += _ => Mastery.Earn("plant");
-        Farm.Harvested += p => { Mastery.Earn("harvest"); Orders.ReportKey("crop_kind", p.Crop ?? ""); };
+        Farm.Harvested += p =>
+        {
+            Mastery.Earn("harvest");
+            Orders.ReportKey("crop_kind", p.Crop ?? "");
+            if (!string.IsNullOrEmpty(p.Alaca))
+            {
+                Orders.Report("alaca_crop");
+                Orders.ReportKey("alaca_line", $"{p.Crop}_{p.Alaca}");
+            }
+        };
+        Research.ScannedEntry += e => Orders.ReportKey("scan_entry", e.Id);
+        Cargo.CratesLaunched += (hot, kg) =>
+        {
+            if (hot > 0) Orders.Report("hot_cargo", hot);
+            int w = (int)MathF.Round(kg);
+            if (w > 0) Orders.Report("cargo_kg", w);
+        };
+        BindPowerEvents(Power);
         Farm.Swelled += p =>
         {
             Mastery.Earn("swell");
@@ -33,6 +50,15 @@ public sealed partial class GameState
             if (rank >= 0 && rank >= l) Orders.Report("swollen_l");
             if (rank >= 0 && rank >= xl) Orders.Report("swollen_xl");
         };
+    }
+
+    /// <summary>Evcil veya yeni dogan hayvanin en yuksek gen puanini ve Alaca soyunu is emirlerine yazar.</summary>
+    public void ReportAnimalProgress(PenAnimal a)
+    {
+        if (a == null) return;
+        int maxGene = Math.Max(Math.Max(a.Genes.B, a.Genes.U), Math.Max(a.Genes.V, a.Genes.K));
+        if (maxGene > 0) Orders.Level("animal_gene", maxGene);
+        if (!string.IsNullOrEmpty(a.Alaca)) Orders.ReportKey("alaca_line", $"{a.Species}_{a.Alaca}");
     }
 
     void GrantOrderReward(int credits, int veri, string what)

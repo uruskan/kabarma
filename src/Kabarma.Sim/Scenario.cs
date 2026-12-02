@@ -127,7 +127,13 @@ public sealed partial class GameState
     {
         int v = SwollenPrice(cropId, Farm.SellValue(cropId, size)); // Borsa × doygunluk (GameState.Market.cs)
         int shipped = Cargo.ShipSwollen(v, $"{cropId} {size.Id}");
-        if (shipped >= 0) SwollenSold(cropId);
+        if (shipped >= 0)
+        {
+            if (Market.IsHot(Market.Category(cropId))) Orders.Report("hot_cargo");
+            int kg = (int)MathF.Round(size.Kg);
+            if (kg > 0) Orders.Report("cargo_kg", kg);
+            SwollenSold(cropId);
+        }
         return shipped;
     }
 }

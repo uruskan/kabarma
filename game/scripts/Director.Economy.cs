@@ -121,6 +121,7 @@ public partial class Director
     public bool Sleep(Furniture bag)
     {
         Player.RespawnPoint = bag.GlobalPosition + Vector3.Up * 0.3f;
+        UpdateComfortNear(bag.GlobalPosition); // GDD §3.4: yatak 10 m konfor puani (Mimar zinciri)
         if (NightActive) { Hud.Hint(Loc.T("dir.hint_no_sleep_kabarma"), 1.5f); return false; }
         bag.Bounce();
         Sfx.Play("place", bag.GlobalPosition, -8f);
