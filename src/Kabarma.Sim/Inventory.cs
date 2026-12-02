@@ -4,7 +4,15 @@ namespace Kabarma.Sim;
 public sealed class Rng
 {
     ulong _s;
-    public Rng(ulong seed) { _s = seed == 0 ? 0x9E3779B97F4A7C15UL : seed; }
+    public Rng(ulong seed)
+    {
+        // SplitMix64 karistirma: kucuk tohumlar (1, 42, 4417) ilk NextU64() cektiginde ust bitleri sifir birakmaz.
+        ulong z = seed + 0x9E3779B97F4A7C15UL;
+        z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9UL;
+        z = (z ^ (z >> 27)) * 0x94D049BB133111EBUL;
+        z ^= z >> 31;
+        _s = z == 0 ? 0x9E3779B97F4A7C15UL : z;
+    }
     /// <summary>Ic durum (kayit, TEKNIK 9.1): ayni durum ayni diziyi surdurur.</summary>
     public ulong State { get => _s; set => _s = value == 0 ? 0x9E3779B97F4A7C15UL : value; }
     public ulong NextU64() { _s ^= _s << 13; _s ^= _s >> 7; _s ^= _s << 17; return _s; }

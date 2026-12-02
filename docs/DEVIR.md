@@ -47,7 +47,9 @@ dilcekisme (Çekişme bağlantısı, 10 dil, dost ateşi) bitti ve arşivlendi.
   - yedek 2.235.
 
   H3.5 iş başı 60, retopo 35, iskelet 20, AI klip 20 kredi.
-- **ElevenLabs web:** yaklaşık 101.000. Akış tavanı yok; %10 yedek bırakılır.
+- **ElevenLabs web:** 2 Aralık 02:50'de yaklaşık 95.270. Akış tavanı yok; %10 yedek bırakılır.
+  - Üretilen: yaklaşık 392 SFX ve 25 TTS işi. Dosyalar `F:\KabarmaUretim\ses\ses\` altında; ses akışı bunların bir kısmını henüz oyuna bağlamadı.
+  - Kuyrukta açık kalan: 156 SFX, 32 müzik, 1 TTS (`tts2`, Ayaz Yaylası düzeltmesi).
 - **Genex:** her harcama sahibin onayını ister.
 
 ## 5. Sahibin kararını bekleyenler

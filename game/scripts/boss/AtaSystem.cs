@@ -109,7 +109,7 @@ public partial class AtaSystem : Node3D
         if (_d.NetClient) { ClientTick(dt, p); return; } // ortak oyun: host dovusur, istemci durumu gorur (AtaSystem.Net.cs)
         if (Fight == null)
         {
-            SetSwell(1f);
+            SetSwell(1f, dt);
             foreach (var def in Data.Atalar) if (_stones.ContainsKey(def.Id)) AltarTick(def, p, dt);
             return;
         }
@@ -126,7 +126,7 @@ public partial class AtaSystem : Node3D
         _d.Savas?.Areas(Actor, stAreas);
         foreach (var m in Targets.OfType<AtaMinion>().ToList()) m.TickStatus(dt);
         ColdTick(def0, dt);
-        SetSwell(AtaRules.PlayerSwell(Fight, def0));
+        SetSwell(AtaRules.PlayerSwell(Fight, def0), dt);
         // Oyuncu arenadan uzaklasti: Ata merkezine doner; uzun sure yoksa dovus biter (adak geri gelmez, M2).
         var ctr = ArenaCenter(def0);
         float away = _d.Net != null
@@ -286,31 +286,45 @@ public partial class AtaSystem : Node3D
         foreach (var n in GetChildren().Where(n => n.IsInGroup("ata_fx"))) n.QueueFree();
         Actor = null;
         Bar?.Hide();
-        SetSwell(1f);
+        _cold = 0f;
+        ColdDamageDealt = 0f;
+        SetSwell(1f, 0f);
+    }
+
+    public override void _ExitTree()
+    {
+        base._ExitTree();
+        if (_d?.Player != null && IsInstanceValid(_d.Player)) _d.Player.Scale = Vector3.One;
     }
 
     // ---------- Soguk ve kabarma (Buz Tosunu, Ana Maya) ----------
 
     float _cold, _swell = 1f;
+    const float SwellRate = 2.0f;
+    /// <summary>Bu dovuste tipinin oyuncuya verdigi toplam soguk hasari (sinama ve izleme icin).</summary>
+    public float ColdDamageDealt { get; private set; }
 
-    /// <summary>Oyuncu boyu (Ana Maya asama 3: herkes kabarir). Yer tutucu: Player.Scale; boy puani kartlari gelince onlara baglanir.</summary>
-    void SetSwell(float s)
+    /// <summary>Oyuncu boyu (Ana Maya asama 3: herkes kabarir). Kare hizindan bagimsiz (SwellRate/sn); dt <= 0 aninda oturur.</summary>
+    void SetSwell(float s, float dt)
     {
-        if (Mathf.Abs(_swell - s) < 0.001f) return;
-        _swell = Mathf.MoveToward(_swell, s, 0.02f);
+        float next = dt <= 0f ? s : Mathf.MoveToward(_swell, s, SwellRate * dt);
+        if (Mathf.Abs(_swell - next) < 0.0001f && _d.Player.Scale.IsEqualApprox(Vector3.One * next)) return;
+        _swell = next;
         _d.Player.Scale = Vector3.One * _swell;
     }
 
-    /// <summary>Ayaz Yaylasi tipisi: isinma noktalarindan (props "warm") uzaktaki oyuncu soguk hasari yer.</summary>
+    /// <summary>Ayaz Yaylasi tipisi: isinma noktalarindan (props "warm") uzaktaki oyuncu soguk hasari yer; isinma noktasinda birikim sifirlanir.</summary>
     void ColdTick(AtaDef def, float dt)
     {
         var ph = AtaRules.PhaseOf(Fight, def);
         if (ph.ColdDps <= 0) { _cold = 0; return; }
         var p = _d.Player;
         bool near = Props(def, "warm").Any(w => new Vector2(p.GlobalPosition.X - w.pos.X, p.GlobalPosition.Z - w.pos.Z).Length() <= ph.WarmRadius);
-        _cold += AtaRules.ColdDamage(Fight, def, near, dt);
+        if (near) { _cold = 0; return; }
+        _cold += AtaRules.ColdDamage(Fight, def, false, dt);
         if (_cold < 2f) return;
         p.Hurt(_cold, p.GlobalPosition);
+        ColdDamageDealt += _cold;
         Fx.Text3D(p.GlobalPosition + Vector3.Up * 2f, Loc.T("ata.cold"), Palette.SkyNoon, 56, 0.8f, 0.8f);
         _cold = 0;
     }
@@ -459,6 +473,7 @@ public partial class AtaSystem : Node3D
         foreach (var m in Targets.OfType<AtaMinion>().ToList()) m.Poof();
         Targets.Clear();
         Actor = null;
+        _cold = 0f;
         bool kab = Fight.Kabarik;
         int ks = Fight.Ks;
         var items = kab ? new List<AtaRewardItemDef> { new() { Item = Data.Kabarik.RewardItem, Count = Mathf.Max(1, ks / 5) * Data.Kabarik.RewardPer5Ks } } : def.Reward.Items;

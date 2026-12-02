@@ -196,6 +196,35 @@ public class GeneticsTests
         Assert.Equal(("tomato", "benekli"), Genetics.ParseAlacaItem(d, "tomato_benekli") is { } x ? (x.crop.Id, x.alaca.Id) : default);
     }
 
+    [Fact]
+    public void Small_seeds_do_not_bias_first_roll_towards_aurora()
+    {
+        var d = Data();
+        var r = R(d);
+        double firstSum = 0;
+        int firstAlaca = 0, firstAurora = 0;
+        const int seeds = 2000;
+        for (ulong seed = 1; seed <= seeds; seed++)
+        {
+            var rng = new Rng(seed * 13 + 1);
+            firstSum += rng.NextFloat();
+            var rng2 = new Rng(seed * 13 + 1);
+            var a = Genetics.RollAlaca(r, null, rng2);
+            if (a != null) firstAlaca++;
+            if (a == "aurora") firstAurora++;
+        }
+        // Eski xorshift64 karistirmasiz tohum hatasinda firstSum ~0 ve firstAurora ~2000 cikiyordu.
+        Assert.InRange(firstSum / seeds, 0.45, 0.55);
+        // Beklenen: 2000 * 0.0295 = 59 Alaca, 1 Aurora (genis 5 sigma payi)
+        Assert.InRange(firstAlaca, 20, 110);
+        Assert.InRange(firstAurora, 0, 8);
+        // Varsayilan oyun tohumu (4417) ilk 10 ekimde Aurora garantisi vermez
+        var gs = new GameState(d);
+        int day1Aurora = 0;
+        for (int i = 0; i < 10; i++) if (Genetics.RollAlaca(r, null, gs.Rng) == "aurora") day1Aurora++;
+        Assert.Equal(0, day1Aurora);
+    }
+
     internal static void GrowAll(Farm f, GameData d, float seconds = 400f)
     {
         for (float t = 0; t < seconds; t += 0.5f)

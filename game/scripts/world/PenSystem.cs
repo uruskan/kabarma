@@ -351,7 +351,7 @@ public partial class PenSystem : Node
             float d = D(pr.GlobalPosition);
             if (d >= bestD + 0.01f) continue;
             if (pr.Nest != null && pr.Nest.Eggs > 0) { bestD = d; var pp = pr; act = () => pp.Collect(); lab = Loc.T("ranch.take_eggs", pr.Nest.Eggs); }
-            else if (pr.Feeder != null && pr.Feeder.Room > 0 && FoodFor(pr) is string food) { bestD = d; var pp = pr; act = () => pp.Fill(); lab = Loc.T("ranch.fill_feeder", ItemNames.Of(food)); }
+            else if (pr.Feeder != null && pr.Feeder.Room > 0 && FoodItemFor(pr, out _) is string food) { bestD = d; var pp = pr; act = () => pp.Fill(); lab = Loc.T("ranch.fill_feeder", ItemNames.Of(food)); }
             else if (pr.Kasa != null) { bestD = d; var pp = pr; act = () => pp.ToggleDoor(); lab = pr.DoorOpen ? Loc.T("ranch.close_gate") : Loc.T("ranch.open_gate"); }
             else if (_d.Ranch?.PropAction(pr) is var (pa, pl) && pa != null) { bestD = d; act = pa; lab = pl; } // M3: Ahir Zili, Eyerlik (Husbandry.Combat)
         }
@@ -377,21 +377,39 @@ public partial class PenSystem : Node
 
     /// <summary>
     /// Yemlik'e konacak yem (M2): doluysa kendi yemi; bossa agilindaki kayitli hayvanlarin (ya da izleyen evcillerin)
-    /// sevdigi ve cantada olan ilk yem. Yoksa null.
+    /// sevdigi ve cantada olan ilk yem (normal yem once; normal yoksa en ucuz Alaca varyanti). Yoksa null.
     /// </summary>
-    public string FoodFor(PenProp pr)
+    public string FoodFor(PenProp pr) => FoodItemFor(pr, out var baseFood) != null ? baseFood : null;
+
+    /// <summary>
+    /// Yemlik'e cantadan alinacak gercek esya kimligi (orn. normal "turnip" ya da yalniz Alaca kaldiysa "turnip_benekli")
+    /// ve Yemlik'in kaydedecegi temel yem turu (<paramref name="baseFood"/>). Yoksa null.
+    /// </summary>
+    public string FoodItemFor(PenProp pr, out string baseFood)
     {
         var f = pr.Feeder;
         var bag = _d.State.Backpack;
-        if (f.Amount > 0) return bag.Count(f.Food) > 0 ? f.Food : null;
+        if (f.Amount > 0)
+        {
+            baseFood = f.Food;
+            return Genetics.PickFoodItem(_d.Data, bag, f.Food);
+        }
         var ranch = _d.State.Ranch;
         var pen = PenAt(pr.GlobalPosition);
         var wants = ranch.Animals.Where(a => a.Tame && ranch.Rules.Known(a.Species) && (pen == null || !a.Registered || pen.Contains(new P2(a.X, a.Z))))
-            .OrderByDescending(a => a.Registered).Select(a => ranch.Rules.Species(a.Species).Food).Distinct();
-        // Bu agilda baska Yemlik ayni yemi zaten tasiyorsa digerini sec (Gidak bugdayi + Pofuduk salgami).
+            .OrderByDescending(a => a.Registered).Select(a => ranch.Rules.Species(a.Species).Food).Distinct().ToList();
+        // Bu agilda baska Yemlik ayni yemi zaten tasiyorsa digerini sec (Gidak bugdayi + Pofuduk salgami); normal yem Alaca'dan once.
         var taken = pen == null ? new HashSet<string>() : PropsIn(pen, "yemlik").Where(y => y != pr && y.Feeder.Amount > 0).Select(y => y.Feeder.Food).ToHashSet();
-        return wants.Where(w => bag.Count(w) > 0).OrderBy(w => taken.Contains(w)).FirstOrDefault()
-            ?? (bag.Count(f.Food) > 0 ? f.Food : null);
+        var pick = wants
+            .Select(w => (baseId: w, item: Genetics.PickFoodItem(_d.Data, bag, w)))
+            .Where(x => x.item != null)
+            .OrderBy(x => taken.Contains(x.baseId))
+            .ThenBy(x => x.item != x.baseId)
+            .FirstOrDefault();
+        if (pick.item != null) { baseFood = pick.baseId; return pick.item; }
+        var fallback = Genetics.PickFoodItem(_d.Data, bag, f.Food);
+        baseFood = fallback != null ? f.Food : null;
+        return fallback;
     }
 
     /// <summary>Yere dusen urun (Folluk yoksa ya da doluysa; Ranch olayi).</summary>

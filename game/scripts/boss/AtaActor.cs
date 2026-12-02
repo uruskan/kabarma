@@ -347,6 +347,8 @@ public abstract partial class AtaActor : Node3D, IAtaTarget
         GlobalPosition = D.World.Ground(next);
     }
 
+    protected void PauseContact(float seconds) { if (_contactCd < seconds) _contactCd = seconds; }
+
     protected void Contact(Player p, float dmg)
     {
         if (_contactCd > 0 || p.Down || dmg <= 0) return;

@@ -117,15 +117,19 @@ public sealed class HusbandryRules
 
     // ---------- evcillestirme (GDD 9.1) ----------
 
+    /// <summary>Esya verilen turun temel yemi ya da onun bir Alaca varyanti mi (ornegin "turnip_benekli" -> "turnip").</summary>
+    public bool MatchesFood(string item, string baseFood) =>
+        item == baseFood || (_crop != null && _crop.Alaca.Any(al => item == Genetics.AlacaItem(baseFood, al.Id)));
+
     /// <summary>
-    /// Sevdigi yemi yedirir: guven 1/foodToTrust artar. Baska yem, yumurtadan cikan tur ya da tutulmamis yirtici
+    /// Sevdigi yemi yedirir (Alaca varyantlari dahil): guven 1/foodToTrust artar. Baska yem, yumurtadan cikan tur ya da tutulmamis yirtici
     /// guven kazanmaz. Bu yemle evcillestiyse true.
     /// </summary>
     public bool Feed(PenAnimal a, string food)
     {
         if (a.Tame) return false;
         var s = Species(a.Species);
-        if (food != s.Food || s.Tame == "egg") return false;
+        if (!MatchesFood(food, s.Food) || s.Tame == "egg") return false;
         if (s.Tame == "subdue" && !a.Bound) return false;
         a.Trust = Math.Min(1f, a.Trust + 1f / Math.Max(1, s.FoodToTrust));
         if (a.Tame && a.Role == "") a.Role = s.Roles.FirstOrDefault() ?? "";
@@ -136,7 +140,7 @@ public sealed class HusbandryRules
     public bool Wants(PenAnimal a, string food)
     {
         var s = Species(a.Species);
-        return !a.Tame && food == s.Food && s.Tame != "egg" && (s.Tame != "subdue" || a.Bound);
+        return !a.Tame && MatchesFood(food, s.Food) && s.Tame != "egg" && (s.Tame != "subdue" || a.Bound);
     }
 
     /// <summary>Yirtici yolu (GDD 9.1): can %25'in altindayken Cekim ya da Zipkin ile tutulur. Tutulduysa true.</summary>
@@ -259,15 +263,24 @@ public sealed class HusbandryRules
         return got;
     }
 
-    /// <summary>Yemlik'e cantadan yem koyar: bos Yemlik ilk konan yemin turunu alir. Konan miktar.</summary>
-    public static int Fill(Feeder f, Inventory bag, string food)
+    /// <summary>Yemlik'e cantadan yem koyar: bos Yemlik konan yemin temel turunu alir; bagItem Alaca varyanti olabilir. Konan miktar.</summary>
+    public static int Fill(Feeder f, Inventory bag, string food, string? bagItem = null)
     {
         if (f.Amount > 0 && f.Food != food) return 0;
-        int n = Math.Min(f.Room, bag.Count(food));
-        if (n <= 0 || !bag.Remove(food, n)) return 0;
+        string take = bagItem ?? food;
+        int n = Math.Min(f.Room, bag.Count(take));
+        if (n <= 0 || !bag.Remove(take, n)) return 0;
         f.Food = food;
         f.Amount += n;
         return n;
+    }
+
+    /// <summary>Yemlik'e temel yemden (yoksa en ucuz Alaca varyantindan) koyar. Normal yem varken Alaca'ya dokunmaz.</summary>
+    public static int FillWithAlacaFallback(Feeder f, Inventory bag, string baseFood, GameData data)
+    {
+        if (f.Amount > 0 && f.Food != baseFood) return 0;
+        var take = Genetics.PickFoodItem(data, bag, baseFood);
+        return take == null ? 0 : Fill(f, bag, baseFood, take);
     }
 }
 
