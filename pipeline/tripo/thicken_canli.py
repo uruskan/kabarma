@@ -186,7 +186,10 @@ def run_clean(inp, outp, asset, tris, klass, tex_size=1024):
 
 
 def process(asset, tris, klass, tex_size=1024):
-    raw = os.path.join(TRIPO_ROOT, asset, f"canli__{asset}__export.glb")
+    import glob
+    d_raw = os.path.join(TRIPO_ROOT, asset)
+    cands = sorted(glob.glob(os.path.join(d_raw, "*export*.glb")), key=os.path.getmtime)
+    raw = cands[-1] if cands else os.path.join(d_raw, f"canli__{asset}__export.glb")
     if not os.path.exists(raw):
         raise SystemExit(f"ham GLB yok: {raw}")
     model_dir = os.path.join(ROOT, "game", "assets", "models", asset)
@@ -245,6 +248,7 @@ SPECS = {
     "cekirge": (600, "kucuk_yaratik", 512),
     "suluk_surusu": (600, "kucuk_yaratik", 512),
     "vizviz_kovan": (4000, "kucuk_yaratik", 1024),
+    "kuvars_akrebi": (12000, "buyuk_yaratik", 1024),
 }
 
 if __name__ == "__main__":

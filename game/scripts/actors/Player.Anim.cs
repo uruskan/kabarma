@@ -299,12 +299,18 @@ public partial class Player
                 if (_modeT < _modeLen && sp < 1.5f) return;
                 _mode = AnimMode.Move; break;
         }
+        if (GetParent() is Director d)
+        {
+            if (d.Riding != null) { Play("drive", 0.2); return; }
+            if (d.Ranch?.Riding == true) { Play("ride", 0.2); return; }
+        }
         if (!floor)
         {
             _airT += dt;
             if (_mode != AnimMode.Air) { _mode = AnimMode.Air; _modeT = 0f; }
             if (_jumped && _modeT < ClipSeconds("jump_start")) return;
-            Play(_airT > RigDef.FallAfter && Velocity.Y < 0 ? "fall" : "jump_air", 0.15);
+            bool gliding = Glide && Velocity.Y < 0 && Input.IsActionPressed("jump");
+            Play(gliding ? "glide" : _airT > RigDef.FallAfter && Velocity.Y < 0 ? "fall" : "jump_air", 0.15);
             return;
         }
         if (_mode == AnimMode.Air)
