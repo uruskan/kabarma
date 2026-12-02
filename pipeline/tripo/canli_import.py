@@ -42,7 +42,7 @@ TABLE = {
     "ana_maya": ("static", 30000),
     # Azmanlar (azman.json)
     "azman_homur": ("azrig", 12000), "azman_bozuk": ("azrig", 12000), "azman_kizgin": ("azrig", 12000), "surubasi": ("azrig", 12000),
-    "azman_kiskac": ("azbody", 12000, "kiskac"), "azman_hamur": ("azbody", 12000, "hamurcuk"),
+    "azman_kiskac": ("azbody", 12000, "kiskac", "-x"), "azman_hamur": ("azbody", 12000, "hamurcuk"),
     # Oyuk koruyuculari (kod yukler: OyukGuardians*.cs)
     "kostebek_bey": ("human", 12000), "camur_devi": ("human", 12000), "kuvars_akrebi": ("static", 12000),
     "yarasa": ("static", 1500), "ana_yarasa": ("static", 5000), "buz_aynasi": ("static", 6000),
@@ -431,7 +431,7 @@ def import_asset(asset, dry=False):
             mesh = os.path.join(tmp, f"{asset}_mesh.glb")
             if not dry:
                 blender("clean_asset.py", "--in", src, "--out", mesh, "--name", asset, "--height", old["height"], "--tris", tris,
-                        "--class", klass(tris), "--keep_texture")
+                        "--class", klass(tris), "--keep_texture", "--lods=", "--tex_size", 1024, "--repair_passes", 12)
                 blender("rig_bird.py", "--in", mesh, "--out", out, "--name", f"{asset}_rig", "--height", old["height"],
                         "--src_forward", "+z", "--renders", tmp)
                 short_image_names(out, asset)
@@ -450,10 +450,11 @@ def import_asset(asset, dry=False):
         fname, key = DATA[kind]
         d = item(fname, key, asset)
         body = row[2]
+        src_fwd = row[3] if len(row) > 3 else "-y"
         base = old_rig(body)
         if not dry:
             blender("rig_from_body.py", "--in", src, "--out", out, "--body", body, "--height", d.get("height", 1.0), "--tris", tris,
-                    "--dump", os.path.join(prog, "kemikler.json"))
+                    f"--src_forward={src_fwd}", "--dump", os.path.join(prog, "kemikler.json"))
         rig = {"plan": base["plan"], "model": f"res://assets/models/{asset}/{asset}.glb", "height": d.get("height", 1.0), "yaw": 0,
                "triBudget": tris, "bones": {k: k for k in body_roles(body)}, "placeholder": ["walk"]}
         if not dry:
@@ -471,7 +472,7 @@ def import_asset(asset, dry=False):
         if not dry:
             # Tek GLB (LOD'u Godot uretir), kucuk parcada 512 doku (1 Aralik temizlik kurali)
             blender("clean_asset.py", "--in", src, "--out", out, "--name", asset, "--height", 1.0, "--tris", tris,
-                    "--class", klass(tris), "--keep_texture", "--lods=", "--tex_size", 512 if tris <= 2000 else 1024)
+                    "--class", klass(tris), "--keep_texture", "--lods=", "--tex_size", 512 if tris <= 2000 else 1024, "--repair_passes", 12)
             for suf in ("_lod1.glb", "_lod2.glb", "_hull.tres", "_icon.png"):
                 p = os.path.splitext(out)[0] + suf
                 if os.path.exists(p):

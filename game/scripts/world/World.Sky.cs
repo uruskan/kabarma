@@ -203,6 +203,10 @@ public partial class World
     public void SetDawn(float mix) { _dawnMix = Mathf.Clamp(mix, 0, 1); ApplyTime(); }
     /// <summary>Normal (Kabarma'siz) gece: 0 gunduz, 1 tam gece. Gun dongusu (gecehud akisi) icin.</summary>
     public void SetNormalNight(float mix) { _normalNightMix = Mathf.Clamp(mix, 0, 1); ApplyTime(); }
+    /// <summary>Yaratici kip: sis yogunlugunu gecici olarak ezer; null biyom varsayilanina doner.</summary>
+    public float? CreativeFogOverride { get; private set; }
+    public void SetCreativeFog(float? density) { CreativeFogOverride = density; ApplyTime(); }
+
     /// <summary>Gun saatini sabitler ("sabah", "ogle", "gunbatimi", "kabarma_gecesi", "normal_gece"); null birakir.</summary>
     public void ForceTime(string key) { _forced = string.IsNullOrEmpty(key) ? null : key; ApplyTime(); }
     public string ForcedTime => _forced;
@@ -256,7 +260,8 @@ public partial class World
 
         var env = Env.Environment;
         env.FogLightColor = L.Fog;
-        env.FogDensity = NightVision ? L.FogDensity * 0.55f : L.FogDensity;
+        float fogBase = CreativeFogOverride ?? L.FogDensity;
+        env.FogDensity = NightVision ? fogBase * 0.55f : fogBase;
         env.AmbientLightEnergy = NightVision ? Mathf.Max(L.Ambient, 0.72f) : L.Ambient;
         Sun.LightColor = L.LightColor;
         Sun.LightEnergy = L.Energy;

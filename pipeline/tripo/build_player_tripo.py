@@ -169,11 +169,39 @@ def compact_glb(j, binc):
     return j, new_bin
 
 
+def _active_bone_nodes(bjs):
+    """Aktif mesh'in (char1) bagli oldugu iskelet eklemlerini ad->indeks doner.
+    player.glb icindeki eski 'OLD' armaturunun (skin[1]) eklemleriyle cakismayi onler."""
+    skins = bjs.get("skins", [])
+    if not skins:
+        return {nd.get("name"): i for i, nd in enumerate(bjs["nodes"]) if nd.get("name")}
+    si = 0
+    for nd in bjs["nodes"]:
+        if nd.get("name") == "char1" and "skin" in nd:
+            si = nd["skin"]
+            break
+    else:
+        for nd in bjs["nodes"]:
+            if "skin" in nd:
+                si = nd["skin"]
+                break
+    allowed = set()
+    def walk(idx):
+        if idx in allowed:
+            return
+        allowed.add(idx)
+        for ch in bjs["nodes"][idx].get("children", []):
+            walk(ch)
+    for jidx in skins[si].get("joints", []):
+        walk(jidx)
+    return {bjs["nodes"][i].get("name"): i for i in sorted(allowed) if bjs["nodes"][i].get("name")}
+
+
 def splice_animations(base_path, clips_path, out_path, overwrite=False):
     """clips_path icindeki retarget edilmis animasyonlari dugum adina gore base_path'e ekler."""
     bjs, bbin = read_glb(base_path)
     cjs, cbin = read_glb(clips_path)
-    node_by_name = {nd.get("name"): i for i, nd in enumerate(bjs["nodes"]) if nd.get("name")}
+    node_by_name = _active_bone_nodes(bjs)
     existing = {an["name"]: i for i, an in enumerate(bjs.get("animations", []))}
     bjs.setdefault("animations", [])
     spliced = []
@@ -257,22 +285,39 @@ def _word_overlap(name, prompt):
     return len(stems(name) & stems(prompt))
 
 
-def match_clip_id(anim_name, pmap, valid_ids, restrict=None, used=None):
+PRESET_MAP = {
+    "greet_01": "jest_el_salla",
+    "look_around": "idle_2",
+    "fall": "fall",
+    "climb": "climb_ladder",
+    "sit": "sit",
+    "bow": "jest_reveranz",
+    "clap": "jest_alkis",
+    "cheer": "jest_zafer",
+}
+
+
+def match_clip_id(anim_name, pmap, valid_ids, used=None):
     used = used or set()
-    pool = set(restrict) if restrict else set(valid_ids)
-    pool -= used
+    pool = set(valid_ids) - used
     n = (anim_name or "").strip()
     if not n:
         return None
+    # 1. Bilinen Tripo hazir (preset) klip eslemesi (or. greet_01 -> jest_el_salla, cheer -> jest_zafer)
+    if n.lower() in PRESET_MAP and PRESET_MAP[n.lower()] in pool:
+        return PRESET_MAP[n.lower()]
+    # 2. Tam veya 63 karakterlik Tripo AI istem oneki eslemesi (tum 40 klip uzerinde, paket sirasina bagli degil!)
+    for pr, cid in pmap.items():
+        if cid in pool and (pr.startswith(n) or n.startswith(pr[:55])):
+            return cid
+    # 3. Tam kimlik adi
     if n in pool:
         return n
     for part in n.split("|"):
         p = part.strip()
         if p in pool:
             return p
-    for pr, cid in pmap.items():
-        if cid in pool and (pr.startswith(n) or n.startswith(pr[:40])):
-            return cid
+    # 4. Kucuk harf kimlik ya da kelime ortusmesi yedegi
     nl = n.lower().replace(" ", "_")
     for cid in sorted(pool, key=len, reverse=True):
         if cid in nl:
@@ -280,21 +325,25 @@ def match_clip_id(anim_name, pmap, valid_ids, restrict=None, used=None):
     scored = sorted(((_word_overlap(n, pr), cid) for pr, cid in pmap.items() if cid in pool), reverse=True)
     if scored and scored[0][0] >= 2:
         return scored[0][1]
-    if restrict and scored and scored[0][0] >= 1:
-        return scored[0][1]
     return None
 
 
 def verify_player_glb(path, anims_data):
     j, _ = read_glb(path)
     problems = []
+    active_nodes = _active_bone_nodes(j)
+    hips_idx = active_nodes.get("Hips")
     durs = {}
+    has_hips = set()
     for an in j.get("animations", []):
         dur = 0.0
         for sm in an.get("samplers", []):
             acc = j["accessors"][sm["input"]]
             if "max" in acc:
                 dur = max(dur, acc["max"][0])
+        for ch in an.get("channels", []):
+            if ch["target"]["node"] == hips_idx and ch["target"]["path"] == "rotation":
+                has_hips.add(an["name"])
         durs[an["name"]] = (dur, len(an.get("channels", [])))
     real_clips = [c["id"] for c in anims_data["clips"]
                   if c.get("source") in ("library", "locomotion") and not c.get("placeholder")]
@@ -304,6 +353,8 @@ def verify_player_glb(path, anims_data):
             problems.append(f"{cid}: GLB'de yok")
         elif d[0] < 0.2 or d[1] < 20:
             problems.append(f"{cid}: bos/kisa klip {d}")
+        elif hips_idx is not None and cid not in has_hips:
+            problems.append(f"{cid}: aktif Armature Hips (dugum {hips_idx}) kanali yok")
     joints = {j["nodes"][idx].get("name") for sk in j.get("skins", []) for idx in sk["joints"]}
     if "Backpack" not in joints:
         problems.append("Backpack eklemi yok")
@@ -411,7 +462,7 @@ scene.render.fps = 30
 
 # 1. Hedef iskeleti player.glb'den al (mesh ve eski aksiyonlar silinir -> 30 fps disa aktarim ~1 sn!)
 bpy.ops.import_scene.gltf(filepath=BASE)
-arm = next(o for o in bpy.context.scene.objects if o.type == "ARMATURE")
+arm = bpy.data.objects.get("Armature") or max((o for o in bpy.context.scene.objects if o.type == "ARMATURE"), key=lambda o: len(o.data.bones))
 arm.name = "Armature"
 arm.animation_data_clear()
 for o in list(bpy.context.scene.objects):
@@ -560,7 +611,8 @@ for pack in PACKS:
                 u = idx_s / n_samp
                 drift_x = hips_delta0.x + u * (hips_delta1.x - hips_delta0.x)
                 drift_y = hips_delta0.y + u * (hips_delta1.y - hips_delta0.y)
-                d = Vector((d.x - drift_x, d.y - drift_y, d.z))
+                drift_z = (hips_delta0.z + u * (hips_delta1.z - hips_delta0.z)) if cid == "climb_ladder" else 0.0
+                d = Vector((d.x - drift_x, d.y - drift_y, d.z - drift_z))
             tgt_head = tgt_hips_rest + ratio * d
             loc = rest_q(arm, "Hips").inverted() @ (tgt_head - tgt_hips_rest)
             pbh = arm.pose.bones["Hips"]
@@ -680,36 +732,19 @@ def main():
 
     packs = args.packs if args.packs is not None else sorted(glob.glob(os.path.join(TRIPO_DIR, "*export*.glb")))
     pmap = prompt_map()
-    batches = export_batches()
     plan = []
+    global_used = set()
     for p in packs:
         j, _ = read_glb(p)
         bname = os.path.basename(p)
-        exp_key = next((k for k in batches if k in bname), None)
-        batch_clips = list(batches.get(exp_key, []))
-        anims_in = j.get("animations", [])
         cmap = {}
-        unmatched = []
-        used = set()
-        for an in anims_in:
+        for an in j.get("animations", []):
             orig = an.get("name", "")
-            cid = match_clip_id(orig, pmap, valid_ids, restrict=batch_clips or None, used=used)
-            if cid is None and batch_clips:
-                cid = match_clip_id(orig, pmap, valid_ids, restrict=None, used=used)
+            cid = match_clip_id(orig, pmap, valid_ids, used=global_used)
             if cid:
                 cmap[orig] = cid
-                used.add(cid)
-            else:
-                unmatched.append(orig)
-        rem_batch = [c for c in batch_clips if c not in used]
-        if unmatched and len(unmatched) == len(rem_batch):
-            for orig, cid in zip(unmatched, rem_batch):
-                cmap[orig] = cid
-                print(f"  PACK {bname}: {orig!r:48s} -> {cid} (batch preset eslesmesi)")
-        for an in anims_in:
-            orig = an.get("name", "")
-            if orig not in unmatched or orig not in cmap:
-                print(f"  PACK {bname}: {orig!r:48s} -> {cmap.get(orig) or '(unmatched)'}")
+                global_used.add(cid)
+            print(f"  PACK {bname}: {orig!r:65s} -> {cid or '(unmatched)'}")
         plan.append({"path": os.path.abspath(p), "map": cmap})
 
     if args.dry:

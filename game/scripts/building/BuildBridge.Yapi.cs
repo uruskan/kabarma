@@ -63,8 +63,9 @@ public partial class BuildBridge
         if (up == null) return Loc.T("build.top_material", bp.Def.Name, MatName(bp.Material));
         var (to, pay, back) = up.Value;
         var rep = _sys.Graph.TrySetMaterial(bp.Sid, to.Id, commit: false);
-        bool afford = pay.All(kv => _d.State.Backpack.Count(kv.Key) >= kv.Value);
-        string block = !rep.Valid ? Loc.T("build.below_cant_carry", rep.Reason) : !afford ? Loc.T("build.mat_short") : !Fits(back) ? Loc.T("build.bag_full") : "";
+        bool free = _d.State.FreeBuildActive;
+        bool afford = free || pay.All(kv => _d.State.Backpack.Count(kv.Key) >= kv.Value);
+        string block = !rep.Valid ? Loc.T("build.below_cant_carry", rep.Reason) : !afford ? Loc.T("build.mat_short") : (!free && !Fits(back)) ? Loc.T("build.bag_full") : "";
         ok = block == "";
         return Loc.T("build.upgrade_line", MatName(bp.Material), to.Name, CostText(pay), (back.Count > 0 ? " " + Loc.T("build.back_refund", CostText(back)) : ""), (ok ? "" : "  ·  " + block));
     }
@@ -79,8 +80,11 @@ public partial class BuildBridge
         var (to, pay, back) = StructureCosts.Upgrade(BData, bp.Material, _sys.UnitsOf(bp.Def.Id), InClaimAt(bp.GlobalPosition)).Value;
         string from = bp.Material;
         if (!_sys.Upgrade(bp, to.Id, out _)) return false;
-        foreach (var (item, n) in pay) _d.State.Backpack.Remove(item, n);
-        foreach (var (item, n) in back) _d.State.Backpack.Add(item, n);
+        if (!_d.State.FreeBuildActive)
+        {
+            foreach (var (item, n) in pay) _d.State.Backpack.Remove(item, n);
+            foreach (var (item, n) in back) _d.State.Backpack.Add(item, n);
+        }
         var at = bp.GlobalPosition + Vector3.Up * 1.2f;
         Fx.Burst(at, new Color(to.Tint[0], to.Tint[1], to.Tint[2]), 26, 4f, 0.1f, 0.7f);
         Sfx.Play("place", at, 0f, 0.8f);

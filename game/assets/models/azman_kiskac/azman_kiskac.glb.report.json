@@ -1,0 +1,11 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\azman_kiskac\\canli__azman_kiskac__export.b.glb",
+ "out": "F:\\kabarma-wt\\canli\\game\\assets\\models\\azman_kiskac\\azman_kiskac.glb",
+ "body": "kiskac",
+ "tris_before": 18435,
+ "tris_after": 12000,
+ "heat_failed": true,
+ "unweighted_fixed": 15649,
+ "bones": 19,
+ "size_kb": 2724
+}

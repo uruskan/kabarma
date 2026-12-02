@@ -36,6 +36,9 @@ public partial class NetSync
         Register("rocks", false, WriteRocks, ReadRocks);
         Register("tufts", false, WriteTufts, ReadTufts);
         Register("placed", false, WritePlaced, ReadPlaced);
+        Register("settings", false,
+            (w, _) => { w.Str(D.State.Settings.Preset ?? ""); w.U8(D.State.Settings.FriendlyFire == null ? (byte)2 : D.State.Settings.FriendlyFire.Value ? (byte)1 : (byte)0); w.Bool(D.State.Settings.Creative); },
+            r => { string p = r.Str(); if (!string.IsNullOrEmpty(p)) D.State.Settings.Preset = p; byte ff = r.U8(); D.State.Settings.FriendlyFire = ff == 2 ? null : ff == 1; D.State.Settings.Creative = r.Bool(); });
         if (D.Build != null) Register("pieces", false, WritePieces, ReadPieces);
         if (D.Build != null) RegisterYapi(); // NetSync.Yapi.cs: malzeme, plan, yukselt
 

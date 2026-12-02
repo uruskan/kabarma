@@ -130,10 +130,14 @@ public partial class Director
 
     public void ChooseCard(int i)
     {
-        if (Night?.Offer == null) return;
-        if (TryBanishInstead(i)) return; // Director.Cards.cs: surgun kipi
-        Night.Choose(i);
-        RefreshOffer();
+        if (Night?.Offer != null)
+        {
+            if (TryBanishInstead(i)) return; // Director.Cards.cs: surgun kipi
+            Night.Choose(i);
+            RefreshOffer();
+            return;
+        }
+        ChooseCreativeCard(i);
     }
 
     void SpawnZipzip()

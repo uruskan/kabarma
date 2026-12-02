@@ -75,10 +75,15 @@ public partial class Player : CharacterBody3D
         HookEvents(); // Player.Hooks.cs
     }
 
+    /// <summary>Yaratici kip etkileri (yalniz WorldSettings.Creative == true iken etkin).</summary>
+    public bool GodMode => (GetParent() as Director)?.State?.GodModeActive == true;
+    public bool InfStamina => (GetParent() as Director)?.State?.InfStaminaActive == true;
+    public bool FlyMode => (GetParent() as Director)?.State?.FlyModeActive == true;
+
     public override void _Notification(int what)
     {
-        // Pencere odagi geri gelince (alt-tab) fareyi tekrar kilitle.
-        if (what == NotificationApplicationFocusIn && !Main.Args.ContainsKey("bot")) Input.MouseMode = Input.MouseModeEnum.Captured;
+        // Pencere odagi geri gelince (alt-tab) fareyi tekrar kilitle (panel acikken degil).
+        if (what == NotificationApplicationFocusIn && !Main.Args.ContainsKey("bot") && !UiCapture) Input.MouseMode = Input.MouseModeEnum.Captured;
     }
 
     /// <summary>Yedek govde: "tulumlu" (SANAT-SES §3). Kafa govdenin ucte biri, boyun yok, buyuk eller ve botlar.</summary>
@@ -156,15 +161,15 @@ public partial class Player : CharacterBody3D
     {
         if (e is InputEventMouseMotion wm && LookLocked) { Wheel?.Invoke(wm.Relative); return; }
         // Basliksiz kipte imlec yok, kilitlenemez: fare hareketi yine bakistir (--test=input).
-        if (e is InputEventMouseMotion mm && (Input.MouseMode == Input.MouseModeEnum.Captured || DisplayServer.GetName() == "headless"))
+        if (e is InputEventMouseMotion mm && !UiCapture && (Input.MouseMode == Input.MouseModeEnum.Captured || DisplayServer.GetName() == "headless"))
         {
             Yaw.RotateY(-mm.Relative.X * MouseSens);
             var r = Pitch.Rotation;
             r.X = Mathf.Clamp(r.X - mm.Relative.Y * MouseSens, -1.2f, 0.75f);
             Pitch.Rotation = r;
         }
-        // Pencereye tiklayinca fare oyuna kilitlenir (pano tiklanabilir bir sey tasimaz).
-        if (e is InputEventMouseButton mb && mb.Pressed && Input.MouseMode != Input.MouseModeEnum.Captured)
+        // Pencereye tiklayinca fare oyuna kilitlenir (panel acikken kilitlenmez).
+        if (e is InputEventMouseButton mb && mb.Pressed && !UiCapture && Input.MouseMode != Input.MouseModeEnum.Captured)
             Input.MouseMode = Input.MouseModeEnum.Captured;
         if (e is InputEventKey && e.IsActionPressed("ui_cancel")) Input.MouseMode = Input.MouseModeEnum.Visible; // kolun Ⓑ'si fareyi birakmaz
     }
@@ -194,7 +199,7 @@ public partial class Player : CharacterBody3D
 
     public void Hurt(float dmg, Vector3 from)
     {
-        if (Down) return;
+        if (Down || GodMode) return;
         if (GetParent() is Director rd && !rd.Riv.PlayerHurtAllowed(GlobalPosition)) return; // Cekisme (GDD 22.2 kural 2): tapuda gunduz dokunulmaz
         dmg = AbilitySystem.HurtFilter?.Invoke(this, dmg, from) ?? dmg; if (dmg <= 0) return; // gucler: Atilma, Kalkan Balonu, Dev Mod (kart etkisinden once: kacinilan vurus karti tetiklemez)
         if (GetParent() is Director cd) { dmg = cd.CardGuard(dmg, from); if (dmg <= 0) return; } // kartlar: Kabuk, Dikenli, Ufak Tefek
@@ -226,7 +231,7 @@ public partial class Player : CharacterBody3D
     /// </summary>
     public void Knockdown(Vector3 impulse)
     {
-        if (Down) return;
+        if (Down || GodMode) return;
         _dead = false;
         StartDown(impulse, RigDef.KnockdownSeconds);
     }
@@ -323,14 +328,30 @@ public partial class Player : CharacterBody3D
         sprint = SprintGate(sprint && wish.LengthSquared() > 0.01f, dt); // Player.Stamina.cs: GDD §3.2
         float speed = (sprint ? SprintSpeed : WalkSpeed) * SpeedMult * (1f + FoodSpeed + MemberSpeed);
         var v = Velocity;
-        var target = wish * speed;
-        float accel = IsOnFloor() ? 14f : 4f;
-        v.X = Mathf.MoveToward(v.X, target.X, accel * speed * dt);
-        v.Z = Mathf.MoveToward(v.Z, target.Z, accel * speed * dt);
-        if (!IsOnFloor()) { v.Y -= _gravity * dt; if (Glide && v.Y < -1.6f && Input.IsActionPressed("jump") && MoveOverride == null) v.Y = -1.6f; } // dolap: Gidak Kostumlu suzulur
-        else if (Input.IsActionJustPressed("jump") && MoveOverride == null && !MovementLocked && !UiCapture) { v.Y = JumpVelocity; OnJump(); }
-        v += _knock;
-        _knock = _knock.Lerp(Vector3.Zero, Mathf.Min(1f, dt * 8f));
+        if (FlyMode)
+        {
+            float flySpeed = (sprint ? 28f : 14f) * SpeedMult;
+            float vy = 0f;
+            if (!UiCapture && MoveOverride == null)
+            {
+                if (Input.IsActionPressed("jump") || Input.IsKeyPressed(Key.Space)) vy += 1f;
+                if (Input.IsKeyPressed(Key.Ctrl) || (InputMap.HasAction("crouch") && Input.IsActionPressed("crouch"))) vy -= 1f;
+            }
+            var targetFly = wish * flySpeed + Vector3.Up * (vy * flySpeed);
+            v = v.Lerp(targetFly, Mathf.Min(1f, dt * 12f));
+            _knock = Vector3.Zero;
+        }
+        else
+        {
+            var target = wish * speed;
+            float accel = IsOnFloor() ? 14f : 4f;
+            v.X = Mathf.MoveToward(v.X, target.X, accel * speed * dt);
+            v.Z = Mathf.MoveToward(v.Z, target.Z, accel * speed * dt);
+            if (!IsOnFloor()) { v.Y -= _gravity * dt; if (Glide && v.Y < -1.6f && Input.IsActionPressed("jump") && MoveOverride == null) v.Y = -1.6f; } // dolap: Gidak Kostumlu suzulur
+            else if (Input.IsActionJustPressed("jump") && MoveOverride == null && !MovementLocked && !UiCapture) { v.Y = JumpVelocity; OnJump(); }
+            v += _knock;
+            _knock = _knock.Lerp(Vector3.Zero, Mathf.Min(1f, dt * 8f));
+        }
         Velocity = v;
         MoveAndSlide();
 

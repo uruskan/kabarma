@@ -188,6 +188,29 @@ public sealed partial class Farm
     /// <summary>Cekisme (GDD 22.2 kural 7): false donen kare kabarmaz (cevrimdisi takimin tapusu). Null: hepsi kabarir.</summary>
     public Func<Plot, bool>? SwellFilter { get; set; }
 
+    /// <summary>Yaratici kip: yaricaptaki ekili kareleri aninda olgunlastirir, istenirse kabartir.</summary>
+    public int CreativeGrowNearby(float cx, float cz, float radius, int ks, bool swell)
+    {
+        int touched = 0;
+        float r2 = radius * radius;
+        foreach (var p in _plots.Values)
+        {
+            if (p.Wild || !p.Planted) continue;
+            float dx = p.X + 0.5f - cx, dz = p.Y + 0.5f - cz;
+            if (dx * dx + dz * dz > r2) continue;
+            bool changed = false;
+            if (p.Growth < 1f) { p.Growth = 1f; p.Moisture = Math.Max(p.Moisture, 60f); Matured?.Invoke(p); changed = true; }
+            if (swell && p.Swollen == null)
+            {
+                p.Swollen = SizeFor(p, Math.Max(1, ks), 0.25f);
+                Swelled?.Invoke(p);
+                changed = true;
+            }
+            if (changed) touched++;
+        }
+        return touched;
+    }
+
     /// <summary>Kabarma: olgun ekinler kabarir.</summary>
     public List<Plot> SwellMature(int ks, float bonus)
     {

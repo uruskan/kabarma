@@ -38,9 +38,12 @@ public sealed class AchievementBook
     public bool IsUnlocked(string id) => _unlocked.Contains(id);
 
     public event Action<Achievement>? UnlockedEvent;
+    /// <summary>true donerse yeni basarim acilmaz (Yaratici kip).</summary>
+    public Func<bool>? SuppressUnlock { get; set; }
 
     bool Unlock(string id)
     {
+        if (SuppressUnlock?.Invoke() == true) return false;
         if (!_unlocked.Add(id)) return false;
         var a = _all.FirstOrDefault(x => x.Id == id);
         if (a != null) UnlockedEvent?.Invoke(a);

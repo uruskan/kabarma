@@ -1,21 +1,21 @@
 {
- "in": "F:\\KabarmaUretim\\tripo\\canli\\kostebek_bey\\canli__kostebek_bey__export_anim.2.glb",
- "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\kostebek_bey\\kostebek_bey.glb",
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\kostebek_bey\\canli__kostebek_bey__export.3.glb",
+ "out": "F:\\kabarma-wt\\canli\\game\\assets\\models\\kostebek_bey\\kostebek_bey.glb",
  "bones": 65,
- "tris_before": 19059,
- "tris_after": 11999,
+ "tris_before": 17932,
+ "tris_after": 12000,
  "unweighted_verts": 0,
- "verts": 21082,
+ "verts": 13220,
  "textures": {
-  "canli__kostebek_bey__export_anim_2_basecolor": [
+  "canli__kostebek_bey__export_3_basecolor": [
    2048,
    2048
   ],
-  "canli__kostebek_bey__export_anim_2_normal": [
+  "canli__kostebek_bey__export_3_normal": [
    2048,
    2048
   ],
-  "canli__kostebek_bey__export_anim_2_rm": [
+  "canli__kostebek_bey__export_3_rm": [
    2048,
    2048
   ]
@@ -26,5 +26,5 @@
   "The plump mole stands, sniffs the air with its nose, shifts its",
   "The plump mole waddles forward on two short legs, claws swingin"
  ],
- "size_kb": 4321
+ "size_kb": 2888
 }

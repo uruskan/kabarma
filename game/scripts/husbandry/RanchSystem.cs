@@ -401,6 +401,7 @@ public partial class RanchSystem : Node
     void Pet(HusbandryAgent ag)
     {
         if (!Ranch.Rules.Pet(ag.Animal, Ranch.Day)) return;
+        _d.Player?.PlayAction("pet", 1.2f);
         var at = ag.Host.GlobalPosition + Vector3.Up * (ag.Species.Size + 0.4f);
         Fx.Text3D(at, "♥", Palette.Accent, 96, 1.2f, 1.2f);
         Fx.Burst(at, Palette.Accent, 8, 2f, 0.1f, 0.8f, true, -2f);

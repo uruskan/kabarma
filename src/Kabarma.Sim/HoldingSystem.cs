@@ -81,6 +81,32 @@ public sealed class HoldingSystem
 
     public float StructureMaxHp(HoldingStructureDef s, int level) => s.Hp + s.HpPerLevel * (level - 1);
 
+    /// <summary>Yaratici kip: Holding kamplarini (1-3) ve Genel Merkezi hemen kurar (isinslama/birim dogurma icin).</summary>
+    public int CreativeEnsureCamps(int day)
+    {
+        int added = 0;
+        if (!State.Camps.Any(c => c.Slot == 1))
+        {
+            var a = _h.Camp.Anchor;
+            var camp = new HoldingCamp { Id = ++State.Serial, Slot = 1, X = a.Count > 0 ? a[0] : 0, Z = a.Count > 1 ? a[1] : 0, FoundedDay = day, Husumet = _h.Husumet.Start };
+            State.Camps.Add(camp);
+            Build(camp);
+            CampFounded?.Invoke(camp);
+            added++;
+        }
+        foreach (var s in _h.Sites)
+        {
+            if (s.Slot <= 1 || State.Camps.Any(c => c.Slot == s.Slot)) continue;
+            var (x, z) = SitePos(s);
+            var camp = new HoldingCamp { Id = ++State.Serial, Slot = s.Slot, Kind = s.Kind, X = x, Z = z, Level = Math.Max(1, s.Level), FoundedDay = day, Husumet = _h.Husumet.Start };
+            State.Camps.Add(camp);
+            Build(camp);
+            CampFounded?.Invoke(camp);
+            added++;
+        }
+        return added;
+    }
+
     public HoldingCamp? Camp(int id) => State.Camps.FirstOrDefault(c => c.Id == id);
     public HoldingCamp? FirstCamp => State.Camps.FirstOrDefault();
 

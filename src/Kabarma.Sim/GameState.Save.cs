@@ -81,6 +81,8 @@ public sealed class WorldSettings
     public string Preset { get; set; } = "";
     /// <summary>Oyuncu-oyuncu dost atesi (GDD 22.1). null: net.json friendlyFire.enabled (varsayilan acik).</summary>
     public bool? FriendlyFire { get; set; }
+    /// <summary>Yaratici / serbest deneme kipi (varsayilan kapali; acikken F9 paneli acilir, basarimlar durur).</summary>
+    public bool Creative { get; set; }
 }
 
 public sealed class PacksSave
@@ -115,11 +117,11 @@ public sealed partial class GameState
     /// <summary>Dunya ayari (GDD 25): yeni oyunda secilir, dunyayla saklanir.</summary>
     public WorldSettings Settings => _settings ??= new WorldSettings { Preset = Data.Save.DefaultPreset };
 
-    [SaveSection("world.settings", 1, Order = SaveOrder.Spawn - 50, Covers = new[] { nameof(Settings) })]
+    [SaveSection("world.settings", 1, Order = SaveOrder.Spawn - 50, Covers = new[] { nameof(Settings), nameof(IsCreative) })]
     WorldSettings SettingsSection
     {
-        get => new() { Preset = Settings.Preset, FriendlyFire = Settings.FriendlyFire };
-        set { Settings.Preset = string.IsNullOrEmpty(value.Preset) ? Data.Save.DefaultPreset : value.Preset; Settings.FriendlyFire = value.FriendlyFire; }
+        get => new() { Preset = Settings.Preset, FriendlyFire = Settings.FriendlyFire, Creative = Settings.Creative };
+        set { Settings.Preset = string.IsNullOrEmpty(value.Preset) ? Data.Save.DefaultPreset : value.Preset; Settings.FriendlyFire = value.FriendlyFire; Settings.Creative = value.Creative; }
     }
 
     [SaveSection("core", 1, Order = SaveOrder.Progress, Covers = new[] { nameof(Seed), nameof(Rng), nameof(Ids), nameof(Credits), nameof(Sales), nameof(Known) })]

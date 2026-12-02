@@ -59,7 +59,14 @@
       "rear": { "frontMult": 0.08, "rearArcDeg": 130 },
       "rip": { "reach": 20, "structureDamage": 260, "radius": 3, "damage": 22 },
       "_rip": "Telegraph: en yakin kule/yapi parcasina yuruyup kiskaci kaldirir; sonra parcayi soker (structureDamage). Zirh yalniz arkadan delinir (rear).",
-      "reward": { "oz": 220, "items": [ { "item": "azman_kiskaci", "count": 1 }, { "item": "kitin", "count": 6 } ] }
+      "reward": { "oz": 220, "items": [ { "item": "azman_kiskaci", "count": 1 }, { "item": "kitin", "count": 6 } ] },
+      "rig": { "plan": "arthropod",
+          "model": "res://assets/models/azman_kiskac/azman_kiskac.glb",
+          "height": 2.7,
+          "yaw": 0,
+          "triBudget": 12000,
+          "bones": {"root": "root", "spine": "spine", "head": "head", "tail": "tail", "tail2": "tail2", "claw_l": "claw_l", "claw_r": "claw_r", "leg1_l": "leg1_l", "leg1_r": "leg1_r", "leg1low_l": "leg1low_l", "leg1low_r": "leg1low_r", "leg2_l": "leg2_l", "leg2_r": "leg2_r", "leg2low_l": "leg2low_l", "leg2low_r": "leg2low_r", "leg3_l": "leg3_l", "leg3_r": "leg3_r", "leg3low_l": "leg3low_l", "leg3low_r": "leg3low_r"},
+          "placeholder": ["walk"] }
     },
     {
       "id": "azman_kizgin", "name": "Azman Kızgın", "nameEn": "Brute Scorcher", "biome": "kizil_kanyon",

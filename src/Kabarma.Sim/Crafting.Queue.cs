@@ -74,15 +74,18 @@ public sealed partial class CraftQueue
     public float SecondsLeft => _jobs.Select((j, i) => j.Recipe.Seconds * (j.Left - (i == 0 ? j.Progress : 0f))).Sum();
 
     /// <summary>Tarifi <paramref name="count"/> adet siraya koyar, malzemeyi hemen alir. Kuyruk dolu, kilitli ya da malzeme yetmiyorsa false.</summary>
-    public bool Enqueue(RecipeDef r, int count, IItemStore inv)
+    public bool Enqueue(RecipeDef r, int count, IItemStore inv, bool free = false)
     {
-        if (count < 1 || r.Load || !IsUnlocked(r)) return false;
+        if (count < 1 || r.Load || (!free && !IsUnlocked(r))) return false;
         // Ayni tarif sondaysa ona eklenir (Rust: ayni satir buyur); yoksa yeni is ister.
         var tail = _jobs.Count > 0 ? _jobs[^1] : null;
         bool merge = tail != null && tail.Recipe.Id == r.Id;
         if (!merge && _jobs.Count >= Max) return false;
-        if (CraftRules.Missing(r, count, inv).Count > 0) return false;
-        foreach (var (item, n) in r.In) inv.Remove(item, n * count);
+        if (!free)
+        {
+            if (CraftRules.Missing(r, count, inv).Count > 0) return false;
+            foreach (var (item, n) in r.In) inv.Remove(item, n * count);
+        }
         if (merge) tail!.Left += count;
         else _jobs.Add(new Job { Recipe = r, Left = count });
         return true;

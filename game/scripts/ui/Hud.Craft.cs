@@ -94,7 +94,7 @@ public partial class Hud
     {
         var rows = CraftRows();
         if (_craftSel < 0 || _craftSel >= rows.Count) return;
-        int max = Math.Max(1, Math.Min(_d.Data.Tool.CraftCountMax, CraftRules.Affordable(rows[_craftSel], _d.StoreFor(rows[_craftSel]), _d.Data.Tool.CraftCountMax)));
+        int max = _d.State.FreeBuildActive ? _d.Data.Tool.CraftCountMax : Math.Max(1, Math.Min(_d.Data.Tool.CraftCountMax, CraftRules.Affordable(rows[_craftSel], _d.StoreFor(rows[_craftSel]), _d.Data.Tool.CraftCountMax)));
         _craftCount = Mathf.Clamp(_craftCount + d, 1, max);
         Sfx.Play("place", null, -24f);
     }
