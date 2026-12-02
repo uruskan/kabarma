@@ -1,0 +1,163 @@
+{
+  "name": "buyutme_lambasi",
+  "label": "buyutme_lambasi",
+  "input": "F:\\KabarmaUretim\\tripo\\nesne\\buyutme_lambasi\\nesne__buyutme_lambasi__model__export.glb",
+  "class": "esya_kaya",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "tripo_image_ef2aeb7d-2197-45ef-b25b-f43764d4179d_0": [
+          512,
+          512
+        ],
+        "tripo_image_ef2aeb7d-2197-45ef-b25b-f43764d4179d_1": [
+          512,
+          512
+        ],
+        "NormalGL_5b44c849-08bb-4a4e-aa21-d84c1e5d0c0b": [
+          512,
+          512
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 1024
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 4362,
+      "budget": 6000,
+      "class": "esya_kaya",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": false,
+      "thin_share": 0.0227,
+      "allowed_share": 0.02,
+      "limit_m": 0.06,
+      "stick_min_t_m": 0.0003,
+      "plate_share": 0.4188,
+      "faces_measured": 4359,
+      "old_bbox_min_ratio": 0.463,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 1
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_ef2aeb7d-2197-45ef-b25b-f43764d4179d"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1968376,
+  "welded_verts": 226327,
+  "repair_before": {
+    "fan": 1,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 2,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 512,
+  "tris": 4362,
+  "size_m": [
+    0.463,
+    0.917,
+    1.0
+  ],
+  "parts": 1,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 20.2,
+    "share": [
+      {
+        "color": "tones.turnip_top",
+        "hex": "9158B7",
+        "share": 0.658
+      },
+      {
+        "color": "altin_cayir.shadow",
+        "hex": "5A4A6B",
+        "share": 0.233
+      },
+      {
+        "color": "tones.turnip_body",
+        "hex": "E1DACD",
+        "share": 0.081
+      },
+      {
+        "color": "neutral.coop_blue",
+        "hex": "3E78B2",
+        "share": 0.012
+      },
+      {
+        "color": "tones.soil",
+        "hex": "81605C",
+        "share": 0.005
+      },
+      {
+        "color": "tones.rock",
+        "hex": "9C909B",
+        "share": 0.003
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\buyutme_lambasi\\buyutme_lambasi_icon.png",
+  "out": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\buyutme_lambasi\\buyutme_lambasi.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 4362,
+      "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\buyutme_lambasi\\buyutme_lambasi.glb",
+      "tex": 512
+    }
+  ],
+  "hull": {
+    "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\buyutme_lambasi\\buyutme_lambasi_hull.tres",
+    "points": 64,
+    "volume_m3": 0.181,
+    "mesh_volume_m3": 0.0265,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": false
+}

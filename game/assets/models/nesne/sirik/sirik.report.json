@@ -1,0 +1,186 @@
+{
+  "name": "sirik",
+  "label": "sirik",
+  "input": "C:\\Users\\uruskan\\.gemini\\antigravity\\brain\\25b6dcac-c11e-4e76-8173-d7193e84b617\\scratch\\fix2_sirik.glb",
+  "class": "esya_kaya",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "tripo_image_d190708c-fa8c-47e9-a8d0-4542e9297c69_0": [
+          512,
+          512
+        ],
+        "tripo_image_d190708c-fa8c-47e9-a8d0-4542e9297c69_1": [
+          512,
+          512
+        ],
+        "NormalGL_5426cc7a-ee46-49e4-b4e5-7ed738fb9c92": [
+          512,
+          512
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 1024
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 4574,
+      "budget": 6000,
+      "class": "esya_kaya",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": true,
+      "thin_share": 0.0089,
+      "allowed_share": 0.02,
+      "limit_m": 0.06,
+      "stick_min_t_m": 0.0001,
+      "plate_share": 0.1813,
+      "faces_measured": 4372,
+      "old_bbox_min_ratio": 0.004,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 2
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_d190708c-fa8c-47e9-a8d0-4542e9297c69"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 744729,
+  "welded_verts": 62923,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 265,
+    "wire": 1
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 149,
+      "fan": 28,
+      "boundary": 114,
+      "wire": 0,
+      "nonmanifold_verts": 39
+    },
+    {
+      "pass": 2,
+      "deleted_slivers": 56,
+      "filled_faces": 5,
+      "fan": 2,
+      "boundary": 121,
+      "wire": 0,
+      "nonmanifold_verts": 6
+    },
+    {
+      "pass": 3,
+      "deleted_slivers": 26,
+      "filled_faces": 137,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 2
+    },
+    {
+      "pass": "flip_neg_vol",
+      "faces": 240,
+      "vol": -0.0
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 512,
+  "tris": 4574,
+  "size_m": [
+    0.172,
+    0.172,
+    1.0
+  ],
+  "parts": 2,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 18.3,
+    "share": [
+      {
+        "color": "altin_cayir.sky_sunset",
+        "hex": "F58A5B",
+        "share": 0.764
+      },
+      {
+        "color": "tones.wood_dark",
+        "hex": "7E5A48",
+        "share": 0.147
+      },
+      {
+        "color": "tones.accent_dark",
+        "hex": "B85A48",
+        "share": 0.077
+      },
+      {
+        "color": "altin_cayir.ground",
+        "hex": "E2B54A",
+        "share": 0.006
+      },
+      {
+        "color": "neutral.wood",
+        "hex": "B07A4A",
+        "share": 0.005
+      },
+      {
+        "color": "neutral.warning",
+        "hex": "F2B632",
+        "share": 0.001
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\sirik\\sirik_icon.png",
+  "out": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\sirik\\sirik.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 4574,
+      "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\sirik\\sirik.glb",
+      "tex": 512
+    }
+  ],
+  "hull": {
+    "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\sirik\\sirik_hull.tres",
+    "points": 64,
+    "volume_m3": 0.0194,
+    "mesh_volume_m3": 0.0084,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": true
+}

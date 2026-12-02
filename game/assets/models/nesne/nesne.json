@@ -20,5 +20,6 @@
   "salter_kolu": { "fullBox": true, "hide": ["knob"] },
   "siren": { "fullBox": true, "hide": ["bulb"] },
   "sinyal_lambasi": { "fullBox": true, "hide": ["bulb"] },
-  "kilim": { "axis": "y" }
+  "kilim": { "axis": "y" },
+  "hali": { "axis": "y" }
 }

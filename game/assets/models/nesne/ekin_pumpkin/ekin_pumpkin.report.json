@@ -1,22 +1,22 @@
 {
   "name": "ekin_pumpkin",
   "label": "ekin_pumpkin",
-  "input": "F:\\KabarmaUretim\\tripo\\nesne\\ekin_pumpkin\\nesne__ekin_pumpkin__model__export.glb",
+  "input": "C:\\Users\\uruskan\\.gemini\\antigravity\\brain\\25b6dcac-c11e-4e76-8173-d7193e84b617\\scratch\\fix2_ekin_pumpkin.glb",
   "class": "esya_kaya",
   "forward": "+X",
   "checks": {
     "1_texture": {
       "pass": true,
       "textures": {
-        "nesne__ekin_pumpkin__model__export_basecolor.jpg": [
+        "nesne__ekin_pumpkin__model__export_basecolor": [
           512,
           512
         ],
-        "nesne__ekin_pumpkin__model__export_rm.jpg": [
+        "nesne__ekin_pumpkin__model__export_rm": [
           512,
           512
         ],
-        "nesne__ekin_pumpkin__model__export_normal.png": [
+        "nesne__ekin_pumpkin__model__export_normal": [
           512,
           512
         ]
@@ -26,19 +26,19 @@
     },
     "2_polygon": {
       "pass": true,
-      "value": 4364,
+      "value": 4944,
       "budget": 6000,
       "class": "esya_kaya",
       "below_min": false
     },
     "3_thickness": {
       "pass": true,
-      "thin_share": 0.0062,
+      "thin_share": 0.0073,
       "allowed_share": 0.02,
       "limit_m": 0.0972,
       "stick_min_t_m": 0.0002,
-      "plate_share": 0.4796,
-      "faces_measured": 4359,
+      "plate_share": 0.4451,
+      "faces_measured": 4899,
       "old_bbox_min_ratio": 0.024,
       "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
     },
@@ -72,18 +72,27 @@
   ],
   "dropped": [],
   "merged": {},
-  "tris_in": 1970528,
-  "welded_verts": 33684,
+  "tris_in": 1662198,
+  "welded_verts": 30529,
   "repair_before": {
     "fan": 0,
-    "boundary": 0,
-    "wire": 0
+    "boundary": 589,
+    "wire": 67
   },
   "repair_log": [
     {
       "pass": 1,
       "deleted_slivers": 0,
-      "filled_faces": 0,
+      "filled_faces": 67,
+      "fan": 0,
+      "boundary": 512,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    },
+    {
+      "pass": 2,
+      "deleted_slivers": 0,
+      "filled_faces": 512,
       "fan": 0,
       "boundary": 0,
       "wire": 0,
@@ -98,46 +107,46 @@
     "area_share": 0.0
   },
   "tex_size": 512,
-  "tris": 4364,
+  "tris": 4944,
   "size_m": [
     1.62,
-    1.443,
+    1.445,
     1.0
   ],
   "parts": 2,
   "palette_direction": {
     "samples": 1500,
-    "mean_dE": 19.0,
+    "mean_dE": 18.3,
     "share": [
       {
         "color": "altin_cayir.plant",
         "hex": "7FA650",
-        "share": 0.41
+        "share": 0.498
       },
       {
         "color": "altin_cayir.accent",
         "hex": "F26B3A",
-        "share": 0.353
+        "share": 0.419
       },
       {
         "color": "altin_cayir.ground",
         "hex": "E2B54A",
-        "share": 0.203
+        "share": 0.029
       },
       {
         "color": "neutral.warning",
         "hex": "F2B632",
-        "share": 0.016
-      },
-      {
-        "color": "tones.plant_dark",
-        "hex": "60845A",
-        "share": 0.008
+        "share": 0.025
       },
       {
         "color": "tones.ground_dark",
         "hex": "A88A52",
-        "share": 0.005
+        "share": 0.012
+      },
+      {
+        "color": "tones.plant_dark",
+        "hex": "60845A",
+        "share": 0.009
       }
     ]
   },
@@ -147,7 +156,7 @@
   "lods": [
     {
       "level": 0,
-      "tris": 4364,
+      "tris": 4944,
       "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\ekin_pumpkin\\ekin_pumpkin.glb",
       "tex": 512
     }
@@ -155,8 +164,8 @@
   "hull": {
     "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\ekin_pumpkin\\ekin_pumpkin_hull.tres",
     "points": 64,
-    "volume_m3": 0.9691,
-    "mesh_volume_m3": 0.533,
+    "volume_m3": 0.8154,
+    "mesh_volume_m3": 0.4792,
     "note": "Godot ekseninde (Y yukari), model orijinine gore"
   },
   "pass_scripted": true

@@ -1,0 +1,175 @@
+{
+  "name": "saksi_cicegi",
+  "label": "saksi_cicegi",
+  "input": "F:\\KabarmaUretim\\tripo\\nesne\\saksi_cicegi\\nesne__saksi_cicegi__model__export.glb",
+  "class": "esya_kaya",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "tripo_image_945259e1-4d43-4782-9630-79492a2f3ee2_0": [
+          512,
+          512
+        ],
+        "tripo_image_945259e1-4d43-4782-9630-79492a2f3ee2_1": [
+          512,
+          512
+        ],
+        "NormalGL_0d7849ac-f88e-4501-ac46-9d961b49e3c3": [
+          512,
+          512
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 1024
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 4360,
+      "budget": 6000,
+      "class": "esya_kaya",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": true,
+      "thin_share": 0.0194,
+      "allowed_share": 0.02,
+      "limit_m": 0.06,
+      "stick_min_t_m": 0.0001,
+      "plate_share": 0.6629,
+      "faces_measured": 4351,
+      "old_bbox_min_ratio": 0.067,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 3
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_945259e1-4d43-4782-9630-79492a2f3ee2"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1909146,
+  "welded_verts": 109317,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [
+    {
+      "verts": 4,
+      "gap_m": 0.052,
+      "z_m": 0.616,
+      "center": [
+        0.08,
+        0.326,
+        0.639
+      ],
+      "area_share": 0.0006
+    }
+  ],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 512,
+  "tris": 4360,
+  "size_m": [
+    0.873,
+    0.985,
+    1.0
+  ],
+  "parts": 3,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 19.7,
+    "share": [
+      {
+        "color": "altin_cayir.plant",
+        "hex": "7FA650",
+        "share": 0.381
+      },
+      {
+        "color": "altin_cayir.accent",
+        "hex": "F26B3A",
+        "share": 0.263
+      },
+      {
+        "color": "altin_cayir.sky_sunset",
+        "hex": "F58A5B",
+        "share": 0.162
+      },
+      {
+        "color": "neutral.warning",
+        "hex": "F2B632",
+        "share": 0.083
+      },
+      {
+        "color": "tones.plant_dark",
+        "hex": "60845A",
+        "share": 0.081
+      },
+      {
+        "color": "tones.ground_dark",
+        "hex": "A88A52",
+        "share": 0.02
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\saksi_cicegi\\saksi_cicegi_icon.png",
+  "out": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\saksi_cicegi\\saksi_cicegi.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 4360,
+      "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\saksi_cicegi\\saksi_cicegi.glb",
+      "tex": 512
+    }
+  ],
+  "hull": {
+    "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\saksi_cicegi\\saksi_cicegi_hull.tres",
+    "points": 64,
+    "volume_m3": 0.3862,
+    "mesh_volume_m3": 0.1479,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": true
+}
