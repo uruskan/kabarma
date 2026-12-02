@@ -47,6 +47,7 @@ public static class NesneModels
 
     static float CfgFloat(string key, string field, float def) => Cfg(key) is { } e && e.TryGetProperty(field, out var v) ? v.GetSingle() : def;
     static string CfgString(string key, string field) => Cfg(key) is { } e && e.TryGetProperty(field, out var v) ? v.GetString() : null;
+    static bool CfgBool(string key, string field) => Cfg(key) is { } e && e.TryGetProperty(field, out var v) && v.ValueKind == JsonValueKind.True;
 
     static Node3D LoadPart(string id, string part)
     {
@@ -70,8 +71,8 @@ public static class NesneModels
         // tekerlekleri atacagi icin kutuyu tekerleklerle (tam arac) olcup yere ve aksa hizaliyoruz.
         var statics = Meshes(vis).Where(mi => !UnderMoving(mi, vis) && !mi.FindChildren("*", "", true, false).Any(IsMoving)).ToList();
         float liftY = CfgFloat(id, "liftY", 0f);
-        bool wheeledSeg = vis.FindChildren("Wheel*", "Node3D", true, false).Count > 0 && (liftY > 0f || Meshes(body).Skip(1).Any());
-        var boxMeshes = wheeledSeg ? Meshes(vis).ToList() : statics;
+        bool fullBox = CfgBool(id, "fullBox") || (vis.FindChildren("Wheel*", "Node3D", true, false).Count > 0 && (liftY > 0f || Meshes(body).Skip(1).Any()));
+        var boxMeshes = fullBox ? Meshes(vis).ToList() : statics;
         if (!BoxOf(vis, boxMeshes, out var box)) box = new Aabb(new Vector3(-0.5f, 0, -0.5f), Vector3.One);
         if (liftY > 0f) box = new Aabb(box.Position + new Vector3(0, box.Size.Y * liftY, 0), new Vector3(box.Size.X, box.Size.Y * (1f - liftY), box.Size.Z));
         foreach (var mi in statics) Drop(mi);
@@ -81,7 +82,7 @@ public static class NesneModels
         float thin = maxXZ * 0.25f; // ince duvar/cit/pulluk yer tutucusu: dar derinlik modeli ufaltmasin
         if (box.Size.X < thin) box = new Aabb(new Vector3(box.GetCenter().X - thin * 0.5f, box.Position.Y, box.Position.Z), new Vector3(thin, box.Size.Y, box.Size.Z));
         if (box.Size.Z < thin) box = new Aabb(new Vector3(box.Position.X, box.Position.Y, box.GetCenter().Z - thin * 0.5f), new Vector3(box.Size.X, box.Size.Y, thin));
-        var fitted = Fit(body, box, id, CfgFloat(id, "yaw", defaultYaw), null);
+        var fitted = Fit(body, box, id, CfgFloat(id, "yaw", defaultYaw), CfgString(id, "axis"));
         vis.AddChild(fitted);
         float bodyTop = BoxOf(vis, Meshes(fitted).ToList(), out var fb) ? fb.End.Y : box.End.Y; // gercek govdenin ustu (bas buna oturur)
 
@@ -92,19 +93,19 @@ public static class NesneModels
             string name = node.Name.ToString();
             string part = name.StartsWith("leaf") ? "leaf" : name;
             var own = Meshes(node).Where(mi => mi == node || Owner(mi, vis) == node).ToList();
-            if (hide.Contains(name)) { foreach (var mi in own) if (mi != node) Drop(mi); continue; }
+            if (hide.Contains(name)) { foreach (var mi in own) { if (mi == node) mi.Mesh = null; else Drop(mi); } continue; }
             if (name is "head" or "plate" or "leaf_l" or "leaf_r" or "rotor" && LoadPart(id, part) is { } pm)
             {
-                if (!BoxOf(node, own.Where(m => m != node).ToList(), out var pb)) { pm.Free(); continue; }
+                if (!BoxOf(node, own, out var pb)) { pm.Free(); continue; }
                 if (name == "head") // kule basi govdenin gercek ustune oturur (bosluk kalmaz); yer tutucunun basik kutusu boyu sinirlamasin (en/derinlik sinirlar)
                 {
                     float floor = Mathf.Min(0f, bodyTop - Rel(vis, node).Origin.Y);
                     float hgt = Mathf.Max(pb.Size.Y, Mathf.Max(pb.Size.X, pb.Size.Z) * 0.8f) - floor;
                     pb = new Aabb(new Vector3(pb.Position.X, floor, pb.Position.Z), new Vector3(pb.Size.X, hgt, pb.Size.Z));
                 }
-                foreach (var mi in own) if (mi != node) Drop(mi);
+                foreach (var mi in own) { if (mi == node) mi.Mesh = null; else Drop(mi); }
                 float yaw = CfgFloat($"{id}_{part}", "yaw", part == "head" ? AutoYaw(pm, -1) : -90f) + (name == "leaf_r" ? 180f : 0f);
-                node.AddChild(Fit(pm, pb, $"{id}_{part}", yaw, CfgString($"{id}_{part}", "axis")));
+                node.AddChild(Fit(pm, pb, $"{id}_{part}", yaw, CfgString($"{id}_{part}", "axis"), name == "rotor"));
             }
         }
         return vis;
@@ -186,7 +187,7 @@ public static class NesneModels
         var own = Meshes(wheel).Where(mi => mi != wheel).ToList();
         if (!BoxOf(wheel, own, out var box)) { m.Free(); return; }
         foreach (var mi in own) Drop(mi);
-        wheel.AddChild(Fit(m, box, wid, 0f, "x"));
+        wheel.AddChild(Fit(m, box, wid, 0f, "x", true));
     }
 
     /// <summary>
@@ -244,15 +245,17 @@ public static class NesneModels
         holder.AddChild(model);
         BoxOf(model, Meshes(model).ToList(), out var mb);
         var basis = Basis.FromEuler(new Vector3(0, Mathf.DegToRad(yawDeg), 0));
+        bool hasYaw = Cfg(key) is { } ck0 && ck0.TryGetProperty("yaw", out _);
         if (axis != null)
         {
             var s = mb.Size;
             int thin = s.X <= s.Y && s.X <= s.Z ? 0 : s.Y <= s.Z ? 1 : 2;
             int want = axis == "x" ? 0 : axis == "y" ? 1 : 2;
-            basis = thin == want ? Basis.Identity
+            var ax = thin == want ? Basis.Identity
                 : (thin, want) is (0, 2) or (2, 0) ? Basis.FromEuler(new Vector3(0, Mathf.Pi / 2f, 0))
                 : (thin, want) is (0, 1) or (1, 0) ? Basis.FromEuler(new Vector3(0, 0, Mathf.Pi / 2f))
                 : Basis.FromEuler(new Vector3(Mathf.Pi / 2f, 0, 0));
+            basis = hasYaw ? basis * ax : ax;
         }
         var t = target.Size;
         float ScaleFor(Basis b)
@@ -261,7 +264,6 @@ public static class NesneModels
             return Mathf.Min(t.X / Mathf.Max(r.Size.X, 1e-4f), Mathf.Min(t.Y / Mathf.Max(r.Size.Y, 1e-4f), t.Z / Mathf.Max(r.Size.Z, 1e-4f)));
         }
         float sc = ScaleFor(basis);
-        bool hasYaw = Cfg(key) is { } ck0 && ck0.TryGetProperty("yaw", out _);
         if (axis == null && !middle && !hasYaw)
         {   // uzun govde (cit, hendek): yer tutucunun uzun ekseniyle hizalanan donus secilir (nesne.json "yaw" yoksa)
             var turned = Basis.FromEuler(new Vector3(0, Mathf.DegToRad(yawDeg + 90f), 0));
@@ -272,8 +274,9 @@ public static class NesneModels
         var fitted = new Transform3D(basis.Scaled(Vector3.One * sc), Vector3.Zero);
         var fb = fitted * mb;
         var c = target.GetCenter();
-        bool centerY = middle || axis != null; // teker, rotor ve baslik kutunun ortasina; govde tabana
-        var off = new Vector3(c.X - fb.GetCenter().X, centerY ? c.Y - fb.GetCenter().Y : target.Position.Y - fb.Position.Y, c.Z - fb.GetCenter().Z);
+        var off = new Vector3(c.X - fb.GetCenter().X, middle ? c.Y - fb.GetCenter().Y : target.Position.Y - fb.Position.Y, c.Z - fb.GetCenter().Z);
+        if (Cfg(key) is { } cs && cs.TryGetProperty("shift", out var sh) && sh.GetArrayLength() == 3)
+            off += new Vector3(sh[0].GetSingle(), sh[1].GetSingle(), sh[2].GetSingle());
         model.Transform = new Transform3D(fitted.Basis, off);
         return holder;
     }
