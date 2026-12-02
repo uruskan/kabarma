@@ -179,12 +179,24 @@ public partial class UiUxTest : Node
         Check(!_d.DropFromSlot(true, 1, false), "Insa Plani yere atilamamali");
         Check(_d.State.Drops.All.Count == 0, "Reddedilen alet dunyaya dusmemeli");
 
-        // Odun yiginini oyuncunun onune yere at
+        // Odun yiginini oyuncunun onune yere at (gercek 3B esya_kereste.glb modeliyle)
+        Check(DroppedItemNode.ResolveModelFamily("wood") == "esya_kereste"
+            && DroppedItemNode.ResolveModelFamily("copper_ingot") == "esya_kulce"
+            && DroppedItemNode.ResolveModelFamily("stone") == "esya_cevher"
+            && DroppedItemNode.ResolveModelFamily("wheat") == "esya_cuval"
+            && DroppedItemNode.ResolveModelFamily("milk") == "esya_sise"
+            && DroppedItemNode.ResolveModelFamily("crystal") == "esya_kristal"
+            && DroppedItemNode.ResolveModelFamily("fiber") == "esya_lif"
+            && DroppedItemNode.ResolveModelFamily("turnip") == "esya_organik"
+            && DroppedItemNode.ResolveModelFamily("bilinmeyen_kutu_99") == null,
+            "8/8 esya_* ailesi dogru eslesiyor ve bilinmeyen yedek pakete dusuyor");
         int woodBag = Enumerable.Range(0, bag.Slots).First(i => bag.SlotAt(i)?.id == "wood");
         Check(_d.DropFromSlot(false, woodBag, false), "Odun yere atildi");
         await Frames(8);
         var dropNode = _d.NearestDrop(_d.Player.GlobalPosition, 5f);
         Check(dropNode != null && dropNode.ItemId == "wood" && dropNode.Count == woodCount, "Yerdeki 3D paket ve etiketi olustu");
+        Check(dropNode != null && dropNode.Uses3DModel && dropNode.ModelFamily == "esya_kereste",
+            $"Yerdeki Odun gercek 3B esya_kereste.glb ile cizildi (uses3d={dropNode?.Uses3DModel}, fam={dropNode?.ModelFamily})");
         if (dropNode != null)
         {
             // Kamera pakete hafifce sagdan baksin ki hem 3D paket+ikon+etiket hem [E] AL istemi net gorunsun

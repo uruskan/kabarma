@@ -14,15 +14,17 @@ public static partial class NesneModelsItems
     /// <summary>Esya kimliginden aile (ad parcasina gore; bilinmeyen organik).</summary>
     public static string FamilyOf(string item)
     {
-        string s = item ?? "";
+        string s = (item ?? "").ToLowerInvariant();
+        var parts = s.Split('_');
+        bool Word(params string[] keys) { foreach (var p in parts) foreach (var k in keys) if (p == k) return true; return false; }
         bool Has(params string[] keys) { foreach (var k in keys) if (s.Contains(k)) return true; return false; }
-        if (Has("ingot", "kulce", "alasim", "celik", "sac", "tel", "civi")) return "esya_kulce";
-        if (Has("ore", "cevher", "stone", "tas", "kukurt", "obsidyen", "titan", "kemik", "copper", "demir", "kil", "clay", "kum", "tuz", "balcik", "turba")) return "esya_cevher";
-        if (Has("kristal", "crystal", "kuvars", "lens", "cam", "glass", "buz")) return "esya_kristal";
+        if (Has("ingot", "kulce", "alasim", "alloy", "celik", "steel", "civi", "nail") || Word("sac", "tel", "wire", "sheet")) return "esya_kulce";
+        if (Has("ore", "cevher", "stone", "kukurt", "sulfur", "obsidyen", "obsidian", "titan", "kemik", "bone", "copper", "demir", "iron", "clay", "salt", "tuz", "balcik", "turba", "peat") || Word("tas", "kil", "kum", "sand", "coal")) return "esya_cevher";
+        if (Has("kristal", "crystal", "kuvars", "quartz", "lens", "glass") || Word("cam", "buz", "ice")) return "esya_kristal";
         if (Has("wood", "odun", "kereste", "plank", "kalas", "reed", "kamis")) return "esya_kereste";
-        if (Has("fiber", "lif", "yun", "wool", "ip", "kumas", "cloth", "deri", "keten", "flax")) return "esya_lif";
-        if (Has("milk", "sut", "oil", "yag", "katran", "su_", "water", "juice", "suyu", "sirke", "recine", "kaucuk", "yakit", "fuel", "bal")) return "esya_sise";
-        if (Has("seed", "tohum", "flour", "un", "wheat", "bugday", "rice", "pirinc", "yem", "gubre", "kompost", "charcoal", "komur")) return "esya_cuval";
+        if (Has("fiber", "lif", "yun", "wool", "kumas", "cloth", "deri", "leather", "keten", "flax", "rope") || Word("ip")) return "esya_lif";
+        if (Has("milk", "sut", "oil", "yag", "katran", "water", "juice", "suyu", "sirke", "vinegar", "recine", "resin", "kaucuk", "rubber", "yakit", "fuel", "honey") || Word("su", "bal", "tar")) return "esya_sise";
+        if (Has("seed", "tohum", "flour", "wheat", "bugday", "rice", "pirinc", "gubre", "fertilizer", "kompost", "compost", "charcoal", "komur", "sugar", "seker") || Word("un", "yem", "feed")) return "esya_cuval";
         return "esya_organik";
     }
 
