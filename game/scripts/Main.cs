@@ -92,6 +92,7 @@ public partial class Main : Node3D
         ["input"] = m => { m._inputDevice = InputDriver.ParseDevice(Args.TryGetValue("device", out var d) ? d : "kbm"); if (m._quitAfter <= 0) m._quitAfter = 900; return false; }, // zincir bitince Bot.Hands cikar; bu ust sinir
         ["creative"] = m => { Args["creativetest"] = "1"; Args["mute"] = "1"; Sfx.Muted = true; if (m._quitAfter <= 0) m._quitAfter = 180; return false; }, // yaratici kip sinamasi (tests/CreativeTest.cs)
         ["uiux"] = m => { Args["mute"] = "1"; Sfx.Muted = true; if (m._quitAfter <= 0) m._quitAfter = 180; m.AddChild(new UiUxTest()); return false; }, // kemer/envanter/atma/dondurme/HUD sinamasi + 5 pencereli goruntu (tests/UiUxTest.cs)
+        ["style_ab"] = m => { Args["mute"] = "1"; Sfx.Muted = true; if (m._quitAfter <= 0) m._quitAfter = 240; m.AddChild(new StyleAbTest()); return false; }, // 4'lu gorsel stil + FPS kiyaslama testi (tests/StyleAbTest.cs; varsayilan oyuna dokunmaz)
     };
 
     public override void _Ready()

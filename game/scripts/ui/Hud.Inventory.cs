@@ -351,19 +351,44 @@ public partial class Hud
         else PaintDetail();
     }
 
-    /// <summary>Sol sutun: kusam (M1'de yok: bos ve kilitli), yemek yuvalari, Kredi ve yumurta.</summary>
+    /// <summary>Sol sutun: gercek kusam yuvalari (zirh + moduller + uye/dolap ozeti), yemek yuvalari, Kredi ve yumurta.</summary>
     void PaintGear()
     {
         var iv = T.Data.Inventory;
         float top = BagY0;
         Section(Loc.T("inv.gear"), LeftX, top - 34);
-        for (int i = 0; i < iv.GearSlots; i++)
+        var inv = _d.State.Backpack;
+        int CountOf(string id) => inv.Count(id);
+        var armor = _d.Data.Armor;
+        var worn = ArmorRules.Worn(armor, CountOf);
+        int modSlots = ArmorRules.ModuleSlots(armor, CountOf);
+        var mods = ArmorRules.ActiveModules(armor, CountOf);
+        int totalSlots = Math.Max(1, iv.GearSlots);
+        float s = (ColW + 5) / totalSlots - 5;
+        for (int i = 0; i < totalSlots; i++)
         {
-            float x = LeftX + i * (ColW + 5) / iv.GearSlots, s = (ColW + 5) / iv.GearSlots - 5;
-            Rect(x, top, s, s, T.Locked);
-            Lock(x + s / 2f, top + s / 2f + 3, s * 0.26f, T.A(T.Muted, 0.55f));
+            float x = LeftX + i * (ColW + 5) / totalSlots;
+            bool unlocked = i == 0 || i <= modSlots;
+            Rect(x, top, s, s, unlocked ? T.Panel : T.Locked);
+            if (i == 0 && worn != null)
+            {
+                ItemIcon(worn.Id, x + 5, top + 5, s - 10, s - 10);
+            }
+            else if (i > 0 && i - 1 < mods.Count)
+            {
+                ItemIcon(mods[i - 1].Id, x + 5, top + 5, s - 10, s - 10);
+            }
+            else if (!unlocked)
+            {
+                Lock(x + s / 2f, top + s / 2f + 3, s * 0.24f, T.A(T.Muted, 0.45f));
+            }
         }
-        Text(Loc.T("inv.no_gear"), LeftX, top + 80, T.Data.Type.Caption, T.A(T.Muted, 0.8f), true, true);
+        string memberName = _d.State.Wardrobe.ActiveDef?.Name ?? "";
+        int armorPts = Mathf.RoundToInt(ArmorRules.ArmorPoints(armor, CountOf));
+        string gearSub = worn != null || armorPts > 0
+            ? Loc.T("inv.gear_line", worn?.Name ?? memberName, armorPts)
+            : Loc.T("inv.gear_member", memberName);
+        Text(Fit(T.Upper(gearSub), ColW, T.Data.Type.Caption, true, true), LeftX, top + 80, T.Data.Type.Caption, T.A(T.Ink, 0.78f), true, true);
 
         // Yemek yuvalari (GDD 3.3: uc yuva, ayni yemek iki yuvaya konmaz)
         float fy = top + 112;
