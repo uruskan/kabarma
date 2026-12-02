@@ -1,5 +1,8 @@
 {
   "cekirge": { "yaw": 90, "liftY": 0.22 },
+  "traktor": { "yaw": 90, "liftY": 0.13 },
+  "kamyon": { "yaw": 0, "liftY": 0.14 },
+  "bicerdover": { "yaw": 0, "liftY": 0.085 },
   "hava_yastikli": { "yaw": 0 },
   "zeplin": { "yaw": 90 },
   "romork": { "yaw": 0 },

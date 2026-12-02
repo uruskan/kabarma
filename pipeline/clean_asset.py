@@ -134,7 +134,13 @@ if not meshes:
     raise SystemExit("mesh yok")
 src_names = [o.name for o in meshes]
 report["source_parts"] = src_names
-# --drop: havada kalan kirinti parcalar (olcut 4) tamamen atilir
+# --drop ve --strip_wheels: parcali tekerlekli araclarda tam arac kutusu (tekerlekler dahil) once olculur ki liftY dogru ciksin.
+_full_z = None
+if args.strip_wheels and len(meshes) > 1:
+    bpy.context.view_layer.update()
+    _zpts = [(o.matrix_world @ v.co).z for o in meshes for v in o.data.vertices]
+    if _zpts:
+        _full_z = (min(_zpts), max(_zpts))
 drop = [x for x in args.drop.split(",") if x]
 for d in drop:
     if d not in src_names:
@@ -144,7 +150,7 @@ for o in [o for o in meshes if o.name in drop]:
 report["dropped"] = drop
 
 # --strip_wheels: parcali tekerlekli araclarda yere basan simetrik tekerlek parcalarini atar (oyun kendi donen tekerlerini takar).
-if args.strip_wheels and len(meshes) > 1:
+if args.strip_wheels and len(meshes) > 0:
     bpy.context.view_layer.update()
     pinfo = []
     for o in meshes:
@@ -153,8 +159,9 @@ if args.strip_wheels and len(meshes) > 1:
             continue
         pmn = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
         pmx = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
-        pinfo.append({"o": o, "mn": pmn, "mx": pmx, "sz": pmx - pmn, "ctr": (pmn + pmx) / 2})
-    if len(pinfo) > 1:
+        pinfo.append({"o": o, "name": o.name, "nv": len(o.data.vertices), "mn": pmn, "mx": pmx, "sz": pmx - pmn, "ctr": (pmn + pmx) / 2})
+    wheels = []
+    if len(pinfo) > 1 and not drop:
         fmn = Vector((min(p["mn"].x for p in pinfo), min(p["mn"].y for p in pinfo), min(p["mn"].z for p in pinfo)))
         fmx = Vector((max(p["mx"].x for p in pinfo), max(p["mx"].y for p in pinfo), max(p["mx"].z for p in pinfo)))
         fsz = fmx - fmn
@@ -163,41 +170,42 @@ if args.strip_wheels and len(meshes) > 1:
         side_ax = 1 - long_ax
         cands = [p for p in pinfo
                  if p["mn"].z <= fmn.z + 0.06 * fsz.z
-                 and abs(p["ctr"][side_ax] - fmid[side_ax]) >= 0.25 * fsz[side_ax]
+                 and abs(p["ctr"][side_ax] - fmid[side_ax]) >= 0.22 * fsz[side_ax]
                  and 0.72 <= p["sz"][long_ax] / max(1e-5, p["sz"].z) <= 1.38
                  and p["sz"][side_ax] <= 0.85 * p["sz"].z
                  and p["sz"].z <= 0.80 * fsz.z and p["sz"][long_ax] <= 0.55 * fsz[long_ax]]
-        wheels = []
         for a in cands:
             sa = a["ctr"][side_ax] - fmid[side_ax]
             if any(b is not a and sa * (b["ctr"][side_ax] - fmid[side_ax]) < 0
                    and abs(a["ctr"][long_ax] - b["ctr"][long_ax]) <= 0.15 * fsz[long_ax]
                    and abs(a["sz"].z - b["sz"].z) <= 0.25 * max(a["sz"].z, b["sz"].z) for b in cands):
                 wheels.append(a)
-        if 2 <= len(wheels) < len(pinfo):
-            w_objs = {w["o"] for w in wheels}
-            w_names = [w["o"].name for w in wheels]
-            for w in wheels:
-                meshes.remove(w["o"]); bpy.data.objects.remove(w["o"], do_unlink=True)
-            keep = [p for p in pinfo if p["o"] not in w_objs]
-            tot_v = sum(len(p["o"].data.vertices) for p in keep) or 1
-            major = [p for p in keep if len(p["o"].data.vertices) >= max(12, tot_v * 0.01)] or keep
-            bmn_z = min(p["mn"].z for p in major)
-            bmx_z = max(p["mx"].z for p in major)
-            lift_ratio = max(0.0, (bmn_z - fmn.z) / max(1e-5, fsz.z))
-            h_ratio = (bmx_z - bmn_z) / max(1e-5, fsz.z)
-            args.height = round(args.height * h_ratio, 3)
-            report["stripped_wheels"] = {
-                "names": w_names,
-                "lift_y_ratio": round(lift_ratio, 4),
-                "body_height_ratio": round(h_ratio, 4),
-            }
-            for mat in list(bpy.data.materials):
-                if mat.users == 0:
-                    bpy.data.materials.remove(mat)
-            for im in list(bpy.data.images):
-                if im.users == 0:
-                    bpy.data.images.remove(im)
+    if (2 <= len(wheels) < len(pinfo)) or (drop and pinfo):
+        w_names = list(drop) + [w["name"] for w in wheels]
+        w_set = {w["name"] for w in wheels}
+        for w in wheels:
+            meshes.remove(w["o"]); bpy.data.objects.remove(w["o"], do_unlink=True)
+        keep = [p for p in pinfo if p["name"] not in w_set]
+        tot_v = sum(p["nv"] for p in keep) or 1
+        major = [p for p in keep if p["nv"] >= max(12, tot_v * 0.01)] or keep
+        fz0, fz1 = _full_z if _full_z else (min(p["mn"].z for p in pinfo), max(p["mx"].z for p in pinfo))
+        fzh = max(1e-5, fz1 - fz0)
+        bmn_z = min(p["mn"].z for p in major)
+        bmx_z = max(p["mx"].z for p in major)
+        lift_ratio = max(0.0, (bmn_z - fz0) / fzh)
+        h_ratio = (bmx_z - bmn_z) / fzh
+        args.height = round(args.height * h_ratio, 3)
+        report["stripped_wheels"] = {
+            "names": w_names,
+            "lift_y_ratio": round(lift_ratio, 4),
+            "body_height_ratio": round(h_ratio, 4),
+        }
+        for mat in list(bpy.data.materials):
+            if mat.users == 0:
+                bpy.data.materials.remove(mat)
+        for im in list(bpy.data.images):
+            if im.users == 0:
+                bpy.data.images.remove(im)
 
 def base_image(mat):
     if not mat or not mat.use_nodes:

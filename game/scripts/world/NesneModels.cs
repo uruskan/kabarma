@@ -28,7 +28,7 @@ public static class NesneModels
     /// <summary>Arac tekerlegi varligi (VehicleBodies).</summary>
     public static string WheelOf(string vehicle) => vehicle switch
     {
-        "traktor" => "teker_traktor", "kamyon" or "bicerdover" => "teker_yol", _ => "teker_atv",
+        "traktor" or "bicerdover" => "teker_traktor", "kamyon" => "teker_kamyon", _ => "teker_atv",
     };
 
     static bool IsMoving(Node n) => Moving.Contains(n.Name.ToString()) || n.Name.ToString().StartsWith("Wheel");

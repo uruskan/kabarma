@@ -1,0 +1,163 @@
+{
+  "name": "sapan_kulesi",
+  "label": "build_defense.py yer tutucusunun yerine",
+  "input": "F:\\KabarmaUretim\\tripo\\nesne\\sapan_kulesi\\nesne__sapan_kulesi__base__export.glb",
+  "class": "makine",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "nesne__sapan_kulesi__base__export_basecolor.jpg": [
+          1024,
+          1024
+        ],
+        "nesne__sapan_kulesi__base__export_rm.jpg": [
+          1024,
+          1024
+        ],
+        "nesne__sapan_kulesi__base__export_normal.png": [
+          1024,
+          1024
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 2048
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 11640,
+      "budget": 15000,
+      "class": "makine",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": true,
+      "thin_share": 0.0106,
+      "allowed_share": 0.02,
+      "limit_m": 0.162,
+      "stick_min_t_m": 0.0004,
+      "plate_share": 0.0221,
+      "faces_measured": 11636,
+      "old_bbox_min_ratio": 0.935,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 1
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 2.7,
+      "target": 2.7,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_d1066c4f-7ff2-4123-b7cf-c75bae17200a"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1968928,
+  "welded_verts": 34439,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 1024,
+  "tris": 11640,
+  "size_m": [
+    2.526,
+    2.523,
+    2.7
+  ],
+  "parts": 1,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 12.2,
+    "share": [
+      {
+        "color": "tones.wood_dark",
+        "hex": "7E5A48",
+        "share": 0.694
+      },
+      {
+        "color": "tones.soil",
+        "hex": "81605C",
+        "share": 0.139
+      },
+      {
+        "color": "tones.soil_wet",
+        "hex": "6D5564",
+        "share": 0.083
+      },
+      {
+        "color": "neutral.dark_grey",
+        "hex": "3B3F4A",
+        "share": 0.075
+      },
+      {
+        "color": "tones.rock_dark",
+        "hex": "827488",
+        "share": 0.005
+      },
+      {
+        "color": "tones.rock",
+        "hex": "9C909B",
+        "share": 0.003
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\sapan_kulesi\\sapan_kulesi_icon.png",
+  "out": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\sapan_kulesi\\sapan_kulesi.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 11640,
+      "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\sapan_kulesi\\sapan_kulesi.glb",
+      "tex": 1024
+    }
+  ],
+  "hull": {
+    "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\sapan_kulesi\\sapan_kulesi_hull.tres",
+    "points": 63,
+    "volume_m3": 11.208,
+    "mesh_volume_m3": 6.4406,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": true
+}

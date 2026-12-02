@@ -23,6 +23,11 @@ ASSETS = os.path.join(ROOT, "game", "data", "assets.json")
 PROG = os.path.join(ROOT, "progress", "varlik", "nesne")
 BODY_PARTS = ("model", "body", "base", "frame")
 WHEELED_VEHICLES = ("cekirge", "traktor", "kamyon", "bicerdover")
+SEGMENT_DROP = {
+    "traktor": "tripo_part_1,tripo_part_2,tripo_part_4,tripo_part_8",
+    "kamyon": "tripo_part_2,tripo_part_3,tripo_part_4,tripo_part_7,tripo_part_8,tripo_part_9,tripo_part_11",
+    "bicerdover": "tripo_part_2,tripo_part_3,tripo_part_5,tripo_part_6",
+}
 TRIS = {"makine": 12000, "arac": 16000, "agac": 7000, "esya_kaya": 4500}
 TEX_1K = ("makine", "arac", "agac")
 
@@ -207,7 +212,8 @@ def process(gen_id, rows, man, pl, force):
     rdir = os.path.join(URETIM, "hat", "nesne", "render", name)  # gorseller F:'de (C: dar; repoya girmez)
     log = os.path.join(URETIM, "hat", "nesne", "log", name + ".log")
     os.makedirs(os.path.dirname(log), exist_ok=True)
-    seg_flags = (["--strip_wheels", "--atlas"] if asset in WHEELED_VEHICLES else ["--parts", "--atlas"]) if part == "segment" else []
+    seg_flags = (["--strip_wheels", "--atlas"] + (["--drop", SEGMENT_DROP[asset]] if asset in SEGMENT_DROP else [])
+                 if asset in WHEELED_VEHICLES else ["--parts", "--atlas"]) if part == "segment" else []
     cmd = [BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", os.path.join(ROOT, "pipeline", "clean_asset.py"), "--",
            "--in", raw, "--out", out, "--name", name, "--label", m.get("note", asset), "--height", str(height),
            "--tris", str(TRIS[k]), "--class", k, "--keep_texture", "--tex_size", "1024" if k in TEX_1K else "512",

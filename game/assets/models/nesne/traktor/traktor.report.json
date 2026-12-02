@@ -1,0 +1,257 @@
+{
+  "name": "traktor",
+  "label": "traktor",
+  "input": "F:\\KabarmaUretim\\tripo\\nesne\\traktor\\nesne__traktor__segment__export.glb",
+  "class": "arac",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "basecolor": [
+          1024,
+          1024
+        ],
+        "rm": [
+          1024,
+          1024
+        ],
+        "normal": [
+          1024,
+          1024
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 1024
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 16332,
+      "budget": 20000,
+      "class": "arac",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": true,
+      "thin_share": 0.0161,
+      "allowed_share": 0.02,
+      "limit_m": 0.1823,
+      "stick_min_t_m": 0.0004,
+      "plate_share": 0.5778,
+      "faces_measured": 16286,
+      "old_bbox_min_ratio": 0.01,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 3
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 2.001,
+      "target": 2.001,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_part_4",
+    "tripo_part_0",
+    "tripo_part_3",
+    "tripo_part_9",
+    "tripo_part_7",
+    "tripo_part_5",
+    "tripo_part_10",
+    "tripo_part_8",
+    "tripo_part_1",
+    "tripo_part_6",
+    "tripo_part_2",
+    "tripo_part_11"
+  ],
+  "dropped": [
+    "tripo_part_1",
+    "tripo_part_2",
+    "tripo_part_4",
+    "tripo_part_8"
+  ],
+  "stripped_wheels": {
+    "names": [
+      "tripo_part_1",
+      "tripo_part_2",
+      "tripo_part_4",
+      "tripo_part_8"
+    ],
+    "lift_y_ratio": 0.1298,
+    "body_height_ratio": 0.8702
+  },
+  "merged": {},
+  "tris_in": 1196487,
+  "welded_verts": 52760,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 1607,
+    "wire": 130
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 679,
+      "fan": 11,
+      "boundary": 228,
+      "wire": 0,
+      "nonmanifold_verts": 26
+    },
+    {
+      "pass": 2,
+      "deleted_slivers": 22,
+      "filled_faces": 12,
+      "fan": 6,
+      "boundary": 228,
+      "wire": 0,
+      "nonmanifold_verts": 16
+    },
+    {
+      "pass": 3,
+      "deleted_slivers": 74,
+      "filled_faces": 26,
+      "fan": 3,
+      "boundary": 230,
+      "wire": 0,
+      "nonmanifold_verts": 9
+    },
+    {
+      "pass": 4,
+      "deleted_slivers": 16,
+      "filled_faces": 4,
+      "fan": 1,
+      "boundary": 230,
+      "wire": 0,
+      "nonmanifold_verts": 7
+    },
+    {
+      "pass": 5,
+      "deleted_slivers": 8,
+      "filled_faces": 2,
+      "fan": 0,
+      "boundary": 230,
+      "wire": 0,
+      "nonmanifold_verts": 5
+    },
+    {
+      "pass": 6,
+      "deleted_slivers": 0,
+      "filled_faces": 230,
+      "fan": 3,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 6
+    },
+    {
+      "pass": 7,
+      "deleted_slivers": 48,
+      "filled_faces": 13,
+      "fan": 0,
+      "boundary": 15,
+      "wire": 0,
+      "nonmanifold_verts": 1
+    },
+    {
+      "pass": 8,
+      "deleted_slivers": 0,
+      "filled_faces": 15,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 1
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "atlas": {
+    "size": 1024,
+    "tiles": 8,
+    "utilization": 0.743
+  },
+  "tex_size": 1024,
+  "tris": 16332,
+  "size_m": [
+    3.039,
+    1.701,
+    2.001
+  ],
+  "parts": 3,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 18.0,
+    "share": [
+      {
+        "color": "tones.soil",
+        "hex": "81605C",
+        "share": 0.367
+      },
+      {
+        "color": "neutral.holding_red",
+        "hex": "C8372D",
+        "share": 0.179
+      },
+      {
+        "color": "tones.turnip_body",
+        "hex": "E1DACD",
+        "share": 0.167
+      },
+      {
+        "color": "neutral.dark_grey",
+        "hex": "3B3F4A",
+        "share": 0.121
+      },
+      {
+        "color": "tones.wood_dark",
+        "hex": "7E5A48",
+        "share": 0.117
+      },
+      {
+        "color": "tones.accent_dark",
+        "hex": "B85A48",
+        "share": 0.035
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\traktor\\traktor_icon.png",
+  "out": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\traktor\\traktor.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 16332,
+      "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\traktor\\traktor.glb",
+      "tex": 1024
+    }
+  ],
+  "hull": {
+    "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\traktor\\traktor_hull.tres",
+    "points": 64,
+    "volume_m3": 6.0874,
+    "mesh_volume_m3": 1.7415,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": true
+}
