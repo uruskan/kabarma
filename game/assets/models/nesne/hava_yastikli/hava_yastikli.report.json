@@ -1,0 +1,163 @@
+{
+  "name": "hava_yastikli",
+  "label": "hava_yastikli",
+  "input": "F:\\KabarmaUretim\\tripo\\nesne\\hava_yastikli\\nesne__hava_yastikli__body.glb",
+  "class": "arac",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "nesne__hava_yastikli__body_basecolor.jpg": [
+          1024,
+          1024
+        ],
+        "nesne__hava_yastikli__body_rm.jpg": [
+          1024,
+          1024
+        ],
+        "nesne__hava_yastikli__body_normal.png": [
+          1024,
+          1024
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 1024
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 15520,
+      "budget": 20000,
+      "class": "arac",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": false,
+      "thin_share": 0.0311,
+      "allowed_share": 0.02,
+      "limit_m": 0.1622,
+      "stick_min_t_m": 0.0003,
+      "plate_share": 0.1887,
+      "faces_measured": 15517,
+      "old_bbox_min_ratio": 0.629,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 1
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.7,
+      "target": 1.7,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_be96c4cb-934c-4b9e-aade-d5ffe1862cfa"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 4893912,
+  "welded_verts": 82744,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 1024,
+  "tris": 15520,
+  "size_m": [
+    2.055,
+    2.704,
+    1.7
+  ],
+  "parts": 1,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 19.0,
+    "share": [
+      {
+        "color": "tones.soil",
+        "hex": "81605C",
+        "share": 0.491
+      },
+      {
+        "color": "neutral.dark_grey",
+        "hex": "3B3F4A",
+        "share": 0.138
+      },
+      {
+        "color": "neutral.off_white",
+        "hex": "EDE6D6",
+        "share": 0.135
+      },
+      {
+        "color": "tones.turnip_body",
+        "hex": "E1DACD",
+        "share": 0.083
+      },
+      {
+        "color": "tones.wood_dark",
+        "hex": "7E5A48",
+        "share": 0.077
+      },
+      {
+        "color": "altin_cayir.fog",
+        "hex": "F3D9A4",
+        "share": 0.039
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\hava_yastikli\\hava_yastikli_icon.png",
+  "out": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\hava_yastikli\\hava_yastikli.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 15520,
+      "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\hava_yastikli\\hava_yastikli.glb",
+      "tex": 1024
+    }
+  ],
+  "hull": {
+    "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\hava_yastikli\\hava_yastikli_hull.tres",
+    "points": 64,
+    "volume_m3": 4.2958,
+    "mesh_volume_m3": 2.8533,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": false
+}

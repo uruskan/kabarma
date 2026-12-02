@@ -24,16 +24,18 @@ public partial class MusicDirector : Node
     readonly AudioFile _a;
     readonly Func<State> _target;
     readonly Func<NightInfo?> _night;
-    readonly double _barSeconds;
+    readonly double _barSecondsOverride;
+    double _barSeconds;
     readonly Dictionary<AudioStreamPlayer, Tween> _tweens = new();
     readonly List<AudioStreamPlayer> _layers = new();
+    List<MusicLayerDef> _activeLayerDefs;
     AudioStreamPlayer _day, _ambDay, _ambNight;
     LayerPlan _plan;
     ulong _lastMs, _kabarmaMs;
     long _bar;
     double _dayWait;
     bool _dayPlaying, _requested;
-    int _lastWave = -1;
+    int _lastWave = -1, _lastKabarmaSet = -1;
 
     public State Current { get; private set; } = State.Silence;
     public int LayersActive => _plan?.Active ?? 0;
@@ -42,14 +44,19 @@ public partial class MusicDirector : Node
     /// <summary>Calinabilir katman sayisi (dosyasi ya da M0 yedegi olan).</summary>
     public int LayersLoaded { get; private set; }
     public bool DayLoaded => _day?.Stream != null;
+    /// <summary>Mevcut 3-katmanli Kabarma seti sayisi ve son secilen set kimligi.</summary>
+    public int KabarmaSetsAvailable => CollectKabarmaSets().Count;
+    public string ActiveKabarmaSet { get; private set; } = "";
 
     public MusicDirector(AudioFile audio, Func<State> target, Func<NightInfo?> night, double barSecondsOverride = -1)
     {
         _a = audio;
         _target = target;
         _night = night;
+        _barSecondsOverride = barSecondsOverride;
         var k = audio.Music.Kabarma;
         _barSeconds = barSecondsOverride >= 0 ? barSecondsOverride : AudioMix.BarSeconds(k.Bpm, k.BeatsPerBar);
+        _activeLayerDefs = k.Layers;
         Name = "Music";
         ProcessMode = ProcessModeEnum.Always;
     }
@@ -83,9 +90,24 @@ public partial class MusicDirector : Node
             string biome = d.World.BiomeAt(p.GlobalPosition);
             return (d.State.Calendar.IsNight ? "gece:" : "gunduz:") + biome;
         };
+        m._inBase = () => d.Ocak != null && d.Player != null && !d.State.Calendar.IsNight && d.Player.GlobalPosition.DistanceTo(d.OcakPos) <= Ocak.ClaimRadius;
+        m._insideOyuk = () => d.Oyuk?.Inside != null;
+        m._nearLake = () => d.Player != null && d.World != null && d.Oyuk?.Inside == null && d.World.ShoreDistance(d.Player.GlobalPosition.X, d.Player.GlobalPosition.Z) < 22f;
+        m._weatherKey = () =>
+        {
+            var p = d.Player;
+            string biome = p != null && d.World?.Map != null ? d.World.BiomeAt(p.GlobalPosition) : null;
+            var ata = d.State.Atalar?.Active;
+            return AudioMix.WeatherAmbienceFor(biome, d.Oyuk?.Inside != null, ata?.AtaId, ata?.Phase ?? -1);
+        };
         Events.Dawn += () => { if (IsInstanceValid(m)) { m._dawnPending = true; m.Stinger("safak"); } };
         Events.AtaDefeated += _ => { if (IsInstanceValid(m)) m.Stinger("ata"); };
         Events.PlanCompleted += _ => { if (IsInstanceValid(m)) m.Stinger("is_emri"); };
+        d.State.Research.TierChanged += _ => { if (IsInstanceValid(m)) m.Stinger("basamak"); };
+        d.State.Mastery.LevelUp += (_, _) => { if (IsInstanceValid(m)) m.Stinger("seviye"); };
+        d.State.Orders.ChainDone += _ => { if (IsInstanceValid(m)) m.Stinger("is_emri"); };
+        d.State.Farm.Harvested += p => { if (p.Alaca != null && IsInstanceValid(m)) { m.Stinger("alaca"); Sfx.PlayIf("alaca_cikti"); } };
+        d.State.Holding.MudurDefeated += _ => { if (IsInstanceValid(m)) m.Stinger("ata"); };
         return m;
     }
 
@@ -120,9 +142,11 @@ public partial class MusicDirector : Node
         double dt = (now - _lastMs) / 1000.0;
         _lastMs = now;
 
+        if (_fightOverride != null) _fightKey = _fightOverride();
         var target = _target();
         if (target != Current) Enter(target);
-        if (Current == State.Day) { TickDay(dt); TickAmbience(); }
+        TickAmbience();
+        if (Current == State.Day) TickDay(dt);
         else if (Current == State.Kabarma) TickKabarma(now);
         else if (Current == State.Fight) TickFight();
     }
@@ -138,8 +162,10 @@ public partial class MusicDirector : Node
         if (from == State.Fight) StopFight(xf);
         _dayPlaying = false;
 
-        Ambient(_ambDay, to == State.Day, af);
-        Ambient(_ambNight, to == State.Kabarma || (to == State.Fight && _night() != null), af);
+        bool nightAmb = (to == State.Kabarma || (to == State.Fight && _night() != null)) && !(_insideOyuk?.Invoke() ?? false);
+        Ambient(_ambDay, to == State.Day || (_insideOyuk?.Invoke() ?? false), af);
+        Ambient(_ambNight, nightAmb, af);
+        SyncNightExtraAmbience(nightAmb, af);
         _ambKey = null;
 
         if (to == State.Day) _dayWait = _a.Music.Day.StartDelaySeconds;
@@ -151,7 +177,8 @@ public partial class MusicDirector : Node
     void Ambient(AudioStreamPlayer p, bool on, float fade)
     {
         if (p?.Stream == null) return;
-        var def = Sfx.Find(p == _ambDay ? (_ambDayId ?? _a.Ambience.Day) : _a.Ambience.Night);
+        string id = p == _ambDay ? (_ambDayId ?? _a.Ambience.Day) : p == _ambWeather ? (_ambWeatherId ?? _a.Ambience.Day) : _a.Ambience.Night;
+        var def = Sfx.Find(id);
         float db = def?.VolumeDb ?? 0f;
         if (on)
         {
@@ -188,6 +215,7 @@ public partial class MusicDirector : Node
 
     void StartKabarma(float fade)
     {
+        PickKabarmaSet(); // MusicDirector.States.cs: 3 set arasinda art arda tekrar etmeden sec
         _kabarmaMs = Time.GetTicksMsec();
         _bar = 0;
         _lastWave = -1;
@@ -224,8 +252,8 @@ public partial class MusicDirector : Node
 
     void ApplyLayers(float fade)
     {
-        var defs = _a.Music.Kabarma.Layers;
-        for (int i = 0; i < _layers.Count; i++)
+        var defs = _activeLayerDefs ?? _a.Music.Kabarma.Layers;
+        for (int i = 0; i < _layers.Count && i < defs.Count; i++)
             if (_layers[i].Stream != null) Fade(_layers[i], i < _plan.Active ? defs[i].VolumeDb : Silent, fade);
     }
 

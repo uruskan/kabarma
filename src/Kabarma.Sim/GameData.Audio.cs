@@ -99,6 +99,16 @@ public sealed class MusicTrackDef
     public bool Placeholder { get; set; } = true;
 }
 
+/// <summary>Ek bir Kabarma gece muzigi seti (3 katmanli; ses.json music2.kabarmaSets).</summary>
+public sealed class KabarmaSetDef
+{
+    public string Id { get; set; } = "";
+    public float Bpm { get; set; } = 120f;
+    public int BeatsPerBar { get; set; } = 4;
+    public List<MusicLayerDef> Layers { get; set; } = new();
+    public bool Placeholder { get; set; } = true;
+}
+
 /// <summary>
 /// SANAT-SES §10.2 muzik durumlari (ses.json "music2"). Dosyasi olmayan durum M1 kuralina duser (cayir gunduz parcasi,
 /// Kabarma katmanlari). Biyom: "{biyom}" -> gunduz/gece; Ata ve ozel geceler dovus boyunca Kabarma katmanlarinin yerine.
@@ -113,6 +123,10 @@ public sealed class MusicStatesDef
     public MusicTrackDef? Dawn { get; set; }
     public MusicTrackDef? Base { get; set; }
     public Dictionary<string, MusicTrackDef> Stingers { get; set; } = new();
+    /// <summary>Ek 3-katmanli Kabarma setleri (Set 2, Set 3). Gece basinda art arda ayni set calmaz.</summary>
+    public List<KabarmaSetDef> KabarmaSets { get; set; } = new();
+    /// <summary>Us radyosu kisa calgisal parcalari (SANAT-SES §10.2: 6 parca).</summary>
+    public List<MusicTrackDef> Radio { get; set; } = new();
 }
 
 public sealed class MusicLayerDef
@@ -228,6 +242,8 @@ public sealed class AudioFile
     public Dictionary<string, string> Surfaces { get; set; } = new();
     /// <summary>Muzik durumlari (biyom gunduz/gece, Ata, menu, ozel geceler, gecis sesleri).</summary>
     public MusicStatesDef Music2 { get; set; } = new();
+    /// <summary>Yerellestirme anahtari (ata.say_wool...) -> Suna ses dosyasi kimligi (ata_say_wool...).</summary>
+    public Dictionary<string, string> VoiceKeys { get; set; } = new();
 
     Dictionary<string, SoundDef>? _index;
     int _indexCount;

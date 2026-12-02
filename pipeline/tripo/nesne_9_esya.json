@@ -1,6 +1,6 @@
 {
   "group": "9 kaynak esyasi aileleri (aile basina tek model; esyalar ton varyantiyla)",
-  "priority": 58,
+  "priority": 42,
   "_not": "Esyalar oyunda bant, teleferik ve toplama ucusunda gorunur (TransportView, Fx.FlyTo). Her aile bir model, esya rengi ton olarak verilir. Tek nesne, ~0.25 m.",
   "assets": [
     { "id": "esya_cevher", "parts": [ { "part": "model", "prompt": "A single chunk of raw ore, about 25 cm wide: a rough grey rock lump with veins of light neutral metallic ore, rounded chunky shape." } ] },

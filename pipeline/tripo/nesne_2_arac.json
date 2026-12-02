@@ -25,17 +25,17 @@
     { "id": "traktor", "target": { "width": 1.4, "length": 3.2, "height": 2.3 },
       "parts": [
         { "part": "body", "prompt": "Body of a classic small farm tractor, WITHOUT any wheels or tyres: the wheel arches are empty. Red engine hood at the front with a grille, a cab with a white roof and windows behind it, a dark exhaust pipe, a warning-yellow tow hitch at the back, big rear mudguards. About 1.4 m wide, 3.2 m long and 2.3 m tall." },
-        { "part": "segment", "kind": "segment", "after": "nesne/traktor/body", "prompt": "", "no_style": true, "note": "Parcalama (segment): govdeyi parcalara ayir ki tekerlekler cikarilsin; Tripo tekerleksiz istemi dinlemedi. Parcali GLB disa aktar." }
+        { "part": "segment", "priority": 22, "kind": "segment", "after": "nesne/traktor/body", "prompt": "", "no_style": true, "note": "Parcalama (segment): govdeyi parcalara ayir ki tekerlekler cikarilsin; Tripo tekerleksiz istemi dinlemedi. Parcali GLB disa aktar." }
       ] },
     { "id": "kamyon", "target": { "width": 1.75, "length": 4.0, "height": 2.0 },
       "parts": [
         { "part": "body", "prompt": "Body of a flatbed farm truck, WITHOUT any wheels or tyres: the wheel arches are empty. A blue rounded cab at the front with headlights and a grille, dark grey chassis, a wooden cargo bed with low plank sides behind. About 1.75 m wide, 4 m long and 2 m tall." },
-        { "part": "segment", "kind": "segment", "after": "nesne/kamyon/body", "prompt": "", "no_style": true, "note": "Parcalama (segment): govdeyi parcalara ayir ki tekerlekler cikarilsin; Tripo tekerleksiz istemi dinlemedi. Parcali GLB disa aktar." }
+        { "part": "segment", "priority": 22, "kind": "segment", "after": "nesne/kamyon/body", "prompt": "", "no_style": true, "note": "Parcalama (segment): govdeyi parcalara ayir ki tekerlekler cikarilsin; Tripo tekerleksiz istemi dinlemedi. Parcali GLB disa aktar." }
       ] },
     { "id": "bicerdover", "target": { "width": 3.6, "length": 4.6, "height": 3.2 },
       "parts": [
         { "part": "body", "prompt": "Body of a compact combine harvester, WITHOUT any wheels or tyres: the wheel arches are empty. Big boxy yellow body, an off-white glass cab on top at the front, a wide orange cutting header with a thick red reel across the front, a grain unloading pipe folded along the side. About 3.6 m wide at the header, 4.6 m long and 3.2 m tall." },
-        { "part": "segment", "kind": "segment", "after": "nesne/bicerdover/body", "prompt": "", "no_style": true, "note": "Parcalama (segment): govdeyi parcalara ayir ki tekerlekler cikarilsin; Tripo tekerleksiz istemi dinlemedi. Parcali GLB disa aktar." }
+        { "part": "segment", "priority": 22, "kind": "segment", "after": "nesne/bicerdover/body", "prompt": "", "no_style": true, "note": "Parcalama (segment): govdeyi parcalara ayir ki tekerlekler cikarilsin; Tripo tekerleksiz istemi dinlemedi. Parcali GLB disa aktar." }
       ] },
     { "id": "hava_yastikli", "target": { "width": 2.4, "length": 3.4, "height": 1.7 },
       "parts": [
@@ -50,21 +50,21 @@
       "parts": [ { "part": "model", "prompt": "Small two-wheel farm trailer, a single object: wooden plank cargo box with low sides on a dark iron frame, two chunky tyres, a tow bar at the front. About 1.9 m wide, 2.4 m long and 1.1 m tall." } ] },
     { "id": "pulluk", "priority": 26, "target": { "width": 2.8, "length": 0.8, "height": 0.75 },
       "parts": [ { "part": "model", "prompt": "Tractor plough attachment, a single object: a wide dark iron cross beam 2.8 m long with three thick curved warning-yellow plough blades hanging below it, a hitch frame in the middle. About 0.75 m tall." } ] },
-    { "id": "ekim_makinesi", "priority": 26, "target": { "width": 2.8, "length": 0.8, "height": 1.2 },
+    { "id": "ekim_makinesi", "priority": 23, "target": { "width": 2.8, "length": 0.8, "height": 1.2 },
       "parts": [ { "part": "model", "prompt": "Tractor seed drill attachment, a single object: a long green seed hopper box 2.8 m wide on a dark iron frame, three thick seed tubes going down to small disc openers, a hitch in the middle. About 1.2 m tall." } ] },
-    { "id": "su_tankeri", "priority": 26, "target": { "width": 1.4, "length": 2.2, "height": 1.7 },
+    { "id": "su_tankeri", "priority": 23, "target": { "width": 1.4, "length": 2.2, "height": 1.7 },
       "parts": [ { "part": "model", "prompt": "Water tank trailer attachment, a single object: a horizontal pale blue cylindrical water tank 1.8 m long on a dark iron cradle frame, a round filler hatch on top, a spray bar at the back, no wheels. About 1.4 m wide and 1.7 m tall." } ] },
-    { "id": "vinc", "priority": 26, "target": { "width": 0.6, "length": 2.6, "height": 1.8 },
-      "parts": [ { "part": "model", "prompt": "Small vehicle-mounted crane attachment, a single object: a thick dark grey rotating post with a warning-yellow lattice-free solid boom arm reaching forward 2.4 m, a hook block hanging on a thick chain at the tip. About 1.8 m tall." } ] },
-    { "id": "kepce", "priority": 26, "target": { "width": 1.9, "length": 1.0, "height": 0.7 },
+    { "id": "vinc", "priority": 23, "target": { "width": 0.6, "length": 2.6, "height": 1.8 },
+      "parts": [ { "part": "model", "prompt": "Small vehicle-mounted crane attachment, a single object: a thick dark grey rotating post with a warning-yellow lattice-free solid boom arm reaching forward 2.4 m, a chunky iron hook block tucked close under the boom tip on a short thick braided cable. About 1.8 m tall." } ] },
+    { "id": "kepce", "priority": 23, "target": { "width": 1.9, "length": 1.0, "height": 0.7 },
       "parts": [ { "part": "model", "prompt": "Front loader bucket attachment, a single object: a wide warning-yellow steel scoop bucket 1.9 m wide with a worn steel cutting edge and two thick mounting arms at the back." } ] },
-    { "id": "zirh_tampon", "priority": 26, "target": { "width": 2.0, "length": 0.4, "height": 0.6 },
+    { "id": "zirh_tampon", "priority": 23, "target": { "width": 2.0, "length": 0.4, "height": 0.6 },
       "parts": [ { "part": "model", "prompt": "Armoured front bumper attachment for a farm vehicle, a single object: a heavy riveted dark iron plate bar 2 m wide and 0.5 m tall with blunt rounded ram studs and warning-yellow stripes." } ] },
-    { "id": "arac_kulesi", "priority": 26, "target": { "width": 0.8, "length": 1.4, "height": 0.9 },
+    { "id": "arac_kulesi", "priority": 23, "target": { "width": 0.8, "length": 1.4, "height": 0.9 },
       "parts": [ { "part": "model", "prompt": "Small roof-mounted gun turret attachment for a farm vehicle, a single object: a round dark grey turret ring 0.7 m wide with a short thick warning-yellow nail-gun barrel pointing forward and a small armour shield." } ] },
-    { "id": "arac_projektoru", "priority": 26, "target": { "width": 0.5, "length": 0.4, "height": 0.45 },
+    { "id": "arac_projektoru", "priority": 23, "target": { "width": 0.5, "length": 0.4, "height": 0.45 },
       "parts": [ { "part": "model", "prompt": "Vehicle spotlight attachment, a single object: a round warm-yellow searchlight lamp 0.4 m wide in a dark iron yoke bracket, thick glass lens with a cage." } ] },
-    { "id": "balon", "priority": 26, "target": { "width": 2.6, "length": 2.6, "height": 3.0 },
-      "parts": [ { "part": "model", "prompt": "Lift balloon attachment, a single object: a round orange and off-white striped fabric balloon 2.6 m wide with rope netting, ropes gathering down to a small iron mounting ring below." } ] }
+    { "id": "balon", "priority": 23, "target": { "width": 2.6, "length": 2.6, "height": 3.0 },
+      "parts": [ { "part": "model", "prompt": "Lift balloon attachment, a single object: a round orange and off-white striped fabric balloon 2.6 m wide with thick braided harness straps hugging the balloon surface converging into four sturdy thick rigging cables connected to a heavy iron mounting ring right below the balloon." } ] }
   ]
 }

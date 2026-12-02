@@ -52,6 +52,7 @@ public partial class Bot
     void StepAnaMaya()
     {
         if (_d.Hud.ReportOpen) { if (_stepT > 1.5f) { CloseReport(); _stepT = 0; } P.MoveOverride = Vector3.Zero; return; }
+        if (Main.Args.ContainsKey("anamaya_chain") && !AmChainDone) { AmChain(); return; } // Bot.AnaMaya.Chain.cs: zincir bolumleri (hediyesiz)
         if (!_amStarted) { _amStarted = true; Engine.TimeScale = 3; _amLast = P.GlobalPosition; _amT0 = _t; GD.Print("BOT anamaya basladi (3x zaman)"); }
         float dt = (float)GetProcessDeltaTime();
         var p = P.GlobalPosition;
@@ -61,7 +62,14 @@ public partial class Bot
         {
             P.MoveOverride = Vector3.Zero;
             Engine.TimeScale = 1;
-            GD.Print($"RESULT ok anamaya biomes={AnaMayaRoute.Length + 1} metres={_amDist:0} mined={string.Join(",", _amLog)} heals={_amHeals} stations={_d.Stations.Count} t={_t - _amT0:0.0}");
+            // Zincir kipinde basari yalniz zincirin kapsadigi Atalar gercekten yenildiyse (Progress.IsDefeated).
+            var defeated = _d.Atalar?.Progress.Records.Where(r => r.Defeats > 0).Select(r => r.AtaId).ToList() ?? new();
+            if (Main.Args.ContainsKey("anamaya_chain"))
+            {
+                var missing = AmChainAtas.Where(a => !defeated.Contains(a)).ToList();
+                if (missing.Count > 0) { AmFail($"yenilmeyen Ata: {string.Join(",", missing)}"); return; }
+            }
+            GD.Print($"RESULT ok anamaya defeated={string.Join(",", defeated)}/{_d.Data.Atalar.Atalar.Count} chain_heals={string.Join(",", _amStageHeals.Select(kv => $"{kv.Key}:{kv.Value}"))} biomes={AnaMayaRoute.Length + 1} metres={_amDist:0} mined={string.Join(",", _amLog)} heals={_amHeals} stations={_d.Stations.Count} t={_t - _amT0:0.0}");
             _done = true;
             GetTree().Quit(0);
             return;

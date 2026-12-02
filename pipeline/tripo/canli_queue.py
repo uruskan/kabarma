@@ -1,4 +1,4 @@
-"""canli akisi: Tripo web uretim kuyrugu (F:\\KabarmaUretim\\kuyruk\\canli.jsonl).
+﻿"""canli akisi: Tripo web uretim kuyrugu (F:\\KabarmaUretim\\kuyruk\\canli.jsonl).
 
 Kullanim:  python pipeline/tripo/canli_queue.py [--group 1,2] [--dry]
 - Yalniz dosyada henuz olmayan id'leri sona ekler (append-only, UTF-8 BOM'suz, LF). Var olan satiri degistirmez.
@@ -6,11 +6,11 @@ Kullanim:  python pipeline/tripo/canli_queue.py [--group 1,2] [--dry]
 - Ayarlar ayrica note'ta duz yaziyla (uretim oturumu okur). Istemler ASCII; "teal" yok (camgobegi cikar).
 Kurallar: CLAUDE.md "1 Aralik 2026 kararlari"; Homur pilotu .tools/tripo_web/yaratik/istemler.md.
 """
-import json, os, sys, argparse
+import json, os, re, sys, argparse
 
 QUEUE = r"F:\KabarmaUretim\kuyruk\canli.jsonl"
 
-STYLE = ("Stylised hand-painted game creature, chunky toy-like readable silhouette, soft rounded forms, "
+STYLE = ("Stylised hand-painted game creature, chunky readable silhouette, soft bevelled forms, "
          "warm natural colours, grounded believable materials, no thin spikes. "
          "Single creature, full body, one piece, mouth closed, on flat ground, no base, plain background.")
 
@@ -24,6 +24,15 @@ POSE = {
     "swarm": "Single small creature, readable at a tiny size, symmetric.",
     "blob": "Soft round shape sitting on the ground, symmetric.",
     "prop": "Single separate object, centred, nothing attached to it.",
+}
+# Stil foyu cumlesi (docs/stil/README.md; sahip 2 Aralik "B" yolunu secti). "toy-like", "cartoon", "cute chibi", "big head" YASAK.
+STYLE_SHEET = ("Stylised hand-painted game asset, grounded believable materials with subtle wear, chunky readable silhouette, "
+               "soft bevelled forms, no thin spikes, warm sunny sci-fi farm on a golden meadow moon.")
+IMG_POSE = {
+    "quad": "Full-body strict SIDE VIEW (profile, facing right) of a single four-legged animal standing ON ALL FOUR FEET on flat ground, "
+            "horizontal body, all four legs visible and clearly apart, head forward, tail straight out behind.",
+    "reptile": "Full-body strict SIDE VIEW (profile, facing right) of a single low four-legged creature standing ON ALL FOUR FEET on flat ground, "
+               "low horizontal body, four short legs visible and apart, tail straight out behind.",
 }
 STYLE_PROP = ("Stylised hand-painted game asset, grounded believable materials with subtle wear, chunky readable silhouette, "
               "soft bevelled forms, no thin spikes. One piece, plain background.")
@@ -195,8 +204,8 @@ CREATURES = [
     dict(g=3, id="sinsi", plan="quad", chain="rig", m="H3.5", rev="_v35b", pri=5,
          p="Sly long-bodied night thief, fox and marten hybrid, dusky violet-grey fur, dark grey bandit mask over amber eyes, "
            "tall pointed ears, huge bushy tail with a cream tip, pale cream belly, small dark paws in the same dark grey as the mask."),
-    # ---- Gorsel + H3.5 stil denemesi (ana oturum, 2 Aralik): H3.1 Bozuk ailesi gibi okunursa Kizgin ve Surubasi da bu yoldan ----
-    dict(g=3, id="azman_bozuk", plan="quad", chain="rig", rev="_img", pri=5,
+    # ---- IPTAL (ana oturum, 2 Aralik): "toy-like" stil denemesi; kuyrukta 'skipped'. Yerine B yolu (B_IDS) ----
+    dict(g=9, id="azman_bozuk", plan="quad", chain="rig", rev="_img", pri=5,
          p="", img=("Full-body strict SIDE VIEW (profile, facing right) of a single huge stylised cartoon forest bear monster standing ON ALL FOUR FEET "
                     "on flat ground, horizontal body, all four legs visible and apart. Chunky toy-like game creature, oversized head, big round "
                     "glowing violet eyes with an angry frown, short thick stubby legs, big round paws with pale claws, soft rounded shapes, "
@@ -211,6 +220,106 @@ CREATURES = [
         ("mudur", " Taller and broader, a dark red business suit jacket worn over the overalls, gold tie, gold company badge, "
                   "a gold visor, polished black boots, arrogant stance."),
     ]],
+]
+
+
+# ---- B yolu (sahip 2 Aralik): Tripo Image yandan dort ayak gorseli -> H3.5 gorselden 3B -> retopo -> rig. Yeni kimlik ".b" ----
+# Grup 6: kalan uc Azman once, sonra ilk alti H3.1 yaratigi (eskiler oyunda kalir, yenileri kapidan gecene dek).
+# Sahip (2 Aralik, diziden sonra): var olan H3.1 yaratiklar kalir, B yalniz yeni yaratiklar icin. Kuyruga yazilmis oteki .b
+# zincirleri (azman_kizgin, surubasi, dalli, bozuk, vicik, tosun, vrak) defterde 'skipped'. Sinsi: B zaten var (export_v35img).
+B_IDS = ["azman_bozuk"]
+
+
+def _b_entry(cid, k):
+    src = next(c for c in CREATURES if c["id"] == cid and c["g"] < 9)
+    desc = re.sub(r",?\s*toy-like", "", src["p"]).strip()
+    img = f"{IMG_POSE[src['plan']]} {desc} {STYLE_SHEET} Plain pure white background, no shadow, no text."
+    return dict(g=6, id=cid, plan=src["plan"], chain="rig", faces=src.get("faces", 20000), rev="b", pri=6 + (0 if k < 3 else 1),
+                p="", img=img)
+
+
+CREATURES += [_b_entry(cid, k) for k, cid in enumerate(B_IDS)]
+
+# ---- Oyuk koruyuculari yeniden (sahip 2 Aralik: "calisacakmis gibi gorunmuyorlar"): okunur yuz, bagli uzuvlar, A durusu ----
+HUMAN_IMG = ("Full-body front three-quarter view of a single bipedal character standing upright in a relaxed A-pose "
+             "(arms angled down and slightly away from the body, legs slightly apart, both feet flat on the ground), "
+             "whole body visible, symmetric, clearly readable face with two visible eyes, arms clearly attached at the shoulders, "
+             "legs clearly attached at the hips with visible feet.")
+HUMAN_GATE = ("KAPI: ayakta A durusu, tek karakter, iki goz ve agizla okunur yuz, omuzdan bagli kollar, kalcadan bagli bacak ve ayaklar; "
+              "degilse 'kapi KALDI' ve zinciri birak.")
+CREATURES += [
+    dict(g=3, id="kostebek_bey", plan="biped", chain="humanoid", rev=3, pri=6, gate=HUMAN_GATE,
+         anims=next(c["anims"] for c in CREATURES if c["id"] == "kostebek_bey"), p="",
+         img=(f"{HUMAN_IMG} A plump lord mole gentleman: dark grey velvet fur, a clear mole face with small black eyes behind small round "
+              "spectacles and a pink star-shaped nose above a small mouth, a tiny brown waistcoat with brass buttons, two arms ending in "
+              "large pink digging claws with five thick fingers, short sturdy legs with pink feet. " + STYLE_SHEET +
+              " Plain pure white background, no shadow, no text.")),
+    dict(g=3, id="camur_devi", plan="biped", chain="humanoid", rev=3, pri=6, gate=HUMAN_GATE,
+         anims=next(c["anims"] for c in CREATURES if c["id"] == "camur_devi"), p="",
+         img=(f"{HUMAN_IMG} A hulking swamp mud golem: a big humanoid body of wet dark brown mud with cracked dry light brown patches, "
+              "a few reeds and small stones stuck in it, a clear face on the head with two glowing yellow eyes under a heavy mud brow and "
+              "a wide dark mouth, broad shoulders with huge arms and big three-fingered mud hands, short thick legs with wide feet. "
+              + STYLE_SHEET + " Plain pure white background, no shadow, no text.")),
+]
+
+# ---- Grup 7: M1 baslangic yaratiklari B yolu yeniden yapimi (dizi_8.png: Gidak, Pofuduk, Zipzip plastik/oyuncaksi) ----
+BIRD_IMG = ("Full-body front three-quarter view of a single bird standing upright on two sturdy feet flat on the ground, "
+            "both legs clearly visible and apart, wings neatly folded against the sides of the body, whole body visible, symmetric.")
+BIRD_GATE = ("KAPI: onden uc ceyrek tam boy, iki ayak yerde ve ayrik, kanatlar govdeye yapisik, tek kus, oyuncak gibi degil; "
+             "degilse 'kapi KALDI' ve zinciri birak.")
+CREATURES += [
+    dict(g=7, id="gidak", plan="bird", chain="mesh", rev="b", pri=7, gate=BIRD_GATE, p="",
+         img=(f"{BIRD_IMG} A plump pear-shaped golden meadow farm hen creature: layered textured cream-white and warm buff feathers "
+              "with subtle earthy speckles and farm dust wear, a small fleshy red-orange comb on top of the head, sturdy warm ochre beak, "
+              "grounded expressive dark eyes, short raised feathered tail, sturdy scaly ochre legs with three toes. "
+              + STYLE_SHEET + " Plain pure white background, no shadow, no text.")),
+    dict(g=7, id="pofuduk", plan="quad", chain="rig", rev="b", pri=7, p="",
+         img=(f"{IMG_POSE['quad']} Plump woolly meadow sheep creature, round horizontal body covered in thick layered cream-white wool "
+              "clumps with subtle warm golden-dust wear, calm dark grey-brown muzzle and face, small rounded dark ears, gentle dark "
+              "expressive eyes, four sturdy dark grey-brown legs clearly apart with small dark hooves, short fluffy cream tail. "
+              + STYLE_SHEET + " Plain pure white background, no shadow, no text.")),
+    dict(g=7, id="zipzip", plan="biped", chain="humanoid", rev="b", pri=7, gate=HUMAN_GATE, p="",
+         anims={"idle": "The bipedal hare creature stands alert on two legs, breathes, ears twitching and looking around nervously, idle, seamless loop",
+                "walk": "The bipedal hare creature walks forward with a quick light bouncy step on two legs, arms tucked, in place, seamless loop",
+                "run": "The bipedal hare creature bounds forward quickly on two legs, leaning forward, in place, seamless loop",
+                "jump": "The bipedal hare creature crouches low and springs high into the air in a strong upward hop, then lands on both feet"},
+         img=(f"{HUMAN_IMG} A nimble bipedal meadow hare-jerboa pest creature: warm rust-orange and sandy-tawny textured fur with cream "
+              "belly and subtle soil wear on the paws, tall alert upright rabbit ears with dark brown tips, expressive amber eyes, small "
+              "dark nose and closed mouth, compact forepaws at the ends of short arms, sturdy hind legs with big flat jumping feet, "
+              "fluffy tail with a cream tip behind. " + STYLE_SHEET + " Plain pure white background, no shadow, no text.")),
+]
+
+# ---- Grup 8: Grup 3 kalan 5 parca icin temiz H3.5 B-yolu yenileri (eski H3.1 satirlari skipped olur) ----
+CREATURES += [
+    dict(g=8, id="azman_kiskac", plan="arthropod", chain="retopo", rev="b", pri=8, p="",
+         gate="KAPI: alcak alti bacakli bocek, butun bacaklar ayrik, iki iri kiskac, tek yaratik; degilse 'kapi KALDI' ve zinciri birak.",
+         img=("Full-body elevated three-quarter view of a single monstrous giant six-legged armoured crab-beetle standing low on flat ground, "
+              "all six thick segmented legs spread wide and clearly separated from each other and from the body, symmetric, two huge rounded "
+              "dark slate-blue pincers held forward, heavy weathered slate-blue chitin shell plates with faint glowing violet cracks, small "
+              "stalked eyes, a soft pale pink vulnerable patch on the rear back plate. " + STYLE_SHEET +
+              " Plain pure white background, no shadow, no text.")),
+    dict(g=8, id="kuvars_akrebi", plan="arthropod", chain="mesh", rev="b", pri=8, p="",
+         gate="KAPI: alcak sekiz bacakli kuvars akrebi, kuyruk kivrili, iki iri kiskac, ince diken yok, tek yaratik; degilse 'kapi KALDI' ve zinciri birak.",
+         img=("Full-body elevated three-quarter view of a single giant desert quartz crystal scorpion standing low on flat ground, all eight "
+              "thick legs spread wide and clearly separated, symmetric, heavy faceted pale rose-pink and pale clear quartz crystal armour "
+              "plates with subtle desert dust wear, two large chunky crystal pincers held forward, thick curled segmented tail arching overhead "
+              "ending in a blunt dark violet stinger. " + STYLE_SHEET + " Plain pure white background, no shadow, no text.")),
+    dict(g=8, id="yarasa", plan="swarm", chain="mesh", rev="b", pri=8, p="",
+         gate="KAPI: kanatlari simetrik acik tek magara yarasasi, kalin okunur kanatlar, tek yaratik; degilse 'kapi KALDI' ve zinciri birak.",
+         img=("Full-body elevated front three-quarter view of a single small cave bat mid-flight with wide leathery dark brown-grey wings "
+              "spread symmetrically open to the sides, textured dusky brown-grey fur on a compact torso, large pointed ears, tiny fangs, "
+              "no base, readable silhouette at small scale. " + STYLE_SHEET + " Plain pure white background, no shadow, no text.")),
+    dict(g=8, id="ana_yarasa", plan="swarm", chain="mesh", rev="b", pri=8, p="",
+         gate="KAPI: iri ana yarasa, kanatlar govde cevresinde yari katli, buyuk sivri kulaklar, tek yaratik; degilse 'kapi KALDI' ve zinciri birak.",
+         img=("Full-body front three-quarter view of a single large heavy queen cave bat hovering with thick dark violet-grey leathery wings "
+              "semi-folded around a stout furred body, textured weathered dusky violet-grey fur, large pointed ears, glowing pale amber eyes, "
+              "small dark claws tucked below. " + STYLE_SHEET + " Plain pure white background, no shadow, no text.")),
+    dict(g=8, id="buz_aynasi", plan="prop", chain="mesh", rev="b", pri=8, p="",
+         gate="KAPI: dikey oval kalin buz cerceveli ayna, ortasi duz yansitici yuzey, ince kirilgan diken yok, tek parca; degilse 'kapi KALDI' ve zinciri birak.",
+         img=("Front three-quarter view of a single tall oval frost-framed standing magical ice mirror, thick bevelled chunks of translucent "
+              "pale ice forming a carved oval stone-and-ice frame with chunky frost crystals along the outer rim, smooth reflective pale "
+              "silver-blue mirror surface in the center, sturdy frosted stone base, no thin fragile spikes. " + STYLE_SHEET +
+              " Plain pure white background, no shadow, no text.")),
 ]
 
 
@@ -232,11 +341,11 @@ def lines_for(c):
         img = f"{base}/image{rv}"
         out.append(dict(id=img, tool="tripo", kind="text_to_image", prompt=c["img"], settings={"model": "latest"},
                         after=None, priority=pri,
-                        note="Tripo Image sekmesi (Nano Banana, ucretsiz hak). KAPI: yandan, dort ayak ustunde, tek yaratik; degilse 'kapi KALDI' ve zinciri birak."))
+                        note="Tripo Image sekmesi (Nano Banana, ucretsiz hak). " + c.get("gate", "KAPI: yandan, dort ayak ustunde, tek yaratik; degilse 'kapi KALDI' ve zinciri birak.")))
         out.append(dict(id=model, tool="tripo", kind="image_to_3d", prompt="",
                         settings={"model": "H3.5", "image": img, "ultra_mesh": True, "texture": "4K PBR", "remove_lighting": True,
                                   "mesh": "triangle", "polycount": "default"},
-                        after=img, priority=pri, note=f"{cid}: H3.5 gorselden 3B (60). DUR KAPISI: dort ayak ustunde degilse 'kapi KALDI'."))
+                        after=img, priority=pri, note=f"{cid}: H3.5 gorselden 3B (60). DUR " + c.get("gate", "KAPISI: dort ayak ustunde degilse 'kapi KALDI'.")))
         prev = model
     else:
         out.append(dict(id=model, tool="tripo", kind="text_to_3d", prompt=prompt,
@@ -295,7 +404,7 @@ def lines_for(c):
     return out
 
 
-# ---- Grup 5: oyuncunun eksik klipleri (player_anims.json placeholder + SANAT-SES §3.1'in listede olmayan 10'u) ve 12 jest ----
+# ---- Grup 5: oyuncunun eksik klipleri (player_anims.json placeholder + SANAT-SES Â§3.1'in listede olmayan 10'u) ve 12 jest ----
 # Var olan kolonist iskeletine uygulanir (19 Kasim, 13613 ucgen, Mixamo 65 kemik). Asla yeniden uretilmez.
 PLAYER_CLIPS = [
     ("idle_2", "The character stands relaxed, breathes and slowly looks around left and right, idle, seamless loop"),

@@ -6,7 +6,7 @@ namespace Kabarma.Sim.Tests;
 /// <summary>Azmanlar (ICERIK §4.2): gelis KS'si, can olcegi, sirttakiler, saldiri sirasi, durumlar, odul, kayit.</summary>
 public class AzmanTests
 {
-    static GameData G => TestData.Load();
+    static readonly GameData G = TestData.Load();
     static AzmanFile D => G.Azman;
     static CombatFile C => G.Combat;
     static AzmanDef Homur => D.Get("azman_homur");

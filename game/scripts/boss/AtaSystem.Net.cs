@@ -98,7 +98,7 @@ public partial class AtaSystem
     {
         if (Fight == null)
         {
-            SetSwell(1f);
+            SetSwell(1f, dt);
             _clientPhase = -1;
             if (Actor != null)
             {
@@ -118,6 +118,6 @@ public partial class AtaSystem
         if (Actor == null || !IsInstanceValid(Actor)) { SpawnActor(def0, arriving: false); _clientPhase = Fight.Phase; return; }
         if (Fight.Phase != _clientPhase) { _clientPhase = Fight.Phase; Actor.OnPhase(Fight.Phase); }
         ColdTick(def0, dt);
-        SetSwell(AtaRules.PlayerSwell(Fight, def0));
+        SetSwell(AtaRules.PlayerSwell(Fight, def0), dt);
     }
 }

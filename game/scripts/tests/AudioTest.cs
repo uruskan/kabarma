@@ -75,8 +75,12 @@ public partial class AudioTest : Node
         var g = data.Kabarma.Gosteri;
         int waves = data.Kabarma.FirstNight.Waves.Count;
         var m = new MusicDirector(a, () => target, () => night, barSecondsOverride: 0.25);
+        string fightKey = null;
+        m.SetFightSource(() => fightKey);
         AddChild(m);
         await Wait(0.2);
+        Check(m.DayLoaded, "gunduz muzigi yuklenmedi (.godot/imported eksik olabilir)");
+        Check(m.LayersLoaded == a.Music.Kabarma.Layers.Count, $"Kabarma katmanlari eksik: {m.LayersLoaded}/{a.Music.Kabarma.Layers.Count}");
         Check(m.Current == MusicDirector.State.Day, $"acilista Gunduz bekleniyordu: {m.Current}");
         target = MusicDirector.State.Kabarma;
         night = new MusicDirector.NightInfo(-1, waves, g.Min, g.Min, g.Max);
@@ -95,9 +99,15 @@ public partial class AudioTest : Node
         for (int i = 0; i < 60 && m.LayersActive == 3; i++) await Wait(0.05);
         Check(m.LayersActive == 1, $"bekleme sonrasi 1 katman bekleniyordu: {m.LayersActive}");
         Check(m.LayerChangedBar - openedAt >= a.Music.Kabarma.HoldBars, $"katman {a.Music.Kabarma.HoldBars} olcu beklemeden kapandi ({openedAt} -> {m.LayerChangedBar})");
+        // Holding baskin muzigi durumu (music2.special.holding_baskin): giris ve cikis.
+        fightKey = "special:holding_baskin";
+        target = MusicDirector.State.Fight;
+        await Wait(0.2);
+        Check(m.Current == MusicDirector.State.Fight && m.ActiveFightKey == "special:holding_baskin", $"Holding baskin durumu acilmadi: {m.Current} {m.ActiveFightKey}");
+        fightKey = null;
         target = MusicDirector.State.Day;
         await Wait(0.2);
-        Check(m.Current == MusicDirector.State.Day, "safak: Gunduz'e donmedi");
+        Check(m.Current == MusicDirector.State.Day && m.ActiveFightKey == null, "safak/baskin sonu: Gunduz'e donmedi");
         target = MusicDirector.State.Silence;
         await Wait(0.2);
         Check(m.Current == MusicDirector.State.Silence, "aksam: Sessizlik'e gecmedi");
@@ -109,6 +119,28 @@ public partial class AudioTest : Node
         await Wait(a.HoldSeconds + 0.6);
         Check(Sfx.HeldCount == 0, "tutulan dongu cagri kesilince sonmedi");
 
+        // Us radyosu (RadioPlayer): acilma, istasyon degisimi ve kapanma.
+        var radioNode = new Node3D { Name = "TestRadio" };
+        AddChild(radioNode);
+        int r1 = Sfx.ToggleRadio(radioNode);
+        Check(r1 == 1, $"radyo acilmadi: {r1}");
+        int guard = 0;
+        int cur = r1;
+        while (cur > 0 && guard++ < 12) cur = Sfx.ToggleRadio(radioNode);
+        Check(cur == 0, $"radyo son istasyondan sonra kapanmadi: {cur}");
+        radioNode.QueueFree();
+
+        // Suna ses dosyalari (TR ve EN): suna.json ve ses.json voiceKeys eksiksiz yuklenebilir.
+        int voiceOk = 0, voiceTotal = 0;
+        var voiceIds = data.Suna.Lines.Keys.Concat(a.VoiceKeys.Values).Distinct().ToList();
+        foreach (var lang in new[] { "tr", "en" })
+            foreach (var vid in voiceIds)
+            {
+                voiceTotal++;
+                if (ResourceLoader.Exists(a.VoicePath(lang, vid))) voiceOk++;
+                else Check(false, $"Suna sesi eksik: {lang}/{vid}");
+            }
+
         // Suna kismasi
         Sfx.Duck(true);
         await Wait(a.Radio.DuckFadeSeconds + 0.3);
@@ -118,7 +150,7 @@ public partial class AudioTest : Node
         Check(Mathf.Abs(Sfx.DuckLevel) < 0.1f, "kisma geri gelmedi");
 
         string ok = _fails.Count == 0 ? "ok" : "fail";
-        GD.Print($"AUDIO RESULT {ok} sounds={a.Sounds.Count} playable={playable} variant_files={files} buses={a.Buses.Count} layers_loaded={m.LayersLoaded}/{a.Music.Kabarma.Layers.Count} day_music={(m.DayLoaded ? "yes" : "no")}"
+        GD.Print($"AUDIO RESULT {ok} sounds={a.Sounds.Count} playable={playable} variant_files={files} buses={a.Buses.Count} layers_loaded={m.LayersLoaded}/{a.Music.Kabarma.Layers.Count} day_music={(m.DayLoaded ? "yes" : "no")} voices={voiceOk}/{voiceTotal}"
                  + (_fails.Count > 0 ? " :: " + string.Join("; ", _fails) : ""));
         // Calan sesler durmadan cikilirsa Godot cikista AudioStreamPlayback sizintisi yazar (Sfx.StopAll).
         Sfx.StopAll(GetTree().Root);

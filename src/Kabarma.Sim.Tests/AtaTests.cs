@@ -7,8 +7,9 @@ namespace Kabarma.Sim.Tests;
 /// <summary>Atalar (GDD §18, §18.1): adak, cagirma, ekip cani, asama gecisleri, zirh ve kirkma, sersemleme, kovan, odul.</summary>
 public class AtaTests
 {
-    static AtalarFile D => TestData.Load().Atalar;
-    static CombatFile C => TestData.Load().Combat;
+    static readonly GameData G = TestData.Load();
+    static AtalarFile D => G.Atalar;
+    static CombatFile C => G.Combat;
     static AtaDef Pofuduk => D.Get("koca_pofuduk");
     static AtaDef Dede => D.Get("boynuzlu_dede");
 

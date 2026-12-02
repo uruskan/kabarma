@@ -67,6 +67,7 @@ def externalize(path):
         drop.add(im["bufferView"])
         imgs[i] = {k: v for k, v in im.items() if k not in ("bufferView", "mimeType")}
         imgs[i]["uri"] = fn
+        imgs[i]["mimeType"] = "image/jpeg" if ext == ".jpg" else ("image/webp" if ext == ".webp" else "image/png")
     # BIN'i kalan bufferView'larla yeniden kur
     remap, newbin, newviews = {}, b"", []
     for i, bv in enumerate(views):

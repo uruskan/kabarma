@@ -38,7 +38,7 @@ public partial class Ata4Test : Node
         if (_d?.Atalar == null || _d.Azman == null || _d.Oyuk == null || _d.Capa == null || _t < 2.5f) return;
         if (_t > 900f) { _fail.Add("zaman asimi"); Finish(); return; }
         if (P.Hp < 60f) P.Hp = 100f; // sinama mekanigi olcer, oyuncunun olumunu degil
-        if (_wait > 0) { _wait -= delta; return; }
+        if (_wait > 0) { _wait -= delta; if (_wait > 0) return; }
         try
         {
             _steps ??= Steps().GetEnumerator();
@@ -88,6 +88,9 @@ public partial class Ata4Test : Node
     /// <summary>Hp'yi verilen orana indirir; (hpUntil gecilince) asama degisir.</summary>
     void ToFraction(float frac)
     {
+        S.Fight.ShieldT = 0;
+        S.Fight.SubmergedT = 0;
+        S.Fight.Armor = 0;
         S.Fight.Body.Hp = S.Fight.MaxHp * frac + 0.5f;
         Smash(1f);
     }
@@ -214,19 +217,33 @@ public partial class Ata4Test : Node
         ToFraction(0.5f);
         Check(S.Fight.Phase == 1 && AtaRules.PhaseOf(S.Fight, Def("buz_tosunu")).ColdDps > 0, "asama 2: donmus gol, soguk");
         var warm = S.Props(Def("buz_tosunu"), "warm").First();
+        var buzCtr = S.ArenaCenter(Def("buz_tosunu"));
+        // Isinma noktasi soguk korumasini olcerken Buz Tosunu'nu arenanin karsi ucunda tut (icebreak/temas yarisini onle).
+        buz.GlobalPosition = _d.World.Ground(buzCtr - (warm.pos - buzCtr));
+        S.Fight.AttackT = 8f; S.Fight.TelegraphT = 0f;
         Put(warm.pos);
-        float hp0 = P.Hp;
-        for (int i = 0; i < 60; i++) yield return 0.05;
-        Check(P.Hp >= hp0 - 0.5f, "isinma noktasinda soguk yok");
-        P.Hp = 100f; hp0 = 100f;
-        Put(S.ArenaCenter(Def("buz_tosunu")) + new Vector3(0, 0, 0));
-        for (int i = 0; i < 80; i++) yield return 0.05;
-        Check(P.Hp < hp0 - 1f, $"isinma noktasindan uzakta soguk yedi ({hp0 - P.Hp:0})");
+        P.Hp = 100f;
+        float hp0 = P.Hp, cold0 = S.ColdDamageDealt;
+        yield return 2.2;
+        Check(S.ColdDamageDealt <= cold0 + 0.01f && P.Hp >= hp0 - 0.5f, $"isinma noktasinda soguk yok (cold={S.ColdDamageDealt - cold0:0.0} hp={hp0 - P.Hp:0.0})");
+        P.Hp = 100f; hp0 = 100f; cold0 = S.ColdDamageDealt;
+        buz.GlobalPosition = _d.World.Ground(buzCtr + new Vector3(-16, 0, -16));
+        S.Fight.AttackT = 8f; S.Fight.TelegraphT = 0f;
+        Put(buzCtr);
+        yield return 2.2;
+        Check(S.ColdDamageDealt > cold0 + 1f && P.Hp < hp0 - 1f, $"isinma noktasindan uzakta soguk yedi (cold={S.ColdDamageDealt - cold0:0.0} hp={hp0 - P.Hp:0.0})");
         P.Hp = 100f;
         ToFraction(0.2f);
         Check(S.Fight.Phase == 2 && S.Fight.Armor > 0.7f, "asama 3: buzul zirhi");
         var belly = S.Targets.OfType<AtaPoint>().FirstOrDefault();
         Check(belly != null && !belly.Alive, "buzul varken karin kapali");
+        // Gercek Alev Puskurteci (Capa.Heads4) Buz Tosunu'nu yakip buzul zirhini eritebilmeli.
+        float armorBeforeFlame = S.Fight.Armor;
+        _d.State.Backpack.Add("biyoyakit", 5);
+        Put(buz.GlobalPosition + new Vector3(0, 0, buz.Radius + 3.5f));
+        _d.Capa.FireHead4At(Capa.Head.Alev, buz.Center);
+        yield return 0.5;
+        Check(S.Fight.Armor < armorBeforeFlame - 0.01f, $"Alev Puskurteci buzulu eritti ({armorBeforeFlame:0.00}->{S.Fight.Armor:0.00})");
         for (int i = 0; i < 200 && S.Fight.Armor > 0.25f; i++) { AtaRules.Burn(S.Fight, Def("buz_tosunu"), 0.2f); yield return 0.01; }
         S.Fight.WeakOpenT = 0;
         Check(belly != null && belly.Alive, "ates buzulu eritti: karin acik");

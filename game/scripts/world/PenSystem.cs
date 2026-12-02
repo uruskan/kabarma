@@ -63,6 +63,7 @@ public partial class PenSystem : Node
             GD.Print($"FENCE night hits={FenceHits} lowest_hp={hp:0}/{_d.Build?.System?.Kit.PieceHp ?? 0:0} knocked_over={KnockedOver}");
         };
         BindSave(); // PenSystem.Save.cs: "pen.props" kayit bolumu
+        Callable.From(BindNet).CallDeferred(); // PenSystem.Net.cs: "pen.doors" ortak oyun senkronu
         var sys = _d.Build?.System;
         if (sys == null) return;
         sys.Placed += OnPlaced;
@@ -262,8 +263,9 @@ public partial class PenSystem : Node
 
     // ---------- Yerlestirilebilirler ----------
 
-    /// <summary>Agil sisteminin kurdugu yerlestirilebilirler (Capa.Insa bunlari PlaceProp'a yollar; Sandik, Uyku Tulumu, Mesale ekonomi'nin).</summary>
-    public static bool IsPenProp(string id) => id is "ahsap_kapi" or "yemlik" or "folluk" or "suluk" or "kasinma_fircasi" or "ari_kovani" // M2 hayvan: Suluk, Firca, Kovan
+    /// <summary>Agil ve kapi/merdiven yerlestirilebilirleri (Capa.Insa bunlari PlaceProp'a yollar).</summary>
+    public static bool IsPenProp(string id) => id is "ahsap_kapi" or "celik_kapi" or "cift_kanat_kapi" or "garaj_kapisi" or "tavan_kapagi" or "el_merdiveni"
+        or "yemlik" or "folluk" or "suluk" or "kasinma_fircasi" or "ari_kovani" // M2 hayvan: Suluk, Firca, Kovan
         or "savas_agili_bayragi" or "ahir_zili" or "baglama_diregi" or "eyerlik"; // M3 hayvan (GDD 9.5)
 
     public PenProp PlaceProp(PlaceableDef def, Vector3 at, float yaw)
@@ -273,7 +275,7 @@ public partial class PenSystem : Node
         prop.GlobalPosition = at;
         prop.Rotation = new Vector3(0, yaw, 0);
         prop.SyncSim(); // Sim nesnesinin konumu (agil uyeligi konumdan)
-        if (def.Id == "ahsap_kapi" && FreeKasaNear(at) is BuildPiece kasa) prop.FitInto(kasa, _gates[kasa]);
+        if (def.Id is "ahsap_kapi" or "celik_kapi" && FreeKasaNear(at) is BuildPiece kasa) prop.FitInto(kasa, _gates[kasa]);
         _props.Add(prop);
         Sfx.Play("place", at, 0f);
         Fx.Burst(at + Vector3.Up * 0.3f, Palette.Wood, 18, 4f, 0.08f, 0.6f);
@@ -288,12 +290,17 @@ public partial class PenSystem : Node
                 && new Vector2(g.Piece.GlobalPosition.X - at.X, g.Piece.GlobalPosition.Z - at.Z).Length() < _def.DoorSnapRadius)
             .OrderBy(g => g.Piece.GlobalPosition.DistanceTo(at)).Select(g => g.Piece).FirstOrDefault();
 
-    /// <summary>Insa hayaleti Ahsap Kapi ise: bos kasaya oturt (hayaletin yeri kasaya gecer). Kasa yoksa gecersiz.</summary>
+    /// <summary>Insa hayaleti Ahsap Kapi ise bos kasaya oturtur (kasa sart); Celik Kapi yakin kasa varsa ona oturur, yoksa serbest.</summary>
     public bool SnapGhost(string id, Node3D ghost, Vector3 at)
     {
-        if (id != "ahsap_kapi") return true;
+        if (id is not ("ahsap_kapi" or "celik_kapi")) return true;
         var kasa = FreeKasaNear(at);
-        if (kasa == null) { _d.Hud.Hint(Loc.T("ranch.gate_needs_frame"), 0.25f); return false; }
+        if (kasa == null)
+        {
+            if (id == "celik_kapi") return true;
+            _d.Hud.Hint(Loc.T("ranch.gate_needs_frame"), 0.25f);
+            return false;
+        }
         ghost.GlobalTransform = kasa.GlobalTransform;
         return true;
     }
@@ -351,8 +358,9 @@ public partial class PenSystem : Node
             float d = D(pr.GlobalPosition);
             if (d >= bestD + 0.01f) continue;
             if (pr.Nest != null && pr.Nest.Eggs > 0) { bestD = d; var pp = pr; act = () => pp.Collect(); lab = Loc.T("ranch.take_eggs", pr.Nest.Eggs); }
-            else if (pr.Feeder != null && pr.Feeder.Room > 0 && FoodFor(pr) is string food) { bestD = d; var pp = pr; act = () => pp.Fill(); lab = Loc.T("ranch.fill_feeder", ItemNames.Of(food)); }
-            else if (pr.Kasa != null) { bestD = d; var pp = pr; act = () => pp.ToggleDoor(); lab = pr.DoorOpen ? Loc.T("ranch.close_gate") : Loc.T("ranch.open_gate"); }
+            else if (pr.Feeder != null && pr.Feeder.Room > 0 && FoodItemFor(pr, out _) is string food) { bestD = d; var pp = pr; act = () => pp.Fill(); lab = Loc.T("ranch.fill_feeder", ItemNames.Of(food)); }
+            else if (pr.CanToggleDoor) { bestD = d; var pp = pr; act = () => pp.ToggleDoor(); lab = pr.DoorOpen ? Loc.T("ranch.close_gate") : Loc.T("ranch.open_gate"); }
+            else if (pr.IsLadder) { bestD = d; var pp = pr; act = () => pp.ClimbLadder(); lab = _d.Player.GlobalPosition.Y > pr.GlobalPosition.Y + 1.3f ? Loc.T("ranch.descend_ladder") : Loc.T("ranch.climb_ladder"); }
             else if (_d.Ranch?.PropAction(pr) is var (pa, pl) && pa != null) { bestD = d; act = pa; lab = pl; } // M3: Ahir Zili, Eyerlik (Husbandry.Combat)
         }
         foreach (var g in _gates.Values.Where(g => g.Leaves.Count > 0 && IsInstanceValid(g.Piece)))
@@ -377,21 +385,39 @@ public partial class PenSystem : Node
 
     /// <summary>
     /// Yemlik'e konacak yem (M2): doluysa kendi yemi; bossa agilindaki kayitli hayvanlarin (ya da izleyen evcillerin)
-    /// sevdigi ve cantada olan ilk yem. Yoksa null.
+    /// sevdigi ve cantada olan ilk yem (normal yem once; normal yoksa en ucuz Alaca varyanti). Yoksa null.
     /// </summary>
-    public string FoodFor(PenProp pr)
+    public string FoodFor(PenProp pr) => FoodItemFor(pr, out var baseFood) != null ? baseFood : null;
+
+    /// <summary>
+    /// Yemlik'e cantadan alinacak gercek esya kimligi (orn. normal "turnip" ya da yalniz Alaca kaldiysa "turnip_benekli")
+    /// ve Yemlik'in kaydedecegi temel yem turu (<paramref name="baseFood"/>). Yoksa null.
+    /// </summary>
+    public string FoodItemFor(PenProp pr, out string baseFood)
     {
         var f = pr.Feeder;
         var bag = _d.State.Backpack;
-        if (f.Amount > 0) return bag.Count(f.Food) > 0 ? f.Food : null;
+        if (f.Amount > 0)
+        {
+            baseFood = f.Food;
+            return Genetics.PickFoodItem(_d.Data, bag, f.Food);
+        }
         var ranch = _d.State.Ranch;
         var pen = PenAt(pr.GlobalPosition);
         var wants = ranch.Animals.Where(a => a.Tame && ranch.Rules.Known(a.Species) && (pen == null || !a.Registered || pen.Contains(new P2(a.X, a.Z))))
-            .OrderByDescending(a => a.Registered).Select(a => ranch.Rules.Species(a.Species).Food).Distinct();
-        // Bu agilda baska Yemlik ayni yemi zaten tasiyorsa digerini sec (Gidak bugdayi + Pofuduk salgami).
+            .OrderByDescending(a => a.Registered).Select(a => ranch.Rules.Species(a.Species).Food).Distinct().ToList();
+        // Bu agilda baska Yemlik ayni yemi zaten tasiyorsa digerini sec (Gidak bugdayi + Pofuduk salgami); normal yem Alaca'dan once.
         var taken = pen == null ? new HashSet<string>() : PropsIn(pen, "yemlik").Where(y => y != pr && y.Feeder.Amount > 0).Select(y => y.Feeder.Food).ToHashSet();
-        return wants.Where(w => bag.Count(w) > 0).OrderBy(w => taken.Contains(w)).FirstOrDefault()
-            ?? (bag.Count(f.Food) > 0 ? f.Food : null);
+        var pick = wants
+            .Select(w => (baseId: w, item: Genetics.PickFoodItem(_d.Data, bag, w)))
+            .Where(x => x.item != null)
+            .OrderBy(x => taken.Contains(x.baseId))
+            .ThenBy(x => x.item != x.baseId)
+            .FirstOrDefault();
+        if (pick.item != null) { baseFood = pick.baseId; return pick.item; }
+        var fallback = Genetics.PickFoodItem(_d.Data, bag, f.Food);
+        baseFood = fallback != null ? f.Food : null;
+        return fallback;
     }
 
     /// <summary>Yere dusen urun (Folluk yoksa ya da doluysa; Ranch olayi).</summary>

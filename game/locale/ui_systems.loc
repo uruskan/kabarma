@@ -194,3 +194,5 @@ ranch.take_eggs,Folluk: {0} yumurtayı al,Nest: take {0} eggs,Nest: {0} Eier neh
 ranch.fill_feeder,Yemlik'e {0} koy,Put {0} in the Feeder,{0} in den Futtertrog legen,Mettre {0} dans la mangeoire,Poner {0} en el comedero,Colocar {0} no comedouro,Положить в кормушку: {0},向食槽放入{0},餌箱に{0}を入れる,먹이통에 {0} 넣기
 ranch.close_gate,Kapıyı kapat,Close the gate,Tor schließen,Fermer la porte,Cerrar la puerta,Fechar o portão,Закрыть калитку,关门,扉を閉める,문 닫기
 ranch.open_gate,Kapıyı aç,Open the gate,Tor öffnen,Ouvrir la porte,Abrir la puerta,Abrir o portão,Открыть калитку,开门,扉を開ける,문 열기
+ranch.climb_ladder,Merdivene tırman,Climb ladder,Leiter hochklettern,Monter à l'échelle,Subir por la escalera,Subir a escada,Подняться по лестнице,爬上梯子,はしごを登る,사다리 올라가기
+ranch.descend_ladder,Merdivenden in,Descend ladder,Leiter hinabsteigen,Descendre de l'échelle,Bajar por la escalera,Descer a escada,Спуститься по лестнице,爬下梯子,はしごを降りる,사다리 내려가기

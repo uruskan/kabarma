@@ -50,7 +50,7 @@
    "ui_onay"
   ],
   "Hud.cs:_Process:place": [
-   "telsiz_mandali"
+   "-"
   ],
   "Director.Compass.cs:*:place": [
    "ui_sec",
@@ -353,6 +353,57 @@
   ],
   "HoldingMudur.cs:Win:kabarmis_patlama": [
    "ata_yenilgi"
+  ],
+  "Gidak.Kick.cs:*:hit": [
+   "gidak_tekme"
+  ],
+  "Director.Asi.cs:*:place": [
+   "asi_yapildi",
+   "ui_onay"
+  ],
+  "Zipzip.Launch.cs:*:hit": [
+   "firlatilma",
+   "carpma_govde"
+  ],
+  "ElArabasi.cs:*:hit": [
+   "carpma_govde",
+   "kabarik_gumleme"
+  ],
+  "Director.Vehicles.Menu.cs:*:place": [
+   "istasyon_kur",
+   "ui_onay"
+  ],
+  "Director.Vehicles.Menu.cs:*:pickup": [
+   "esya_koy",
+   "ui_onay"
+  ],
+  "DefenseSystem.cs:*:pickup": [
+   "esya_koy",
+   "ui_onay"
+  ],
+  "DefenseSystem.cs:*:hit": [
+   "@vfx",
+   "parca_darbe"
+  ],
+  "HusbandryAgent.cs:*:pickup": [
+   "hayvan_yeme",
+   "hayvan_besle"
+  ],
+  "PowerSystem.Net.cs:*:pickup": [
+   "kablo_tak",
+   "ui_sec"
+  ],
+  "PowerSystem.Transport.cs:*:pickup": [
+   "esya_koy",
+   "ui_sec"
+  ],
+  "Pod.Hatch.cs:*:place": [
+   "metal_kapi",
+   "ahsap_kapi"
+  ],
+  "Capa.Heads4.cs:*:pickup": [
+   "bas_yercekimi_atis",
+   "firlatma"
   ]
  },
  "vfx": {
@@ -408,7 +459,11 @@
   "burn_spread": "yanik_tutusma",
   "farm_alaca": "alaca_cikti",
   "build_collapse": "yapi_cokme",
-  "eng_drone": "drone_ucus"
+  "eng_drone": "drone_ucus",
+  "farm_sprout": "filiz_cikisi",
+  "hit_weak": "isabet_zayif",
+  "shock_chain": "durum_sok",
+  "build_upgrade": "yapi_yukselt"
  },
  "wild": {
   "Alerted": "uyari",
@@ -694,8 +749,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 1
+   "placeholder": false,
+   "batch": 1,
+   "source": "elevenlabs-web"
   },
   {
    "id": "hayvan_besle",
@@ -861,9 +917,10 @@
    "volumeDb": 0.0,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 1,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "adim_kum",
@@ -875,9 +932,10 @@
    "volumeDb": 0.0,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 1,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "adim_kar",
@@ -889,9 +947,10 @@
    "volumeDb": 0.0,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 1,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "adim_camur",
@@ -903,9 +962,10 @@
    "volumeDb": 0.0,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 1,
-   "maxVoices": 2
+   "maxVoices": 2,
+   "source": "elevenlabs-web"
   },
   {
    "id": "guc_kullan",
@@ -5555,9 +5615,10 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 4,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "komur_ocagi_dongu",
@@ -5569,9 +5630,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "komur_ocagi_bitti",
@@ -5583,8 +5645,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "demirci_ocagi_dongu",
@@ -5596,9 +5659,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "demirci_ocagi_bitti",
@@ -5610,8 +5674,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "bicki_dongu",
@@ -5623,9 +5688,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "bicki_bitti",
@@ -5637,8 +5703,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "degirmen_dongu",
@@ -5650,9 +5717,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "degirmen_bitti",
@@ -5664,8 +5732,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "dokuma_tezgahi_dongu",
@@ -5677,9 +5746,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "dokuma_tezgahi_bitti",
@@ -5691,8 +5761,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kasap_tezgahi_dongu",
@@ -5704,9 +5775,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kasap_tezgahi_bitti",
@@ -5718,8 +5790,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kulucka_dongu",
@@ -5731,9 +5804,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kulucka_bitti",
@@ -5745,8 +5819,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "asi_tezgahi_dongu",
@@ -5758,9 +5833,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "asi_tezgahi_bitti",
@@ -5772,8 +5848,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "arac_atolyesi_dongu",
@@ -5785,9 +5862,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "arac_atolyesi_bitti",
@@ -5799,8 +5877,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "oyma_iskelesi_dongu",
@@ -5812,9 +5891,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "oyma_iskelesi_bitti",
@@ -5826,8 +5906,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "arastirma_masasi_dongu",
@@ -5839,9 +5920,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "arastirma_masasi_bitti",
@@ -5853,8 +5935,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "tas_firin_dongu",
@@ -5866,9 +5949,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "tas_firin_bitti",
@@ -5880,8 +5964,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "yuksek_firin_dongu",
@@ -5893,9 +5978,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "yuksek_firin_bitti",
@@ -5907,8 +5993,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kimya_tezgahi_dongu",
@@ -5920,9 +6007,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kimya_tezgahi_bitti",
@@ -5934,8 +6022,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "pres_dongu",
@@ -5947,9 +6036,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "pres_bitti",
@@ -5961,8 +6051,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "mutfak_dongu",
@@ -5974,9 +6065,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "mutfak_bitti",
@@ -5988,8 +6080,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "damitici_dongu",
@@ -6001,9 +6094,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "damitici_bitti",
@@ -6015,8 +6109,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "tursu_ficisi_dongu",
@@ -6028,9 +6123,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "tursu_ficisi_bitti",
@@ -6042,8 +6138,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "hasat_robotu_dongu",
@@ -6055,9 +6152,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "hasat_robotu_bitti",
@@ -6069,8 +6167,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "otomatik_yemlik_dongu",
@@ -6082,9 +6181,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "otomatik_yemlik_bitti",
@@ -6096,8 +6196,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "yumurta_toplayici_dongu",
@@ -6109,9 +6210,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "yumurta_toplayici_bitti",
@@ -6123,8 +6225,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kompostor_dongu",
@@ -6136,9 +6239,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kompostor_bitti",
@@ -6150,8 +6254,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "cam_ocagi_dongu",
@@ -6163,9 +6268,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "cam_ocagi_bitti",
@@ -6177,8 +6283,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "elektronik_tezgahi_dongu",
@@ -6190,9 +6297,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "elektronik_tezgahi_bitti",
@@ -6204,8 +6312,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "montaj_makinesi_dongu",
@@ -6217,9 +6326,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "montaj_makinesi_bitti",
@@ -6231,8 +6341,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "rafineri_dongu",
@@ -6244,9 +6355,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "rafineri_bitti",
@@ -6258,8 +6370,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "sera_kontrol_unitesi_dongu",
@@ -6271,9 +6384,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "sera_kontrol_unitesi_bitti",
@@ -6285,8 +6399,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ekim_robotu_dongu",
@@ -6298,9 +6413,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "ekim_robotu_bitti",
@@ -6312,8 +6428,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "sagim_kirkim_kolu_dongu",
@@ -6325,9 +6442,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "sagim_kirkim_kolu_bitti",
@@ -6339,8 +6457,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "paketleyici_dongu",
@@ -6352,9 +6471,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "paketleyici_bitti",
@@ -6366,8 +6486,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "sondaj_kulesi_dongu",
@@ -6379,9 +6500,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "sondaj_kulesi_bitti",
@@ -6393,8 +6515,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kristal_kesici_dongu",
@@ -6406,9 +6529,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "kristal_kesici_bitti",
@@ -6420,8 +6544,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "batarya_tezgahi_dongu",
@@ -6433,9 +6558,10 @@
    "volumeDb": -8,
    "play": "",
    "wired": false,
-   "placeholder": true,
+   "placeholder": false,
    "batch": 5,
-   "maxVoices": 3
+   "maxVoices": 3,
+   "source": "elevenlabs-web"
   },
   {
    "id": "batarya_tezgahi_bitti",
@@ -6447,8 +6573,9 @@
    "volumeDb": -4,
    "play": "",
    "wired": false,
-   "placeholder": true,
-   "batch": 5
+   "placeholder": false,
+   "batch": 5,
+   "source": "elevenlabs-web"
   },
   {
    "id": "zeplin_hangari_dongu",
@@ -8430,6 +8557,86 @@
     "placeholder": true
    }
   },
+  "kabarmaSets": [
+   {
+    "id": "kabarma_set2",
+    "bpm": 120,
+    "beatsPerBar": 4,
+    "layers": [
+     {
+      "file": "res://assets/audio/music/kabarma_set2_1.mp3",
+      "volumeDb": -6.0
+     },
+     {
+      "file": "res://assets/audio/music/kabarma_set2_2.mp3",
+      "volumeDb": -6.0
+     },
+     {
+      "file": "res://assets/audio/music/kabarma_set2_3.mp3",
+      "volumeDb": -6.0
+     }
+    ],
+    "placeholder": true
+   },
+   {
+    "id": "kabarma_set3",
+    "bpm": 120,
+    "beatsPerBar": 4,
+    "layers": [
+     {
+      "file": "res://assets/audio/music/kabarma_set3_1.mp3",
+      "volumeDb": -6.0
+     },
+     {
+      "file": "res://assets/audio/music/kabarma_set3_2.mp3",
+      "volumeDb": -6.0
+     },
+     {
+      "file": "res://assets/audio/music/kabarma_set3_3.mp3",
+      "volumeDb": -6.0
+     }
+    ],
+    "placeholder": true
+   }
+  ],
+  "radio": [
+   {
+    "file": "res://assets/audio/music/radyo_1.mp3",
+    "volumeDb": -8.0,
+    "loop": true,
+    "placeholder": true
+   },
+   {
+    "file": "res://assets/audio/music/radyo_2.mp3",
+    "volumeDb": -8.0,
+    "loop": true,
+    "placeholder": true
+   },
+   {
+    "file": "res://assets/audio/music/radyo_3.mp3",
+    "volumeDb": -8.0,
+    "loop": true,
+    "placeholder": true
+   },
+   {
+    "file": "res://assets/audio/music/radyo_4.mp3",
+    "volumeDb": -8.0,
+    "loop": true,
+    "placeholder": true
+   },
+   {
+    "file": "res://assets/audio/music/radyo_5.mp3",
+    "volumeDb": -8.0,
+    "loop": true,
+    "placeholder": true
+   },
+   {
+    "file": "res://assets/audio/music/radyo_6.mp3",
+    "volumeDb": -8.0,
+    "loop": true,
+    "placeholder": true
+   }
+  ],
   "base": {
    "file": "res://assets/audio/music/us_temasi.mp3",
    "volumeDb": -8.0,
@@ -8448,5 +8655,29 @@
    "loop": false,
    "placeholder": true
   }
+ },
+ "voiceKeys": {
+  "dir.say_no_swollen": "dir_say_no_swollen",
+  "tatbikat.say": "tatbikat_say",
+  "ata.say_wool": "ata_say_wool",
+  "ata.say_bare": "ata_say_bare",
+  "ata.say_fog": "ata_say_fog",
+  "ata.say_roots": "ata_say_roots",
+  "ata.say_antler": "ata_say_antler",
+  "ata.say_swelled": "ata_say_swelled",
+  "ata.say_dive": "ata_say_dive",
+  "ata.say_swallowed": "ata_say_swallowed",
+  "ata.say_mesa": "ata_say_mesa",
+  "ata.say_sandstorm": "ata_say_sandstorm",
+  "ata.say_glacier": "ata_say_glacier",
+  "ata.say_blizzard": "ata_say_blizzard",
+  "ata.say_melted": "ata_say_melted",
+  "ata.say_giants": "ata_say_giants",
+  "ata.say_floor": "ata_say_floor",
+  "holding.mudur_out": "holding_mudur_out",
+  "holding.mudur_called": "holding_mudur_called",
+  "holding.mudur_zeppelin": "holding_mudur_zeppelin",
+  "holding.hq_chip": "holding_hq_chip",
+  "holding.hq_yours": "holding_hq_yours"
  }
 }

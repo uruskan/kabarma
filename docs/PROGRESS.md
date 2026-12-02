@@ -69,13 +69,13 @@ Sahibin kararı 24 (18 Kasım 2026): ana oturum M2'den M7'ye sormadan ilerler; a
 
 | İstasyon | İşlev (ICERIK §11) | Sonraki akış | Durum |
 |---|---|---|---|
-| Kabartma Odası | tek kareyi ya da hayvanı gündüz kabartır (50 Maya, 800 W) | gece4 | ❌ kurulur ve bedeli ödenir, çalışma yok; `Maya` (`MayaVault`) ve Kabarma başlatma (`StartKabarma`) hazır |
-| Zeplin Hangarı | Zeplin üretimi | arac | ❌ kurulur, tarifi yok; Zeplin ve eklentiler arac akışında |
-| Mutfak, Aşı Tezgâhı | T2–T6 yemek; gen aktarma | tarim4 | ❌ tarim4'ün işi (tarifleri `mutfak`, `asi_tezgahi`) |
+| Kabartma Odası | tek kareyi ya da hayvanı gündüz kabartır (50 Maya, 800 W) | gece4 | ✅ tamamlandı (`Director.KabartmaOdasi.cs`, `NetSync.SwellRoom.cs`, `SwellRoom.cs`, `research.json` 800 W) |
+| Zeplin Hangarı | Zeplin üretimi | arac | ✅ tamamlandı (`recipes.json` `zeplin`, `Director.Vehicles.cs`, `automation.json` `recipes`) |
+| Mutfak, Aşı Tezgâhı | T2–T6 yemek; gen aktarma | tarim4 | ✅ tamamlandı (`recipes.json` 18 yemek + `automation.json` `recipes`; `Director.Asi.cs`, `NetSync.Stations.cs`, `Farm.Graft`; kalan özel yemek etkileri verifier Batch 3'te bağlanıyor) |
 
-Kale (19 Kasım 2026) açıkları: kapı varyantları (Çelik Kapı, Çift Kanat, Garaj, Tavan Kapağı, El Merdiveni) kurulur ama Ahşap Kapı gibi açılmaz (kapı kasası davranışı yok); Gardırop kozmetik akışını bekler (dolap); Cam seti modeli ahşap geometrisinin saydam boyası (yer tutucu); kuleler ve yeni 56 parçanın modelleri koddan yer tutucu (Tripo istemleri ana oturumda); Havan Kulesi kabarık Fındık özelliğini taşımaz (yalnız cephane).
+Kale açıkları: ✅ kapı varyantları (`celik_kapi`, `cift_kanat_kapi`, `garaj_kapisi`, `tavan_kapagi`) ve `el_merdiveni` etkileşim/çarpışma/FlowField/Save/Net ile bağlandı; ✅ `gardirop` (Dolap menüsü) ve `harita_masasi` (Harita paneli) bağlandı; ✅ `Havan Kulesi` kabarık Fındık gülle yüklemesi ve `DefenseSystem` uçan/Kabaran/Azman hedeflemesi bağlandı. Kalan görsel iş: Cam seti saydam ahşap geometrisi ve henüz Tripo kuyruğundaki yerleşebilir modelleri (`nesne` akışı).
 
-Kabul akışı için açık: `rawSources` `via: pending:biyom` (T3–T6 ham kaynak düğümleri) ve `pending:ata4` (Ana Maya'nın `kabartma_plani`); biyom ve ata4 birleşince bu satırlar silinir, `AutomationTests.Raw_sources_need_an_in_game_producer_or_are_listed_as_pending` listeyi sıfıra indirmeyi bekler. Sondaj Kulesi Zengin Yatak düğümü yerleşene kadar boşta (Sim kuralı sınandı, dünya sınaması yok).
+Kabul akışı: ✅ `rawSources` `pending:biyom` ve `pending:ata4` sıfırlandı (`AutomationTests.Raw_sources_need_an_in_game_producer_and_none_is_pending` yeşil), `zengin_yatak` POI düğümleri `biomes.json` ve `Station.Automation.cs` `DrillPoi` ile bağlandı.
 
 ### Optimizasyon listesi (sahibin kararı: en sona; ölçüm ve iyileştirme şimdi yapılmaz)
 

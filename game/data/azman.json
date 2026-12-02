@@ -16,7 +16,16 @@
       "attacks": ["charge"], "attackEvery": 6.5, "firstAttack": 2, "telegraph": 1.3,
       "charge": { "speed": 15, "seconds": 2.6, "damage": 26, "knockback": 12, "structureDamage": 140, "structureRadius": 2.4, "wallStun": 1.5 },
       "riders": { "count": 6, "at": [0.75, 0.5, 0.25], "creature": "homur", "scale": 0.8, "hp": 45, "damage": 6, "speed": 4.2 },
-      "reward": { "oz": 150, "items": [ { "item": "azman_postu", "count": 1 }, { "item": "copper_ingot", "count": 6 } ] }
+      "reward": { "oz": 150, "items": [ { "item": "azman_postu", "count": 1 }, { "item": "copper_ingot", "count": 6 } ] },
+      "rig": { "plan": "quadruped",
+        "model": "res://assets/models/azman_homur/azman_homur.glb",
+        "height": 3.0,
+        "yaw": -1,
+        "triBudget": 12000,
+        "bones": {"root": "tripo::Root", "spine": "bone_4", "top": "tripo::Spine_2", "head": "tripo::Head_0", "front_l": "tripo::0_Left_Limb_0", "frontlow_l": "tripo::0_Left_Limb_1", "front_r": "tripo::0_Right_Limb_0", "frontlow_r": "tripo::0_Right_Limb_1", "back_l": "tripo::1_Left_Limb_0", "backlow_l": "tripo::1_Left_Limb_1", "back_r": "tripo::1_Right_Limb_0", "backlow_r": "tripo::1_Right_Limb_1", "ear_l": "bone_11", "ear_r": "bone_10", "tail": "bone_37"},
+        "clips": {"idle": "pose", "walk": "glb:walk", "run": "glb:walk", "attack1": "pose", "attack2": "pose", "hit": "pose", "eat": "pose", "rest": "pose"},
+        "clipSpeed": {"run": 2.2},
+        "placeholder": ["idle", "attack1", "attack2", "hit", "eat", "rest"] }
     },
     {
       "id": "azman_bozuk", "name": "Azman Bozuk", "nameEn": "Brute Bozuk", "biome": "sis_korusu",
@@ -28,7 +37,16 @@
       "attacks": ["uproot"], "attackEvery": 8.5, "firstAttack": 2.5, "telegraph": 1.6,
       "uproot": { "treeReach": 22, "pull": 1.4, "throwSpeed": 17, "damage": 24, "radius": 2.6, "knockback": 10, "structureDamage": 90, "logDamage": 70, "logSeconds": 25 },
       "_uproot": "Telegraph: en yakin agaca (treeReach) yuruyup kutuk soker (pull sn); agac yoksa yerden kaya kopar. Kutuk oyuncuya yay cizer; dustugu yerde hasar ve yapi hasari. Yerde kalan kutuk Cekim'le alinip Azman'a firlatilabilir (logDamage, Darbe, zirhsiz); logSeconds sonra cozulur.",
-      "reward": { "oz": 200, "items": [ { "item": "azman_boynuzu", "count": 1 }, { "item": "hard_wood", "count": 8 } ] }
+      "reward": { "oz": 200, "items": [ { "item": "azman_boynuzu", "count": 1 }, { "item": "hard_wood", "count": 8 } ] },
+      "rig": { "plan": "quadruped",
+        "model": "res://assets/models/azman_bozuk/azman_bozuk.glb",
+        "height": 3.6,
+        "yaw": -89,
+        "triBudget": 12000,
+        "bones": {"root": "tripo::Root", "spine": "tripo::Spine_1", "top": "tripo::Spine_2", "head": "tripo::Head_0", "front_l": "tripo::0_Left_Limb_0", "frontlow_l": "tripo::0_Left_Limb_1", "front_r": "tripo::0_Right_Limb_0", "frontlow_r": "tripo::0_Right_Limb_1", "back_l": "tripo::1_Left_Limb_0", "backlow_l": "tripo::1_Left_Limb_1", "back_r": "tripo::1_Right_Limb_0", "backlow_r": "tripo::1_Right_Limb_1"},
+        "clips": {"idle": "pose", "walk": "glb:walk", "run": "glb:walk", "attack1": "pose", "attack2": "pose", "hit": "pose", "eat": "pose", "rest": "pose"},
+        "clipSpeed": {"run": 2.2},
+        "placeholder": ["idle", "attack1", "attack2", "hit", "eat", "rest"] }
     },
     {
       "id": "azman_kiskac", "name": "Azman Kıskaç", "nameEn": "Brute Pincer", "biome": "isil_sazlik",
@@ -54,7 +72,16 @@
       "charge": { "speed": 14, "seconds": 2.0, "damage": 22, "knockback": 10, "structureDamage": 100, "structureRadius": 2.2, "wallStun": 1.2 },
       "ignite": { "patches": 5, "radius": 3.2, "seconds": 25, "dps": 9, "structureDps": 6, "douseSeconds": 6 },
       "_ignite": "Tarlayi tutusturur: oyuncu cevresine ve tarla yataklarina yangin lekeleri. Sulama basligi ve yagmurlama sondurur (AzmanSystem.Douse). Tarla bitkisine yangin hasari tarim akisinin baglanma noktasidir (raporda).",
-      "reward": { "oz": 240, "items": [ { "item": "azman_kozu", "count": 1 }, { "item": "katran", "count": 6 } ] }
+      "reward": { "oz": 240, "items": [ { "item": "azman_kozu", "count": 1 }, { "item": "katran", "count": 6 } ] },
+      "rig": { "plan": "quadruped",
+        "model": "res://assets/models/azman_kizgin/azman_kizgin.glb",
+        "height": 2.9,
+        "yaw": 0,
+        "triBudget": 12000,
+        "bones": {"root": "tripo::Root", "spine": "tripo::0_Left_Limb_1", "top": "tripo::0_Left_Limb_2", "head": "tripo::Head_1", "front_l": "bone_10", "frontlow_l": "bone_11", "front_r": "bone_15", "frontlow_r": "bone_16", "back_l": "bone_25", "backlow_l": "bone_26", "back_r": "bone_32", "backlow_r": "bone_33", "tail": "bone_20"},
+        "clips": {"idle": "pose", "walk": "glb:walk", "run": "glb:walk", "attack1": "pose", "attack2": "pose", "hit": "pose", "eat": "pose", "rest": "pose"},
+        "clipSpeed": {"run": 2.2},
+        "placeholder": ["idle", "attack1", "attack2", "hit", "eat", "rest"] }
     },
     {
       "id": "surubasi", "name": "Sürübaşı", "nameEn": "Packleader", "biome": "ayaz_yaylasi",
@@ -66,7 +93,16 @@
       "attacks": ["howl", "charge"], "attackEvery": 6.5, "firstAttack": 1.5, "telegraph": 1.2,
       "charge": { "speed": 15, "seconds": 1.8, "damage": 24, "knockback": 11, "structureDamage": 90, "structureRadius": 2.2, "wallStun": 1.2 },
       "summon": { "count": 2, "max": 6, "creature": "ayaz_kurdu", "scale": 0.9, "hp": 55, "damage": 7, "speed": 5 },
-      "reward": { "oz": 260, "items": [ { "item": "surubasi_postu", "count": 1 }, { "item": "buz", "count": 8 } ] }
+      "reward": { "oz": 260, "items": [ { "item": "surubasi_postu", "count": 1 }, { "item": "buz", "count": 8 } ] },
+      "rig": { "plan": "quadruped",
+        "model": "res://assets/models/surubasi/surubasi.glb",
+        "height": 2.8,
+        "yaw": 0,
+        "triBudget": 12000,
+        "bones": {"root": "tripo::Root", "spine": "tripo::Spine_1", "top": "tripo::Spine_1", "head": "tripo::Head_2", "front_l": "tripo::0_Left_Limb_0", "frontlow_l": "tripo::0_Left_Limb_1", "front_r": "tripo::0_Right_Limb_0", "frontlow_r": "tripo::0_Right_Limb_1", "back_l": "tripo::1_Left_Limb_0", "backlow_l": "tripo::1_Left_Limb_1", "back_r": "tripo::1_Right_Limb_0", "backlow_r": "tripo::1_Right_Limb_1", "ear_l": "bone_22", "ear_r": "bone_23", "tail": "bone_39"},
+        "clips": {"idle": "pose", "walk": "glb:walk", "run": "glb:walk", "attack1": "pose", "attack2": "pose", "hit": "pose", "eat": "pose", "rest": "pose"},
+        "clipSpeed": {"run": 2.2},
+        "placeholder": ["idle", "attack1", "attack2", "hit", "eat", "rest"] }
     },
     {
       "id": "azman_hamur", "name": "Azman Hamur", "nameEn": "Brute Dough", "biome": "gobek",
@@ -78,7 +114,14 @@
       "attacks": ["charge"], "attackEvery": 5.5, "firstAttack": 2.0, "telegraph": 1.2,
       "charge": { "speed": 13, "seconds": 2.0, "damage": 22, "knockback": 10, "structureDamage": 90, "structureRadius": 2.2, "wallStun": 1.0 },
       "split": { "at": [0.66, 0.33], "pieces": 2, "hpFrac": 0.14, "scaleMult": 0.72, "speedMult": 1.15 },
-      "reward": { "oz": 300, "items": [ { "item": "azman_hamuru", "count": 1 }, { "item": "ham_maya", "count": 4 } ] }
+      "reward": { "oz": 300, "items": [ { "item": "azman_hamuru", "count": 1 }, { "item": "ham_maya", "count": 4 } ] },
+      "rig": { "plan": "reptile",
+        "model": "res://assets/models/azman_hamur/azman_hamur.glb",
+        "height": 3.0,
+        "yaw": 0,
+        "triBudget": 12000,
+        "bones": {"root": "root", "spine": "spine", "head": "head", "tail": "tail", "tail2": "tail2"},
+        "placeholder": ["walk"] }
     }
   ]
 }

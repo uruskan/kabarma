@@ -93,20 +93,21 @@ function Enter-GodotSlot {
     $max = 2
     if ($env:KABARMA_GODOT_MAX -match '^\d+$') { $max = [Math]::Max(1, [int]$env:KABARMA_GODOT_MAX) }
     $sw = [Diagnostics.Stopwatch]::StartNew(); $next = 30
+    $mutexes = @(for ($i = 0; $i -lt $max; $i++) { New-Object System.Threading.Mutex($false, "KabarmaGodotSlot$i") })
     while ($true) {
-        for ($i = 0; $i -lt $max; $i++) {
-            $m = New-Object System.Threading.Mutex($false, "KabarmaGodotSlot$i")
-            $got = $false
-            try { $got = $m.WaitOne(0) }
-            catch {
-                $e = $_.Exception
-                if ($e -is [Threading.AbandonedMutexException] -or $e.InnerException -is [Threading.AbandonedMutexException]) { $got = $true } else { throw }
-            }
-            if ($got) { return $m }
-            $m.Dispose()
+        $idx = [System.Threading.WaitHandle]::WaitTimeout
+        try { $idx = [System.Threading.WaitHandle]::WaitAny([System.Threading.WaitHandle[]]$mutexes, 30000) }
+        catch {
+            $e = $_.Exception
+            if ($e -is [Threading.AbandonedMutexException]) { $idx = $e.MutexIndex; if ($idx -lt 0) { $idx = 0 } }
+            elseif ($e.InnerException -is [Threading.AbandonedMutexException]) { $idx = $e.InnerException.MutexIndex; if ($idx -lt 0) { $idx = 0 } }
+            else { foreach ($m in $mutexes) { $m.Dispose() }; throw }
+        }
+        if ($idx -ne [System.Threading.WaitHandle]::WaitTimeout -and $idx -ge 0 -and $idx -lt $max) {
+            for ($i = 0; $i -lt $max; $i++) { if ($i -ne $idx) { $mutexes[$i].Dispose() } }
+            return $mutexes[$idx]
         }
         if ($sw.Elapsed.TotalSeconds -ge $next) { Write-Host ("Godot sirasi bekleniyor ({0:N0} sn)" -f $sw.Elapsed.TotalSeconds); $next += 60 }
-        Start-Sleep -Seconds 3
     }
 }
 
@@ -316,6 +317,7 @@ if ($Only -contains 'latency') {
 
 if ($Only -contains 'power') { if (-not $G) { $G = Find-Godot }; Invoke-GodotTest 'power' "--test=power $BotArgs --quit_after=1500" $BotTimeout { param($r) $res = ($r.Text -split "`r?`n" | Where-Object { $_ -match '^POWER RESULT ' } | Select-Object -Last 1); if (-not $res) { $res = 'POWER RESULT satiri yok' }; [pscustomobject]@{ Ok = ($res -match '^POWER RESULT ok'); Detail = ($res -replace ' t=[0-9.]+$', '') } } } # guc akisi (-Only power): ilk gun zinciri + uretec, lamba, dugme; varsayilan listede yok (uzun)
 if ($Only -contains 'anamaya') { if (-not $G) { $G = Find-Godot }; Invoke-GodotTest 'anamaya' "--test=anamaya $BotArgs --quit_after=2400" $BotTimeout { param($r) $res = ($r.Text -split "`r?`n" | Where-Object { $_ -match '^RESULT (ok|fail) anamaya' } | Select-Object -Last 1); if (-not $res) { $res = 'RESULT anamaya satiri yok' }; [pscustomobject]@{ Ok = ($res -match '^RESULT ok anamaya'); Detail = ($res -replace ' t=[0-9.]+$', '') } } } # M4 kabul (-Only anamaya): ilk gun zinciri + alti biyomu yuruyerek Ana Maya Ata Tasi'na (Bot.AnaMaya.cs); varsayilan listede yok (uzun)
+if ($Only -contains 'anamayazincir') { if (-not $G) { $G = Find-Godot }; Invoke-GodotTest 'anamayazincir' "--test=anamayazincir $BotArgs --quit_after=40000" $BotTimeout { param($r) $res = ($r.Text -split "`r?`n" | Where-Object { $_ -match '^RESULT (ok|fail) anamaya' } | Select-Object -Last 1); if (-not $res) { $res = 'RESULT anamaya satiri yok' }; [pscustomobject]@{ Ok = ($res -match '^RESULT ok anamaya'); Detail = ($res -replace ' t=[0-9.]+$', '') } } } # M4 kabul (-Only anamayazincir): ilk gun zinciri + alti biyomu yuruyerek Ana Maya Ata Tasi'na (Bot.AnaMaya.cs); varsayilan listede yok (uzun)
 if ($Only -contains 'gucler') { if (-not $G) { $G = Find-Godot }; Invoke-GodotTest 'gucler' "--test=gucler --quit_after=700" $BotTimeout { param($r) $res = ($r.Text -split "`r?`n" | Where-Object { $_ -match '^GUCLER RESULT ' } | Select-Object -Last 1); if (-not $res) { $res = 'GUCLER RESULT satiri yok' }; [pscustomobject]@{ Ok = ($res -match '^GUCLER RESULT ok'); Detail = ($res -replace ' t=[0-9.]+$', '') } } } # gucler akisi (-Only gucler): Kadim Tas parkuru, Atilma, Tatbikat, Fener
 
 if ($Only -contains 'ekonomi') {

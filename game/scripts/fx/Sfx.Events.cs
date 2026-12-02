@@ -34,5 +34,12 @@ public static partial class Sfx
         Events.OyukCleared += _ => PlayIf("ui_basari");                                                     // Oyuk temizlendi
         Events.PlanCompleted += _ => PlayIf("ui_basari", null, -6f);                                        // plan tamam
         Events.NightStarted += () => PlayIf("takvim_can");                                                  // Kabarma gecesi: can
+        d.State.Holding.RaidLaunched += (_, _) => PlayIf("holding_alarm");                                  // Holding baskini basladi
+        d.State.Holding.MudurDefeated += _ => PlayIf("ata_yenilgi");                                        // Holding Muduru yenildi
+        d.State.Achievements.UnlockedEvent += _ => PlayIf("ui_basari");                                     // basarim acildi
+        d.State.Chips.Installed += (_, _, _) => PlayIf("ui_cip");                                           // cip takildi
+        d.State.Orders.StepDone += (_, _) => PlayIf("ui_is_emri");                                          // is emri adimi
+        d.State.Mastery.PerkUnlocked += (_, _) => PlayIf("ui_ustalik");                                     // ustalik puani
+        d.State.Orders.DefterOpened += () => PlayIf("ui_defter");                                           // Defter acildi
     }
 }

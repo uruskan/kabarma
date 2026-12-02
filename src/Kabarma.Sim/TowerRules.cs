@@ -179,6 +179,23 @@ public static class TowerRules
         return moved;
     }
 
+    /// <summary>Kabarik Findik boy sinifindan Havan Kulesi gullesi adedi (ICERIK §5 #10, §13).</summary>
+    public static int SwollenShells(string sizeCode) => sizeCode switch
+    {
+        "S" => 1, "M" => 2, "L" => 4, "XL" => 6, _ => 2,
+    };
+
+    /// <summary>Kabarik urunu (orn. kabarik Findik) kule deposuna cephane olarak yukler. Yuklenen adet (yer yoksa 0).</summary>
+    public static int LoadSwollen(TowerState t, TowerDef d, string cropId, int shells)
+    {
+        if (shells <= 0 || !d.Ammo.Contains(cropId)) return 0;
+        int room = d.Magazine - t.Loaded;
+        if (room <= 0) return 0;
+        int n = Math.Min(room, shells);
+        t.Mag[cropId] = t.Mag.GetValueOrDefault(cropId) + n;
+        return n;
+    }
+
     /// <summary>Bekleme suresini ilerletir; ates edebiliyorsa true.</summary>
     public static bool Tick(TowerState t, float dt, TowerDef? d = null)
     {

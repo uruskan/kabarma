@@ -96,7 +96,7 @@ public partial class Director
         var pushed = Carts.FirstOrDefault(c => c.Pushed);
         if (pushed != null) { pushed.Release(); return true; }
         var cart = Carts.Where(c => c.InReach(p)).OrderBy(c => c.GlobalPosition.DistanceTo(p)).FirstOrDefault();
-        var furn = Furniture.Where(f => f.Def.LightRange <= 0 && f.InReach(p)).OrderBy(f => f.GlobalPosition.DistanceTo(p)).FirstOrDefault();
+        var furn = Furniture.Where(f => (f.Storage != null || f.Def.Spawn || IsServiceProp(f.Def.Id)) && f.InReach(p)).OrderBy(f => f.GlobalPosition.DistanceTo(p)).FirstOrDefault();
         bool cartFirst = cart != null && (furn == null || cart.GlobalPosition.DistanceTo(p) <= furn.GlobalPosition.DistanceTo(p));
         // Istasyon daha yakinsa istasyon menusu (Director.Interact) acilsin.
         var st = Stations.Where(s => s.InReach(p)).OrderBy(s => s.GlobalPosition.DistanceTo(p)).FirstOrDefault();
