@@ -1,0 +1,163 @@
+{
+  "name": "baslik_ark",
+  "label": "baslik_ark",
+  "input": "F:\\KabarmaUretim\\tripo\\nesne\\baslik_ark\\nesne__baslik_ark__model__export.glb",
+  "class": "esya_kaya",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "nesne__baslik_ark__model__export_basecolor.jpg": [
+          512,
+          512
+        ],
+        "nesne__baslik_ark__model__export_rm.jpg": [
+          512,
+          512
+        ],
+        "nesne__baslik_ark__model__export_normal.png": [
+          512,
+          512
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 1024
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 4364,
+      "budget": 6000,
+      "class": "esya_kaya",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": false,
+      "thin_share": 0.0406,
+      "allowed_share": 0.02,
+      "limit_m": 0.3083,
+      "stick_min_t_m": 0.0005,
+      "plate_share": 0.1995,
+      "faces_measured": 4356,
+      "old_bbox_min_ratio": 0.195,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 1
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_75e9562c-f8ee-42b5-9f0f-b19867e95657"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1986430,
+  "welded_verts": 35589,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 512,
+  "tris": 4364,
+  "size_m": [
+    5.138,
+    1.563,
+    1.0
+  ],
+  "parts": 1,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 14.7,
+    "share": [
+      {
+        "color": "tones.accent_dark",
+        "hex": "B85A48",
+        "share": 0.462
+      },
+      {
+        "color": "tones.soil",
+        "hex": "81605C",
+        "share": 0.242
+      },
+      {
+        "color": "tones.wood_dark",
+        "hex": "7E5A48",
+        "share": 0.113
+      },
+      {
+        "color": "neutral.dark_grey",
+        "hex": "3B3F4A",
+        "share": 0.081
+      },
+      {
+        "color": "tones.turnip_top",
+        "hex": "9158B7",
+        "share": 0.051
+      },
+      {
+        "color": "tones.soil_wet",
+        "hex": "6D5564",
+        "share": 0.019
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\baslik_ark\\baslik_ark_icon.png",
+  "out": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\baslik_ark\\baslik_ark.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 4364,
+      "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\baslik_ark\\baslik_ark.glb",
+      "tex": 512
+    }
+  ],
+  "hull": {
+    "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\baslik_ark\\baslik_ark_hull.tres",
+    "points": 64,
+    "volume_m3": 4.5972,
+    "mesh_volume_m3": 2.1706,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": false
+}

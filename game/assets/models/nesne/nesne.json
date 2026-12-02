@@ -6,5 +6,12 @@
   "hava_yastikli": { "yaw": 0 },
   "zeplin": { "yaw": 90 },
   "romork": { "yaw": 0 },
-  "pulluk": { "yaw": 180 }
+  "pulluk": { "yaw": 180 },
+  "ruzgar_gulu": { "yaw": 180, "shift": [0, 0, 0.22] },
+  "ruzgar_gulu_rotor": { "axis": "z", "scale": 1.1 },
+  "hayvan_carki_rotor": { "yaw": 90 },
+  "elektrik_lambasi": { "hide": ["bulb"], "scale": 1.18 },
+  "dugme": { "fullBox": true, "hide": ["knob"], "scale": 1.15 },
+  "basinc_plakasi": { "hide": ["knob"] },
+  "tavan_kapagi": { "axis": "y" }
 }
