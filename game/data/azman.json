@@ -22,7 +22,7 @@
         "height": 3.0,
         "yaw": -1,
         "triBudget": 12000,
-        "bones": {"root": "tripo::Root", "spine": "bone_4", "top": "tripo::Spine_2", "head": "tripo::Head_0", "front_l": "tripo::0_Left_Limb_0", "frontlow_l": "tripo::0_Left_Limb_1", "front_r": "tripo::0_Right_Limb_0", "frontlow_r": "tripo::0_Right_Limb_1", "back_l": "tripo::1_Left_Limb_0", "backlow_l": "tripo::1_Left_Limb_1", "back_r": "tripo::1_Right_Limb_0", "backlow_r": "tripo::1_Right_Limb_1", "ear_l": "bone_11", "ear_r": "bone_10", "tail": "bone_37"},
+        "bones": {"root": "tripo::Root", "spine": "tripo::Spine_1", "top": "tripo::Spine_2", "head": "tripo::Head_0", "front_l": "tripo::0_Left_Limb_0", "frontlow_l": "tripo::0_Left_Limb_1", "front_r": "tripo::0_Right_Limb_0", "frontlow_r": "tripo::0_Right_Limb_1", "back_l": "tripo::1_Left_Limb_0", "backlow_l": "tripo::1_Left_Limb_1", "back_r": "tripo::1_Right_Limb_0", "backlow_r": "tripo::1_Right_Limb_1", "ear_l": "bone_11", "ear_r": "bone_10", "tail": "bone_37"},
         "clips": {"idle": "pose", "walk": "glb:walk", "run": "glb:walk", "attack1": "pose", "attack2": "pose", "hit": "pose", "eat": "pose", "rest": "pose"},
         "clipSpeed": {"run": 2.2},
         "placeholder": ["idle", "attack1", "attack2", "hit", "eat", "rest"] }
@@ -99,7 +99,7 @@
         "height": 2.8,
         "yaw": 0,
         "triBudget": 12000,
-        "bones": {"root": "tripo::Root", "spine": "tripo::Spine_1", "top": "tripo::Spine_1", "head": "tripo::Head_2", "front_l": "tripo::0_Left_Limb_0", "frontlow_l": "tripo::0_Left_Limb_1", "front_r": "tripo::0_Right_Limb_0", "frontlow_r": "tripo::0_Right_Limb_1", "back_l": "tripo::1_Left_Limb_0", "backlow_l": "tripo::1_Left_Limb_1", "back_r": "tripo::1_Right_Limb_0", "backlow_r": "tripo::1_Right_Limb_1", "ear_l": "bone_22", "ear_r": "bone_23", "tail": "bone_39"},
+        "bones": {"root": "tripo::Root", "spine": "tripo::Spine_0", "top": "tripo::Spine_1", "head": "tripo::Head_2", "front_l": "tripo::0_Left_Limb_0", "frontlow_l": "tripo::0_Left_Limb_1", "front_r": "tripo::0_Right_Limb_0", "frontlow_r": "tripo::0_Right_Limb_1", "back_l": "tripo::1_Left_Limb_0", "backlow_l": "tripo::1_Left_Limb_1", "back_r": "tripo::1_Right_Limb_0", "backlow_r": "tripo::1_Right_Limb_1", "ear_l": "bone_22", "ear_r": "bone_23", "tail": "bone_39"},
         "clips": {"idle": "pose", "walk": "glb:walk", "run": "glb:walk", "attack1": "pose", "attack2": "pose", "hit": "pose", "eat": "pose", "rest": "pose"},
         "clipSpeed": {"run": 2.2},
         "placeholder": ["idle", "attack1", "attack2", "hit", "eat", "rest"] }
