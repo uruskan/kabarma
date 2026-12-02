@@ -311,7 +311,8 @@ public partial class BuildSystem : Node3D
         if (_ghostDef != def)
         {
             _ghost?.QueueFree();
-            _ghost = Kit.Instantiate(def);
+            var setMat = Data.Build.SetMaterialOf(def.Id);
+            _ghost = setMat != null ? ModelFor(def, setMat) : Kit.Instantiate(def);
             _ghost.Name = "Ghost";
             _ghost.TopLevel = true;
             AddChild(_ghost);

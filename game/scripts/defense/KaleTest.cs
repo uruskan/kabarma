@@ -235,7 +235,7 @@ public partial class KaleTest : Node
         {
             var d = _d.Data.Build.Material("cam");
             Check(wall.Hp == d.Hp && wall.Hp < _d.Data.Build.Material("wood").Hp, $"cam kirilgan: {wall.Hp} can");
-            Check(wall.GetChildren().OfType<Node3D>().SelectMany(n => n.FindChildren("*", "MeshInstance3D", true, false).OfType<MeshInstance3D>()).Any(m => m.GetSurfaceOverrideMaterial(0) is BaseMaterial3D { Transparency: BaseMaterial3D.TransparencyEnum.Alpha }), "Cam Duvar saydam");
+            Check(wall.GetChildren().OfType<Node3D>().SelectMany(n => n.FindChildren("*", "MeshInstance3D", true, false).OfType<MeshInstance3D>()).Any(m => m.GetActiveMaterial(0) is BaseMaterial3D { Transparency: BaseMaterial3D.TransparencyEnum.Alpha }), "Cam Duvar saydam");
             Check(StructureCosts.Upgrade(_d.Data.Build, "cam", 4, true) == null, "Cam yukseltme zincirinde degil");
         }
         bs.SetActive(false);

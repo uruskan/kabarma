@@ -54,7 +54,7 @@ public partial class ModelLineup : Node3D
         Func<Node3D> G(string path) => () => Assets.Load(M + path);
         // Uzay kapsulu ve us
         yield return new("kapsul", () => new Pod(), PZ);
-        yield return new("kapsul_rampa", () => new Pod(), PZ, 90, n => ((Pod)n).BecomeRamp());
+        yield return new("kapsul_rampa", () => new Pod(), PZ, 10, n => ((Pod)n).BecomeRamp(true));
         yield return new("ocak", () => new Ocak(), PX, 30);
         yield return new("rampa_pisti", G("props/rampa_pisti.glb"), PZ);
         yield return new("kargo_roketi", G("props/kargo_roketi.glb"), PZ);
@@ -111,6 +111,8 @@ public partial class ModelLineup : Node3D
         // Yapi kiti (temsilci parcalar)
         foreach (var id in new[] { "duvar", "pencereli_duvar", "kapi_kasasi", "kare_temel", "egimli_cati", "merdiven", "cit", "sur_duvari", "kule_tabani", "makine_platformu_kucuk" })
             yield return new("kit_" + id, G($"build/wood/{id}.glb"), PZ);
+        foreach (var id in new[] { "cam_duvar", "cam_kapi", "cam_zemin", "cam_cati" })
+            yield return new("kit_" + id, G($"build/cam/{id}.glb"), PZ);
     }
 
     static Node3D PodWithoutHatch()

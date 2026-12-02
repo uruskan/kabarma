@@ -22,7 +22,7 @@ def has_embedded(path):
     return any("bufferView" in im for im in js.get("images", []))
 
 
-def externalize(path):
+def externalize(path, reuse_existing=False):
     data = open(path, "rb").read()
     magic, ver, _ = struct.unpack_from("<III", data, 0)
     assert magic == 0x46546C67, path
@@ -41,6 +41,15 @@ def externalize(path):
     stem = os.path.splitext(os.path.basename(path))[0]
     d = os.path.dirname(path)
     views = js["bufferViews"]
+    textures = js.get("textures", [])
+    normal_imgs = set()
+    for mat in js.get("materials", []):
+        nt = mat.get("normalTexture")
+        if isinstance(nt, dict) and "index" in nt:
+            ti = nt["index"]
+            if 0 <= ti < len(textures) and "source" in textures[ti]:
+                normal_imgs.add(textures[ti]["source"])
+    existing_files = set(os.listdir(d)) if reuse_existing else set()
     drop = set()
     used = set()
     for i, im in enumerate(imgs):
@@ -49,25 +58,52 @@ def externalize(path):
         bv = views[im["bufferView"]]
         raw = binc[bv.get("byteOffset", 0): bv.get("byteOffset", 0) + bv["byteLength"]]
         ext = EXT.get(im.get("mimeType", ""), ".png")
-        nm = "".join(c if c.isalnum() or c in "_-" else "_" for c in (im.get("name") or str(i)))
-        # Renk ve puruzluluk/metal haritalari JPG (kayipli, ~4 kat kucuk); normal haritasi kayipsiz PNG kalir.
-        to_jpg = ext == ".png" and "normal" not in nm.lower()
-        if to_jpg:
-            ext = ".jpg"
-        fn = f"{stem}_{nm}{ext}"
-        while fn in used:
-            fn = f"{stem}_{nm}_{i}{ext}"
-        used.add(fn)
-        if to_jpg:
-            import io
-            from PIL import Image
-            Image.open(io.BytesIO(raw)).convert("RGB").save(os.path.join(d, fn), "JPEG", quality=90, optimize=True)
+        raw_nm = im.get("name") or str(i)
+        nm = "".join(c if c.isalnum() or c in "_-" else "_" for c in raw_nm)
+        reused = None
+        if reuse_existing:
+            for cand_nm in (raw_nm, nm):
+                for cand_ext in (ext, ".png", ".jpg", ".jpeg", ".webp"):
+                    cand = f"{stem}_{cand_nm}{cand_ext}"
+                    if cand in existing_files and cand not in used:
+                        reused = (cand, cand_ext)
+                        break
+                if reused:
+                    break
+        if reused:
+            fn, ext = reused
+            used.add(fn)
         else:
-            open(os.path.join(d, fn), "wb").write(raw)
+            is_normal = i in normal_imgs or any(tok in nm.lower() for tok in ("normal", "nor_gl", "_nrm"))
+            pil = None
+            has_alpha = False
+            if ext == ".png":
+                import io
+                from PIL import Image
+                pil = Image.open(io.BytesIO(raw))
+                if pil.mode == "P" and "transparency" in pil.info:
+                    pil = pil.convert("RGBA")
+                if pil.mode in ("RGBA", "LA", "PA"):
+                    has_alpha = pil.getchannel("A").getextrema()[0] < 255
+            # Opak renk ve puruzluluk/metal haritalari JPG (kayipli, ~4-10 kat kucuk); normal haritasi ve gercek alfali dokular (yaprak) kayipsiz PNG kalir.
+            to_jpg = ext == ".png" and not is_normal and not has_alpha
+            if to_jpg:
+                ext = ".jpg"
+            fn = f"{stem}_{nm}{ext}"
+            while fn in used:
+                fn = f"{stem}_{nm}_{i}{ext}"
+            used.add(fn)
+            out_p = os.path.join(d, fn)
+            if to_jpg:
+                pil.convert("RGB").save(out_p, "JPEG", quality=90, optimize=True)
+            elif pil is not None:
+                pil.convert("RGBA" if has_alpha else "RGB").save(out_p, "PNG", optimize=True)
+            else:
+                open(out_p, "wb").write(raw)
         drop.add(im["bufferView"])
         imgs[i] = {k: v for k, v in im.items() if k not in ("bufferView", "mimeType")}
         imgs[i]["uri"] = fn
-        imgs[i]["mimeType"] = "image/jpeg" if ext == ".jpg" else ("image/webp" if ext == ".webp" else "image/png")
+        imgs[i]["mimeType"] = "image/jpeg" if ext in (".jpg", ".jpeg") else ("image/webp" if ext == ".webp" else "image/png")
     # BIN'i kalan bufferView'larla yeniden kur
     remap, newbin, newviews = {}, b"", []
     for i, bv in enumerate(views):

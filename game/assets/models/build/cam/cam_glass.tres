@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "kabarma_cam_glass"
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.84, 0.94, 0.96, 0.28)
+metallic = 0.08
+roughness = 0.08
+rim_enabled = true
+rim = 0.35
+rim_tint = 0.45
