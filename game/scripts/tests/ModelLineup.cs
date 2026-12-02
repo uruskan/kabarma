@@ -81,6 +81,9 @@ public partial class ModelLineup : Node3D
             yield return new("nesne_" + p.Id, () => p.Station != null ? Station.MakeVisual(p) : PlaceableVisuals.Make(p), PZ);
         foreach (var v in _data.Vehicles.Vehicles.Where(v => NesneModels.Has(v.Id)))
             yield return new("nesne_" + v.Id, () => VehicleBodies.Build(v, new Node3D[8]), PZ);
+        if (_data.Vehicles.Vehicles.FirstOrDefault() is { } anyV)
+            foreach (var a in _data.Vehicles.Attachments.Where(a => NesneModels.Has(a.Id)))
+                yield return new("nesne_" + a.Id, () => VehicleBodies.Attachment(a.Id, anyV), PZ);
         // Aletler ve arac
         yield return new("capa", G("capa/capa.glb"), PX);
         yield return new("kova", G("kova/kova.glb"), PX);

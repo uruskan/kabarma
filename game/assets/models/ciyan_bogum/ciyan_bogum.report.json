@@ -8,15 +8,15 @@
     "1_texture": {
       "pass": true,
       "textures": {
-        "canli__ciyan_bogum__export_basecolor.jpg": [
+        "canli__ciyan_bogum__export_basecolor": [
           1024,
           1024
         ],
-        "canli__ciyan_bogum__export_rm.jpg": [
+        "canli__ciyan_bogum__export_rm": [
           1024,
           1024
         ],
-        "canli__ciyan_bogum__export_normal.png": [
+        "canli__ciyan_bogum__export_normal": [
           1024,
           1024
         ]
@@ -32,14 +32,14 @@
       "below_min": false
     },
     "3_thickness": {
-      "pass": false,
-      "thin_share": 0.0323,
+      "pass": true,
+      "thin_share": 0.0133,
       "allowed_share": 0.02,
-      "limit_m": 0.0655,
-      "stick_min_t_m": 0.004,
-      "plate_share": 0.1746,
+      "limit_m": 0.0654,
+      "stick_min_t_m": 0.0002,
+      "plate_share": 0.1875,
       "faces_measured": 3872,
-      "old_bbox_min_ratio": 0.834,
+      "old_bbox_min_ratio": 0.85,
       "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
     },
     "4_integrity": {
@@ -72,36 +72,18 @@
   ],
   "dropped": [],
   "merged": {},
-  "tris_in": 1952532,
-  "welded_verts": 33263,
+  "tris_in": 3872,
+  "welded_verts": 1862,
   "repair_before": {
-    "fan": 1,
+    "fan": 0,
     "boundary": 0,
     "wire": 0
   },
   "repair_log": [
     {
       "pass": 1,
-      "deleted_slivers": 2,
-      "filled_faces": 2,
-      "fan": 1,
-      "boundary": 0,
-      "wire": 0,
-      "nonmanifold_verts": 2
-    },
-    {
-      "pass": 2,
-      "deleted_slivers": 2,
-      "filled_faces": 2,
-      "fan": 1,
-      "boundary": 0,
-      "wire": 0,
-      "nonmanifold_verts": 2
-    },
-    {
-      "pass": 3,
-      "deleted_slivers": 11,
-      "filled_faces": 3,
+      "deleted_slivers": 0,
+      "filled_faces": 0,
       "fan": 0,
       "boundary": 0,
       "wire": 0,
@@ -118,54 +100,54 @@
   "tex_size": 1024,
   "tris": 3872,
   "size_m": [
-    1.092,
-    0.91,
+    1.091,
+    0.927,
     1.0
   ],
   "parts": 1,
   "palette_direction": {
     "samples": 1500,
-    "mean_dE": 23.2,
+    "mean_dE": 23.1,
     "share": [
       {
         "color": "tones.accent_dark",
         "hex": "B85A48",
-        "share": 0.659
+        "share": 0.658
       },
       {
         "color": "tones.wood_dark",
         "hex": "7E5A48",
-        "share": 0.192
+        "share": 0.188
       },
       {
         "color": "neutral.dark_grey",
         "hex": "3B3F4A",
-        "share": 0.117
+        "share": 0.119
       },
       {
         "color": "tones.soil",
         "hex": "81605C",
-        "share": 0.032
+        "share": 0.035
       }
     ]
   },
   "sockets": [],
-  "icon": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\ciyan_bogum\\ciyan_bogum_icon.png",
-  "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\ciyan_bogum\\ciyan_bogum.glb",
+  "icon": "C:\\Users\\uruskan\\AppData\\Local\\Temp\\thicken_ciyan_bogum_ztot778l\\ciyan_bogum_final_icon.png",
+  "out": "C:\\Users\\uruskan\\AppData\\Local\\Temp\\thicken_ciyan_bogum_ztot778l\\ciyan_bogum_final.glb",
   "lods": [
     {
       "level": 0,
       "tris": 3872,
-      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\ciyan_bogum\\ciyan_bogum.glb",
+      "file": "C:\\Users\\uruskan\\AppData\\Local\\Temp\\thicken_ciyan_bogum_ztot778l\\ciyan_bogum_final.glb",
       "tex": 1024
     }
   ],
   "hull": {
-    "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\ciyan_bogum\\ciyan_bogum_hull.tres",
+    "file": "C:\\Users\\uruskan\\AppData\\Local\\Temp\\thicken_ciyan_bogum_ztot778l\\ciyan_bogum_final_hull.tres",
     "points": 64,
-    "volume_m3": 0.375,
-    "mesh_volume_m3": 0.1471,
+    "volume_m3": 0.384,
+    "mesh_volume_m3": 0.1489,
     "note": "Godot ekseninde (Y yukari), model orijinine gore"
   },
-  "pass_scripted": false
+  "pass_scripted": true
 }

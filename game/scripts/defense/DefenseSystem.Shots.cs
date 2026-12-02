@@ -63,6 +63,7 @@ public partial class DefenseSystem
     static Color AmmoColor(string item) => item switch
     {
         "stone" => Palette.Rock, "turnip" => new Color("C9A0DC"), "pumpkin" => Palette.Accent, "tomato" => new Color("D9442E"),
+        "hazelnut" => new Color("8C5B32"),
         _ => Palette.DarkGrey.Lerp(Palette.Accent, 0.3f),
     };
 
@@ -85,7 +86,8 @@ public partial class DefenseSystem
             {
                 var to = aimPt with { Y = _d.World.Ground(aimPt).Y + 0.1f };
                 var v0 = G(TowerRules.ArcVelocity(ToN(from), ToN(to), d.FlightSeconds, d.Gravity));
-                var m = Bullet(new SphereMesh { Radius = 0.14f, Height = 0.28f, RadialSegments = 8, Rings = 4 }, AmmoColor(item), from);
+                float r = item == "hazelnut" ? 0.22f : 0.14f;
+                var m = Bullet(new SphereMesh { Radius = r, Height = r * 2f, RadialSegments = 8, Rings = 4 }, AmmoColor(item), from);
                 _shots.Add(new Shot { Mesh = m, From = from, V0 = v0, To = to, Dur = d.FlightSeconds, Gravity = d.Gravity, Damage = d.Damage, Splash = d.Splash, Arc = true, Target = x.Id, Tower = d.Id });
                 Sfx.Play("firlatma", from, -6f, d.Id == "havan_kulesi" ? 0.7f : 1.1f);
                 Vfx.Play(Vfx.Has(ShotVfx(d)) ? ShotVfx(d) : "tower_sapan_shot", from, Vector3.Up);

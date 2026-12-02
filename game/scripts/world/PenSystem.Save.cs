@@ -51,7 +51,7 @@ public partial class PenSystem
             if (p.Hive != null) { r.Params["id"] = p.Hive.Id.ToString(CultureInfo.InvariantCulture); r.Params["animal"] = p.Hive.AnimalId.ToString(CultureInfo.InvariantCulture); }
             if (p.Flag != null) r.Params["id"] = p.Flag.Id.ToString(CultureInfo.InvariantCulture);
             if (p.Post != null) { r.Params["id"] = p.Post.Id.ToString(CultureInfo.InvariantCulture); r.Params["animal"] = p.Post.AnimalId.ToString(CultureInfo.InvariantCulture); }
-            if (p.Kasa != null) r.Params["open"] = p.DoorOpen ? "1" : "0";
+            if (p.IsDoor) r.Params["open"] = p.DoorOpen ? "1" : "0";
             list.Add(r);
         }
         return list;
@@ -96,7 +96,7 @@ public partial class PenSystem
             if (prop.Hive != null) { prop.Hive.Id = I(d, "id"); prop.Hive.AnimalId = I(d, "animal"); }
             if (prop.Flag != null) prop.Flag.Id = I(d, "id");
             if (prop.Post != null) { prop.Post.Id = I(d, "id"); prop.Post.AnimalId = I(d, "animal"); }
-            if (prop.Kasa != null && d.GetValueOrDefault("open") == "1" && !prop.DoorOpen) prop.ToggleDoor();
+            if (prop.IsDoor && d.GetValueOrDefault("open") == "1" && !prop.DoorOpen) prop.SetDoorOpen(true, animate: false);
         }
     }
 }

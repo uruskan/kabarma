@@ -1,0 +1,163 @@
+{
+  "name": "aga_nilufer",
+  "label": "aga_nilufer",
+  "input": "F:\\KabarmaUretim\\tripo\\canli\\aga_nilufer\\canli__aga_nilufer__export.glb",
+  "class": "kucuk_yaratik",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "canli__aga_nilufer__export_basecolor.jpg": [
+          512,
+          512
+        ],
+        "canli__aga_nilufer__export_rm.jpg": [
+          512,
+          512
+        ],
+        "canli__aga_nilufer__export_normal.png": [
+          512,
+          512
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 2048
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 1940,
+      "budget": 5000,
+      "class": "kucuk_yaratik",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": true,
+      "thin_share": 0.0,
+      "allowed_share": 0.02,
+      "limit_m": 0.1112,
+      "stick_min_t_m": 0.0,
+      "plate_share": 0.8659,
+      "faces_measured": 1940,
+      "old_bbox_min_ratio": 0.539,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 1
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_ffac7946-5052-45ce-905e-3bb881f6308f"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1953594,
+  "welded_verts": 26580,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 512,
+  "tris": 1940,
+  "size_m": [
+    1.854,
+    1.421,
+    1.0
+  ],
+  "parts": 1,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 24.3,
+    "share": [
+      {
+        "color": "tones.plant_dark",
+        "hex": "60845A",
+        "share": 0.746
+      },
+      {
+        "color": "neutral.holding_red",
+        "hex": "C8372D",
+        "share": 0.125
+      },
+      {
+        "color": "tones.turnip_top",
+        "hex": "9158B7",
+        "share": 0.066
+      },
+      {
+        "color": "altin_cayir.plant",
+        "hex": "7FA650",
+        "share": 0.04
+      },
+      {
+        "color": "neutral.warning",
+        "hex": "F2B632",
+        "share": 0.01
+      },
+      {
+        "color": "tones.accent_dark",
+        "hex": "B85A48",
+        "share": 0.006
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "F:\\kabarma-wt\\canli\\game\\assets\\models\\aga_nilufer\\aga_nilufer_icon.png",
+  "out": "F:\\kabarma-wt\\canli\\game\\assets\\models\\aga_nilufer\\aga_nilufer.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 1940,
+      "file": "F:\\kabarma-wt\\canli\\game\\assets\\models\\aga_nilufer\\aga_nilufer.glb",
+      "tex": 512
+    }
+  ],
+  "hull": {
+    "file": "F:\\kabarma-wt\\canli\\game\\assets\\models\\aga_nilufer\\aga_nilufer_hull.tres",
+    "points": 64,
+    "volume_m3": 0.6283,
+    "mesh_volume_m3": 0.1472,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": true
+}

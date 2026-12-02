@@ -18,11 +18,11 @@
     "paketleme": "special", "kargo_rampasi": "special", "arastirma_masasi": "special",
     "demirci_ocagi": "recipes", "bicki": "recipes", "degirmen": "recipes", "dokuma_tezgahi": "recipes",
     "kasap_tezgahi": "special", "kulucka": "special", "arac_atolyesi": "special", "oyma_iskelesi": "special",
-    "yuksek_firin": "recipes", "kimya_tezgahi": "recipes", "pres": "recipes", "mutfak": "next:tarim4", "damitici": "recipes", "tursu_ficisi": "recipes",
+    "yuksek_firin": "recipes", "kimya_tezgahi": "recipes", "pres": "recipes", "mutfak": "recipes", "damitici": "recipes", "tursu_ficisi": "recipes",
     "hasat_robotu": "machine", "otomatik_yemlik": "machine", "yumurta_toplayici": "machine", "kompostor": "recipes",
     "cam_ocagi": "recipes", "elektronik_tezgahi": "recipes", "montaj_makinesi": "machine", "rafineri": "recipes", "sera_kontrol_unitesi": "machine",
     "ekim_robotu": "machine", "sagim_kirkim_kolu": "machine", "paketleyici": "machine", "sondaj_kulesi": "machine",
-    "kristal_kesici": "recipes", "batarya_tezgahi": "recipes", "asi_tezgahi": "special", "zeplin_hangari": "next:arac",
+    "kristal_kesici": "recipes", "batarya_tezgahi": "recipes", "asi_tezgahi": "special", "zeplin_hangari": "recipes",
     "maya_dokumhanesi": "recipes", "kabartma_odasi": "special"
   }
 }
