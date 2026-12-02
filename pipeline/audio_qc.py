@@ -236,8 +236,10 @@ def classify(path, data):
         if stem.startswith("cayir"):
             return "music_day", stem, "muzik", False
         layers = {Path(l.get("file", "")).name for l in data.get("music", {}).get("kabarma", {}).get("layers", [])}
+        for ks in data.get("music2", {}).get("kabarmaSets", []):
+            layers.update(Path(l.get("file", "")).name for l in ks.get("layers", []))
         if p.name in layers:
-            return "music_layer", stem, "muzik", True  # tek enstruman katmani: hep toplamiyla birlikte calar
+            return "music_layer", stem, "muzik", True  # tek katman: hep toplamiyla birlikte calar
         if stem.startswith("kabarma"):
             return "music_kabarma", stem, "muzik", True
         return "music", stem, "muzik", False
@@ -353,38 +355,53 @@ def group_checks(results, verdicts):
 
 def layer_alignment(results, pcms, verdicts, data, files):
     """
-    Kabarma katmanlari oyunda ayni karede baslar ve birlikte doner. Denetim:
+    Kabarma katmanlari oyunda ayni karede baslar ve birlikte doner (Set 1, Set 2, Set 3 ayri ayri denetlenir).
     - boy: kodu cozulmus ornek sayilari birebir esit (degilse her turda birbirinden kayarlar) -> KALDI;
     - toplam: katmanlarin toplami tam parca gibi denetlenir (dongu dikisi, tempo) -> KALDI;
-    - zarf kaymasi: farkli enstrumanlarin vurus zarflari arasindaki kayma, yalniz bilgi (ayni ayristirmadan gelen
-      koklerde yaniltici: bas ve ezgi farkli vuruslarda calar).
+    - zarf kaymasi: farkli katmanlarin vurus zarflari arasindaki kayma, yalniz bilgi.
     """
     by_file = {r["file"]: (f, r) for f, r in zip(files, results)}
-    layers = sorted([r for r in results if r["kind"] == "music_layer"], key=lambda r: r["file"])
-    out = {"offsets_ms_info": {}}
-    if len(layers) < 2:
+    all_layers = sorted([r for r in results if r["kind"] == "music_layer"], key=lambda r: r["file"])
+    out = {"offsets_ms_info": {}, "sets": {}}
+    if len(all_layers) < 2:
         return out
-    who = "(Kabarma katmanlari)"
-    counts = {r["file"]: native(by_file[r["file"]][0])[1] for r in layers}
-    out["samples"] = counts
-    if len(set(counts.values())) > 1:
-        verdicts.append((who, {"level": "KALDI", "check": "katman_boyu", "msg": f"ornek sayilari esit degil: {counts}"}))
-    base = layers[0]
-    for r in layers[1:]:
-        out["offsets_ms_info"][r["file"]] = align_offset_ms(pcms[base["file"]], pcms[r["file"]], PCM_RATE)
-    n = min(len(pcms[r["file"]]) for r in layers)
-    total = array.array("h", (max(-32768, min(32767, sum(pcms[r["file"]][i] for r in layers))) for i in range(n)))
-    sm = seam(total, PCM_RATE)
-    t = tempo(total, PCM_RATE)
-    out["sum"] = {**sm, "tempo_bpm": t}
-    lim = max(LIMITS["seam_level_db"], sm.get("seam_ref_db") or 0.0)
-    if sm["seam_level_db"] is not None and sm["seam_level_db"] > lim:
-        verdicts.append((who, {"level": "KALDI", "check": "toplam_dikis", "msg": f"toplamin bas/son duzey farki {sm['seam_level_db']} dB > {lim:.2f}"}))
-    if sm["seam_jump"] is not None and sm["seam_jump"] > LIMITS["seam_jump"]:
-        verdicts.append((who, {"level": "KALDI", "check": "toplam_atlama", "msg": f"toplamin dikisinde atlama {sm['seam_jump']} x tipik"}))
-    want = data.get("music", {}).get("kabarma", {}).get("bpm", 0)
-    if want and t and not any(abs(t * f - want) <= want * LIMITS["tempo_tol"] for f in (0.5, 1.0, 2.0)):
-        verdicts.append((who, {"level": "KALDI", "check": "toplam_tempo", "msg": f"toplamin temposu {t} BPM, veri {want} BPM"}))
+    groups = {}
+    for r in all_layers:
+        gid = re.sub(r"_\d+$", "", Path(r["file"]).stem)
+        groups.setdefault(gid, []).append(r)
+    bpm_by_set = {data.get("music", {}).get("kabarma", {}).get("id", "kabarma"): data.get("music", {}).get("kabarma", {}).get("bpm", 0)}
+    for ks in data.get("music2", {}).get("kabarmaSets", []):
+        bpm_by_set[ks.get("id", "")] = ks.get("bpm", 120)
+    for gid, layers in sorted(groups.items()):
+        if len(layers) < 2:
+            continue
+        who = f"(Kabarma katmanlari: {gid})"
+        counts = {r["file"]: native(by_file[r["file"]][0])[1] for r in layers}
+        g_out = {"samples": counts, "offsets_ms_info": {}}
+        if len(set(counts.values())) > 1:
+            verdicts.append((who, {"level": "KALDI", "check": "katman_boyu", "msg": f"ornek sayilari esit degil: {counts}"}))
+        base = layers[0]
+        for r in layers[1:]:
+            off = align_offset_ms(pcms[base["file"]], pcms[r["file"]], PCM_RATE)
+            g_out["offsets_ms_info"][r["file"]] = off
+            out["offsets_ms_info"][r["file"]] = off
+        n = min(len(pcms[r["file"]]) for r in layers)
+        total = array.array("h", (max(-32768, min(32767, sum(pcms[r["file"]][i] for r in layers))) for i in range(n)))
+        sm = seam(total, PCM_RATE)
+        t = tempo(total, PCM_RATE)
+        g_out["sum"] = {**sm, "tempo_bpm": t}
+        lim = max(LIMITS["seam_level_db"], sm.get("seam_ref_db") or 0.0)
+        if sm["seam_level_db"] is not None and sm["seam_level_db"] > lim:
+            verdicts.append((who, {"level": "KALDI", "check": "toplam_dikis", "msg": f"toplamin bas/son duzey farki {sm['seam_level_db']} dB > {lim:.2f}"}))
+        if sm["seam_jump"] is not None and sm["seam_jump"] > LIMITS["seam_jump"]:
+            verdicts.append((who, {"level": "KALDI", "check": "toplam_atlama", "msg": f"toplamin dikisinde atlama {sm['seam_jump']} x tipik"}))
+        want = bpm_by_set.get(gid, data.get("music", {}).get("kabarma", {}).get("bpm", 0))
+        if want and t and not any(abs(t * f - want) <= want * LIMITS["tempo_tol"] for f in (0.5, 1.0, 2.0)):
+            verdicts.append((who, {"level": "KALDI", "check": "toplam_tempo", "msg": f"toplamin temposu {t} BPM, veri {want} BPM"}))
+        out["sets"][gid] = g_out
+        if gid == "kabarma" or "samples" not in out:
+            out["samples"] = counts
+            out["sum"] = g_out["sum"]
     return out
 
 
@@ -477,11 +494,13 @@ def fix(path, r, out_dir):
 
 
 def load_data():
-    """audio.json + ses.json (tam liste, 1 Aralik 2026): ses.json 'full' satirlari 'sounds'a eklenir."""
+    """audio.json + ses.json (tam liste, 1 Aralik 2026): ses.json 'full' ve 'music2' alanlari birlesir."""
     data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     ses = DATA.with_name("ses.json")
     if ses.exists():
-        data["sounds"] = data.get("sounds", []) + json.loads(ses.read_text(encoding="utf-8")).get("full", [])
+        s = json.loads(ses.read_text(encoding="utf-8"))
+        data["sounds"] = data.get("sounds", []) + s.get("full", [])
+        data["music2"] = s.get("music2", {})
     return data
 
 

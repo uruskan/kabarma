@@ -83,6 +83,54 @@
    "tone": "kuru, işyeri tonu",
    "tr": "Bereket Holding seninle ilgilenmeye başladı. Buna Çekişme diyoruz. Çok yükselirse kamp sana baskın yapar.",
    "en": "Bereket Holding has taken an interest in you. We call it Friction. If it climbs too high, the camp raids you."
+  },
+  "tut_holding_baskin": {
+   "key": "suna.tut_holding_baskin",
+   "tone": "sakin ama uyaran",
+   "tr": "Bereket Holding gece baskını çıkardı. Kabarık ürünlerin peşindeler. Tapunu koru.",
+   "en": "Bereket Holding launched a night raid. They are after your swollen crops. Defend your claim."
+  },
+  "tut_oyuk_ilk": {
+   "key": "suna.tut_oyuk_ilk",
+   "tone": "memnun, kuru",
+   "tr": "Oyuk temizlendi. Yeraltı envanteri kooperatif adına kaydedildi. Eline sağlık.",
+   "en": "Cavern cleared. The underground inventory has been logged for the Cooperative. Nice work."
+  },
+  "tut_alaca_ilk": {
+   "key": "suna.tut_alaca_ilk",
+   "tone": "meraklı, hafif neşeli",
+   "tr": "Bu bir Alaca. Nadir mutasyon. Borsa bunu sıradan üründen çok daha iyi alır; sakın kazara pişirme.",
+   "en": "That is a Variegated crop. Rare mutation. The Exchange pays far better for it; try not to cook it by accident."
+  },
+  "tut_azman_ilk": {
+   "key": "suna.tut_azman_ilk",
+   "tone": "temkinli, kuru",
+   "tr": "Bu bir Azman. Normal yaratığın birkaç katı ve iki katı kadar inatçı. Bol Öz bırakır.",
+   "en": "That is a Titan. Several times the size of a normal creature and twice as stubborn. Drops plenty of Essence."
+  },
+  "tut_hayvan_evcil": {
+   "key": "suna.tut_hayvan_evcil",
+   "tone": "sıcak, sakin",
+   "tr": "Yeni bir üye evcilleşti. Ağılda yemini ve keyfini koru; mutlu hayvan daha iyi ürün verir.",
+   "en": "A new member is tamed. Keep it fed and content in the pen; a happy animal yields better produce."
+  },
+  "tut_mudur_ilk": {
+   "key": "suna.tut_mudur_ilk",
+   "tone": "ciddi, işyeri tonu",
+   "tr": "Burası Bereket Holding Genel Merkezi. Çekirdek düşünce Müdür bizzat çıkacak. Hazırlıklı gir.",
+   "en": "This is Bereket Holding Headquarters. Once the core falls, the Manager comes out personally. Go in prepared."
+  },
+  "tut_bayilma_ilk": {
+   "key": "suna.tut_bayilma_ilk",
+   "tone": "kuru, şefkatli alay",
+   "tr": "Yere serildin. Tutanakta küçük bir iş kazası olarak geçecek. Toparlan, tarla beklemez.",
+   "en": "You went down. I will file it as a minor workplace incident. Shake it off; the field will not wait."
+  },
+  "tut_ocak_yukselt": {
+   "key": "suna.tut_ocak_yukselt",
+   "tone": "neşeli, hafif alaycı",
+   "tr": "Ocak yükseldi. Tapu genişledi, yeni tarifler açıldı. Borcun da orantılı olarak güncellendi. Şaka yaptım.",
+   "en": "The Hearth upgraded. Your claim expanded and new recipes unlocked. Your debt scaled accordingly. Just kidding."
   }
  },
  "tutorial": [
@@ -157,6 +205,54 @@
    "trigger": "husumet",
    "arg": "",
    "line": "tut_cekisme_ilk"
+  },
+  {
+   "id": "holding_baskin_ilk",
+   "trigger": "raid",
+   "arg": "",
+   "line": "tut_holding_baskin"
+  },
+  {
+   "id": "oyuk_ilk",
+   "trigger": "oyuk",
+   "arg": "",
+   "line": "tut_oyuk_ilk"
+  },
+  {
+   "id": "alaca_ilk",
+   "trigger": "alaca",
+   "arg": "",
+   "line": "tut_alaca_ilk"
+  },
+  {
+   "id": "azman_ilk",
+   "trigger": "azman",
+   "arg": "",
+   "line": "tut_azman_ilk"
+  },
+  {
+   "id": "hayvan_evcil_ilk",
+   "trigger": "tame",
+   "arg": "",
+   "line": "tut_hayvan_evcil"
+  },
+  {
+   "id": "mudur_ilk",
+   "trigger": "mudur",
+   "arg": "",
+   "line": "tut_mudur_ilk"
+  },
+  {
+   "id": "bayilma_ilk",
+   "trigger": "down",
+   "arg": "",
+   "line": "tut_bayilma_ilk"
+  },
+  {
+   "id": "ocak_yukselt_ilk",
+   "trigger": "ocak_tier",
+   "arg": "",
+   "line": "tut_ocak_yukselt"
   }
  ]
 }

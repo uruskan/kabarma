@@ -57,6 +57,47 @@ public static class AudioMix
     /// <summary>Rastgele ±yuzde perde ve ±dB duzey: <paramref name="u"/> ve <paramref name="v"/> 0..1 arasi.</summary>
     public static (float Pitch, float Db) Jitter(AudioVariationDef def, float u, float v) =>
         (1f + (u * 2f - 1f) * def.Pitch, (v * 2f - 1f) * def.VolumeDb);
+
+    /// <summary>
+    /// Bereket Holding baskin/catisma muzigi (music2.special.holding_baskin) calinmali mi:
+    /// Mudur dovusu suruyor, herhangi bir kampin canli baskin birimi ("raid") var, gece Perde inikken (NightOpen)
+    /// oyuncu saldirdigi bir kampa yakin ya da Holding birimleri kiskirtilmis (provoked).
+    /// </summary>
+    public static bool HoldingRaidActive(HoldingState? h, float playerX, float playerZ, float campRadius, bool provoked = false)
+    {
+        if (h == null) return false;
+        if (h.Mudur is { Defeated: false }) return true;
+        float r2 = campRadius * campRadius;
+        foreach (var c in h.Camps)
+        {
+            if (c.Destroyed) continue;
+            if (c.Units.Any(u => u.Alive && u.Job == "raid")) return true;
+            if (h.NightOpen && c.RaidedTonight)
+            {
+                float dx = playerX - c.X, dz = playerZ - c.Z;
+                if (dx * dx + dz * dz <= r2) return true;
+            }
+        }
+        return provoked;
+    }
+
+    /// <summary>
+    /// Dovus muzigi onceligi (SANAT-SES §10.2, ses.json music2): Ata > Mudur > Azman > Holding baskini > Kucuk Kabarma.
+    /// Dosyasi olmayan durum bir alttakine duser; hicbiri yoksa null (M1 Kabarma katmanlari / gunduz muzigi).
+    /// </summary>
+    public static string? ResolveFightKey(string? ataId, bool azmanActive, bool mudurActive, bool holdingRaid, bool smallKabarma, Func<string, bool> hasTrack)
+    {
+        if (!string.IsNullOrEmpty(ataId) && hasTrack("ata:" + ataId)) return "ata:" + ataId;
+        if (mudurActive && hasTrack("special:holding_baskin")) return "special:holding_baskin";
+        if (azmanActive && hasTrack("special:azman")) return "special:azman";
+        if (holdingRaid && hasTrack("special:holding_baskin")) return "special:holding_baskin";
+        if (smallKabarma && hasTrack("special:kucuk_kabarma")) return "special:kucuk_kabarma";
+        return null;
+    }
+
+    /// <summary>Suna seslendirme dili (SANAT-SES §10.3: TR ve EN; diger 8 dilde EN ses + yerellestirilmis altyazi).</summary>
+    public static string VoiceLang(string? uiLang, string fallback = "tr") =>
+        string.IsNullOrEmpty(uiLang) ? fallback : string.Equals(uiLang, "tr", StringComparison.OrdinalIgnoreCase) ? "tr" : "en";
 }
 
 /// <summary>
