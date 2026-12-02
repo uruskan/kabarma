@@ -252,7 +252,7 @@ public sealed partial class RivalrySystem
         _d.Net?.Flush();
     }
 
-    float _siloT, _memberT;
+    float _siloT;
 
     /// <summary>Director.Tick'ten: uyelik, cevrimici durumu, kabarma suzgeci, silo yagmasi, sezon, Kabarma kancasi.</summary>
     public void Tick(float dt)

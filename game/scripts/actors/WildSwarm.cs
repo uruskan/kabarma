@@ -42,11 +42,11 @@ public partial class WildSwarm : Node3D
         if (body == null) GD.PrintErr($"SWARM {def.Id}: bodies.json'da uye govdesi yok");
         // canli: Tripo uyesi varsa koddan govdenin kutusuna oturtulur (suru kurali ve sayilar degismez).
         else if (CreatureModels.MemberMesh(def.Id, mesh.GetAabb()) is ArrayMesh tm) mesh = tm;
-        _sw = new Swellable(mesh, def.Swell);
         _max = Swarms.Count(def.Swarm!, true);
         _mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = mesh, InstanceCount = _max, VisibleInstanceCount = Swarms.Count(def.Swarm!, false) };
         _mmi = new MultiMeshInstance3D { Name = "Members", Multimesh = _mm };
         AddChild(_mmi);
+        _sw = new Swellable(mesh, _mmi, def.Swell);
         var hb = def.Swarm!.Hive ? data.Body(def.Id + "_hive") : null;
         if (hb != null)
         {

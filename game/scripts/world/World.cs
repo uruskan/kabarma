@@ -45,19 +45,25 @@ public partial class World : Node3D
         Map = new BiomeMap(Data.Biomes);
         Pois = PoiPlacer.Place(Data.Biomes, Map);
         BuildBiomeNoise(); // World.Biomes.cs: biyom terimleri (Sis Korusu)
+        var sw = System.Diagnostics.Stopwatch.StartNew();
         BuildHeights();
+        long tH = sw.ElapsedMilliseconds;
         BuildGroundLayers();
+        long tG = sw.ElapsedMilliseconds;
         BuildTerrain();
+        long tT = sw.ElapsedMilliseconds;
         BuildEnvironment();
         BuildHorizon();
         BuildWater();
         BuildDecor();
+        long tD = sw.ElapsedMilliseconds;
         BuildResources();
         BuildGrass();
         BuildAtmosphere(); // World.Fog.cs: Koru sis katmanlari ve isik huzmeleri
         BuildPois();       // World.Pois.cs: kesif noktalari
         ApplyGraphics();
         ApplyTime();
+        GD.Print($"WORLD timing ms heights={tH} ground={tG - tH} terrain={tT - tG} decor={tD - tT} rest={sw.ElapsedMilliseconds - tD} total={sw.ElapsedMilliseconds}");
     }
 
     // ---------- Arazi ----------
@@ -82,10 +88,105 @@ public partial class World : Node3D
 
     void BuildHeights()
     {
-        _h = new float[Cells + 1, Cells + 1];
-        for (int x = 0; x <= Cells; x++)
-        for (int z = 0; z <= Cells; z++)
-            _h[x, z] = BaseHeight(x + Origin.X, z + Origin.Y);
+        int cells = Cells;
+        int n = cells + 1;
+        _h = new float[n, n];
+        var t = T;
+        float ox = Origin.X, oz = Origin.Y, cx = Center.X, cz = Center.Y, halfSize = Size * 0.5f;
+        float noiseAmp = t.NoiseAmp, detailAmp = t.DetailAmp;
+        float baseFlatIn = t.BaseFlatInner, baseFlatOut = t.BaseFlatOuter;
+        float hillStart = t.HillStart, hillEnd = t.HillEnd, hillAmp = t.HillAmp;
+        float edgeStart = t.EdgeStart, edgeHeight = t.EdgeHeight;
+        bool hasPeak = t.Peak.Count == 2;
+        float peakX = hasPeak ? t.Peak[0] : 0f, peakZ = hasPeak ? t.Peak[1] : 0f;
+        float peakInvR = hasPeak ? 1f / t.PeakRadius : 0f, peakH = t.PeakHeight;
+        int orderCount = Map.Order.Count;
+
+        // Biyom gurultu parametreleri: ana is parcaciginda hazirlanir, dilim basina kopyalanir (bit-birebir ayni cikti).
+        var bSpecs = new List<(int oi, float offset, float amp, float ridge, int seed, float freq)>();
+        foreach (var (id, _) in _biomeNoise)
+        {
+            if (!_orderIndex.TryGetValue(id, out int oi)) continue;
+            var bd = Biomes.Biomes[id];
+            bSpecs.Add((oi, bd.Terrain.Offset, bd.Terrain.Amp, bd.Terrain.Ridge, t.Seed + 300 + bd.Seed, bd.Terrain.Frequency));
+        }
+        int bCount = bSpecs.Count;
+        int threads = System.Math.Clamp(System.Environment.ProcessorCount, 1, 16);
+        var wNoise = new FastNoiseLite[threads];
+        var wHill = new FastNoiseLite[threads];
+        var wBiomes = new FastNoiseLite[threads][];
+        for (int th = 0; th < threads; th++)
+        {
+            wNoise[th] = new FastNoiseLite { Seed = t.Seed, Frequency = t.NoiseFrequency, FractalOctaves = 3, NoiseType = FastNoiseLite.NoiseTypeEnum.Perlin };
+            wHill[th] = new FastNoiseLite { Seed = t.Seed + 1, Frequency = t.HillFrequency, FractalOctaves = 2, NoiseType = FastNoiseLite.NoiseTypeEnum.Perlin };
+            wNoise[th].GetNoise2D(0f, 0f);
+            wHill[th].GetNoise2D(0f, 0f);
+            wBiomes[th] = new FastNoiseLite[bCount];
+            for (int k = 0; k < bCount; k++)
+            {
+                var bn = new FastNoiseLite { Seed = bSpecs[k].seed, Frequency = bSpecs[k].freq, FractalOctaves = 4, NoiseType = FastNoiseLite.NoiseTypeEnum.Perlin };
+                bn.GetNoise2D(0f, 0f);
+                wBiomes[th][k] = bn;
+            }
+        }
+        try
+        {
+            System.Threading.Tasks.Parallel.For(0, threads, th =>
+            {
+                int x0 = th * n / threads;
+                int x1 = (th + 1) * n / threads;
+                var nl = wNoise[th];
+                var hl = wHill[th];
+                var bnl = wBiomes[th];
+                var ws = new float[orderCount];
+                for (int x = x0; x < x1; x++)
+                {
+                    float wx = x + ox;
+                    float dxEdge = Mathf.Abs(wx - cx);
+                    for (int z = 0; z < n; z++)
+                    {
+                        float wz = z + oz;
+                        float nv = nl.GetNoise2D(wx, wz) * noiseAmp + nl.GetNoise2D(wx * 3f, wz * 3f) * detailAmp;
+                        float d = Mathf.Sqrt(wx * wx + wz * wz);
+                        float flat = Mathf.SmoothStep(baseFlatIn, baseFlatOut, d);
+                        float far = Mathf.SmoothStep(hillStart, hillEnd, d);
+                        float hills = (hl.GetNoise2D(wx, wz) * 0.5f + 0.5f) * hillAmp * far;
+                        float edge = Mathf.SmoothStep(edgeStart, halfSize, Mathf.Max(dxEdge, Mathf.Abs(wz - cz))) * edgeHeight;
+                        float peak = 0f;
+                        if (hasPeak)
+                        {
+                            float dpx = wx - peakX, dpz = wz - peakZ;
+                            float dp = Mathf.Sqrt(dpx * dpx + dpz * dpz) * peakInvR;
+                            peak = peakH * Mathf.Exp(-dp * dp) * Mathf.SmoothStep(hillStart, hillStart + 25f, d);
+                        }
+                        float bh = 0f;
+                        if (bCount > 0)
+                        {
+                            Map.Weights(wx, wz, ws);
+                            for (int k = 0; k < bCount; k++)
+                            {
+                                var sp = bSpecs[k];
+                                float w = ws[sp.oi];
+                                if (w <= 0f) continue;
+                                float bval = bnl[k].GetNoise2D(wx, wz);
+                                float shape = Mathf.Lerp(bval * 0.5f + 0.5f, 1f - Mathf.Abs(bval), sp.ridge);
+                                bh += w * (sp.offset + sp.amp * shape);
+                            }
+                        }
+                        _h[x, z] = nv * flat + hills + edge + peak + bh + Map.RimHeight(wx, wz);
+                    }
+                }
+            });
+        }
+        finally
+        {
+            for (int th = 0; th < threads; th++)
+            {
+                wNoise[th].Dispose();
+                wHill[th].Dispose();
+                for (int k = 0; k < bCount; k++) wBiomes[th][k].Dispose();
+            }
+        }
         CarveLake();
         FlattenPois(); // World.Pois.cs: kesif noktasi duzlestirmesi (TEKNIK 7.2)
     }

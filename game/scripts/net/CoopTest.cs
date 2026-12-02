@@ -301,7 +301,7 @@ public partial class CoopTest : Node
             if (rep.Ruins != _d.State.Rivalry.Ruins.Count) fails.Add($"peer{c} sees {rep.Ruins} ruins, host {_d.State.Rivalry.Ruins.Count}");
             var actor = Net.Actors.GetValueOrDefault(c);
             if (actor == null || actor.Bag.Count("stone") < 4) fails.Add($"peer{c} mined {actor?.Bag.Count("stone")}");
-            if (rep.VoiceSent == 0 && rep.VoiceFrom2 < VoiceFrames * 4 / 5) fails.Add($"peer{c} heard {rep.VoiceFrom2}/{VoiceFrames} voice frames from peer2");
+            if (rep.VoiceSent == 0 && rep.VoiceFrom2 < VoiceFrames * 4 / 5) fails.Add($"peer{c} heard {rep.VoiceFrom2}/{VoiceFrames} voice frames from speaker");
             if (System.Math.Abs(rep.Dynamic - Net.DynamicCount) > 3) fails.Add($"peer{c} has {rep.Dynamic} spawned creatures, host {Net.DynamicCount}");
             if (System.Math.Abs(rep.Plots - _d.State.Farm.Plots.Count()) > 1) fails.Add($"peer{c} sees {rep.Plots} plots, host {_d.State.Farm.Plots.Count()}");
             if (actor == null || actor.Bag.Count(Bot.CoopCraft) < 1) fails.Add($"peer{c} crafted no {Bot.CoopCraft} (host'taki canta)");

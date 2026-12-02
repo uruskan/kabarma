@@ -71,19 +71,20 @@ Sahibin kararı 24 (18 Kasım 2026): ana oturum M2'den M7'ye sormadan ilerler; a
 |---|---|---|---|
 | Kabartma Odası | tek kareyi ya da hayvanı gündüz kabartır (50 Maya, 800 W) | gece4 | ✅ tamamlandı (`Director.KabartmaOdasi.cs`, `NetSync.SwellRoom.cs`, `SwellRoom.cs`, `research.json` 800 W) |
 | Zeplin Hangarı | Zeplin üretimi | arac | ✅ tamamlandı (`recipes.json` `zeplin`, `Director.Vehicles.cs`, `automation.json` `recipes`) |
-| Mutfak, Aşı Tezgâhı | T2–T6 yemek; gen aktarma | tarim4 | ✅ tamamlandı (`recipes.json` 18 yemek + `automation.json` `recipes`; `Director.Asi.cs`, `NetSync.Stations.cs`, `Farm.Graft`; kalan özel yemek etkileri verifier Batch 3'te bağlanıyor) |
+| Mutfak, Aşı Tezgâhı | T2–T6 yemek; gen aktarma | tarim4 | ✅ tamamlandı (`recipes.json` 18 yemek + `automation.json` `recipes`; `Director.Asi.cs`, `NetSync.Stations.cs`, `Farm.Graft`; 15 yemek etkisi, 12/12 üye pasifi ve 42/42 iş emri ölçüsü verifier Batch 3–4B'de bağlandı) |
 
 Kale açıkları: ✅ kapı varyantları (`celik_kapi`, `cift_kanat_kapi`, `garaj_kapisi`, `tavan_kapagi`) ve `el_merdiveni` etkileşim/çarpışma/FlowField/Save/Net ile bağlandı; ✅ `gardirop` (Dolap menüsü) ve `harita_masasi` (Harita paneli) bağlandı; ✅ `Havan Kulesi` kabarık Fındık gülle yüklemesi ve `DefenseSystem` uçan/Kabaran/Azman hedeflemesi bağlandı; ✅ Cam (sera) yapı kiti (`cam_duvar`, `cam_kapi`, `cam_zemin`, `cam_cati`) çelik çerçeve + saydam sera camı olarak `pipeline/build_kit_cam.py` ile üretilip `game/assets/models/build/cam/` altına bağlandı (sahibin görsel onayı bekliyor). Kalan görsel iş: henüz Tripo kuyruğundaki yerleşebilir modelleri (`nesne` akışı).
 
 Kabul akışı: ✅ `rawSources` `pending:biyom` ve `pending:ata4` sıfırlandı (`AutomationTests.Raw_sources_need_an_in_game_producer_and_none_is_pending` yeşil), `zengin_yatak` POI düğümleri `biomes.json` ve `Station.Automation.cs` `DrillPoi` ile bağlandı.
 
-### Optimizasyon listesi (sahibin kararı: en sona; ölçüm ve iyileştirme şimdi yapılmaz)
+### Optimizasyon listesi ve dışa aktarma (2 Aralık 2026, verifier Batch 5)
 
-| Bulgu | Nerede | Not |
+| Bulgu | Nerede | Durum / Not |
 |---|---|---|
-| KS 10'da 200 düşmanla kare ~33 ms (bütçe üstü) | gece, sürü | Şüphe (ölçülmedi): şişme shader'ı parametreleri her karede her yaratığın kendi materyaline yazılıyor; çizimler toplanamıyor |
-| `Capa.HeadNames` her çağrıda 14 öğelik dizi kuruyor (HUD dahil) | `game/scripts/actors/Capa.cs` (M6 dil) | Dil değişince önbelleğe al (`Loc.Changed`) |
-| 1800 m dünyada kurulum ~16 → ~40 sn (başsız `--test=world`, makine yoğunken); TEKNIK §10 ≤ 15 sn hedefi | World.cs yükseklik ızgarası (3,2 M hücre), World.Ground denetim dokusu 2048², dekor ve çarpışma gövdeleri | Şüphe (ölçülmedi): ızgara tek iş parçacığında; başsız testlerde yarı çözünürlük ya da yalnız gereken bölge; çarpışma gövdeleri ağaç başına bir düğüm |
+| KS 10'da 200 düşmanla kare ~33 ms (bütçe üstü) | `game/shaders/swell_tex.gdshader`, `Swellable.cs`, `Zipzip.cs`, `WildSwarm.cs` | ✅ Kod tarafı iyileştirildi: aynı türün tüm örnekleri tek paylaşılan `ShaderMaterial` kullanır; canlı parametreler (`swell_params`, `swell_motion`, `swell_tint`) `instance uniform` ile yalnızca değer değiştiğinde yazılır (`creatures`, `vfx`, `kabarma`, `tarim` yeşil). 👤 RTX 2070S 1080p ≥ 90 FPS sahibin onayını bekliyor. |
+| `Capa.HeadNames` her çağrıda 14 öğelik dizi kuruyor (HUD dahil) | `game/scripts/actors/Capa.cs` | ✅ `Loc.Changed` ile önbelleğe alındı (`dil` 30/30 yeşil). |
+| 1800 m dünyada kurulum ~16 → ~40 sn (başsız `--test=world`); TEKNIK §10 ≤ 15 sn hedefi | `World.cs`, `World.Ground.cs`, `World.Biomes.cs`, `World.Water.cs`, `World.Decor.cs`, `BiomeMap.cs` | ✅ Paralel yükseklik/zemin/biyom kurulumu + `BiomeMap` önbellekli dilim dizinleri + 50 m parça başına tek `StaticBody3D` dekor çarpışması: `--test=world` **38,95 sn → 12,68 sn** (başsız debug) ve dışa aktarılan Release sürümde **9,58 sn** (≤ 15 sn hedefi geçti). |
+| Windows dışa aktarma (`export_presets.cfg`) | `game/export_presets.cfg` → `F:\KabarmaExport\Kabarma.exe` | ✅ `include_filter` tüm 5 yapı kitinin `build/*/sockets.json` ve `nesne/nesne.json` dosyalarını kapsayacak biçimde düzeltildi; `Kabarma.pck` (8.195 giriş: 67/67 `data/*.json`, 27/27 `locale/*.loc`, 5/5 `sockets.json`, `nesne.json`) doğrulandı ve dışa aktarılan `.exe` üzerinden `audio`, `nesne`, `build` (95/95), `world` (9,58 sn), `camera` (73/73) geçti. 👤 Görsel/his/30 dk oynama ve RTX 2070S FPS sahibin onayını bekliyor. |
 
 ## 17 Kasım 2026, akşam: M1 eksik denetimi
 

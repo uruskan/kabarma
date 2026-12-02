@@ -56,6 +56,10 @@ public sealed class BiomeMap
     public IReadOnlyList<string> Home => _def.Home.Count > 0 ? _def.Home : _def.Order;
     readonly bool _craters;
     readonly float _cx, _cz;
+    readonly int[] _sliceOrderIdx;
+    readonly bool[] _sliceIsHome;
+    readonly int[] _homeOrderIdx;
+    readonly int _craterOrderIdx;
 
     public BiomeMap(BiomesFile biomes)
     {
@@ -68,6 +72,17 @@ public sealed class BiomeMap
         (_worldCx, _worldCz, _worldHalf) = (t.CenterX, t.CenterZ, t.Size / 2f);
         _craters = _def.Crater.Radius > 0 && _def.Crater.Center.Count >= 2 && _def.Slices.Count > 0;
         if (_craters) (_cx, _cz) = (_def.Crater.Center[0], _def.Crater.Center[1]);
+        _sliceOrderIdx = new int[_def.Slices.Count];
+        _sliceIsHome = new bool[_def.Slices.Count];
+        for (int k = 0; k < _def.Slices.Count; k++)
+        {
+            _sliceIsHome[k] = _def.Slices[k].Biome == "home";
+            _sliceOrderIdx[k] = _sliceIsHome[k] ? -1 : _def.Order.IndexOf(_def.Slices[k].Biome);
+        }
+        var home = _def.Home.Count > 0 ? _def.Home : _def.Order;
+        _homeOrderIdx = new int[home.Count];
+        for (int h = 0; h < home.Count; h++) _homeOrderIdx[h] = _def.Order.IndexOf(home[h]);
+        _craterOrderIdx = _craters ? _def.Order.IndexOf(_def.Crater.Biome) : -1;
     }
 
     readonly Dictionary<string, (float x0, float z0, float x1, float z1)> _bounds = new();
@@ -178,35 +193,35 @@ public sealed class BiomeMap
         var (r, ang) = Polar(x, z);
         float g = 1f - SmoothStep(_def.Crater.Radius - _def.Crater.Blend * 0.5f, _def.Crater.Radius + _def.Crater.Blend * 0.5f, r);
         float total = 0, homeSlice = 0;
-        Span<float> sw = stackalloc float[Math.Max(_def.Slices.Count, 1)];
-        for (int k = 0; k < _def.Slices.Count; k++)
+        int sliceCount = _def.Slices.Count;
+        Span<float> sw = stackalloc float[Math.Max(sliceCount, 1)];
+        for (int k = 0; k < sliceCount; k++)
         {
             sw[k] = SliceWeight(_def.Slices[k], ang, r);
             total += sw[k];
-            if (_def.Slices[k].Biome == "home") homeSlice += sw[k];
+            if (_sliceIsHome[k]) homeSlice += sw[k];
         }
         if (total <= 1e-6f) return;
         float rest = (1f - g) / total;
-        for (int k = 0; k < _def.Slices.Count; k++)
+        for (int k = 0; k < sliceCount; k++)
         {
-            if (_def.Slices[k].Biome == "home") continue;
-            int i = order.IndexOf(_def.Slices[k].Biome);
+            if (_sliceIsHome[k]) continue;
+            int i = _sliceOrderIdx[k];
             if (i >= 0 && i < w.Length) w[i] += sw[k] * rest;
         }
         if (homeSlice > 0)
         {
             float d = Depth(x, z);
-            var home = _def.Home.Count > 0 ? _def.Home : order;
-            for (int h = 0; h < home.Count; h++)
+            int homeCount = _homeOrderIdx.Length;
+            for (int h = 0; h < homeCount; h++)
             {
                 float inside = h == 0 ? 1f : Past(h - 1, d);
                 float beyond = h < _def.Boundaries.Count ? Past(h, d) : 0f;
-                int i = order.IndexOf(home[h]);
+                int i = _homeOrderIdx[h];
                 if (i >= 0 && i < w.Length) w[i] += homeSlice * rest * Math.Clamp(inside - beyond, 0f, 1f);
             }
         }
-        int gi = order.IndexOf(_def.Crater.Biome);
-        if (gi >= 0 && gi < w.Length) w[gi] = g;
+        if (_craterOrderIdx >= 0 && _craterOrderIdx < w.Length) w[_craterOrderIdx] = g;
     }
 
     /// <summary>Biyomun bu noktadaki agirligi (0..1). Bilinmeyen biyom 0. Toplam 1.</summary>

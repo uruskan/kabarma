@@ -143,15 +143,35 @@ public partial class World
             TreePositions.AddRange(placed.Select(x => x.Origin));
             if (!string.IsNullOrEmpty(def.Wood) && def.Wood != "wood") foreach (var xf in placed) _treeWood[xf.Origin] = def.Wood;
         }
-        if (def.CollideRadius > 0)
+        if (def.CollideRadius > 0 && placed.Count > 0)
+        {
+            // Optimizasyon (PROGRESS.md): agac basina ayri StaticBody3D yerine 50 m'lik parca basina tek StaticBody3D + paylasilan silindir sekilleri.
+            var shapes = new Dictionary<(int rq, int hq), CylinderShape3D>();
+            var colGroups = new Dictionary<(int, int), List<Transform3D>>();
             foreach (var xf in placed)
             {
-                float s = xf.Basis.Scale.Y;
-                var body = new StaticBody3D { Name = def.Id + "Body" };
-                body.AddChild(new CollisionShape3D { Shape = new CylinderShape3D { Radius = def.CollideRadius * xf.Basis.Scale.X, Height = def.CollideHeight * s }, Position = new Vector3(0, def.CollideHeight * s * 0.5f, 0) });
-                AddChild(body);
-                body.GlobalPosition = xf.Origin;
+                var ck = (Mathf.FloorToInt(xf.Origin.X / DecorChunk), Mathf.FloorToInt(xf.Origin.Z / DecorChunk));
+                if (!colGroups.TryGetValue(ck, out var cl)) colGroups[ck] = cl = new List<Transform3D>();
+                cl.Add(xf);
             }
+            foreach (var ((cx, cz), cl) in colGroups)
+            {
+                var chunkOrigin = new Vector3((cx + 0.5f) * DecorChunk, 0, (cz + 0.5f) * DecorChunk);
+                var body = new StaticBody3D { Name = $"{key}_Col_{cx}_{cz}", Position = chunkOrigin };
+                AddChild(body);
+                foreach (var xf in cl)
+                {
+                    float r = def.CollideRadius * xf.Basis.Scale.X;
+                    float h = def.CollideHeight * xf.Basis.Scale.Y;
+                    var sk = (Mathf.Max(1, Mathf.RoundToInt(r * 20f)), Mathf.Max(1, Mathf.RoundToInt(h * 20f)));
+                    if (!shapes.TryGetValue(sk, out var sh))
+                        shapes[sk] = sh = new CylinderShape3D { Radius = sk.Item1 * 0.05f, Height = sk.Item2 * 0.05f };
+                    uint owner = body.CreateShapeOwner(body);
+                    body.ShapeOwnerAddShape(owner, sh);
+                    body.ShapeOwnerSetTransform(owner, new Transform3D(Basis.Identity, xf.Origin - chunkOrigin + new Vector3(0, h * 0.5f, 0)));
+                }
+            }
+        }
         if (!string.IsNullOrEmpty(def.Harvest)) AddTufts(def, chunks);
     }
 

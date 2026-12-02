@@ -281,6 +281,9 @@ public partial class Zipzip : Node3D
         }
     }
 
+    float _lastMatFlash = -1f;
+    bool _lastMatFrozen;
+
     /// <summary>Ezilip esneme (yay), ziplama yuksekligi, isabet parlamasi, sisme shader'i.</summary>
     void TickLook(float dt, float baseScale, float hopH)
     {
@@ -289,10 +292,15 @@ public partial class Zipzip : Node3D
         float sq = Mathf.Sin(_squash * Mathf.Pi) * 0.25f;
         _body.Scale = new Vector3(baseScale * (1 + sq), baseScale * (1 - sq), baseScale * (1 + sq));
         _flash = Mathf.Max(0, _flash - dt * 6f);
-        _mat?.SetShaderParameter("flash", _flash * 0.8f);
-        _mat?.SetShaderParameter("tint", FreezeT > 0 ? new Color(0.7f, 0.85f, 1f) : Colors.White);
+        bool frozen = FreezeT > 0;
+        if (_mat != null)
+        {
+            float mf = _flash * 0.8f;
+            if (Mathf.Abs(mf - _lastMatFlash) > 1e-3f) { _lastMatFlash = mf; _mat.SetShaderParameter("flash", mf); }
+            if (frozen != _lastMatFrozen) { _lastMatFrozen = frozen; _mat.SetShaderParameter("tint", frozen ? new Color(0.7f, 0.85f, 1f) : Colors.White); }
+        }
         _sw?.Tick(dt);
         _sw?.Set(flash: _flash * 0.6f);
-        _sw?.Tint(FreezeT > 0 ? new Color(0.7f, 0.85f, 1f) : Colors.White);
+        _sw?.Tint(frozen ? new Color(0.7f, 0.85f, 1f) : Colors.White);
     }
 }

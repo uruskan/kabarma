@@ -88,6 +88,8 @@ public partial class NetVoiceNode : Node
     void Flush()
     {
         int fs = V.FrameSamples;
+        // Kare takilmasi sonrasi eski ses birikimini at: tek karede 25 paketlik UDP patlamasi olmasin.
+        if (_pending.Count > fs * 4) _pending.RemoveRange(0, _pending.Count - fs * 4);
         while (_pending.Count >= fs)
         {
             var frame = _pending.GetRange(0, fs).ToArray();
@@ -114,16 +116,19 @@ public partial class NetVoiceNode : Node
     void TickInject(double delta)
     {
         if (_injectLeft <= 0) return;
-        _injectAcc += delta;
         double frameSec = V.FrameMs / 1000.0;
+        // Yuk altinda uzun kareler butun cerceveleri tek patlamada yollamasin (ENet unsequenced siniri): kare basina en cok 2 cerceve.
+        _injectAcc = System.Math.Min(_injectAcc + delta, frameSec * 2.0);
         int fs = V.FrameSamples;
-        while (_injectLeft > 0 && _injectAcc >= frameSec)
+        int burst = 0;
+        while (_injectLeft > 0 && _injectAcc >= frameSec && burst < 2)
         {
             _injectAcc -= frameSec;
             var f = new float[fs];
             for (int i = 0; i < fs; i++) f[i] = 0.4f * Mathf.Sin((_injectK * fs + i) * Mathf.Tau * 440f / V.SampleRate);
             _injectK++;
             _injectLeft--;
+            burst++;
             SendFrame(f, _injectRadio);
         }
     }

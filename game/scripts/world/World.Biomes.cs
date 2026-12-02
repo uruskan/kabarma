@@ -120,19 +120,33 @@ public partial class World
         var others = OtherBiomes.Select(b => b.id).ToList();
         var a = new byte[res * res * 4];
         var b = new byte[res * res];
-        var wbuf = new float[Map.Order.Count];
         var ordIdx = others.Select(o => _orderIndex[o]).ToArray();
-        for (int z = 0; z < res; z++)
-        for (int x = 0; x < res; x++)
+        int kMax = System.Math.Min(others.Count, 5);
+        int orderCount = Map.Order.Count;
+        float ox = Origin.X, oz = Origin.Y;
+        int threads = System.Math.Clamp(System.Environment.ProcessorCount, 1, 16);
+        System.Threading.Tasks.Parallel.For(0, threads, th =>
         {
-            float wx = (x + 0.5f) * BiomeTexCell + Origin.X, wz = (z + 0.5f) * BiomeTexCell + Origin.Y;
-            Map.Weights(wx, wz, wbuf);
-            for (int k = 0; k < others.Count && k < 5; k++)
+            int z0 = th * res / threads;
+            int z1 = (th + 1) * res / threads;
+            var wbuf = new float[orderCount];
+            for (int z = z0; z < z1; z++)
             {
-                byte v = (byte)(Mathf.Clamp(wbuf[ordIdx[k]], 0f, 1f) * 255f);
-                if (k < 4) a[(z * res + x) * 4 + k] = v; else b[z * res + x] = v;
+                float wz = (z + 0.5f) * BiomeTexCell + oz;
+                int row = z * res;
+                for (int x = 0; x < res; x++)
+                {
+                    float wx = (x + 0.5f) * BiomeTexCell + ox;
+                    Map.Weights(wx, wz, wbuf);
+                    int idx = row + x;
+                    for (int k = 0; k < kMax; k++)
+                    {
+                        byte v = (byte)(Mathf.Clamp(wbuf[ordIdx[k]], 0f, 1f) * 255f);
+                        if (k < 4) a[idx * 4 + k] = v; else b[idx] = v;
+                    }
+                }
             }
-        }
+        });
         _biomeTex = ImageTexture.CreateFromImage(Image.CreateFromData(res, res, false, Image.Format.Rgba8, a));
         _biomeTex2 = ImageTexture.CreateFromImage(Image.CreateFromData(res, res, false, Image.Format.R8, b));
     }

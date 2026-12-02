@@ -40,8 +40,12 @@ public partial class World
         // Duzleme bandi kiyidan 18 m: ussun 42 m'lik duzlugune girmez (dunya sinamasi denetler).
         const float band = 18f;
         float reach = Lake.Radius + Lake.ShoreNoise + band + 2f;
-        for (int x = 0; x <= Cells; x++)
-        for (int z = 0; z <= Cells; z++)
+        int minX = Mathf.Max(0, Mathf.FloorToInt(c.X - reach - Origin.X));
+        int maxX = Mathf.Min(Cells, Mathf.CeilToInt(c.X + reach - Origin.X));
+        int minZ = Mathf.Max(0, Mathf.FloorToInt(c.Y - reach - Origin.Y));
+        int maxZ = Mathf.Min(Cells, Mathf.CeilToInt(c.Y + reach - Origin.Y));
+        for (int x = minX; x <= maxX; x++)
+        for (int z = minZ; z <= maxZ; z++)
         {
             float wx = x + Origin.X, wz = z + Origin.Y;
             float d = new Vector2(wx - c.X, wz - c.Y).Length();

@@ -87,63 +87,151 @@ public partial class World
         Buffer.BlockCopy(hf, 0, hb, 0, hb.Length);
         HeightTex = ImageTexture.CreateFromImage(Image.CreateFromData(n, n, false, Image.Format.Rf, hb));
 
-        // Denetim dokusu.
-        _ctl = new byte[ControlRes * ControlRes * 4];
-        var edge = new FastNoiseLite { Seed = T.Seed + 43, Frequency = 0.18f, FractalOctaves = 2 };
-        var wear = new FastNoiseLite { Seed = T.Seed + 44, Frequency = 0.05f, FractalOctaves = 3 };
-        var bare = new FastNoiseLite { Seed = T.Seed + 45, Frequency = 0.045f, FractalOctaves = 3 };
+        // Denetim dokusu (paralel: ana is parcaciginda gurultu kopyalari, her dilim ayri satirlari yazar).
+        int res = ControlRes;
+        _ctl = new byte[res * res * 4];
         var paths = Biomes.World.Paths;
         float pw = Biomes.World.PathWidth;
-        float pathReach = PathsReach(paths) + pw * 2f + 1f; // patikalardan uzak hucrede mesafe hesaplanmaz
-        var others = OtherBiomes.Select(b => (System.Array.IndexOf(Map.Order.ToArray(), b.id), b.def.Terrain.GrassDensity)).ToList();
-        var wsBuf = new float[Map.Order.Count];
-        for (int z = 0; z < ControlRes; z++)
-        for (int x = 0; x < ControlRes; x++)
+        float pathReach = PathsReach(paths) + pw * 2f + 1f;
+        float pathReachSq = pathReach * pathReach;
+        var segs = new List<(float ax, float az, float abx, float abz, float invLenSq)>();
+        foreach (var line in paths)
+            for (int k = 0; k + 1 < line.Count; k++)
+            {
+                float ax = line[k][0], az = line[k][1], abx = line[k + 1][0] - ax, abz = line[k + 1][1] - az;
+                segs.Add((ax, az, abx, abz, 1f / Mathf.Max(abx * abx + abz * abz, 1e-4f)));
+            }
+        var segArr = segs.ToArray();
+        var clearArr = Biomes.World.Clearings.Where(c => c.Count >= 3)
+            .Select(c => (cx: c[0], cz: c[1], r: c[2], r15Sq: (c[2] * 1.5f) * (c[2] * 1.5f))).ToArray();
+        var othersArr = OtherBiomes.Select(b => (oi: Array.IndexOf(Map.Order.ToArray(), b.id), gd: b.def.Terrain.GrassDensity)).ToArray();
+        float ox = Origin.X, oz = Origin.Y, size = Size;
+        int cells = Cells;
+        float baseClear = Biome.Grass.BaseClear;
+        float baseClearMaxSq = baseClear > 0 ? (baseClear * 1.15f) * (baseClear * 1.15f) : 0f;
+        bool hasLake = HasLake;
+        float lakeX = hasLake ? Lake.Center[0] : 0f, lakeZ = hasLake ? Lake.Center[1] : 0f;
+        float lakeRad = hasLake ? Lake.Radius : 0f, lakeShoreNoise = hasLake ? Lake.ShoreNoise : 0f;
+        float lakeSandMaxSq = hasLake ? (lakeRad + lakeShoreNoise + 5f) * (lakeRad + lakeShoreNoise + 5f) : 0f;
+        float waterLevel = WaterLevel;
+        int orderCount = Map.Order.Count;
+
+        int threads = Math.Clamp(System.Environment.ProcessorCount, 1, 16);
+        var wEdge = new FastNoiseLite[threads];
+        var wWear = new FastNoiseLite[threads];
+        var wBare = new FastNoiseLite[threads];
+        var wShore = new FastNoiseLite[threads];
+        for (int th = 0; th < threads; th++)
         {
-            var w = CtlWorld(x, z);
-            float r = 0, g = 0, a = 0; // a once "ot yok" olarak toplanir, sonra ot sikligina doner
-            // Patikalar: kenari gurultuyle titreyen toprak seridi, ortasi daha cignenmis.
-            float dp = w.Length() > pathReach ? 1e9f : PathDistance(paths, w);
-            if (dp < pw * 2f)
-            {
-                float half = pw * 0.5f * (0.75f + 0.5f * (edge.GetNoise2D(w.X, w.Y) * 0.5f + 0.5f));
-                r = Mathf.Max(r, (1f - Mathf.SmoothStep(half * 0.6f, half + 0.6f, dp)) * (0.75f + 0.25f * wear.GetNoise2D(w.X, w.Y)));
-            }
-            // Aciklik: ussun ve kapsulun cevresi; ortasi cignenmis toprak, kenara dogru seyrek ot.
-            foreach (var c in Biomes.World.Clearings)
-            {
-                if (c.Count < 3) continue;
-                float d = new Vector2(w.X - c[0], w.Y - c[1]).Length();
-                if (d > c[2] * 1.5f) continue;
-                float n0 = edge.GetNoise2D(w.X * 0.6f, w.Y * 0.6f) * 0.5f + 0.5f;
-                a = Mathf.Max(a, 1f - Mathf.SmoothStep(c[2] * 0.75f, c[2] * (1.05f + 0.35f * n0), d));
-                r = Mathf.Max(r, (1f - Mathf.SmoothStep(c[2] * 0.2f, c[2] * (0.8f + 0.4f * n0), d)) * (0.45f + 0.35f * (wear.GetNoise2D(w.X, w.Y) * 0.5f + 0.5f)));
-            }
-            if (Biome.Grass.BaseClear > 0)
-                a = Mathf.Max(a, 1f - Mathf.SmoothStep(Biome.Grass.BaseClear * 0.8f, Biome.Grass.BaseClear * 1.15f, w.Length()));
-            // Gol kiyisi: suyun icinde ve kiyidan ~2-3 m'ye kadar kum.
-            if (HasLake)
-            {
-                float sd = ShoreDistance(w.X, w.Y);
-                float reach = 2.2f + 1.4f * (edge.GetNoise2D(w.X * 0.7f, w.Y * 0.7f) * 0.5f + 0.5f);
-                g = 1f - Mathf.SmoothStep(0.2f, reach, sd);
-            }
-            // Ot sikligi (GrassField shader'i yalniz bunu okur): patika, kum, aciklik, dik egim, su, ciplak lekeler.
-            float slope = SlopeAt(w.X, w.Y);
-            float dens = (1f - Mathf.Clamp(r, 0, 1)) * (1f - Mathf.Clamp(g, 0, 1)) * (1f - Mathf.Clamp(a, 0, 1));
-            dens *= 1f - Mathf.SmoothStep(24f, 34f, slope + bare.GetNoise2D(w.X * 3f, w.Y * 3f) * 4f);
-            if (HasLake) dens *= Mathf.SmoothStep(WaterLevel + 0.05f, WaterLevel + 0.3f, HeightAt(w.X, w.Y));
-            dens *= Mathf.SmoothStep(-0.55f, -0.2f, bare.GetNoise2D(w.X, w.Y));
-            // Biyom: orman tabaninda ot seyrek (biomes.json terrain.grassDensity, dunya2).
-            Map.Weights(w.X, w.Y, wsBuf);
-            foreach (var (oi, gd) in others) { float ow = wsBuf[oi]; if (ow > 0f) dens *= Mathf.Lerp(1f, gd, ow); }
-            int i = (z * ControlRes + x) * 4;
-            _ctl[i] = (byte)(Mathf.Clamp(r, 0, 1) * 255);
-            _ctl[i + 1] = (byte)(Mathf.Clamp(g, 0, 1) * 255);
-            _ctl[i + 2] = 0;
-            _ctl[i + 3] = (byte)(Mathf.Clamp(dens, 0, 1) * 255);
+            wEdge[th] = new FastNoiseLite { Seed = T.Seed + 43, Frequency = 0.18f, FractalOctaves = 2 };
+            wWear[th] = new FastNoiseLite { Seed = T.Seed + 44, Frequency = 0.05f, FractalOctaves = 3 };
+            wBare[th] = new FastNoiseLite { Seed = T.Seed + 45, Frequency = 0.045f, FractalOctaves = 3 };
+            wShore[th] = new FastNoiseLite { Seed = T.Seed + 2, Frequency = 0.08f, NoiseType = FastNoiseLite.NoiseTypeEnum.Perlin };
+            wEdge[th].GetNoise2D(0f, 0f); wWear[th].GetNoise2D(0f, 0f); wBare[th].GetNoise2D(0f, 0f); wShore[th].GetNoise2D(0f, 0f);
         }
-        _ctlImg = Image.CreateFromData(ControlRes, ControlRes, false, Image.Format.Rgba8, _ctl);
+        float SampleH(float wx, float wz)
+        {
+            float fx = Mathf.Clamp(wx - ox, 0f, cells - 0.001f);
+            float fz = Mathf.Clamp(wz - oz, 0f, cells - 0.001f);
+            int ix = (int)fx, iz = (int)fz;
+            float tx = fx - ix, tz = fz - iz;
+            float a0 = _h[ix, iz] + (_h[ix + 1, iz] - _h[ix, iz]) * tx;
+            float b0 = _h[ix, iz + 1] + (_h[ix + 1, iz + 1] - _h[ix, iz + 1]) * tx;
+            return a0 + (b0 - a0) * tz;
+        }
+        try
+        {
+            System.Threading.Tasks.Parallel.For(0, threads, th =>
+            {
+                int z0 = th * res / threads;
+                int z1 = (th + 1) * res / threads;
+                var edge = wEdge[th];
+                var wear = wWear[th];
+                var bare = wBare[th];
+                var shore = wShore[th];
+                var wsBuf = new float[orderCount];
+                float invResSize = size / res;
+                for (int z = z0; z < z1; z++)
+                {
+                    float wz = (z + 0.5f) * invResSize + oz;
+                    int rowBase = z * res;
+                    for (int x = 0; x < res; x++)
+                    {
+                        float wx = (x + 0.5f) * invResSize + ox;
+                        float r = 0f, g = 0f, a = 0f;
+                        float wLenSq = wx * wx + wz * wz;
+                        // Patikalar: kenari gurultuyle titreyen toprak seridi, ortasi daha cignenmis.
+                        if (wLenSq <= pathReachSq && segArr.Length > 0)
+                        {
+                            float bestSq = 1e18f;
+                            for (int k = 0; k < segArr.Length; k++)
+                            {
+                                var s = segArr[k];
+                                float t = Mathf.Clamp(((wx - s.ax) * s.abx + (wz - s.az) * s.abz) * s.invLenSq, 0f, 1f);
+                                float ex = s.ax + s.abx * t - wx, ez = s.az + s.abz * t - wz;
+                                float dSq = ex * ex + ez * ez;
+                                if (dSq < bestSq) bestSq = dSq;
+                            }
+                            if (bestSq < (pw * 2f) * (pw * 2f))
+                            {
+                                float dp = Mathf.Sqrt(bestSq);
+                                float half = pw * 0.5f * (0.75f + 0.5f * (edge.GetNoise2D(wx, wz) * 0.5f + 0.5f));
+                                r = Mathf.Max(r, (1f - Mathf.SmoothStep(half * 0.6f, half + 0.6f, dp)) * (0.75f + 0.25f * wear.GetNoise2D(wx, wz)));
+                            }
+                        }
+                        // Aciklik: ussun ve kapsulun cevresi; ortasi cignenmis toprak, kenara dogru seyrek ot.
+                        for (int k = 0; k < clearArr.Length; k++)
+                        {
+                            var c = clearArr[k];
+                            float dx = wx - c.cx, dz = wz - c.cz;
+                            float dSq = dx * dx + dz * dz;
+                            if (dSq > c.r15Sq) continue;
+                            float d = Mathf.Sqrt(dSq);
+                            float n0 = edge.GetNoise2D(wx * 0.6f, wz * 0.6f) * 0.5f + 0.5f;
+                            a = Mathf.Max(a, 1f - Mathf.SmoothStep(c.r * 0.75f, c.r * (1.05f + 0.35f * n0), d));
+                            r = Mathf.Max(r, (1f - Mathf.SmoothStep(c.r * 0.2f, c.r * (0.8f + 0.4f * n0), d)) * (0.45f + 0.35f * (wear.GetNoise2D(wx, wz) * 0.5f + 0.5f)));
+                        }
+                        if (baseClear > 0 && wLenSq < baseClearMaxSq)
+                            a = Mathf.Max(a, 1f - Mathf.SmoothStep(baseClear * 0.8f, baseClear * 1.15f, Mathf.Sqrt(wLenSq)));
+                        // Gol kiyisi: suyun icinde ve kiyidan ~2-3 m'ye kadar kum (uzakta atlanir).
+                        if (hasLake)
+                        {
+                            float ldx = wx - lakeX, ldz = wz - lakeZ;
+                            float ldSq = ldx * ldx + ldz * ldz;
+                            if (ldSq <= lakeSandMaxSq)
+                            {
+                                float ang = Mathf.Atan2(ldz, ldx);
+                                float sRad = lakeRad + lakeShoreNoise * shore.GetNoise2D(Mathf.Cos(ang) * 12f, Mathf.Sin(ang) * 12f);
+                                float sd = Mathf.Sqrt(ldSq) - sRad;
+                                float reach = 2.2f + 1.4f * (edge.GetNoise2D(wx * 0.7f, wz * 0.7f) * 0.5f + 0.5f);
+                                g = 1f - Mathf.SmoothStep(0.2f, reach, sd);
+                            }
+                        }
+                        // Ot sikligi (GrassField shader'i yalniz bunu okur): patika, kum, aciklik, dik egim, su, ciplak lekeler.
+                        float sdx = SampleH(wx + 0.5f, wz) - SampleH(wx - 0.5f, wz);
+                        float sdz = SampleH(wx, wz + 0.5f) - SampleH(wx, wz - 0.5f);
+                        float slope = Mathf.RadToDeg(Mathf.Atan(Mathf.Sqrt(sdx * sdx + sdz * sdz)));
+                        float dens = (1f - Mathf.Clamp(r, 0f, 1f)) * (1f - Mathf.Clamp(g, 0f, 1f)) * (1f - Mathf.Clamp(a, 0f, 1f));
+                        dens *= 1f - Mathf.SmoothStep(24f, 34f, slope + bare.GetNoise2D(wx * 3f, wz * 3f) * 4f);
+                        if (hasLake) dens *= Mathf.SmoothStep(waterLevel + 0.05f, waterLevel + 0.3f, SampleH(wx, wz));
+                        dens *= Mathf.SmoothStep(-0.55f, -0.2f, bare.GetNoise2D(wx, wz));
+                        // Biyom: orman tabaninda ot seyrek (biomes.json terrain.grassDensity, dunya2).
+                        Map.Weights(wx, wz, wsBuf);
+                        for (int k = 0; k < othersArr.Length; k++) { float ow = wsBuf[othersArr[k].oi]; if (ow > 0f) dens *= Mathf.Lerp(1f, othersArr[k].gd, ow); }
+                        int i = (rowBase + x) * 4;
+                        _ctl[i] = (byte)(Mathf.Clamp(r, 0f, 1f) * 255);
+                        _ctl[i + 1] = (byte)(Mathf.Clamp(g, 0f, 1f) * 255);
+                        _ctl[i + 2] = 0;
+                        _ctl[i + 3] = (byte)(Mathf.Clamp(dens, 0f, 1f) * 255);
+                    }
+                }
+            });
+        }
+        finally
+        {
+            for (int th = 0; th < threads; th++) { wEdge[th].Dispose(); wWear[th].Dispose(); wBare[th].Dispose(); wShore[th].Dispose(); }
+        }
+        _ctlImg = Image.CreateFromData(res, res, false, Image.Format.Rgba8, _ctl);
         ControlTex = ImageTexture.CreateFromImage(_ctlImg);
     }
 
@@ -152,21 +240,6 @@ public partial class World
         float r = 0;
         foreach (var line in paths) foreach (var p in line) r = Mathf.Max(r, new Vector2(p[0], p[1]).Length());
         return r;
-    }
-
-    static float PathDistance(List<List<List<float>>> paths, Vector2 p)
-    {
-        float best = 1e9f;
-        foreach (var line in paths)
-            for (int k = 0; k + 1 < line.Count; k++)
-            {
-                var a = new Vector2(line[k][0], line[k][1]);
-                var b = new Vector2(line[k + 1][0], line[k + 1][1]);
-                var ab = b - a;
-                float t = Mathf.Clamp((p - a).Dot(ab) / Mathf.Max(ab.LengthSquared(), 1e-4f), 0f, 1f);
-                best = Mathf.Min(best, (a + ab * t - p).Length());
-            }
-        return best;
     }
 
     /// <summary>Surulmus tarla: zeminde tarla katmani, ot kalkar (FarmView her surulen kare icin cagirir).</summary>

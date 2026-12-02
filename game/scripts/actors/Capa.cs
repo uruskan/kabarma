@@ -18,7 +18,22 @@ public partial class Capa : Node3D
 {
     // GDD 4: bes is basligi + silah yuvalari (Mk.I: 2). Karar 23: Insa basligi kalkti (Insa Plani esyasi).
     public enum Head { Kazma, Bicme, Toprak, Sulama, Cekim, Tirpan, Civi, Alev, Havan, Ark, Tohum, Ayaz, Yercekimi, MayaTopu } // 7-13: kusam (M4), Capa.Heads4.cs
-    public static string[] HeadNames => System.Linq.Enumerable.Range(0, 14).Select(i => Loc.T($"capa.head_{i}")).ToArray(); // M6 dil: capa.head_0..13
+    static string[] _headNames;
+    static bool _headNamesWired;
+    public static string[] HeadNames
+    {
+        get
+        {
+            if (!_headNamesWired) { _headNamesWired = true; Loc.Changed += () => _headNames = null; }
+            if (_headNames == null)
+            {
+                var a = new string[14];
+                for (int i = 0; i < 14; i++) a[i] = Loc.T($"capa.head_{i}"); // M6 dil: capa.head_0..13
+                _headNames = a;
+            }
+            return _headNames;
+        }
+    }
     public static readonly Color[] HeadColors = { Palette.Warning, Palette.Plant.Lerp(Palette.Warning, 0.3f), Palette.Wood.Lerp(Palette.Warning, 0.4f), new("8CC8E8"), Palette.MayaViolet, Palette.MayaTeal, Palette.OffWhite, Palette.Warning, new("3A3A3A"), new("BFE6F5"), new("D9C089"), new("8CC8E8"), Palette.MayaViolet, Palette.MayaViolet };
     public static bool IsWeapon(Head h) => h >= Head.Tirpan;
 
