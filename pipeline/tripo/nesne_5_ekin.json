@@ -1,6 +1,6 @@
 {
   "group": "5 ekinler (olgun evre; oteki evreler olcekle)",
-  "priority": 50,
+  "priority": 36,
   "_not": "Her ekinden olgun evre tek model. FarmView evreleri olcekle verir (0.15 -> 1.0) ve kabarmayi Swellable ile cizer. Bitki tek basina, toprak ve saksi yok.",
   "assets": [
     { "id": "ekin_wheat", "parts": [ { "part": "model", "prompt": "A single mature wheat plant clump, about 0.7 m tall: a tight bunch of thick golden wheat stalks with plump heavy grain heads, a few broad green-gold leaves at the base. Isolated plant only, no soil, no pot." } ] },
@@ -26,6 +26,6 @@
     { "id": "ekin_ice_grape", "parts": [ { "part": "model", "prompt": "A single ice grape vine on a short thick wooden stake, about 0.7 m tall: broad green leaves and heavy clusters of translucent pale icy blue grapes. Isolated plant only, no soil." } ] },
     { "id": "ekin_maya_flower", "parts": [ { "part": "model", "prompt": "A single leaven flower plant, about 0.7 m tall: a thick stem with broad leaves and one large bulbous flower like a puffy dough bud with soft violet glowing petals. Isolated plant only, no soil, no pot." } ] },
     { "id": "ekin_leaven_mushroom", "parts": [ { "part": "model", "prompt": "A cluster of leaven mushrooms, about 0.55 m tall: three plump puffy mushrooms with doughy cream caps speckled with soft violet glowing spots and thick stems. Isolated, no soil." } ] },
-    { "id": "korkuluk", "priority": 51, "parts": [ { "part": "model", "prompt": "Farm scarecrow, about 0.9 m wide and 1.8 m tall: a thick wooden cross post with a burlap sack head with a stitched face, a straw hat, an old patched blue shirt, straw poking from the sleeves." } ] }
+    { "id": "korkuluk", "priority": 37, "parts": [ { "part": "model", "prompt": "Farm scarecrow, about 0.9 m wide and 1.8 m tall: a thick wooden cross post with a burlap sack head with a stitched face, a straw hat, an old patched blue shirt, straw poking from the sleeves." } ] }
   ]
 }

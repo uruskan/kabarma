@@ -95,7 +95,7 @@ public static class CosmeticView
                 break;
             case "director": Part(n, Cyl(0.30f, 0.02f), new Vector3(0, 0.30f, 0), c1); Part(n, Cyl(0.15f, 0.24f), new Vector3(0, 0.42f, 0), c1); Part(n, Cyl(0.155f, 0.04f), new Vector3(0, 0.34f, 0), c2); break;
         }
-        NesneModels.Upgrade(n, "kask_" + def.Id, 0f); // nesne akisi: Tripo kaski (bas kemigi +X on), yer tutucunun kutusuna
+        NesneModels.Upgrade(n, def.Id.StartsWith("kask_") ? def.Id : "kask_" + def.Id, 0f); // nesne akisi: Tripo kaski (bas kemigi +X on), yer tutucunun kutusuna
     }
 
     // ---------------- canta kutusu ----------------

@@ -22,7 +22,8 @@ LEDGER = os.path.join(ROOT, "pipeline", "tripo", "ledger_nesne.jsonl")
 ASSETS = os.path.join(ROOT, "game", "data", "assets.json")
 PROG = os.path.join(ROOT, "progress", "varlik", "nesne")
 BODY_PARTS = ("model", "body", "base", "frame")
-TRIS = {"makine": 12000, "arac": 16000, "esya_kaya": 4500}
+TRIS = {"makine": 12000, "arac": 16000, "agac": 7000, "esya_kaya": 4500}
+TEX_1K = ("makine", "arac", "agac")
 
 
 def jl(path):
@@ -58,14 +59,40 @@ def klass(asset, man, pl):
     if man.get("class"):
         return man["class"]
     g = man.get("_group", "")
-    if asset.startswith("teker_") or g.startswith("2") and asset not in ("cekirge", "traktor", "kamyon", "bicerdover", "hava_yastikli", "zeplin"):
+    if asset.startswith("teker_") or (g.startswith("2") and asset not in ("cekirge", "traktor", "kamyon", "bicerdover", "hava_yastikli", "zeplin")):
         return "esya_kaya"
     if g.startswith("2"):
         return "arac"
+    if asset.endswith(("_agac", "_koknar")) or asset == "kanyon_mesa":
+        return "agac"
     p = pl.get(asset, {})
     if p.get("station") or "kule" in asset or asset == "ark_bobini" or p.get("radius", 0) >= 1.0:
         return "makine"
     return "esya_kaya"
+
+
+def defter_meta(gen_id, rows):
+    """Defterden gercek Tripo model adini, kredi toplamini (submitted+done) ve gorev adresini okur."""
+    rel = [r for r in rows if r.get("id") in (gen_id, gen_id + "/export")]
+    models = [r.get("model") for r in rel if r.get("model") and r.get("model") != "?"]
+    seen_cr = {}
+    for r in rel:
+        cr = r.get("credits") or 0
+        if cr:
+            k = (r.get("id"), r.get("status"))
+            seen_cr[k] = max(seen_cr.get(k, 0), cr)
+    credits = sum(seen_cr.values())
+    url = next((r.get("url") for r in rel if r.get("url")), "")
+    if gen_id.endswith("/segment"):
+        body_id = gen_id[:-len("/segment")] + "/body"
+        bm, bc, burl = defter_meta(body_id, rows)
+        credits += bc
+        if not models and bm:
+            models = [bm]
+        if not url:
+            url = burl
+    model = models[-1] if models else ("H3.1" if credits == 55 else "H3.5")
+    return model, credits, url
 
 
 def out_name(asset, part):
@@ -88,9 +115,10 @@ def raw_file(gen_id, rows):
     return cand[0] if cand else None
 
 
-def append_asset_row(name, asset, man, k, rep, credits):
+def append_asset_row(name, asset, man, k, rep, credits, model="H3.5", part="model", task_id="", update=False):
     txt = open(ASSETS, encoding="utf-8").read()
-    if f'"id": "{name}"' in txt or f'"id":"{name}"' in txt:
+    exists = f'"id": "{name}"' in txt or f'"id":"{name}"' in txt
+    if exists and not update:
         return
     checks = rep.get("checks", {}) if isinstance(rep, dict) else {}
     names = {1: ("doku", "1_texture"), 2: ("poligon", "2_polygon"), 3: ("kalinlik", "3_thickness"), 4: ("butunluk", "4_integrity"),
@@ -101,20 +129,31 @@ def append_asset_row(name, asset, man, k, rep, credits):
         val = {2: f"{c.get('value')} / {c.get('budget')} ucgen", 3: f"cubuk alani {c.get('thin_share')} (izin {c.get('allowed_share')})"}.get(i, "")
         crit.append({"id": i, "name": cn, "pass": c.get("pass") if key else None, "value": val,
                      **({"score": None} if i >= 6 else {}), "note": "" if key else "sahibin onayini bekliyor"})
+    seg_note = " (segment)" if part == "segment" else ""
     row = {
         "id": name, "criteria": crit, "name": man.get("note", asset), "goldenClass": "", "stream": "nesne", "inGame": True,
         "usedBy": "NesneModels.cs (yer tutucunun kutusuna sigdirilir)", "status": "yer_tutucu",
         "statusNote": "Tripo web (Tripossible); olcut 6-8 sahibin onayini bekliyor", "ownerApproved": False,
-        "source": {"pool": "tripo_web", "service": "Tripo web H3.1 -> pipeline/nesne_process.py (clean_asset.py)", "credits": credits,
-                   "retries": 0, "taskId": "", "date": datetime.date.today().isoformat()},
+        "source": {"pool": "tripo_web", "service": f"Tripo web {model}{seg_note} -> pipeline/nesne_process.py (clean_asset.py)", "credits": credits,
+                   "retries": 0, "taskId": task_id, "date": datetime.date.today().isoformat()},
         "license": "Tripo web (sahibin hesabi; uretilen varlik sahibin) (pipeline/licenses.md, nesne)",
         "model": f"res://assets/models/nesne/{asset}/{name}.glb", "budgetClass": k, "forward": "+X",
         "tris": rep.get("tris") if isinstance(rep, dict) else None,
     }
+    line = json.dumps(row, ensure_ascii=False)
+    if exists:
+        lines = txt.splitlines(keepends=True)
+        for idx, ln in enumerate(lines):
+            if (f'"id": "{name}"' in ln or f'"id":"{name}"' in ln) and '"stream": "nesne"' in ln:
+                tail = ",\n" if ln.rstrip().endswith(",") else "\n"
+                lines[idx] = "    " + line + tail
+                open(ASSETS, "w", encoding="utf-8", newline="\n").write("".join(lines))
+                return
+        return
     i = txt.rstrip().rfind("]")
     head = txt[:i].rstrip()
     sep = "," if not head.endswith("[") else ""
-    txt = head + sep + "\n    " + json.dumps(row, ensure_ascii=False) + "\n  " + txt[i:]
+    txt = head + sep + "\n    " + line + "\n  " + txt[i:]
     open(ASSETS, "w", encoding="utf-8", newline="\n").write(txt)
 
 
@@ -162,29 +201,30 @@ def process(gen_id, rows, man, pl, force):
     m = man.get(asset, {})
     k = klass(asset, m, pl)
     tgt = m.get("target", {})
-    height = tgt.get("height") or 1.0
+    height = tgt.get("height") or tgt.get("diameter") or 1.0
     os.makedirs(os.path.dirname(out), exist_ok=True)
     rdir = os.path.join(URETIM, "hat", "nesne", "render", name)  # gorseller F:'de (C: dar; repoya girmez)
     log = os.path.join(URETIM, "hat", "nesne", "log", name + ".log")
     os.makedirs(os.path.dirname(log), exist_ok=True)
     cmd = [BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", os.path.join(ROOT, "pipeline", "clean_asset.py"), "--",
            "--in", raw, "--out", out, "--name", name, "--label", m.get("note", asset), "--height", str(height),
-           "--tris", str(TRIS[k]), "--class", k, "--keep_texture", "--tex_size", "1024" if k in ("makine", "arac") else "512", "--renders", rdir, "--forward", "+X"] + (["--parts"] if part == "segment" else [])
+           "--tris", str(TRIS[k]), "--class", k, "--keep_texture", "--tex_size", "1024" if k in TEX_1K else "512",
+           "--lods", "", "--renders", rdir, "--forward", "+X"] + (["--parts"] if part == "segment" else [])
     with open(log, "w", encoding="utf-8") as fh:
         rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0))  # makine duyarli kalsin
     if rc != 0 or not os.path.exists(out):
         return f"HATA (rc={rc}, {log})"
     with LOCK:  # --jobs: Blender paralel, dosya yazimlari (assets.json, defter kopyasi) sirayla
-        return finish(out, gen_id, rows, name, asset, m, k)
+        return finish(out, gen_id, rows, name, asset, part, m, k, update=force)
 
 
-def finish(out, gen_id, rows, name, asset, m, k):
+def finish(out, gen_id, rows, name, asset, part, m, k, update=False):
     slim(out)
     rep_path = os.path.splitext(out)[0] + ".report.json"
     rep = json.load(open(rep_path, encoding="utf-8")) if os.path.exists(rep_path) else {}
-    credits = sum(r.get("credits", 0) or 0 for r in rows if r.get("id") == gen_id and r.get("status") == "done")
+    model, credits, url = defter_meta(gen_id, rows)
     copy_ledger(gen_id, rows)
-    append_asset_row(name, asset, m, k, rep, credits)
+    append_asset_row(name, asset, m, k, rep, credits, model=model, part=part, task_id=url, update=update)
     checks = rep.get("checks", {})
     bad = [c for c, v in checks.items() if isinstance(v, dict) and v.get("pass") is False]
     return "ok" + (f" (kalan olcut: {', '.join(bad)})" if bad else "")
@@ -201,14 +241,19 @@ def main(argv):
             st = "islendi" if os.path.exists(os.path.join(OUT, asset, out_name(asset, part) + ".glb")) else ("bitti" if q in done else "kuyrukta")
             print(f"{st:9} {q}")
         return
-    if "--rows" in argv:  # yalniz assets.json satirlarini islenmis ciktilardan yaz (Blender yok)
+    if "--rows" in argv:  # yalniz assets.json satirlarini islenmis ciktilardan yaz/guncelle (Blender yok)
+        upd = "--update" in argv
         for q in queued:
             asset, part = q.split("/")[1:3]
+            if part in BODY_PARTS and f"nesne/{asset}/segment" in done:
+                continue
             out = os.path.join(OUT, asset, out_name(asset, part) + ".glb")
             rp = os.path.splitext(out)[0] + ".report.json"
             if os.path.exists(out) and os.path.exists(rp):
                 m = man.get(asset, {})
-                append_asset_row(out_name(asset, part), asset, m, klass(asset, m, pl), json.load(open(rp, encoding="utf-8")), 55)
+                model, credits, url = defter_meta(q, rows)
+                append_asset_row(out_name(asset, part), asset, m, klass(asset, m, pl), json.load(open(rp, encoding="utf-8")),
+                                 credits, model=model, part=part, task_id=url, update=upd)
         return
     jobs = next((int(a.split("=")[1]) for a in argv if a.startswith("--jobs=")), 1)  # paralel Blender sayisi (makine: en cok 2)
     only = {a for a in argv if not a.startswith("--")}
@@ -222,8 +267,8 @@ def main(argv):
         part = q.split("/")[2]
         seg = f"nesne/{asset}/segment"
         if part in BODY_PARTS and seg in queued:
-            if not only:
-                continue  # parcali govde gelecek; duz govde yalniz elle istenirse (onizleme)
+            if seg in done or not only:
+                continue  # parcali govde hazir ya da kuyrukta; duz govde yalniz segment henuz yokken ve elle istenirse
         todo.append(q)
 
     def one(q):
