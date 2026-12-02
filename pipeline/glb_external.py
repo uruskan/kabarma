@@ -51,10 +51,11 @@ def externalize(path):
         bv = views[im["bufferView"]]
         o = bv.get("byteOffset", 0)
         data = binc[o:o + bv["byteLength"]]
-        name = f"{stem}_{im.get('name') or i}{EXT.get(im.get('mimeType'), '.png')}"
+        mime = im.get("mimeType") or "image/png"
+        name = f"{stem}_{im.get('name') or i}{EXT.get(mime, '.png')}"
         open(os.path.join(d, name), "wb").write(data)
         drop.add(im.pop("bufferView"))
-        im.pop("mimeType", None)
+        im["mimeType"] = mime
         im["uri"] = name
     # Kalan bufferView'leri yeni ikili parcaya sikistir, dizinleri yeniden esle.
     remap, nviews, nbin = {}, [], bytearray()

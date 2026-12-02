@@ -173,11 +173,11 @@ bpy.ops.export_scene.gltf(filepath=os.path.abspath(outp), export_format="GLB", e
 '''
 
 
-def run_clean(inp, outp, asset, tris, klass):
+def run_clean(inp, outp, asset, tris, klass, tex_size=1024):
     r = subprocess.run([
         BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", "pipeline/clean_asset.py", "--",
         "--in", inp, "--out", outp, "--name", asset, "--height", "1.0", "--tris", str(tris),
-        "--class", klass, "--keep_texture", "--lods=", "--tex_size", "1024",
+        "--class", klass, "--keep_texture", "--lods=", "--tex_size", str(tex_size), "--repair_passes", "12",
     ], cwd=ROOT)
     if r.returncode != 0:
         raise SystemExit(f"clean fail: {asset}")
@@ -185,7 +185,7 @@ def run_clean(inp, outp, asset, tris, klass):
     return json.load(open(rep_path, encoding="utf-8")), rep_path
 
 
-def process(asset, tris, klass):
+def process(asset, tris, klass, tex_size=1024):
     raw = os.path.join(TRIPO_ROOT, asset, f"canli__{asset}__export.glb")
     if not os.path.exists(raw):
         raise SystemExit(f"ham GLB yok: {raw}")
@@ -196,30 +196,34 @@ def process(asset, tris, klass):
     tmp = tempfile.mkdtemp(prefix=f"thicken_{asset}_")
     try:
         base_glb = os.path.join(tmp, f"{asset}_base.glb")
-        base_rep, base_rep_path = run_clean(raw, base_glb, asset, tris, klass)
+        base_rep, base_rep_path = run_clean(raw, base_glb, asset, tris, klass, tex_size)
         b_thin = base_rep["checks"]["3_thickness"]["thin_share"]
         b_int = base_rep["checks"]["4_integrity"]["pass"]
         print(f"=== {asset} BASELINE: thin={b_thin} integrity={b_int} pass_scripted={base_rep['pass_scripted']} ===")
 
-        script = os.path.join(tmp, "thicken.py")
-        thick_glb = os.path.join(tmp, f"{asset}_thick.glb")
-        final_glb = os.path.join(tmp, f"{asset}_final.glb")
-        open(script, "w", encoding="utf-8").write(BLENDER_CODE)
-        r = subprocess.run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", script, "--", base_glb, thick_glb, "8"], cwd=ROOT)
-        if r.returncode != 0:
-            raise SystemExit(f"thicken fail: {asset}")
-        fin_rep, fin_rep_path = run_clean(thick_glb, final_glb, asset, tris, klass)
-        c = fin_rep["checks"]
-        ok_core = c["1_texture"]["pass"] and c["2_polygon"]["pass"] and c["4_integrity"]["pass"] and c["5_scale_axis"]["pass"]
-        f_thin = c["3_thickness"]["thin_share"]
-        print(f"=== {asset} THICKENED: thin={f_thin} (was {b_thin}) ok_core={ok_core} pass_scripted={fin_rep['pass_scripted']} ===")
-
-        if ok_core and f_thin < b_thin:
-            chosen_glb, chosen_rep = final_glb, fin_rep_path
-            print(f"==> {asset}: ACCEPTED thickened mesh (thin {b_thin} -> {f_thin})")
-        else:
+        if base_rep["pass_scripted"]:
             chosen_glb, chosen_rep = base_glb, base_rep_path
-            print(f"==> {asset}: KEPT clean baseline (ok_core={ok_core}, thin {b_thin} -> {f_thin})")
+            print(f"==> {asset}: BASELINE ALREADY PASSES ALL 5 CHECKS (thin={b_thin})")
+        else:
+            script = os.path.join(tmp, "thicken.py")
+            thick_glb = os.path.join(tmp, f"{asset}_thick.glb")
+            final_glb = os.path.join(tmp, f"{asset}_final.glb")
+            open(script, "w", encoding="utf-8").write(BLENDER_CODE)
+            r = subprocess.run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", script, "--", base_glb, thick_glb, "8"], cwd=ROOT)
+            if r.returncode != 0:
+                raise SystemExit(f"thicken fail: {asset}")
+            fin_rep, fin_rep_path = run_clean(thick_glb, final_glb, asset, tris, klass, tex_size)
+            c = fin_rep["checks"]
+            ok_core = c["1_texture"]["pass"] and c["2_polygon"]["pass"] and c["4_integrity"]["pass"] and c["5_scale_axis"]["pass"]
+            f_thin = c["3_thickness"]["thin_share"]
+            print(f"=== {asset} THICKENED: thin={f_thin} (was {b_thin}) ok_core={ok_core} pass_scripted={fin_rep['pass_scripted']} ===")
+
+            if ok_core and (f_thin < b_thin or not b_int):
+                chosen_glb, chosen_rep = final_glb, fin_rep_path
+                print(f"==> {asset}: ACCEPTED thickened mesh (thin {b_thin} -> {f_thin})")
+            else:
+                chosen_glb, chosen_rep = base_glb, base_rep_path
+                print(f"==> {asset}: KEPT clean baseline (ok_core={ok_core}, thin {b_thin} -> {f_thin})")
 
         shutil.copy2(chosen_glb, dst_glb)
         rep = json.load(open(chosen_rep, encoding="utf-8"))
@@ -234,9 +238,13 @@ def process(asset, tris, klass):
 
 
 SPECS = {
-    "ciyan_bas": (8000, "orta_yaratik"),
-    "ciyan_bogum": (4000, "kucuk_yaratik"),
-    "tosunu_buzul": (6000, "orta_yaratik"),
+    "ciyan_bas": (8000, "orta_yaratik", 1024),
+    "ciyan_bogum": (4000, "kucuk_yaratik", 1024),
+    "tosunu_buzul": (6000, "orta_yaratik", 1024),
+    "aga_kese": (2000, "kucuk_yaratik", 512),
+    "cekirge": (600, "kucuk_yaratik", 512),
+    "suluk_surusu": (600, "kucuk_yaratik", 512),
+    "vizviz_kovan": (4000, "kucuk_yaratik", 1024),
 }
 
 if __name__ == "__main__":
@@ -244,5 +252,5 @@ if __name__ == "__main__":
     ap.add_argument("assets", nargs="+")
     a = ap.parse_args()
     for x in a.assets:
-        tris, klass = SPECS[x]
-        process(x, tris, klass)
+        tris, klass, tex_size = SPECS[x]
+        process(x, tris, klass, tex_size)

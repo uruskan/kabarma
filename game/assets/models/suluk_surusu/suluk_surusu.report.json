@@ -8,17 +8,17 @@
     "1_texture": {
       "pass": true,
       "textures": {
-        "canli__suluk_surusu__export_basecolor.jpg": [
-          1024,
-          1024
+        "canli__suluk_surusu__export_basecolor": [
+          512,
+          512
         ],
-        "canli__suluk_surusu__export_rm.jpg": [
-          1024,
-          1024
+        "canli__suluk_surusu__export_rm": [
+          512,
+          512
         ],
-        "canli__suluk_surusu__export_normal.png": [
-          1024,
-          1024
+        "canli__suluk_surusu__export_normal": [
+          512,
+          512
         ]
       },
       "base_color_maps": 1,
@@ -33,13 +33,13 @@
     },
     "3_thickness": {
       "pass": false,
-      "thin_share": 0.0485,
+      "thin_share": 0.0343,
       "allowed_share": 0.02,
-      "limit_m": 0.0645,
-      "stick_min_t_m": 0.0002,
-      "plate_share": 0.0241,
-      "faces_measured": 579,
-      "old_bbox_min_ratio": 0.643,
+      "limit_m": 0.0652,
+      "stick_min_t_m": 0.002,
+      "plate_share": 0.0823,
+      "faces_measured": 582,
+      "old_bbox_min_ratio": 0.665,
       "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
     },
     "4_integrity": {
@@ -72,8 +72,8 @@
   ],
   "dropped": [],
   "merged": {},
-  "tris_in": 1940912,
-  "welded_verts": 26129,
+  "tris_in": 582,
+  "welded_verts": 613,
   "repair_before": {
     "fan": 0,
     "boundary": 0,
@@ -97,90 +97,66 @@
     "faces": 0,
     "area_share": 0.0
   },
-  "tex_size": 1024,
+  "tex_size": 512,
   "tris": 582,
   "size_m": [
-    1.075,
-    0.691,
+    1.087,
+    0.723,
     1.0
   ],
   "parts": 1,
   "palette_direction": {
     "samples": 1500,
-    "mean_dE": 22.6,
+    "mean_dE": 21.8,
     "share": [
       {
         "color": "tones.accent_dark",
         "hex": "B85A48",
-        "share": 0.551
-      },
-      {
-        "color": "tones.wood_dark",
-        "hex": "7E5A48",
-        "share": 0.191
+        "share": 0.527
       },
       {
         "color": "altin_cayir.accent",
         "hex": "F26B3A",
-        "share": 0.165
+        "share": 0.195
+      },
+      {
+        "color": "tones.wood_dark",
+        "hex": "7E5A48",
+        "share": 0.159
       },
       {
         "color": "altin_cayir.sky_sunset",
         "hex": "F58A5B",
-        "share": 0.055
+        "share": 0.061
       },
       {
         "color": "neutral.holding_red",
         "hex": "C8372D",
-        "share": 0.031
+        "share": 0.05
       },
       {
-        "color": "neutral.dark_grey",
-        "hex": "3B3F4A",
-        "share": 0.003
+        "color": "tones.soil",
+        "hex": "81605C",
+        "share": 0.005
       }
     ]
   },
   "sockets": [],
-  "icon": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\suluk_surusu\\suluk_surusu_icon.png",
-  "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\suluk_surusu\\suluk_surusu.glb",
+  "icon": "C:\\Users\\uruskan\\AppData\\Local\\Temp\\thicken_suluk_surusu_7i8ojnke\\suluk_surusu_final_icon.png",
+  "out": "C:\\Users\\uruskan\\AppData\\Local\\Temp\\thicken_suluk_surusu_7i8ojnke\\suluk_surusu_final.glb",
   "lods": [
     {
       "level": 0,
       "tris": 582,
-      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\suluk_surusu\\suluk_surusu.glb",
-      "tex": 1024
-    },
-    {
-      "level": 1,
-      "ratio": 0.5,
-      "tris": 282,
-      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\suluk_surusu\\suluk_surusu_lod1.glb",
-      "tex": 512,
-      "census": {
-        "fan": 0,
-        "boundary": 0,
-        "wire": 0
-      }
-    },
-    {
-      "level": 2,
-      "ratio": 0.2,
-      "tris": 112,
-      "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\suluk_surusu\\suluk_surusu_lod2.glb",
-      "tex": 256,
-      "census": {
-        "fan": 0,
-        "boundary": 0,
-        "wire": 0
-      }
+      "file": "C:\\Users\\uruskan\\AppData\\Local\\Temp\\thicken_suluk_surusu_7i8ojnke\\suluk_surusu_final.glb",
+      "tex": 512
     }
   ],
   "hull": {
-    "file": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\suluk_surusu\\suluk_surusu_hull.tres",
+    "file": "C:\\Users\\uruskan\\AppData\\Local\\Temp\\thicken_suluk_surusu_7i8ojnke\\suluk_surusu_final_hull.tres",
     "points": 64,
-    "volume_m3": 0.2753,
-    "mesh_volume_m3": 0.1539,
+    "volume_m3": 0.2874,
+    "mesh_volume_m3": 0.1564,
     "note": "Godot ekseninde (Y yukari), model orijinine gore"
   },
   "pass_scripted": false
