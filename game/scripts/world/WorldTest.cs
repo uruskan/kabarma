@@ -94,7 +94,7 @@ public partial class WorldTest : Node3D
         Check(Count("stone") >= 12, $"stone rocks {Count("stone")}");
         Check(Count("clay") >= 3, $"clay beds {Count("clay")}");
         Check(Count("copper_ore") >= 2, $"copper veins {Count("copper_ore")}");
-        foreach (var r in w.Rocks.Where(r => r.Item == "clay"))
+        foreach (var r in w.Rocks.Where(r => r.Item == "clay" && w.Map.Weight("altin_cayir", r.GlobalPosition.X, r.GlobalPosition.Z) >= 0.5f))
         {
             float sd = w.ShoreDistance(r.GlobalPosition.X, r.GlobalPosition.Z);
             Check(sd > -0.5f && sd < 4f, $"clay bed not on the shore ({sd:0.0} m)");

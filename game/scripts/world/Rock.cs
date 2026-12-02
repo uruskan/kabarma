@@ -13,10 +13,14 @@ public partial class Rock : Node3D
     public string Item { get; }
     /// <summary>Model dosyasindan mi kuruldu (yoksa koddan yedek kaya).</summary>
     public bool FromModel { get; }
+    /// <summary>Dunya maden/kil/tas dugumu mu (bitince silinmez, gizlenir ve mineralRespawnDays sonra geri cikar).</summary>
+    public bool Renewable { get; set; }
+    public int MaxStones => _max;
     readonly int _max;
     readonly float _size;
     float _wear;
     Node3D _mesh;
+    CollisionShape3D _col;
     ShaderMaterial _mat;
     float _flash;
 
@@ -47,7 +51,8 @@ public partial class Rock : Node3D
         }
         var body = new StaticBody3D();
         float radius = item == "clay" ? 0.7f * size : 0.85f * size;
-        body.AddChild(new CollisionShape3D { Shape = new SphereShape3D { Radius = radius }, Position = new Vector3(0, item == "clay" ? 0.15f * size : 0.6f * size, 0) });
+        _col = new CollisionShape3D { Shape = new SphereShape3D { Radius = radius }, Position = new Vector3(0, item == "clay" ? 0.15f * size : 0.6f * size, 0) };
+        body.AddChild(_col);
         AddChild(body);
         AddToGroup("rocks");
     }
@@ -82,11 +87,35 @@ public partial class Rock : Node3D
         return got;
     }
 
+    /// <summary>Kayit/yeniden cikma/ag esitlemesi: birimi, gorunurlugu ve carpismayi tek yerde gunceller.</summary>
+    public void Restore(int stones, float wear = 0f)
+    {
+        Stones = Mathf.Clamp(stones, 0, _max);
+        _wear = wear;
+        _flash = 0f;
+        bool alive = Stones > 0;
+        if (_mesh != null)
+        {
+            _mesh.Visible = alive;
+            _mesh.Position = Vector3.Zero;
+            if (alive) _mesh.Scale = Vector3.One * (0.45f + 0.55f * Stones / (float)Mathf.Max(1, _max));
+        }
+        if (_col != null) _col.SetDeferred(CollisionShape3D.PropertyName.Disabled, !alive);
+    }
+
     public override void _Process(double delta)
     {
         if (_flash > 0) { _flash = Mathf.Max(0, _flash - (float)delta * 3f); _mat?.SetShaderParameter("flash", _flash * 0.4f); }
-        if (Stones <= 0 && _flash <= 0) QueueFree();
+        if (Stones <= 0 && _flash <= 0)
+        {
+            if (Renewable)
+            {
+                if (_mesh != null && _mesh.Visible) { _mesh.Visible = false; _mesh.Position = Vector3.Zero; }
+                if (_col != null && !_col.Disabled) _col.Disabled = true;
+            }
+            else QueueFree();
+        }
         // titreme
-        if (_flash > 0) _mesh.Position = new Vector3(Mathf.Sin(Time.GetTicksMsec() * 0.09f), 0, Mathf.Cos(Time.GetTicksMsec() * 0.11f)) * 0.04f * _flash;
+        if (_flash > 0 && _mesh != null && _mesh.Visible) _mesh.Position = new Vector3(Mathf.Sin(Time.GetTicksMsec() * 0.09f), 0, Mathf.Cos(Time.GetTicksMsec() * 0.11f)) * 0.04f * _flash;
     }
 }

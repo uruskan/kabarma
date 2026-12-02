@@ -406,7 +406,7 @@ public sealed class PowerNet
                 else if (k == "battery") n.Powered = n.StoredWh > 0;
             }
         }
-        if (World != null) Transport.Tick(this, f, World, dt);
+        if (dt > 0f && World != null) Transport.Tick(this, f, World, dt);
     }
 
     /// <summary>Sigorta Kutusu (ICERIK §12): kablosuna bagli tuketici, kutunun onceligini kullanir.</summary>

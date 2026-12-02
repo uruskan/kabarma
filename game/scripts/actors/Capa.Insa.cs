@@ -113,8 +113,8 @@ public partial class Capa
         _ghost.GlobalPosition = at;
         _ghost.Rotation = new Vector3(0, _ghostYaw, 0);
         _ghost.Visible = true;
-        // Gecerlilik: tapu icinde, tarla karelerinin, istasyonlarin ve kapsulun uzerinde degil.
-        _ghostOk = id == "ocak" ? _d.Ocak == null : _d.Ocak != null && at.DistanceTo(_d.OcakPos) <= Ocak.ClaimRadius && at.DistanceTo(_d.OcakPos) > 2.2f;
+        // Gecerlilik: tapu/saha kurali (Director.CanPlaceAt), tarla karelerinin, istasyonlarin ve kapsulun uzerinde degil.
+        _ghostOk = _d.CanPlaceAt(id, at);
         if (_ghostOk && id != "ocak")
         {
             if (_d.Stations.Any(st => st.GlobalPosition.DistanceTo(at) < 2.2f)) _ghostOk = false;

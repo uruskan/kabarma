@@ -41,9 +41,9 @@ public partial class Hud : CanvasLayer
 
     void ApplySubtitleScale()
     {
-        if (_sunaText == null) return;
+        if (!IsInstanceValid(this) || _sunaText == null || !IsInstanceValid(_sunaText)) return;
         _sunaText.AddThemeFontSizeOverride("font_size", Mathf.RoundToInt(22 * UserSettings.Current.SubtitleScale));
-        if (!UserSettings.Current.Subtitles) _suna.Visible = false;
+        if (!UserSettings.Current.Subtitles && _suna != null && IsInstanceValid(_suna)) _suna.Visible = false;
     }
 
     Label L(string text, int size, Color c, bool bold = false)

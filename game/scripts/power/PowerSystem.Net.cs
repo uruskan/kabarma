@@ -76,7 +76,7 @@ public partial class PowerSystem
         TransportCodec.Read(r, n.Transport);
         bool sameShape = n.Nodes.Count == nodes.Count && n.Nodes.OrderBy(x => x.Id).Zip(nodes, (a, b) => a.Id == b.Id && a.Def == b.Def).All(s => s);
         n.NextId = nextId;
-        if (System.Math.Abs(n.Clock - clock) > 15) n.Clock = clock;
+        n.Clock = clock; // host'un 10 sn saat dilimi kanonik olarak kabul edilir (hash esitligi)
         n.Nodes = nodes;
         n.Links = links;
         if (!sameShape) Rebuild();

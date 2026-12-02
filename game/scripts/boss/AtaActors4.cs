@@ -335,12 +335,16 @@ public partial class CiyanPasa : AtaActor
         if (_trail.Count > 400) _trail.RemoveRange(400, _trail.Count - 400);
         for (int i = 0; i < _segs.Count; i++)
         {
+            var seg = _segs[i];
+            if (!IsInstanceValid(seg)) continue;
             int idx = Mathf.Min(_trail.Count - 1, (i + 1) * 3 + 2);
             var at = _trail.Count > 0 ? _trail[idx] : pos - FaceDir * (i + 1) * 1.5f;
             if (_trail.Count < (i + 1) * 3 + 3) at = pos - FaceDir * (2.2f + i * 1.5f);
-            _segs[i].GlobalPosition = _segs[i].GlobalPosition.Lerp(D.World.Ground(at) + Vector3.Up * (0.9f + Mathf.Sin(_walkT * 5f + i) * 0.08f), Mathf.Min(1f, dt * 10f));
-            var ahead = (i == 0 ? GlobalPosition : _segs[i - 1].GlobalPosition) - _segs[i].GlobalPosition; // canli: bogum modeli onundekine bakar
-            if (ahead.X * ahead.X + ahead.Z * ahead.Z > 0.01f) _segs[i].Rotation = new Vector3(0, Mathf.Atan2(ahead.X, ahead.Z), 0);
+            seg.GlobalPosition = seg.GlobalPosition.Lerp(D.World.Ground(at) + Vector3.Up * (0.9f + Mathf.Sin(_walkT * 5f + i) * 0.08f), Mathf.Min(1f, dt * 10f));
+            Vector3 targetAhead = GlobalPosition;
+            for (int j = i - 1; j >= 0; j--) if (IsInstanceValid(_segs[j])) { targetAhead = _segs[j].GlobalPosition; break; }
+            var ahead = targetAhead - seg.GlobalPosition; // canli: bogum modeli onundekine bakar
+            if (ahead.X * ahead.X + ahead.Z * ahead.Z > 0.01f) seg.Rotation = new Vector3(0, Mathf.Atan2(ahead.X, ahead.Z), 0);
         }
         // Asama 3: mesa duvarina tirmanip ziplama
         if (Fight.Phase == 2 && Fight.ShieldT <= 0) LeapTick(dt);

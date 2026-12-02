@@ -103,14 +103,25 @@ public partial class NetSync
     void ReadRocks(NetReader r)
     {
         int n = (int)r.VarU();
+        var seen = new HashSet<int>();
         for (int k = 0; k < n; k++)
         {
             int i = (int)r.VarU(), s = (int)r.VarU();
             if (i >= _rocks.Count) continue;
+            seen.Add(i);
             var rock = _rocks[i].Rock;
-            if (!GodotObject.IsInstanceValid(rock) || rock.Stones <= s) continue;
-            rock.Mine(rock.Stones - s);
+            if (!GodotObject.IsInstanceValid(rock) || rock.Stones == s) continue;
+            if (s < rock.Stones) rock.Mine(rock.Stones - s);
+            else rock.Restore(s);
             if (rock.Stones <= 0) D.World.RemoveRock(rock);
+        }
+        // Host'ta yeniden cikan dugumler (s == Init) artik fark listesinde degil: istemcide tamir et.
+        for (int i = 0; i < _rocks.Count; i++)
+        {
+            if (seen.Contains(i)) continue;
+            var rk = _rocks[i];
+            if (GodotObject.IsInstanceValid(rk.Rock) && rk.Rock.Renewable && rk.Rock.Stones != rk.Init)
+                rk.Rock.Restore(rk.Init);
         }
     }
 
@@ -307,7 +318,11 @@ public partial class NetSync
         amount = Mathf.Clamp(amount, 0f, T.MineRate * 0.15f * Cfg.SpeedSlack);
         int got = rock.Mine(amount);
         if (got > 0) a.Bag.Add(rock.Item, got);
-        if (rock.Stones <= 0) D.World.RemoveRock(rock);
+        if (rock.Stones <= 0)
+        {
+            D.World.MarkRockDepleted(rock, D.State.Calendar.Day, D.Data.Biomes.World.MineralRespawnDays);
+            D.World.RemoveRock(rock);
+        }
     }
 
     void HostMow(NetActor a, NetReader r)
@@ -337,7 +352,7 @@ public partial class NetSync
         }
     }
 
-    bool InClaim(Vector3 p) => D.Ocak != null && Structures.InClaim(p.X - D.OcakPos.X, p.Z - D.OcakPos.Z, Ocak.ClaimRadius);
+    bool InClaim(Vector3 p) => D.Ocak != null && Structures.InClaim(p.X - D.OcakPos.X, p.Z - D.OcakPos.Z, D.ClaimRadius);
 
     int _glassStep = -1;
     double _glassNext;
@@ -475,8 +490,8 @@ public partial class NetSync
         if (def == null || a.Bag.Count(id) < 1) { Reject(a, "placeitem bag"); return; }
         if (!NetRules.InRange(a, at.X, at.Y, at.Z, Cfg.Ranges.Build)) { Reject(a, "placeitem range"); return; }
         if (!a.Cooldown(NetReq.PlaceItem, Now, Cfg.Cooldowns.Place)) { Reject(a, "placeitem cooldown"); return; }
-        // Capa.Insa.cs UpdateGhost ile ayni tapu kurali: Ocak yalniz bir tane; digerleri tapu icinde, Ocak'a cok yakin degil.
-        bool ok = id == "ocak" ? D.Ocak == null : D.Ocak != null && at.DistanceTo(D.OcakPos) <= Ocak.ClaimRadius && at.DistanceTo(D.OcakPos) > 2.2f;
+        // Capa.Insa.cs UpdateGhost ile ayni tapu/saha kurali (Director.CanPlaceAt).
+        bool ok = D.CanPlaceAt(id, at);
         if (!ok) { Reject(a, "placeitem claim"); return; }
         at = D.World.Ground(at);
         a.Bag.Remove(id, 1);
