@@ -294,10 +294,12 @@ def judge(r, data):
     if r["clipped_runs"]:
         add("KALDI", "kirpilma", f"{r['clipped_runs']} kirpilmis bolge")
     lead, tail = r["lead_silence_s"], r["tail_silence_s"]
-    if lead is not None and lead > LIMITS["lead_silence_s"][base]:
-        add("KALDI", "bas_sessizlik", f"{lead:.3f} sn > {LIMITS['lead_silence_s'][base]}")
-    if tail is not None and tail > LIMITS["tail_silence_s"][base]:
-        add("KALDI", "son_sessizlik", f"{tail:.3f} sn > {LIMITS['tail_silence_s'][base]}")
+    # Tek katmanda enstruman olcu 2'de girebilir ya da erken susabilir; toplam sessizlik layer_alignment'ta denetlenir.
+    if kind != "music_layer":
+        if lead is not None and lead > LIMITS["lead_silence_s"][base]:
+            add("KALDI", "bas_sessizlik", f"{lead:.3f} sn > {LIMITS['lead_silence_s'][base]}")
+        if tail is not None and tail > LIMITS["tail_silence_s"][base]:
+            add("KALDI", "son_sessizlik", f"{tail:.3f} sn > {LIMITS['tail_silence_s'][base]}")
     if r["loop"]:
         seam_lim = max(LIMITS["seam_level_db"], r.get("seam_ref_db") or 0.0)
         # Katmanin tek basina duzey dikisi anlamsiz (bas notasi olcu basinda calar, sonda susar); katmanlarin
@@ -387,9 +389,14 @@ def layer_alignment(results, pcms, verdicts, data, files):
             out["offsets_ms_info"][r["file"]] = off
         n = min(len(pcms[r["file"]]) for r in layers)
         total = array.array("h", (max(-32768, min(32767, sum(pcms[r["file"]][i] for r in layers))) for i in range(n)))
+        st = samples_stats(total, PCM_RATE)
         sm = seam(total, PCM_RATE)
         t = tempo(total, PCM_RATE)
-        g_out["sum"] = {**sm, "tempo_bpm": t}
+        g_out["sum"] = {**sm, "tempo_bpm": t, "lead_silence_s": st["lead_silence_s"], "tail_silence_s": st["tail_silence_s"]}
+        if st["lead_silence_s"] is not None and st["lead_silence_s"] > LIMITS["lead_silence_s"]["music"]:
+            verdicts.append((who, {"level": "KALDI", "check": "toplam_bas_sessizlik", "msg": f"toplamin bas sessizligi {st['lead_silence_s']:.3f} sn > {LIMITS['lead_silence_s']['music']}"}))
+        if st["tail_silence_s"] is not None and st["tail_silence_s"] > LIMITS["tail_silence_s"]["music"]:
+            verdicts.append((who, {"level": "KALDI", "check": "toplam_son_sessizlik", "msg": f"toplamin son sessizligi {st['tail_silence_s']:.3f} sn > {LIMITS['tail_silence_s']['music']}"}))
         lim = max(LIMITS["seam_level_db"], sm.get("seam_ref_db") or 0.0)
         if sm["seam_level_db"] is not None and sm["seam_level_db"] > lim:
             verdicts.append((who, {"level": "KALDI", "check": "toplam_dikis", "msg": f"toplamin bas/son duzey farki {sm['seam_level_db']} dB > {lim:.2f}"}))
