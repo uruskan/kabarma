@@ -8527,37 +8527,37 @@
     "file": "res://assets/audio/music/altin_cayir_gunduz.mp3",
     "volumeDb": -8.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    },
    "sis_korusu": {
     "file": "res://assets/audio/music/sis_korusu_gunduz.mp3",
     "volumeDb": -8.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    },
    "isil_sazlik": {
     "file": "res://assets/audio/music/isil_sazlik_gunduz.mp3",
     "volumeDb": -8.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    },
    "kizil_kanyon": {
     "file": "res://assets/audio/music/kizil_kanyon_gunduz.mp3",
     "volumeDb": -8.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    },
    "ayaz_yaylasi": {
     "file": "res://assets/audio/music/ayaz_yaylasi_gunduz.mp3",
     "volumeDb": -8.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    },
    "gobek": {
     "file": "res://assets/audio/music/gobek_gunduz.mp3",
     "volumeDb": -8.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    }
   },
   "night": {
@@ -8565,37 +8565,37 @@
     "file": "res://assets/audio/music/altin_cayir_gece.mp3",
     "volumeDb": -10.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    },
    "sis_korusu": {
     "file": "res://assets/audio/music/sis_korusu_gece.mp3",
     "volumeDb": -10.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    },
    "isil_sazlik": {
     "file": "res://assets/audio/music/isil_sazlik_gece.mp3",
     "volumeDb": -10.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    },
    "kizil_kanyon": {
     "file": "res://assets/audio/music/kizil_kanyon_gece.mp3",
     "volumeDb": -10.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    },
    "ayaz_yaylasi": {
     "file": "res://assets/audio/music/ayaz_yaylasi_gece.mp3",
     "volumeDb": -10.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    },
    "gobek": {
     "file": "res://assets/audio/music/gobek_gece.mp3",
     "volumeDb": -10.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    }
   },
   "ata": {
@@ -8603,37 +8603,37 @@
     "file": "res://assets/audio/music/ata_koca_pofuduk.mp3",
     "volumeDb": -6.0,
     "loop": true,
-    "placeholder": true
+    "placeholder": false
    },
    "boynuzlu_dede": {
     "file": "res://assets/audio/music/ata_boynuzlu_dede.mp3",
     "volumeDb": -6.0,
     "loop": true,
-    "placeholder": true
+    "placeholder": false
    },
    "kurbaga_aga": {
     "file": "res://assets/audio/music/ata_kurbaga_aga.mp3",
     "volumeDb": -6.0,
     "loop": true,
-    "placeholder": true
+    "placeholder": false
    },
    "ciyan_pasa": {
     "file": "res://assets/audio/music/ata_ciyan_pasa.mp3",
     "volumeDb": -6.0,
     "loop": true,
-    "placeholder": true
+    "placeholder": false
    },
    "buz_tosunu": {
     "file": "res://assets/audio/music/ata_buz_tosunu.mp3",
     "volumeDb": -6.0,
     "loop": true,
-    "placeholder": true
+    "placeholder": false
    },
    "ana_maya": {
     "file": "res://assets/audio/music/ata_ana_maya.mp3",
     "volumeDb": -6.0,
     "loop": true,
-    "placeholder": true
+    "placeholder": false
    }
   },
   "special": {
@@ -8641,19 +8641,19 @@
     "file": "res://assets/audio/music/azman.mp3",
     "volumeDb": -6.0,
     "loop": true,
-    "placeholder": true
+    "placeholder": false
    },
    "holding_baskin": {
     "file": "res://assets/audio/music/holding_baskin.mp3",
     "volumeDb": -6.0,
     "loop": true,
-    "placeholder": true
+    "placeholder": false
    },
    "kucuk_kabarma": {
     "file": "res://assets/audio/music/kucuk_kabarma.mp3",
     "volumeDb": -6.0,
     "loop": true,
-    "placeholder": true
+    "placeholder": false
    }
   },
   "stingers": {
@@ -8713,11 +8713,11 @@
       "volumeDb": -6.0
      }
     ],
-    "placeholder": true
+    "placeholder": false
    },
    {
     "id": "kabarma_set3",
-    "bpm": 120,
+    "bpm": 119.9,
     "beatsPerBar": 4,
     "layers": [
      {
@@ -8733,7 +8733,7 @@
       "volumeDb": -6.0
      }
     ],
-    "placeholder": true
+    "placeholder": false
    }
   ],
   "radio": [
@@ -8778,19 +8778,19 @@
    "file": "res://assets/audio/music/us_temasi.mp3",
    "volumeDb": -8.0,
    "loop": false,
-   "placeholder": true
+   "placeholder": false
   },
   "menu": {
    "file": "res://assets/audio/music/menu.mp3",
    "volumeDb": -8.0,
    "loop": true,
-   "placeholder": true
+   "placeholder": false
   },
   "dawn": {
    "file": "res://assets/audio/music/safak_rapor.mp3",
    "volumeDb": -8.0,
    "loop": false,
-   "placeholder": true
+   "placeholder": false
   }
  },
  "voiceKeys": {

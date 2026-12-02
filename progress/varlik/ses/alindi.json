@@ -6068,5 +6068,191 @@
   ],
   "time": "2026-12-02T01:20:46Z",
   "credits": 28
+ },
+ "ses/muzik_altin_cayir_gece/music": {
+  "files": [
+   "game/assets/audio/music/altin_cayir_gece.mp3"
+  ],
+  "time": "2026-12-02T01:43:39Z",
+  "credits": 2250
+ },
+ "ses/muzik_altin_cayir_gunduz/music": {
+  "files": [
+   "game/assets/audio/music/altin_cayir_gunduz.mp3"
+  ],
+  "time": "2026-12-02T01:43:39Z",
+  "credits": 2250
+ },
+ "ses/muzik_ata_boynuzlu_dede/music": {
+  "files": [
+   "game/assets/audio/music/ata_boynuzlu_dede.mp3"
+  ],
+  "time": "2026-12-02T01:53:20Z",
+  "credits": 1736
+ },
+ "ses/muzik_ata_koca_pofuduk/music": {
+  "files": [
+   "game/assets/audio/music/ata_koca_pofuduk.mp3"
+  ],
+  "time": "2026-12-02T01:53:20Z",
+  "credits": 1736
+ },
+ "ses/muzik_ata_kurbaga_aga/music": {
+  "files": [
+   "game/assets/audio/music/ata_kurbaga_aga.mp3"
+  ],
+  "time": "2026-12-02T01:53:20Z",
+  "credits": 1736
+ },
+ "ses/muzik_ayaz_yaylasi_gece/music": {
+  "files": [
+   "game/assets/audio/music/ayaz_yaylasi_gece.mp3"
+  ],
+  "time": "2026-12-02T01:48:43Z",
+  "credits": 2250
+ },
+ "ses/muzik_ayaz_yaylasi_gunduz/music": {
+  "files": [
+   "game/assets/audio/music/ayaz_yaylasi_gunduz.mp3"
+  ],
+  "time": "2026-12-02T01:48:43Z",
+  "credits": 2250
+ },
+ "ses/muzik_gobek_gece/music": {
+  "files": [
+   "game/assets/audio/music/gobek_gece.mp3"
+  ],
+  "time": "2026-12-02T01:48:43Z",
+  "credits": 2250
+ },
+ "ses/muzik_gobek_gunduz/music": {
+  "files": [
+   "game/assets/audio/music/gobek_gunduz.mp3"
+  ],
+  "time": "2026-12-02T01:48:43Z",
+  "credits": 2250
+ },
+ "ses/muzik_isil_sazlik_gece/music": {
+  "files": [
+   "game/assets/audio/music/isil_sazlik_gece.mp3"
+  ],
+  "time": "2026-12-02T01:43:39Z",
+  "credits": 2250
+ },
+ "ses/muzik_isil_sazlik_gunduz/music": {
+  "files": [
+   "game/assets/audio/music/isil_sazlik_gunduz.mp3"
+  ],
+  "time": "2026-12-02T01:43:39Z",
+  "credits": 2250
+ },
+ "ses/muzik_kabarma_set3/music": {
+  "files": [
+   "game/assets/audio/music/kabarma_set3_1.mp3",
+   "game/assets/audio/music/kabarma_set3_2.mp3",
+   "game/assets/audio/music/kabarma_set3_3.mp3"
+  ],
+  "time": "2026-12-02T01:53:20Z",
+  "credits": 1736
+ },
+ "ses/muzik_kizil_kanyon_gece/music": {
+  "files": [
+   "game/assets/audio/music/kizil_kanyon_gece.mp3"
+  ],
+  "time": "2026-12-02T01:48:43Z",
+  "credits": 2250
+ },
+ "ses/muzik_kizil_kanyon_gunduz/music": {
+  "files": [
+   "game/assets/audio/music/kizil_kanyon_gunduz.mp3"
+  ],
+  "time": "2026-12-02T01:48:43Z",
+  "credits": 2250
+ },
+ "ses/muzik_menu/music": {
+  "files": [
+   "game/assets/audio/music/menu.mp3"
+  ],
+  "time": "2026-12-02T01:53:20Z",
+  "credits": 1736
+ },
+ "ses/muzik_safak_rapor/music": {
+  "files": [
+   "game/assets/audio/music/safak_rapor.mp3"
+  ],
+  "time": "2026-12-02T01:53:20Z",
+  "credits": 1736
+ },
+ "ses/muzik_sis_korusu_gece/music": {
+  "files": [
+   "game/assets/audio/music/sis_korusu_gece.mp3"
+  ],
+  "time": "2026-12-02T01:43:39Z",
+  "credits": 2250
+ },
+ "ses/muzik_sis_korusu_gunduz/music": {
+  "files": [
+   "game/assets/audio/music/sis_korusu_gunduz.mp3"
+  ],
+  "time": "2026-12-02T01:43:39Z",
+  "credits": 2250
+ },
+ "ses/muzik_us_temasi/music": {
+  "files": [
+   "game/assets/audio/music/us_temasi.mp3"
+  ],
+  "time": "2026-12-02T01:48:43Z",
+  "credits": 2250
+ },
+ "ses/muzik_ata_ana_maya/music": {
+  "files": [
+   "game/assets/audio/music/ata_ana_maya.mp3"
+  ],
+  "time": "2026-12-02T01:57:11Z",
+  "credits": 1575
+ },
+ "ses/muzik_ata_buz_tosunu/music": {
+  "files": [
+   "game/assets/audio/music/ata_buz_tosunu.mp3"
+  ],
+  "time": "2026-12-02T01:57:11Z",
+  "credits": 1575
+ },
+ "ses/muzik_ata_ciyan_pasa/music": {
+  "files": [
+   "game/assets/audio/music/ata_ciyan_pasa.mp3"
+  ],
+  "time": "2026-12-02T01:57:11Z",
+  "credits": 1575
+ },
+ "ses/muzik_azman/music": {
+  "files": [
+   "game/assets/audio/music/azman.mp3"
+  ],
+  "time": "2026-12-02T01:57:11Z",
+  "credits": 1575
+ },
+ "ses/muzik_holding_baskin/music": {
+  "files": [
+   "game/assets/audio/music/holding_baskin.mp3"
+  ],
+  "time": "2026-12-02T01:57:11Z",
+  "credits": 1575
+ },
+ "ses/muzik_kabarma_set2/music": {
+  "files": [
+   "game/assets/audio/music/kabarma_set2_1.mp3",
+   "game/assets/audio/music/kabarma_set2_2.mp3",
+   "game/assets/audio/music/kabarma_set2_3.mp3"
+  ],
+  "time": "2026-12-02T01:53:20Z",
+  "credits": 1736
+ },
+ "ses/muzik_kucuk_kabarma/music": {
+  "files": [
+   "game/assets/audio/music/kucuk_kabarma.mp3"
+  ],
+  "time": "2026-12-02T01:57:11Z",
+  "credits": 1575
  }
 }
