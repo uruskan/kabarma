@@ -88,6 +88,7 @@ public partial class AudioTest : Node
         await Wait(0.2);
         Check(m.DayLoaded, "gunduz muzigi yuklenmedi (.godot/imported eksik olabilir)");
         Check(m.LayersLoaded == a.Music.Kabarma.Layers.Count, $"Kabarma katmanlari eksik: {m.LayersLoaded}/{a.Music.Kabarma.Layers.Count}");
+        Check(m.KabarmaSetsAvailable == 3, $"3 Kabarma seti hazir olmali: {m.KabarmaSetsAvailable}/3");
         Check(m.Current == MusicDirector.State.Day, $"acilista Gunduz bekleniyordu: {m.Current}");
         target = MusicDirector.State.Kabarma;
         night = new MusicDirector.NightInfo(-1, waves, g.Min, g.Min, g.Max);
@@ -157,7 +158,7 @@ public partial class AudioTest : Node
         Check(Mathf.Abs(Sfx.DuckLevel) < 0.1f, "kisma geri gelmedi");
 
         string ok = _fails.Count == 0 ? "ok" : "fail";
-        GD.Print($"AUDIO RESULT {ok} sounds={a.Sounds.Count} playable={playable} variant_files={files} full={fullPlayable}/{a.Full.Count} buses={a.Buses.Count} layers_loaded={m.LayersLoaded}/{a.Music.Kabarma.Layers.Count} day_music={(m.DayLoaded ? "yes" : "no")} voices={voiceOk}/{voiceTotal}"
+        GD.Print($"AUDIO RESULT {ok} sounds={a.Sounds.Count} playable={playable} variant_files={files} full={fullPlayable}/{a.Full.Count} buses={a.Buses.Count} layers_loaded={m.LayersLoaded}/{a.Music.Kabarma.Layers.Count} kabarma_sets={m.KabarmaSetsAvailable} day_music={(m.DayLoaded ? "yes" : "no")} voices={voiceOk}/{voiceTotal}"
                  + (_fails.Count > 0 ? " :: " + string.Join("; ", _fails) : ""));
         // Calan sesler durmadan cikilirsa Godot cikista AudioStreamPlayback sizintisi yazar (Sfx.StopAll).
         Sfx.StopAll(GetTree().Root);

@@ -292,14 +292,20 @@ def ingest_kabarma_set(jid, stem, files, dest, data, ses, results):
                 if res.returncode == 0 and tr.exists() and tr.stat().st_size > 0:
                     master = tr
                     r0, _ = qc.check_file(master, data, [])
-        if qc.seam_failed(r0):
-            for xf_s in (0.5, 0.35, 0.75, 0.25):
-                xf = work / f"{stem}_xf.mp3"
+        need_xf = qc.seam_failed(r0) or (r0.get("seam_level_db") or 0.0) > qc.LIMITS["seam_level_db"]
+        if need_xf:
+            best_xf, best_score = None, (1, 1e9)
+            for idx_x, xf_s in enumerate((0.5, 0.35, 0.75, 0.25, 1.0)):
+                xf = work / f"{stem}_xf_{idx_x}.mp3"
                 if qc.loop_xfade(master, xf, xfade_s=xf_s):
                     rx, _ = qc.check_file(xf, data, [])
-                    if not qc.seam_failed(rx) or xf_s == 0.25:
-                        master = xf
+                    score = (1 if qc.seam_failed(rx) else 0, rx.get("seam_level_db") if rx.get("seam_level_db") is not None else 999.0)
+                    if score < best_score:
+                        best_score, best_xf = score, xf
+                    if score[0] == 0 and score[1] <= qc.LIMITS["seam_level_db"]:
                         break
+            if best_xf is not None:
+                master = best_xf
         split_complementary_layers(master, outs)
 
     # Gercek tempoyu olc ve ses.json kabarmaSets'e yaz ki MusicDirector vurus hizasini tam tutsun.
