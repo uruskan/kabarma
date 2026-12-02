@@ -5,3 +5,18 @@ settings.language_note,"Çeviri gözden geçirilmedi: hata görürsen bildir.","
 menu.rivalry_off,Çekişme dünyası: kapalı,Rivalry world: off,Rivalitätswelt: aus,Monde rival : désactivé,Mundo de rivalidad: desactivado,Mundo de rivalidade: desligado,Мир соперничества: выкл.,对抗世界：关,対立ワールド: オフ,경쟁 월드: 꺼짐
 menu.rivalry_n,Çekişme dünyası: {0} takım,Rivalry world: {0} teams,Rivalitätswelt: {0} Teams,Monde rival : {0} équipes,Mundo de rivalidad: {0} equipos,Mundo de rivalidade: {0} equipes,Мир соперничества: команд — {0},对抗世界：{0} 支队伍,対立ワールド: {0} チーム,경쟁 월드: {0}팀
 rivalry.grab_rival,Rakibin ürünü: yalnız gece yağmalanır,Rival's crop: can only be looted at night,Ernte des Rivalen: nur nachts plünderbar,Récolte du rival : pillable seulement la nuit,Cultivo del rival: solo se saquea de noche,Colheita do rival: só pode ser saqueada à noite,Урожай соперника: грабить можно только ночью,对手的作物：只能在夜间掠夺,ライバルの作物: 夜間のみ略奪できます,경쟁자의 작물: 밤에만 약탈할 수 있습니다
+input.kb.mouse_left,Sol tık,Left Click,Linksklick,Clic gauche,Clic izq.,Clique esq.,ЛКМ,左键,左クリック,좌클릭
+input.kb.mouse_right,Sağ tık,Right Click,Rechtsklick,Clic droit,Clic der.,Clique dir.,ПКМ,右键,右クリック,우클릭
+input.kb.mouse_middle,Orta tık,Middle Click,Mittelklick,Clic milieu,Clic central,Clique meio,СКМ,中键,中クリック,휠 클릭
+input.kb.wheel_up,Tekerlek ↑,Wheel ↑,Mausrad ↑,Molette ↑,Rueda ↑,Roda ↑,Колесо ↑,滚轮 ↑,ホイール ↑,휠 ↑
+input.kb.wheel_down,Tekerlek ↓,Wheel ↓,Mausrad ↓,Molette ↓,Rueda ↓,Roda ↓,Колесо ↓,滚轮 ↓,ホイール ↓,휠 ↓
+input.kb.space,Boşluk,Space,Leertaste,Espace,Espacio,Espaço,Пробел,空格,スペース,스페이스
+input.kb.mouse,Fare,Mouse,Maus,Souris,Ratón,Mouse,Мышь,鼠标,マウス,마우스
+input.pad.back,Görünüm,View,Ansicht,Affichage,Vista,Exibir,Просмотр,视图,ビュー,보기
+input.pad.start,Menü,Menu,Menü,Menu,Menú,Menu,Меню,菜单,メニュー,메뉴
+input.pad.guide,Kılavuz,Guide,Guide,Guide,Guía,Guia,Гид,指南,ガイド,가이드
+input.pad.ls,Sol çubuk,Left Stick,Linker Stick,Stick gauche,Stick izq.,Analógico esq.,Левый стик,左摇杆,左スティック,왼쪽 스틱
+input.pad.rs,Sağ çubuk,Right Stick,Rechter Stick,Stick droit,Stick der.,Analógico dir.,Правый стик,右摇杆,右スティック,오른쪽 스틱
+input.hint.head_keys_kb,Q çarkı (basılı tut),Q wheel (hold),Q-Rad (halten),Roue Q (maintenir),Rueda Q (mantener),Roda Q (segurar),Колесо Q (удерж.),Q 轮盘（按住）,Qホイール（長押し）,Q 휠(길게 누르기)
+input.hint.head_keys_pad,LB çarkı (basılı tut),LB wheel (hold),LB-Rad (halten),Roue LB (maintenir),Rueda LB (mantener),Roda LB (segurar),Колесо LB (удерж.),LB 轮盘（按住）,LBホイール（長押し）,LB 휠(길게 누르기)
+input.hint.belt_use_kb,1–8 ya da tekerlek,1–8 or wheel,1–8 oder Mausrad,1–8 ou molette,1–8 o rueda,1–8 ou roda,1–8 или колесо,1–8 或滚轮,1–8 またはホイール,1–8 또는 휠

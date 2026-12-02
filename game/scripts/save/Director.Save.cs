@@ -108,6 +108,8 @@ public partial class Director
         Saver.OnLoaded(g.Manifest);
         GD.Print($"LOAD ok day={g.Manifest.Day} {LastRestore}");
         Loaded?.Invoke();
+        // Kayit yuklendikten sonraki karede geriye donuk senaryo tamamlama (SaveTest'in anlik karsilastirmasini bozmaz).
+        if (!State.Scenario.Finished) CallDeferred(nameof(CatchUp));
     }
 
     /// <summary>

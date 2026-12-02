@@ -4,6 +4,8 @@ namespace Kabarma.Sim;
 public sealed partial class Scenario
 {
     readonly List<StepDef> _steps;
+    /// <summary>Adim sirasi gelmeden once de yapilan islerin biriken ilerlemesi (kayda girer, softlock onler).</summary>
+    readonly Dictionary<string, int> _recorded = new(StringComparer.Ordinal);
     public int StepIndex { get; private set; }
     public int Progress { get; private set; }
     public bool Finished => StepIndex >= _steps.Count;
@@ -31,6 +33,36 @@ public sealed partial class Scenario
 
     public bool Is(string id) => Current?.Id == id;
 
+    /// <summary>Adim ekrana gelmeden once kaydedilmis geriye donuk ilerleme.</summary>
+    public int Recorded(string id) => _recorded.GetValueOrDefault(id);
+
+    /// <summary>Adim aktif olmasa bile ilerlemeyi kaydeder; aktifse aninda ilerletir (erken yapilan isler kaybolmaz).</summary>
+    public void Record(string id, int amount = 1)
+    {
+        if (string.IsNullOrEmpty(id) || amount <= 0) return;
+        int next = _recorded.GetValueOrDefault(id) + amount;
+        _recorded[id] = next;
+        if (Is(id)) SetProgress(id, Math.Max(Progress + amount, next));
+    }
+
+    /// <summary>Adim aktif olmasa bile mutlak ust degeri kaydeder; aktifse aninda ilerletir.</summary>
+    public void RecordMax(string id, int value)
+    {
+        if (string.IsNullOrEmpty(id) || value <= 0) return;
+        if (value > _recorded.GetValueOrDefault(id)) _recorded[id] = value;
+        if (Is(id)) SetProgress(id, _recorded[id]);
+    }
+
+    /// <summary>Su anki adimda onceden kaydedilmis ilerleme varsa uygular (gerekirse bir sonraki adima gecer).</summary>
+    public bool CatchUpCurrent()
+    {
+        if (Current is not { } cur) return false;
+        int rec = Recorded(cur.Id);
+        if (rec <= Progress) return false;
+        SetProgress(cur.Id, rec);
+        return true;
+    }
+
     /// <summary>Su anki adim bu olaysa sayaci ilerletir. Baska adimin olayi yok sayilir.</summary>
     public void Report(string id, int amount = 1) => SetProgress(id, Progress + amount);
 
@@ -39,6 +71,7 @@ public sealed partial class Scenario
     {
         if (!Is(id)) return;
         Progress = Math.Max(Progress, value);
+        if (Progress > _recorded.GetValueOrDefault(id)) _recorded[id] = Progress;
         ProgressChanged?.Invoke(Current!, Progress);
         if (Progress >= Current!.Target) Advance();
     }

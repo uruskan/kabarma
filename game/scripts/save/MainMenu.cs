@@ -32,15 +32,8 @@ public partial class MainMenu : RustMenu
         if (MusicDirector.MenuPlayer(_data.Audio) is { } menuMusic) AddChild(menuMusic); // ses akisi: menu muzigi (ses.json music2.menu)
         Input.MouseMode = Input.MouseModeEnum.Visible;
         Build("Kabarma", Loc.T("menu.subtitle"), dimBackground: false);
+        RebuildSidebar();
         var latest = _store.Latest();
-        Item(Loc.T("menu.continue"), () => Load(latest), latest != null, Loc.T("menu.no_save"));
-        Item(Loc.T("menu.new_game"), ShowNew);
-        Item(Loc.T("menu.load"), ShowLoad, _store.List().Any(s => s.Exists));
-        bool coop = _main.CoopAvailable;
-        Item(Loc.T("menu.coop"), () => _main.OpenCoop(this), coop, Loc.T("menu.soon"));
-        Item(Loc.T("menu.servers"), () => ServerListPanel.Open(this)); // adanmis sunucu listesi (server/ServerListPanel.cs)
-        Item(Loc.T("settings.title"), ShowSettings);
-        Item(Loc.T("menu.quit"), () => GetTree().Quit());
         if (Notice != null) { ClearContent(); Header(Loc.T("menu.notice"), Notice); }
         else if (latest != null) ShowLatest(latest); else ShowNew();
         FocusFirst();
@@ -50,6 +43,21 @@ public partial class MainMenu : RustMenu
             GetTree().CreateTimer(1.0).Timeout += ShowLoad;
             GetTree().CreateTimer(3.5).Timeout += () => Load(latest);
         }
+    }
+
+    protected override void RebuildSidebar()
+    {
+        SetHeaderText("Kabarma", Loc.T("menu.subtitle"));
+        ClearColumn();
+        var latest = _store.Latest();
+        Item(Loc.T("menu.continue"), () => Load(latest), latest != null, Loc.T("menu.no_save"));
+        Item(Loc.T("menu.new_game"), ShowNew);
+        Item(Loc.T("menu.load"), ShowLoad, _store.List().Any(s => s.Exists));
+        bool coop = _main.CoopAvailable;
+        Item(Loc.T("menu.coop"), () => _main.OpenCoop(this), coop, Loc.T("menu.soon"));
+        Item(Loc.T("menu.servers"), () => ServerListPanel.Open(this)); // adanmis sunucu listesi (server/ServerListPanel.cs)
+        Item(Loc.T("settings.title"), ShowSettings);
+        Item(Loc.T("menu.quit"), () => GetTree().Quit());
     }
 
     void ShowLatest(string slot)
@@ -64,6 +72,10 @@ public partial class MainMenu : RustMenu
     {
         ClearContent();
         Header(Loc.T("menu.new_game"), Loc.T("menu.new_game_note"));
+        // Yaratici Kip en ustte ve belirgin: oyuncu yeni oyunda aninda gorup acip kapatabilir (F9 ile oyun icinde de acilir).
+        string creativeTxt = (_creative ? "★ " : "") + Loc.T("creative.menu_row", _creative ? Loc.T("ff.on") : Loc.T("ff.off"));
+        var creativeBtn = Row(creativeTxt, () => { _creative = !_creative; ShowNew(); });
+        HighlightRow(creativeBtn, strong: _creative);
         var presets = _data.Save.WorldPresets;
         _preset ??= _data.Save.DefaultPreset;
         var cur = presets.FirstOrDefault(p => p.Id == _preset);
@@ -77,7 +89,6 @@ public partial class MainMenu : RustMenu
         Row(Loc.T("menu.newmoon_row", _newMoon.Count == 0 ? Loc.T("menu.newmoon_none") : Loc.T("menu.newmoon_n", _newMoon.Count)), ShowNewMoon);
         _ff ??= _data.Net.FriendlyFire.Enabled; // dost atesi (GDD 22.1): dunya ayari, varsayilan acik
         Row(Loc.T("ff.menu_row", _ff.Value ? Loc.T("ff.on") : Loc.T("ff.off"), (_data.Net.FriendlyFire.Mult * 100).ToString("0", System.Globalization.CultureInfo.InvariantCulture)), () => { _ff = !_ff.Value; ShowNew(); });
-        Row(Loc.T("creative.menu_row", _creative ? Loc.T("ff.on") : Loc.T("ff.off")), () => { _creative = !_creative; ShowNew(); });
         foreach (var s in _store.List())
         {
             var slot = s.Slot;

@@ -66,7 +66,17 @@ public partial class DilTest : Node
             Check(crop.Name != cropTr && crop.Name.Length > 0, $"{lang}: ekin adi cevrilmedi ({crop.Name})");
             if (cardTr.Length > 0) Check(_d.Data.Cards.Cards.First().Name != cardTr, $"{lang}: kart adi cevrilmedi");
             if (lineTr.Length > 0) Check(Loc.T("line.giris_1") != lineTr, $"{lang}: Suna repligi cevrilmedi");
-            if (lang == "en") Check(UiTheme.Upper("item") == "ITEM", "en: buyuk harf Turkce kurala gore (İTEM)");
+            if (lang == "en")
+            {
+                Check(UiTheme.Upper("item") == "ITEM", "en: buyuk harf Turkce kurala gore (İTEM)");
+                if (_d.Controls != null)
+                {
+                    Check(_d.Controls.Glyph("fire", InputDevice.Kbm) == "[Left Click]", $"en: fire glifi cevrilmedi ({_d.Controls.Glyph("fire", InputDevice.Kbm)})");
+                    Check(_d.Controls.Glyph("jump", InputDevice.Kbm) == "[Space]", $"en: jump glifi cevrilmedi ({_d.Controls.Glyph("jump", InputDevice.Kbm)})");
+                    Check(_d.Controls.Glyph("belt_use", InputDevice.Kbm) == "1–8 or wheel", $"en: belt_use glifi cevrilmedi ({_d.Controls.Glyph("belt_use", InputDevice.Kbm)})");
+                    Check(_d.Controls.Glyph("move_forward", InputDevice.Pad) == "Left Stick", $"en: pad LS glifi cevrilmedi ({_d.Controls.Glyph("move_forward", InputDevice.Pad)})");
+                }
+            }
             _d.OpenWardrobe();
             await Shot($"dolap_{lang}");
             _d.Hud.HideMenu();

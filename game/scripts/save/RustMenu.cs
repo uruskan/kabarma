@@ -16,7 +16,9 @@ namespace Kabarma.Game;
 public partial class RustMenu : CanvasLayer
 {
     protected Control Root, Content;
+    protected ScrollContainer ContentScroll;
     protected VBoxContainer Column;
+    Label _titleLabel, _subLabel;
     readonly List<Button> _buttons = new();
 
     protected RustMenu() { Layer = 50; }
@@ -56,22 +58,57 @@ void fragment() { COLOR = vec4(textureLod(screen_texture, SCREEN_UV, 3.0).rgb * 
         left.OffsetTop = T.Px(140);
         left.AddThemeConstantOverride("separation", T.Px(4));
         Root.AddChild(left);
-        left.AddChild(Text(T.Upper(title), 92, T.Ivory, bold: true, condensed: true));
-        if (!string.IsNullOrEmpty(subtitle)) left.AddChild(Text(subtitle, 20, T.Muted));
+        _titleLabel = Text(T.Upper(title), 92, T.Ivory, bold: true, condensed: true);
+        left.AddChild(_titleLabel);
+        _subLabel = Text(subtitle ?? "", 20, T.Muted);
+        _subLabel.Visible = !string.IsNullOrEmpty(subtitle);
+        left.AddChild(_subLabel);
         left.AddChild(new Control { CustomMinimumSize = new Vector2(0, T.Px(48)) });
         Column = new VBoxContainer();
         Column.AddThemeConstantOverride("separation", T.Px(2));
         left.AddChild(Column);
 
-        Content = new VBoxContainer { Name = "Content" };
-        Content.SetAnchorsPreset(Control.LayoutPreset.RightWide);
-        Content.OffsetLeft = -T.Px(820);
-        Content.OffsetRight = -T.Px(96);
-        Content.OffsetTop = T.Px(250);
-        Content.OffsetBottom = -T.Px(96);
-        ((VBoxContainer)Content).AddThemeConstantOverride("separation", T.Px(6));
-        Root.AddChild(Content);
+        // Sag panel kaydirilabilir: kucuk cozunurluk / yuksek UI olceginde Yeni Oyun ve Ayarlar satirlari asla tasmaz.
+        ContentScroll = new ScrollContainer
+        {
+            Name = "ContentScroll",
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled,
+            FollowFocus = true,
+        };
+        ContentScroll.SetAnchorsPreset(Control.LayoutPreset.RightWide);
+        ContentScroll.OffsetLeft = -T.Px(820);
+        ContentScroll.OffsetRight = -T.Px(96);
+        ContentScroll.OffsetTop = T.Px(140);
+        ContentScroll.OffsetBottom = -T.Px(64);
+        Root.AddChild(ContentScroll);
+
+        var box = new VBoxContainer { Name = "Content", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        box.AddThemeConstantOverride("separation", T.Px(6));
+        ContentScroll.AddChild(box);
+        Content = box;
     }
+
+    protected void SetHeaderText(string title, string subtitle = null)
+    {
+        if (_titleLabel != null) _titleLabel.Text = T.Upper(title);
+        if (_subLabel != null)
+        {
+            _subLabel.Text = subtitle ?? "";
+            _subLabel.Visible = !string.IsNullOrEmpty(subtitle);
+        }
+    }
+
+    protected void ClearColumn()
+    {
+        _buttons.Clear();
+        if (Column == null) return;
+        foreach (var c in Column.GetChildren()) { Column.RemoveChild(c); c.QueueFree(); }
+    }
+
+    /// <summary>Dil degisince sol sutunu canli yenilemek icin alt siniflar ezer (MainMenu, PauseMenu).</summary>
+    protected virtual void RebuildSidebar() { }
+
+    protected void RefreshLanguage() => RebuildSidebar();
 
     /// <summary>Buyuk sol sutun dugmesi (dar kalin, buyuk harf). disabledNote: kapali dugmenin yanindaki not.</summary>
     protected Button Item(string label, Action press, bool enabled = true, string disabledNote = null)

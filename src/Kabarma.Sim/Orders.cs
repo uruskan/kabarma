@@ -104,9 +104,19 @@ public sealed partial class OrderBook
         {
             if (c.Def.OpensAt != "defter") continue;
             c.Opened = true;
-            // Tepe olculer (aynı anda hayvan, gen puani) simdiye dek ulasilan en yuksek degerle baslar.
+            // Tepe (peak: hayvan sayisi, gen puani) ve tekil/kalici kesif (distinct: seyir kulesi, kadim tas, oyuk, makine turu vb.)
+            // olculeri Defter acilmadan once yapildiysa geriye donuk tasinir — tek seferlik kesiflerde kilitlenme olmaz.
             foreach (var s in c.Def.Steps)
-                if (Mode(s.Measure) == "peak" && Stats.TryGetValue(s.Measure, out int v)) c.Counts[s.Measure] = v;
+            {
+                string mode = Mode(s.Measure);
+                if (mode == "peak" && Stats.TryGetValue(s.Measure, out int v))
+                    c.Counts[s.Measure] = v;
+                else if (mode == "distinct" && StatKeys.TryGetValue(s.Measure, out var ks) && ks.Count > 0)
+                {
+                    c.Keys[s.Measure] = new HashSet<string>(ks);
+                    c.Counts[s.Measure] = ks.Count;
+                }
+            }
             foreach (int i in c.Latch().ToList()) AfterLatch(c, i);
         }
         FlushPending();

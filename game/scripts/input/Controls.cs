@@ -160,28 +160,60 @@ public partial class Controls : Node
 
     public string Glyph(string action, InputDevice d)
     {
+        if (_glyphLang != Loc.Language) { _glyphs.Clear(); _glyphLang = Loc.Language; }
         if (_glyphs.TryGetValue((action, d), out var cached)) return cached;
         var g = MakeGlyph(action, d);
         _glyphs[(action, d)] = g;
         return g;
     }
 
-    /// <summary>Glif onbellegi (pano her karede genisletir); baglama degisince temizlenir.</summary>
+    /// <summary>Glif onbellegi (pano her karede genisletir); baglama ya da dil degisince temizlenir.</summary>
     readonly Dictionary<(string, InputDevice), string> _glyphs = new();
+    string _glyphLang = "";
+
+    static string LocGlyph(string key, string fallback) => Loc.Has(key) ? Loc.T(key) : fallback;
+
+    static string LocalizedKbToken(string token, string fallback) => token switch
+    {
+        "Mouse:Left" => LocGlyph("input.kb.mouse_left", fallback),
+        "Mouse:Right" => LocGlyph("input.kb.mouse_right", fallback),
+        "Mouse:Middle" => LocGlyph("input.kb.mouse_middle", fallback),
+        "Wheel:Up" => LocGlyph("input.kb.wheel_up", fallback),
+        "Wheel:Down" => LocGlyph("input.kb.wheel_down", fallback),
+        "Space" => LocGlyph("input.kb.space", fallback),
+        _ => fallback,
+    };
+
+    static string LocalizedPadToken(string token, string fallback) => token switch
+    {
+        "Back" => LocGlyph("input.pad.back", fallback),
+        "Start" => LocGlyph("input.pad.start", fallback),
+        "Guide" => LocGlyph("input.pad.guide", fallback),
+        "LS:Up" or "LS:Down" or "LS:Left" or "LS:Right" => LocGlyph("input.pad.ls", fallback),
+        "RS:Up" or "RS:Down" or "RS:Left" or "RS:Right" => LocGlyph("input.pad.rs", fallback),
+        _ => fallback,
+    };
 
     string MakeGlyph(string action, InputDevice d)
     {
-        if (Data.Hints.TryGetValue(action, out var h)) return d == InputDevice.Kbm ? h.Kb : h.Pad;
+        if (Data.Hints.TryGetValue(action, out var h))
+        {
+            string raw = d == InputDevice.Kbm ? h.Kb : h.Pad;
+            string hk = $"input.hint.{action}_{(d == InputDevice.Kbm ? "kb" : "pad")}";
+            return LocGlyph(hk, raw);
+        }
         if (!Data.Actions.TryGetValue(action, out var a)) return $"[{action}?]";
         if (d == InputDevice.Kbm)
         {
             var l = _kb[action];
-            if (l.Count == 0) return a.KbGlyph ?? "?";
-            return string.Format(Data.KbFormat, Data.KbGlyphs.TryGetValue(l[0], out var g) ? g : KeyLabel(l[0]));
+            if (l.Count == 0) return a.KbGlyph == "Fare" ? LocGlyph("input.kb.mouse", a.KbGlyph) : (a.KbGlyph ?? "?");
+            string raw = Data.KbGlyphs.TryGetValue(l[0], out var g) ? g : KeyLabel(l[0]);
+            return string.Format(Data.KbFormat, LocalizedKbToken(l[0], raw));
         }
         var p = _pad[action];
         if (p.Count == 0) return a.PadVia != null ? Glyph(a.PadVia, d) : "?";
-        return string.Format(Data.PadFormat, Data.PadGlyphs.TryGetValue(p[0], out var pg) ? pg : p[0]);
+        string praw = Data.PadGlyphs.TryGetValue(p[0], out var pg) ? pg : p[0];
+        return string.Format(Data.PadFormat, LocalizedPadToken(p[0], praw));
     }
 
     /// <summary>Fiziksel tusun oyuncunun klavye duzenindeki adi (Turkce Q'da da dogru harf).</summary>

@@ -254,16 +254,26 @@ public sealed class ScenarioSave
     public string? Step { get; set; }
     public int Index { get; set; }
     public int Progress { get; set; }
+    /// <summary>Adim gelmeden once biriken geriye donuk ilerleme (eski kayitlarda null olabilir).</summary>
+    public SortedDictionary<string, int>? Recorded { get; set; }
 }
 
 public sealed partial class Scenario
 {
-    public ScenarioSave Save() => new() { Step = Current?.Id, Index = StepIndex, Progress = Progress };
+    public ScenarioSave Save() => new()
+    {
+        Step = Current?.Id,
+        Index = StepIndex,
+        Progress = Progress,
+        Recorded = _recorded.Count == 0 ? null : new SortedDictionary<string, int>(_recorded, StringComparer.Ordinal),
+    };
     public void Load(ScenarioSave s)
     {
         int i = s.Step == null ? _steps.Count : _steps.FindIndex(x => x.Id == s.Step);
         StepIndex = i >= 0 ? i : Math.Clamp(s.Index, 0, _steps.Count);
         Progress = s.Progress;
+        _recorded.Clear();
+        if (s.Recorded != null) foreach (var (k, v) in s.Recorded) _recorded[k] = v;
     }
 }
 

@@ -220,4 +220,68 @@ public class ScenarioTests
         foreach (var s in Data().Scenario.Steps)
             foreach (var id in s.Requires) Assert.True(shared.Contains(id), $"{s.Id}: '{id}' ortak kimlik degil");
     }
+
+    /// <summary>Geriye donuk senaryo kaydi (#132): adim sirasi gelmeden yapilan isler kayit-yuklemede korunur ve kilitlenmez.</summary>
+    [Fact]
+    public void Retroactive_record_persists_across_save_and_catches_up_out_of_order_steps()
+    {
+        var d = Data();
+        var s = new GameState(d);
+        var sc = s.Scenario;
+        Assert.True(sc.Is("mine"));
+
+        // Oyuncu daha 1. adimdayken Ocak, Tezgah kurar, 25 odun keser ve 9 tarlayi sular:
+        sc.Record("ocak");
+        sc.Record("tezgah");
+        sc.Record("odun", 25);
+        sc.RecordMax("tarla", 9);
+        sc.Record("civi_gun");
+        sc.Record("civi_nails");
+        sc.Record("yukselt");
+        Assert.True(sc.Is("mine")); // aktif adim henuz atlamamali
+
+        // Kaydet + yukle: geriye donuk ilerleme korunur (eski kayit Recorded=null da hatasiz yuklenir)
+        var saved = sc.Save();
+        Assert.NotNull(saved.Recorded);
+        var s2 = new GameState(d);
+        s2.Scenario.Load(saved);
+        Assert.True(s2.Scenario.Is("mine"));
+        Assert.Equal(1, s2.Scenario.Recorded("ocak"));
+        Assert.Equal(9, s2.Scenario.Recorded("tarla"));
+
+        // mine bitince odun -> ocak -> tezgah -> tarla zinciri CatchUpCurrent ile takilmadan gecer
+        s2.Scenario.Record("mine", 10);
+        int guard = 0;
+        while (s2.Scenario.CatchUpCurrent() && guard++ < 20) { }
+        Assert.True(s2.Scenario.Is("agil"), $"beklenen agil, gelen {s2.Scenario.Current?.Id}");
+
+        // Eski kayit (Recorded=null) geriye uyumlu yuklenir
+        var legacy = new ScenarioSave { Step = "ocak", Index = 2, Progress = 0, Recorded = null };
+        s2.Scenario.Load(legacy);
+        Assert.True(s2.Scenario.Is("ocak"));
+        Assert.Equal(0, s2.Scenario.Recorded("ocak"));
+    }
+
+    /// <summary>Defter acilmadan once yapilan tekil/kalici kesifler (distinct) Defter acilinca tasinir; sum olculer degismez.</summary>
+    [Fact]
+    public void Orders_open_defter_carries_over_distinct_one_time_discoveries()
+    {
+        var d = Data();
+        var s = new GameState(d);
+        s.Orders.ReportKey("seyir_kulesi", "seyir_kulesi_altin_cayir_0");
+        s.Orders.ReportKey("kadim_tas", "kadim_atilma");
+        s.Orders.ReportKey("oyuk_cleared", "oyuk_altin_cayir_0");
+        s.Orders.ReportKey("machine_kind", "ocak");
+        s.Orders.ReportKey("machine_kind", "tezgah");
+        s.Orders.Report("swollen_crop", 9); // sum olcusu: Defter acilmadan saymamali
+
+        Assert.False(s.Orders.DefterOpen);
+        s.Orders.OpenDefter();
+
+        Assert.True(s.Orders.Chain("gozcu")!.StepDone(0));
+        Assert.True(s.Orders.Chain("kadim_yol")!.StepDone(0));
+        Assert.True(s.Orders.Chain("magaraci")!.StepDone(0));
+        Assert.Equal(2, s.Orders.Chain("kalfa")!.Count("machine_kind"));
+        Assert.Equal(0, s.Orders.Chain("salgam_baronu")!.Count("swollen_crop")); // sum tasinmaz
+    }
 }

@@ -35,6 +35,11 @@ public partial class RustMenu
         var us = UserSettings.Current;
         var acc = UiTheme.Data.Access;
 
+        // M6 dil: en ustte hemen goze carpar (10 dil); tiklaninca hem sag panel hem sol menu sutunu canli yenilenir.
+        var langBtn = Row(Loc.T("settings.language", Loc.LanguageLabel(Loc.Language)), () => { Loc.Next(); RefreshLanguage(); ShowSettings(); });
+        HighlightRow(langBtn, strong: false);
+        if (Loc.Languages.Find(l => l.Code == Loc.Language) is { Machine: true }) Row(Loc.T("settings.language_note"), () => { }, false);
+
         bool full = DisplayServer.WindowGetMode() is DisplayServer.WindowMode.Fullscreen or DisplayServer.WindowMode.ExclusiveFullscreen;
         Row(SRow("settings.l_fullscreen", OnOff(full)), () =>
         {
@@ -68,12 +73,33 @@ public partial class RustMenu
         if (acc.SubtitleScales.Count > 0)
             Row(SRow("settings.l_subsize", Loc.T("settings.pct", Mathf.RoundToInt(us.SubtitleScale * 100))), () => { us.SetSubtitleSize((us.SubtitleSize + 1) % acc.SubtitleScales.Count); ShowSettings(); }, us.Subtitles);
 
-        // M6 dil: arayuz dili (10 dil); makine cevirisi olanlar isaretli. Tiklaninca siradaki dil, panel yenilenir.
-        Row(Loc.T("settings.language", Loc.LanguageLabel(Loc.Language)), () => { Loc.Next(); ShowSettings(); });
-        if (Loc.Languages.Find(l => l.Code == Loc.Language) is { Machine: true }) Row(Loc.T("settings.language_note"), () => { }, false);
-
         var open = OpenControlsPanel;
         Row(open != null ? Loc.T("settings.l_controls") + "…" : Loc.T("settings.l_controls") + " " + Loc.T("settings.in_game"), () => open?.Invoke(), open != null);
+    }
+
+    /// <summary>Onemli satirlar (Dil, Yaratici Kip) icin belirgin sol vurgu cizgisi ve acikken secili dolgu.</summary>
+    protected static void HighlightRow(Button b, bool strong)
+    {
+        if (b == null) return;
+        StyleBoxFlat Box(Color bg, int border, Color edge) => new()
+        {
+            BgColor = bg,
+            ContentMarginLeft = UiTheme.Px(18), ContentMarginRight = UiTheme.Px(14),
+            ContentMarginTop = UiTheme.Px(10), ContentMarginBottom = UiTheme.Px(10),
+            BorderWidthLeft = UiTheme.Px(border), BorderColor = edge,
+        };
+        if (strong)
+        {
+            b.AddThemeColorOverride("font_color", UiTheme.Warning);
+            b.AddThemeColorOverride("font_hover_color", UiTheme.Ivory);
+            b.AddThemeStyleboxOverride("normal", Box(UiTheme.Selected, 6, UiTheme.Warning));
+            b.AddThemeStyleboxOverride("hover", Box(UiTheme.PanelHover, 6, UiTheme.Warning));
+            b.AddThemeStyleboxOverride("focus", Box(UiTheme.PanelHover, 6, UiTheme.Warning));
+        }
+        else
+        {
+            b.AddThemeStyleboxOverride("normal", Box(UiTheme.Panel, 4, UiTheme.A(UiTheme.Warning, 0.7f)));
+        }
     }
 
     static int Nearest(List<float> list, float v)

@@ -27,13 +27,20 @@ public partial class PauseMenu : RustMenu
     public override void _Ready()
     {
         Build(Loc.T("menu.paused"), null, dimBackground: true);
+        RebuildSidebar();
+        if (Main.Args.ContainsKey("showpause")) GetTree().CreateTimer(2.0, processAlways: true).Timeout += ShotAndQuit; // gorsel sinama
+    }
+
+    protected override void RebuildSidebar()
+    {
+        SetHeaderText(Loc.T("menu.paused"), null);
+        ClearColumn();
         Item(Loc.T("menu.resume"), Close);
         Item(Loc.T("menu.save"), () => { _d.Saver.SaveNow("elle", quiet: true); ShowStatus(); }, _d.Saver.Enabled, Loc.T("menu.save_disabled"));
         Item(Loc.T("menu.photo"), () => { Close(); _d.Photo?.Enter(); });
         Item(Loc.T("settings.title"), ShowSettings);
         Item(Loc.T("menu.main_menu"), () => Leave(toDesktop: false), _d.GetParent() is Main);
         Item(Loc.T("menu.to_desktop"), () => Leave(toDesktop: true));
-        if (Main.Args.ContainsKey("showpause")) GetTree().CreateTimer(2.0, processAlways: true).Timeout += ShotAndQuit; // gorsel sinama
     }
 
     public override void _UnhandledInput(InputEvent e)

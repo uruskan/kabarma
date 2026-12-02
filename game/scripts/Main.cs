@@ -93,6 +93,7 @@ public partial class Main : Node3D
         ["creative"] = m => { Args["creativetest"] = "1"; Args["mute"] = "1"; Sfx.Muted = true; if (m._quitAfter <= 0) m._quitAfter = 180; return false; }, // yaratici kip sinamasi (tests/CreativeTest.cs)
         ["uiux"] = m => { Args["mute"] = "1"; Sfx.Muted = true; if (m._quitAfter <= 0) m._quitAfter = 180; m.AddChild(new UiUxTest()); return false; }, // kemer/envanter/atma/dondurme/HUD sinamasi + 5 pencereli goruntu (tests/UiUxTest.cs)
         ["style_ab"] = m => { Args["mute"] = "1"; Sfx.Muted = true; if (m._quitAfter <= 0) m._quitAfter = 240; m.AddChild(new StyleAbTest()); return false; }, // 4'lu gorsel stil + FPS kiyaslama testi (tests/StyleAbTest.cs; varsayilan oyuna dokunmaz)
+        ["catchup"] = m => { Args["mute"] = "1"; Sfx.Muted = true; if (m._quitAfter <= 0) m._quitAfter = 180; m.AddChild(new ScenarioCatchUpTest()); return false; }, // 18/18 geriye donuk senaryo + tohum kurtarma + menu UX sinamasi (tests/ScenarioCatchUpTest.cs)
     };
 
     public override void _Ready()
