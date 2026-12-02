@@ -223,11 +223,12 @@ public static class Waves
         var d = data.Kabarma.Full;
         float total = buckets.Sum(b => b.Share);
         if (total <= 0) return;
+        float carry = 0f;
         foreach (var b in buckets)
         {
-            float left = budget * b.Share / total;
+            float left = budget * b.Share / total + carry;
             int guard = 0;
-            while (left > 0.5f && guard++ < 10000)
+            while (left > 0f && guard++ < 10000)
             {
                 var id = Pick(b.Species, rng);
                 var c = data.Creature(id);
@@ -238,6 +239,7 @@ public static class Waves
                 w.Slots.Add(slot);
                 left -= Math.Max(1, c.Weight);
             }
+            carry = left;
         }
         // Dalga ici sira: turler karisik gelsin (tohumla).
         for (int i = w.Slots.Count - 1; i > 0; i--)

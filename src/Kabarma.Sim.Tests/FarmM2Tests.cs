@@ -227,7 +227,11 @@ public class FarmM2Tests
         for (int dayN = 0; dayN < 100; dayN++)
         {
             foreach (var p in f.Plots) f.Water(p.X, p.Y);
-            for (float t = 0; t < light; t += 0.5f) f.Tick(0.5f, light: true);
+            for (float t = 0; t < light; t += 0.5f)
+            {
+                if (t == light * 0.5f) foreach (var p in f.Plots) f.Water(p.X, p.Y); // ogle sulamasi: su seven Domates Bereket=0'da da gunu kacirmasin
+                f.Tick(0.5f, light: true);
+            }
             foreach (var p in f.Plots) f.Water(p.X, p.Y); // aksam sulamasi: mantar gunduz kurur, gece buyur
             for (float t = 0; t < dark; t += 0.5f) f.Tick(0.5f, light: false);
             foreach (var p in f.Plots.ToList())

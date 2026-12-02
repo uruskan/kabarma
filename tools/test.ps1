@@ -93,20 +93,21 @@ function Enter-GodotSlot {
     $max = 2
     if ($env:KABARMA_GODOT_MAX -match '^\d+$') { $max = [Math]::Max(1, [int]$env:KABARMA_GODOT_MAX) }
     $sw = [Diagnostics.Stopwatch]::StartNew(); $next = 30
+    $mutexes = @(for ($i = 0; $i -lt $max; $i++) { New-Object System.Threading.Mutex($false, "KabarmaGodotSlot$i") })
     while ($true) {
-        for ($i = 0; $i -lt $max; $i++) {
-            $m = New-Object System.Threading.Mutex($false, "KabarmaGodotSlot$i")
-            $got = $false
-            try { $got = $m.WaitOne(0) }
-            catch {
-                $e = $_.Exception
-                if ($e -is [Threading.AbandonedMutexException] -or $e.InnerException -is [Threading.AbandonedMutexException]) { $got = $true } else { throw }
-            }
-            if ($got) { return $m }
-            $m.Dispose()
+        $idx = [System.Threading.WaitHandle]::WaitTimeout
+        try { $idx = [System.Threading.WaitHandle]::WaitAny([System.Threading.WaitHandle[]]$mutexes, 30000) }
+        catch {
+            $e = $_.Exception
+            if ($e -is [Threading.AbandonedMutexException]) { $idx = $e.MutexIndex; if ($idx -lt 0) { $idx = 0 } }
+            elseif ($e.InnerException -is [Threading.AbandonedMutexException]) { $idx = $e.InnerException.MutexIndex; if ($idx -lt 0) { $idx = 0 } }
+            else { foreach ($m in $mutexes) { $m.Dispose() }; throw }
+        }
+        if ($idx -ne [System.Threading.WaitHandle]::WaitTimeout -and $idx -ge 0 -and $idx -lt $max) {
+            for ($i = 0; $i -lt $max; $i++) { if ($i -ne $idx) { $mutexes[$i].Dispose() } }
+            return $mutexes[$idx]
         }
         if ($sw.Elapsed.TotalSeconds -ge $next) { Write-Host ("Godot sirasi bekleniyor ({0:N0} sn)" -f $sw.Elapsed.TotalSeconds); $next += 60 }
-        Start-Sleep -Seconds 3
     }
 }
 

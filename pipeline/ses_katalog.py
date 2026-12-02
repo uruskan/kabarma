@@ -78,7 +78,7 @@ def build():
     S("kablo_tak", "guc", "kablo takma", "Power cable plugged into a socket: firm snap-in click followed by a tiny electric zap and hum start.", 0.7, batch=B, db=-2)
     S("kablo_sok", "guc", "kablo sökme", "Power cable pulled out of a socket: plastic pop with a fading electric hum.", 0.6, batch=B, db=-2)
     S("salter", "guc", "şalter", "Heavy industrial lever switch thrown: chunky metal clunk with a spring rebound.", 0.6, batch=B, db=-2)
-    S("dugme", "guc", "düğme", "Big chunky push button pressed: plasticky click with a soft relay tick.", 0.4, batch=B, db=-4)
+    S("dugme", "guc", "düğme", "Big chunky push button pressed: plasticky click with a soft relay tick.", 0.5, batch=B, db=-4)
     # Hayvan
     S("hayvan_besle", "hayvan", "hayvan besleme", "Pouring grain feed into a wooden trough: dry seeds rattling and sliding, short.", 1.2, batch=B, db=-4)
     S("hayvan_sev", "hayvan", "hayvan sevme", "Petting a fluffy farm creature: soft fur ruffling pats and a tiny happy purr-coo, short.", 1.0, batch=B, db=-4)
@@ -92,11 +92,11 @@ def build():
     S("alev", "savas", "alev tutuşması", "Large flame ignites with a whoosh and a crackling roar burst.", 1.2, batch=B)
     S("kurt_ulumasi", "yaratik", "Azman kurt uluması", "Giant frost wolf-like beast howl, deep and echoing over a cold plateau, slightly comedic cartoon creature.", 2.5, batch=B)
     S("ruzgar", "ortam", "rüzgâr savrulması", "Sudden strong wind gust whooshing past, sand and debris hiss.", 1.8, batch=B)
-    # Ayak sesleri (yeni biyomlar)
-    S("adim_tas", "oyuncu", "adım: taş", "Single boot footstep on rocky stone ground, light gritty scrape.", 0.4, batch=B, maxv=2)
-    S("adim_kum", "oyuncu", "adım: kum", "Single boot footstep on dry red canyon sand, soft crunchy shuffle.", 0.4, batch=B, maxv=2)
-    S("adim_kar", "oyuncu", "adım: kar", "Single boot footstep in fresh snow, crisp squeaky crunch.", 0.4, batch=B, maxv=2)
-    S("adim_camur", "oyuncu", "adım: çamur", "Single boot footstep in wet marsh mud, small squelch and water splash.", 0.4, batch=B, maxv=2)
+    # Ayak sesleri (yeni biyomlar; ElevenLabs web min 0,5 sn, fazlasi audio_qc tarafindan kirpilir)
+    S("adim_tas", "oyuncu", "adım: taş", "Single boot footstep on rocky stone ground, light gritty scrape.", 0.5, batch=B, maxv=2)
+    S("adim_kum", "oyuncu", "adım: kum", "Single boot footstep on dry red canyon sand, soft crunchy shuffle.", 0.5, batch=B, maxv=2)
+    S("adim_kar", "oyuncu", "adım: kar", "Single boot footstep in fresh snow, crisp squeaky crunch.", 0.5, batch=B, maxv=2)
+    S("adim_camur", "oyuncu", "adım: çamur", "Single boot footstep in wet marsh mud, small squelch and water splash.", 0.5, batch=B, maxv=2)
     # Guc (yetenek)
     S("guc_kullan", "guc", "güç kullanıldı (genel)", "Sci-fi ability activation: energetic whoosh with a rising shimmering zap.", 1.0, batch=B)
     S("guc_hazir", "guc", "güç hazır", "Ability fully charged: short crystalline ping with a soft energy hum.", 0.7, batch=B, db=-6)
@@ -297,15 +297,23 @@ def build():
     c.music.append({"id": "us_temasi", "prompt": f"{MUS} Cozy home base theme, homely and warm, mid tempo. No vocals.", "seconds": 150, "batch": 7})
     c.music.append({"id": "menu", "prompt": f"{MUS} Main menu theme for a comedic moon farming game, inviting and memorable. No vocals.", "seconds": 120, "batch": 7})
     c.music.append({"id": "safak_rapor", "prompt": f"{MUS} Dawn after a long battle night, relieved and hopeful, soft. No vocals.", "seconds": 90, "batch": 7})
-    for k in (2, 3):
-        c.music.append({"id": f"kabarma_set{k}", "prompt": f"{MUS} Kabarma night battle, halay drive, 120 BPM, davul and zurna lead, seamless loop with no intro or outro. No vocals.",
-                        "seconds": 120, "batch": 7, "stems": True})
+    kabarma_sets = {
+        2: ("120 BPM, D minor Anatolian folk halay battle groove, deep davul bass pulse, plucked electric baglama riff, "
+            "piercing zurna and warm analog synth lead, steady driving loop with no intro or outro. No vocals."),
+        3: ("120 BPM, A minor urgent cosmic folk horon-halay battle drive, thunderous davul and darbuka percussion, "
+            "pulsing analog bass synth, bright kaval and fiery zurna call-and-response melody, steady driving loop with no intro or outro. No vocals."),
+    }
+    for k, desc in kabarma_sets.items():
+        c.music.append({"id": f"kabarma_set{k}", "prompt": f"{MUS} Kabarma night battle set {k}: {desc}",
+                        "seconds": 120, "batch": 7, "stems": True, "bpm": 120,
+                        "note": f"Kabarma set {k} (120 BPM): ElevenLabs Music web stem/zip veriyorsa indir; yoksa tek tam stereo mp3 indir (ses_al.py 3 katmana ayirir, ATLAma)."})
     for a in ata_look:
         c.music.append({"id": f"ata_{a}", "prompt": f"{MUS} Epic boss battle theme for the {ata_look[a]}, driving percussion, seamless loop. No vocals.", "seconds": 120, "batch": 7})
     for k, w in (("azman", "mini-boss brute battle"), ("holding_baskin", "corporate raid on an enemy camp, sneaky then frantic"), ("kucuk_kabarma", "small skirmish night, lighter battle")):
         c.music.append({"id": k, "prompt": f"{MUS} {w.capitalize()}, seamless loop. No vocals.", "seconds": 90, "batch": 7})
     for i, w in enumerate(("level up", "rare crop found", "boss defeated", "new tier unlocked", "night survived", "work order done"), 1):
-        c.music.append({"id": f"stinger_{i}", "prompt": f"{MUS} Short victory stinger for '{w}', 3 seconds, ends cleanly. No vocals.", "seconds": 4, "batch": 7, "name": w})
+        c.music.append({"id": f"stinger_{i}", "prompt": f"{MUS} Short victory stinger for '{w}', 3 seconds, ends cleanly. No vocals.", "seconds": 4, "batch": 7,
+                        "name": f"{w} (Music web min 10s ise 3-4s stinger + sessiz kuyruk uret ya da SFX sekmesinde 4s uret; audio_qc kuyrugu kirpar)"})
 
     # ---------------- Suna (TTS, Filiz) ----------------
     suna = load("suna.json")["lines"]
@@ -313,7 +321,60 @@ def build():
         for lang in ("tr", "en"):
             if ln.get(lang):
                 c.tts.append({"id": f"suna_{lang}_{lid}", "line": lid, "lang": lang, "text": ln[lang], "tone": ln.get("tone", ""), "batch": 1})
+    # Boss, Holding, Tatbikat ve Director Hud.Say(Loc.T(...)) replikleri (ses.json voiceKeys + locale/*.loc)
+    loc_rows = load_loc_tr_en()
+    for loc_key, (vid, tone) in VOICE_KEYS.items():
+        if loc_key not in loc_rows:
+            raise SystemExit(f"voiceKeys anahtari locale'de yok: {loc_key}")
+        tr_t, en_t = loc_rows[loc_key]
+        for lang, txt in (("tr", tr_t), ("en", en_t)):
+            if txt:
+                c.tts.append({"id": f"suna_{lang}_{vid}", "line": vid, "lang": lang, "text": txt, "tone": tone, "batch": 1})
     return c
+
+
+VOICE_KEYS = {
+    "dir.say_no_swollen": ("dir_say_no_swollen", "kuru, tutanak tonu"),
+    "tatbikat.say": ("tatbikat_say", "resmi, sakin"),
+    "ata.say_wool": ("ata_say_wool", "sakin ama uyaran, hafif alaylı"),
+    "ata.say_bare": ("ata_say_bare", "canlı, yönlendirici"),
+    "ata.say_fog": ("ata_say_fog", "temkinli, alçak sesle"),
+    "ata.say_roots": ("ata_say_roots", "hızlı, net, sakin"),
+    "ata.say_antler": ("ata_say_antler", "yönlendirici, net"),
+    "ata.say_swelled": ("ata_say_swelled", "dikkatli, net"),
+    "ata.say_dive": ("ata_say_dive", "hızlı, uyaran"),
+    "ata.say_swallowed": ("ata_say_swallowed", "kuru, şaşırmamış ama acil"),
+    "ata.say_mesa": ("ata_say_mesa", "yönlendirici, sakin"),
+    "ata.say_sandstorm": ("ata_say_sandstorm", "temkinli, gergin"),
+    "ata.say_glacier": ("ata_say_glacier", "net, analitik"),
+    "ata.say_blizzard": ("ata_say_blizzard", "uyaran, üşümüş"),
+    "ata.say_melted": ("ata_say_melted", "memnun, net"),
+    "ata.say_giants": ("ata_say_giants", "ciddi, hafif şaşkın"),
+    "ata.say_floor": ("ata_say_floor", "acil ama kontrollü"),
+    "holding.mudur_out": ("holding_mudur_out", "ciddi, işyeri tonu"),
+    "holding.mudur_called": ("holding_mudur_called", "kuru, uyaran"),
+    "holding.mudur_zeppelin": ("holding_mudur_zeppelin", "kuru, hafif alaycı"),
+    "holding.hq_chip": ("holding_hq_chip", "sakin, bilgilendirici"),
+    "holding.hq_yours": ("holding_hq_yours", "memnun, kuru tebrik"),
+}
+
+
+def load_loc_tr_en():
+    import csv
+    out = {}
+    for p in sorted((ROOT / "game" / "locale").glob("*.loc")):
+        if p.name == "languages.loc":
+            continue
+        with p.open("r", encoding="utf-8", newline="") as f:
+            r = csv.reader(f)
+            hdr = next(r, None)
+            if not hdr or "tr" not in hdr or "en" not in hdr:
+                continue
+            itr, ien = hdr.index("tr"), hdr.index("en")
+            for row_ in r:
+                if len(row_) > max(itr, ien) and row_[0]:
+                    out[row_[0]] = (row_[itr].strip(), row_[ien].strip())
+    return out
 
 
 def row(s):
@@ -348,7 +409,8 @@ def cmd_json(c):
             t.update({k: prev[k] for k in ("volumeDb", "placeholder") if k in prev})
         return t
 
-    m2 = {"day": {}, "night": {}, "ata": {}, "special": {}, "stingers": {}}
+    m2 = {"day": {}, "night": {}, "ata": {}, "special": {}, "stingers": {}, "kabarmaSets": []}
+    old_sets = {s["id"]: s for s in old2.get("kabarmaSets", []) if isinstance(s, dict) and s.get("id")}
     for m in c.music:
         mid = m["id"]
         if mid.endswith("_gunduz"):
@@ -368,9 +430,19 @@ def cmd_json(c):
         elif mid.startswith("stinger_"):
             k = stingers[int(mid.split("_")[1])]
             m2["stingers"][k] = tr(mid, -4.0, prev=old2.get("stingers", {}).get(k))
+        elif mid.startswith("kabarma_set"):
+            prev = old_sets.get(mid)
+            m2["kabarmaSets"].append({
+                "id": mid,
+                "bpm": prev.get("bpm", m.get("bpm", 120)) if prev else m.get("bpm", 120),
+                "beatsPerBar": prev.get("beatsPerBar", 4) if prev else 4,
+                "layers": [{"file": f"res://assets/audio/music/{mid}_{i}.mp3", "volumeDb": -6.0} for i in (1, 2, 3)],
+                "placeholder": prev.get("placeholder", True) if prev else True,
+            })
     cur["music2"] = m2
+    cur["voiceKeys"] = {k: v[0] for k, v in VOICE_KEYS.items()}
     path.write_text(json.dumps(cur, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{path}: {len(full)} ses")
+    print(f"{path}: {len(full)} ses, {len(m2['kabarmaSets'])} kabarma set, {len(cur['voiceKeys'])} voiceKeys")
 
 
 def queued_ids():
@@ -409,7 +481,7 @@ def cmd_queue(c, batch, probe):
         if m.get("stems"):
             settings["stems"] = True
         out.append({"id": f"{FLOW}/muzik_{m['id']}/music", "tool": "eleven", "kind": "music", "prompt": m["prompt"],
-                    "settings": settings, "after": None, "priority": 70, "note": m.get("name", m["id"])})
+                    "settings": settings, "after": None, "priority": 70, "note": m.get("note", m.get("name", m["id"]))})
     new = [o for o in out if o["id"] not in have]
     QUEUE.parent.mkdir(parents=True, exist_ok=True)
     with QUEUE.open("a", encoding="utf-8", newline="\n") as f:

@@ -15,9 +15,11 @@ denetim raporu progress/varlik/ses/.
 import argparse
 import datetime
 import json
+import math
 import shutil
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -35,7 +37,13 @@ STATE = ROOT / "progress" / "varlik" / "ses" / "alindi.json"
 REPORT = ROOT / "progress" / "varlik" / "ses"
 LICENSES = ROOT / "pipeline" / "licenses.md"
 EXTS = (".mp3", ".wav", ".ogg", ".flac", ".m4a")
+STEM_EXTS = EXTS + (".zip",)
 MAX_VARIANTS = 4
+STEM_ROLES = [
+    ("1", ("bass", "sub", "low")),
+    ("2", ("drum", "perc", "beat", "kick")),
+    ("3", ("other", "melody", "synth", "guitar", "piano", "lead", "inst", "vocal")),
+]
 
 
 def ledger():
@@ -57,20 +65,21 @@ def ledger():
 
 def sources(rec):
     """Isin ses dosyalari: defterdeki 'files', yoksa cikti klasoru (id'deki / yerine __ ya da varlik klasoru)."""
+    allow = STEM_EXTS if "kabarma_set" in rec.get("id", "") else EXTS
     files = []
     for f in rec.get("files") or []:
         p = Path(f)
         if not p.is_absolute():
             p = PROD / f
         if p.is_dir():
-            files += sorted(x for x in p.rglob("*") if x.suffix.lower() in EXTS)
-        elif p.suffix.lower() in EXTS and p.exists():
+            files += sorted(x for x in p.rglob("*") if x.suffix.lower() in allow)
+        elif p.suffix.lower() in allow and p.exists():
             files.append(p)
     if not files:
         _, asset, _kind = rec["id"].split("/", 2)
         for d in (OUT / asset, OUT / rec["id"].replace("/", "__"), PROD / "ses" / rec["id"].replace("/", "__")):
             if d.is_dir():
-                files += sorted(x for x in d.rglob("*") if x.suffix.lower() in EXTS)
+                files += sorted(x for x in d.rglob("*") if x.suffix.lower() in allow)
     seen, out = set(), []
     for f in files:
         if f.resolve() not in seen:
@@ -122,6 +131,154 @@ def target(job_id):
     return kind, None, None, asset
 
 
+def split_complementary_layers(src, outs):
+    """
+    Tek tam stereo Kabarma parcasini sifir-fazli tamamlayici 3 katmana boler (L1 + L2 + L3 == kaynak, birebir ayni
+    ornek sayisi, sifir faz iptali):
+      1: Alt taban (<260-520 Hz) + orta-mono (%35)  -> gergin davul/bas nabzi
+      2: Kalan orta-mono (%65) + orta-yan (%50)     -> baglama/ritim govdesi
+      3: Tiz (>1600-2800 Hz) + kalan orta-yan (%50) -> zurna/sentez dorugu ve tam stereo acilim
+    """
+    import numpy as np
+    sr = int(qc.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=sample_rate", "-of", "csv=p=0", str(src)]).stdout.strip() or "44100")
+    raw = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(src), "-ac", "2", "-ar", str(sr), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    stereo = np.frombuffer(raw, dtype="<f4").reshape(-1, 2).astype(np.float64)
+    n = stereo.shape[0]
+    freqs = np.fft.rfftfreq(n, 1.0 / sr)
+    w_low = np.ones_like(freqs)
+    m1 = (freqs > 260.0) & (freqs < 520.0)
+    w_low[m1] = 0.5 * (1.0 + np.cos(math.pi * (freqs[m1] - 260.0) / 260.0))
+    w_low[freqs >= 520.0] = 0.0
+    w_high = np.zeros_like(freqs)
+    m2 = (freqs > 1600.0) & (freqs < 2800.0)
+    w_high[m2] = 0.5 * (1.0 - np.cos(math.pi * (freqs[m2] - 1600.0) / 1200.0))
+    w_high[freqs >= 2800.0] = 1.0
+    w_mid = np.clip(1.0 - w_low - w_high, 0.0, 1.0)
+
+    L, R = stereo[:, 0], stereo[:, 1]
+    M, S = 0.5 * (L + R), 0.5 * (L - R)
+    FL, FR, FM, FS = np.fft.rfft(L), np.fft.rfft(R), np.fft.rfft(M), np.fft.rfft(S)
+    low_l, low_r = np.fft.irfft(FL * w_low, n), np.fft.irfft(FR * w_low, n)
+    high_l, high_r = np.fft.irfft(FL * w_high, n), np.fft.irfft(FR * w_high, n)
+    mid_m, mid_s = np.fft.irfft(FM * w_mid, n), np.fft.irfft(FS * w_mid, n)
+
+    layers = [
+        np.stack([low_l + 0.35 * mid_m, low_r + 0.35 * mid_m], axis=1),
+        np.stack([0.65 * mid_m + 0.5 * mid_s, 0.65 * mid_m - 0.5 * mid_s], axis=1),
+        np.stack([high_l + 0.5 * mid_s, high_r - 0.5 * mid_s], axis=1),
+    ]
+    # Toplam/tek katman tepe mp3 kodlama sonrasi da -1 dBTP altinda kalsin (-2 dB pay); ucu icin ortak olcek.
+    peak = max(float(np.max(np.abs(x))) for x in layers + [stereo])
+    scale = min(1.0, (10.0 ** (-2.0 / 20.0)) / max(peak, 1e-9))
+    for arr, out in zip(layers, outs):
+        out.parent.mkdir(parents=True, exist_ok=True)
+        pcm32 = np.clip(arr * scale, -1.0, 1.0).astype("<f4").tobytes()
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "2", "-i", "pipe:0",
+                        "-c:a", "libmp3lame", "-q:a", "2", str(out)], input=pcm32, check=True)
+    return outs
+
+
+def ingest_kabarma_set(jid, stem, files, dest, data, ses, results):
+    """
+    Kabarma set 2/3: ElevenLabs web'den stem zip/dosyalari geldiyse gercek koklerden 3 katman toplar;
+    tek tam stereo parca geldiyse dikis/tepe onarip sifir-fazli tamamlayici 3 katmana boler.
+    """
+    work = STAGE / "music" / stem
+    if work.exists():
+        shutil.rmtree(work)
+    work.mkdir(parents=True, exist_ok=True)
+    stem_files = []
+    for f in files:
+        if f.suffix.lower() == ".zip":
+            with zipfile.ZipFile(f) as zf:
+                for m in zf.infolist():
+                    name = Path(m.filename).name
+                    if name and not m.is_dir() and Path(name).suffix.lower() in EXTS:
+                        p = work / "stems" / name
+                        p.parent.mkdir(parents=True, exist_ok=True)
+                        p.write_bytes(zf.read(m))
+                        stem_files.append(p)
+        elif f.suffix.lower() in EXTS:
+            stem_files.append(f)
+
+    outs = [work / f"{stem}_{i}.mp3" for i in (1, 2, 3)]
+    used_stems = False
+    if len(stem_files) >= 3:
+        buckets = {"1": [], "2": [], "3": []}
+        for sf in stem_files:
+            tp = qc.ebur128(sf)["true_peak_dbtp"]
+            if tp is None or tp < -60.0:
+                continue
+            low = sf.stem.lower()
+            slot = next((k for k, words in STEM_ROLES if any(w in low for w in words)), "3")
+            buckets[slot].append(sf)
+        if all(buckets.values()):
+            counts = {sf: qc.native(sf)[1] for v in buckets.values() for sf in v}
+            min_n = min(counts.values())
+            for i, k in enumerate(("1", "2", "3")):
+                cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
+                for sf in buckets[k]:
+                    cmd += ["-i", str(sf)]
+                cut = "".join(f"[{j}:a]atrim=end_sample={min_n},asetpts=PTS-STARTPTS[s{j}];" for j in range(len(buckets[k])))
+                tail = (f"{''.join(f'[s{j}]' for j in range(len(buckets[k])))}amix=inputs={len(buckets[k])}:normalize=0:duration=first[o]"
+                        if len(buckets[k]) > 1 else "[s0]anull[o]")
+                cmd += ["-filter_complex", cut + tail, "-map", "[o]", "-c:a", "libmp3lame", "-q:a", "2", str(outs[i])]
+                subprocess.run(cmd, check=True)
+            used_stems = True
+
+    if not used_stems:
+        master_src = next((f for f in stem_files if f.suffix.lower() in EXTS), None)
+        if master_src is None:
+            return [], "ses dosyasi bulunamadi"
+        master = work / f"{stem}_master.mp3"
+        if not to_mp3(master_src, master):
+            return [], f"cevrilemedi: {master_src.name}"
+        # Dongu dikisini ve tepeyi tam parcada onar, sonra 3 tamamlayici katmana bol.
+        v0 = []
+        r0, _ = qc.check_file(master, data, v0)
+        if qc.seam_failed(r0):
+            xf = work / f"{stem}_xf.mp3"
+            if qc.loop_xfade(master, xf):
+                master = xf
+        split_complementary_layers(master, outs)
+
+    # Gercek tempoyu olc ve ses.json kabarmaSets'e yaz ki MusicDirector vurus hizasini tam tutsun.
+    pcms, layer_res, verdicts = {}, [], []
+    for p in outs:
+        r, a = qc.check_file(p, data, verdicts)
+        r["source"] = str(files[0])
+        layer_res.append(r)
+        pcms[r["file"]] = a
+    n_min = min(len(a) for a in pcms.values())
+    total_pcm = qc.array.array("h", (max(-32768, min(32767, sum(pcms[r["file"]][i] for r in layer_res))) for i in range(n_min)))
+    detected_bpm = qc.tempo(total_pcm, qc.PCM_RATE)
+    if detected_bpm and 70.0 <= detected_bpm <= 190.0:
+        for ks in ses.get("music2", {}).get("kabarmaSets", []):
+            if ks.get("id") == stem:
+                ks["bpm"] = round(detected_bpm, 1)
+        for ks in data.get("music2", {}).get("kabarmaSets", []):
+            if ks.get("id") == stem:
+                ks["bpm"] = round(detected_bpm, 1)
+
+    align_v = []
+    qc.layer_alignment(layer_res, pcms, align_v, data, outs)
+    results.extend(layer_res)
+    bad = [c["msg"] for r in layer_res for c in r["checks"] if c["level"] == "KALDI"] + [v[1]["msg"] for v in align_v if v[1]["level"] == "KALDI"]
+    if bad:
+        return [], "; ".join(bad)
+    dest.mkdir(parents=True, exist_ok=True)
+    ok_files = []
+    for p in outs:
+        shutil.copyfile(p, dest / p.name)
+        ok_files.append(str((dest / p.name).relative_to(ROOT)).replace("\\", "/"))
+    for ks in ses.get("music2", {}).get("kabarmaSets", []):
+        if ks.get("id") == stem:
+            ks["placeholder"] = False
+    print(f"  {stem}: 3 katman hazir ({'gercek kokler' if used_stems else 'tamamlayici 3-katman'}, bpm={detected_bpm})")
+    return ok_files, ""
+
+
 def write_retry(job_id, reason, have):
     rid = job_id.rsplit("/", 1)[0] + "/retry1"
     if rid in have:
@@ -159,6 +316,18 @@ def main():
             continue
         print(f"{jid}: {len(files)} dosya")
         if a.dry_run:
+            continue
+        if kind == "music" and stem.startswith("kabarma_set"):
+            ok_files, fail_reason = ingest_kabarma_set(jid, stem, files, dest, data, ses, results)
+            if not ok_files:
+                if write_retry(jid, (fail_reason or "katman alinamadi")[:300], have):
+                    print(f"  RETRY yazildi: {jid}")
+                failed.append(jid)
+                state[jid] = {"failed": True, "reason": (fail_reason or "katman alinamadi")[:300], "time": rec.get("time")}
+                continue
+            credits += int(rec.get("credits") or 0)
+            took.append((jid, ok_files))
+            state[jid] = {"files": ok_files, "time": rec.get("time"), "credits": rec.get("credits")}
             continue
         ok_files = []
         limit = MAX_VARIANTS if kind == "sfx" else 1

@@ -112,6 +112,32 @@ public static class Genetics
                 if (id == AlacaItem(c.Id, a.Id)) return (c, a);
         return null;
     }
+
+    /// <summary>Verilen temel yemin kabul edilen canta esyalari: once normal urun, sonra en ucuzundan Alaca varyantlari.</summary>
+    public static IEnumerable<string> FoodVariants(GameData d, string baseFood)
+    {
+        yield return baseFood;
+        var crop = d.Crops.Crops.FirstOrDefault(c => c.ProductId == baseFood || c.Id == baseFood);
+        if (crop == null) yield break;
+        foreach (var a in d.Crops.Genetics.Alaca.OrderBy(a => a.PriceMult))
+            yield return AlacaItem(crop.Id, a.Id);
+    }
+
+    /// <summary>Cantadan verilecek yem esyasi: once normal urun; yalniz normal yoksa en ucuz Alaca varyanti. Yoksa null.</summary>
+    public static string? PickFoodItem(GameData d, Inventory bag, string baseFood)
+    {
+        foreach (var item in FoodVariants(d, baseFood))
+            if (bag.Count(item) > 0) return item;
+        return null;
+    }
+
+    /// <summary>Esya bir Alaca ekin urunuyse temel urun kimligi (ornegin "turnip_benekli" -> "turnip"), degilse kendisi.</summary>
+    public static string BaseFoodOf(GameData d, string item) =>
+        ParseAlacaItem(d, item) is { } p ? p.crop.ProductId : item;
+
+    /// <summary>Esya verilen temel yemin kendisi ya da bir Alaca varyanti mi?</summary>
+    public static bool MatchesFood(GameData d, string item, string baseFood) =>
+        item == baseFood || BaseFoodOf(d, item) == baseFood;
 }
 
 /// <summary>Tohum Kaydi'nin bir satiri: ayni ekin, ayni genler, ayni Alaca'dan kac tohum (GDD 8.3 "Tohum soyu").</summary>

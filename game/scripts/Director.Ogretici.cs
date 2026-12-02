@@ -28,6 +28,11 @@ public partial class Director
     {
         Events.StationPlaced += id => { TutorialFire("station", ""); if (IsAutomation(id)) TutorialFire("automation", ""); };
         Events.PiecePlaced += id => { if (IsAutomation(id)) TutorialFire("automation", ""); };
+        Events.OyukCleared += _ => TutorialFire("oyuk", "");
+        Events.AnimalTamed += _ => TutorialFire("tame", "");
+        State.Holding.RaidLaunched += (_, _) => TutorialFire("raid", "");
+        State.Research.TierChanged += t => { if (t >= 2) TutorialFire("ocak_tier", ""); };
+        State.Farm.Harvested += p => { if (p.Alaca != null) TutorialFire("alaca", ""); };
         Save.Add(SaveSection.Json("tutorial", 1,
             () => _tutSeen.OrderBy(x => x, System.StringComparer.Ordinal).ToList(),
             (List<string> l) => { _tutSeen.Clear(); foreach (var id in l ?? new()) _tutSeen.Add(id); }, SaveOrder.Spawn));
@@ -80,6 +85,9 @@ public partial class Director
             if (State.TuzukFor(State.Night.Ks, KabarmaKind.Full).Any) TutorialFire("tuzuk", "");
         }
         if (State.Holding?.State.Camps.Any(c => c.Husumet > 0) == true) TutorialFire("husumet", "");
+        if (State.Azman?.Active?.Count > 0) TutorialFire("azman", "");
+        if (State.Holding?.State.Mudur != null) TutorialFire("mudur", "");
+        if (Player.Down) TutorialFire("down", "");
     }
 }
 

@@ -266,9 +266,22 @@ public partial class KurbagaAga : AtaActor
         Visual.Position = Visual.Position.Lerp(sub ? Vector3.Down * 4.5f : Vector3.Zero, Mathf.Min(1f, dt * 6f));
         if (_wasSub && !sub)
         {
-            if (!p.Down) GlobalPosition = D.World.Ground(p.GlobalPosition);
+            var padHit = Sys.Props(Def, "pad").FirstOrDefault(pad => new Vector2(p.GlobalPosition.X - pad.pos.X, p.GlobalPosition.Z - pad.pos.Z).Length() <= pad.r);
+            bool safe = padHit.r > 0f;
+            if (!p.Down)
+            {
+                // Nilufer yapragindaki oyuncunun ustune cikmaz; yapragin hemen kenarindan cikar ve anlik temas vurmaz.
+                var surf = p.GlobalPosition;
+                if (safe)
+                {
+                    var off = (GlobalPosition - padHit.pos) with { Y = 0 };
+                    var dir = off.LengthSquared() > 0.01f ? off.Normalized() : Vector3.Back;
+                    surf = padHit.pos + dir * (padHit.r + Def.Radius * 0.6f);
+                    PauseContact(1.2f);
+                }
+                GlobalPosition = D.World.Ground(surf);
+            }
             Ring(GlobalPosition, Phase.LungeRadius, Palette.MayaTeal);
-            bool safe = Sys.Props(Def, "pad").Any(pad => new Vector2(p.GlobalPosition.X - pad.pos.X, p.GlobalPosition.Z - pad.pos.Z).Length() <= pad.r);
             if (safe) { Fx.Text3D(p.GlobalPosition + Vector3.Up * 2f, "YAPRAK", Palette.Plant, 56, 0.9f, 0.9f); GD.Print("ATA dive safe_on_pad"); }
             else if (AreaHit(GlobalPosition, Phase.LungeRadius, Phase.AttackDamage, Phase.Knockback)) GD.Print("ATA dive hit");
             Squash.Kick(Visual, 0.35f, 0.6f, 3f);

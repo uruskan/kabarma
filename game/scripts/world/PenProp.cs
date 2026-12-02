@@ -125,14 +125,14 @@ public partial class PenProp : Node3D
     /// <summary>Yemlik'e cantadan yem koyar.</summary>
     public void Fill()
     {
-        var food = _pens.FoodFor(this);
-        if (food == null) return;
-        int n = HusbandryRules.Fill(Feeder, _d.State.Backpack, food); // M2: bos Yemlik konan yemin turunu alir
+        var item = _pens.FoodItemFor(this, out var food);
+        if (item == null || food == null) return;
+        int n = HusbandryRules.Fill(Feeder, _d.State.Backpack, food, item); // M2: bos Yemlik konan yemin temel turunu alir (Alaca yedekli)
         if (n <= 0) return;
         Bounce();
         Fx.FlyTo(_d.Player.BackpackPoint.GlobalPosition, () => GlobalPosition + Vector3.Up * 0.6f, Palette.Warning, 0.1f);
         Sfx.Play("place", GlobalPosition, -2f);
-        GD.Print($"FEEDER +{n} {Feeder.Food} -> {Feeder.Amount}");
+        GD.Print($"FEEDER +{n} {Feeder.Food} ({item}) -> {Feeder.Amount}");
     }
 
     /// <summary>Folluk'taki yumurtalari cantaya alir.</summary>

@@ -63,6 +63,82 @@ public class AudioFullTests
         foreach (var ata in d.Atalar.Atalar) Assert.True(m.Ata.ContainsKey(ata.Id), ata.Id);
         Assert.NotNull(m.Menu);
         Assert.NotNull(m.Dawn);
+        Assert.NotNull(m.Base);
+        Assert.True(m.Special.ContainsKey("holding_baskin"), "holding_baskin eksik");
+        Assert.Equal(2, m.KabarmaSets.Count);
+        Assert.All(m.KabarmaSets, ks =>
+        {
+            Assert.Equal(3, ks.Layers.Count);
+            Assert.True(ks.Bpm > 0 && ks.BeatsPerBar > 0, ks.Id);
+            Assert.All(ks.Layers, l => Assert.StartsWith("res://assets/audio/music/", l.File));
+        });
         Assert.All(m.Day.Values.Concat(m.Night.Values).Concat(m.Ata.Values), t => Assert.StartsWith("res://assets/audio/music/", t.File));
+    }
+
+    [Fact]
+    public void Holding_raid_music_hook_and_fight_priority_work()
+    {
+        var h = new HoldingState();
+        var camp = new HoldingCamp { Id = 1, X = 100, Z = 100 };
+        h.Camps.Add(camp);
+        Assert.False(AudioMix.HoldingRaidActive(h, 0, 0, 50f));
+        Assert.False(AudioMix.HoldingRaidActive(null, 0, 0, 50f));
+
+        // Onlarin baskini: canli raid birimi varsa etkin; olunce biter.
+        var raider = new HoldingUnit { Id = 1, Kind = "bekci", Job = "raid", Alive = true };
+        camp.Units.Add(raider);
+        Assert.True(AudioMix.HoldingRaidActive(h, 0, 0, 50f));
+        raider.Alive = false;
+        Assert.False(AudioMix.HoldingRaidActive(h, 0, 0, 50f));
+
+        // Senin baskinin: gece Perde inikken (NightOpen) saldirilan kampa yakinken etkin, uzakta degil.
+        h.NightOpen = true;
+        camp.RaidedTonight = true;
+        Assert.True(AudioMix.HoldingRaidActive(h, 110, 100, 50f));
+        Assert.False(AudioMix.HoldingRaidActive(h, 0, 0, 50f));
+        h.NightOpen = false;
+        Assert.False(AudioMix.HoldingRaidActive(h, 110, 100, 50f));
+
+        // Kiskirtma (gunduz kervan pususu / kamp catismasi)
+        Assert.True(AudioMix.HoldingRaidActive(h, 0, 0, 50f, provoked: true));
+
+        // Mudur dovusu
+        h.Mudur = new MudurFight { CampId = 1, Defeated = false };
+        Assert.True(AudioMix.HoldingRaidActive(h, 0, 0, 50f));
+        h.Mudur.Defeated = true;
+        Assert.False(AudioMix.HoldingRaidActive(h, 0, 0, 50f));
+
+        // Oncelik: Ata > Mudur > Azman > Holding baskini > Kucuk Kabarma; dosyasi olmayan alttakine duser.
+        bool All(string _) => true;
+        Assert.Equal("ata:koca_pofuduk", AudioMix.ResolveFightKey("koca_pofuduk", true, true, true, true, All));
+        Assert.Equal("special:holding_baskin", AudioMix.ResolveFightKey(null, true, true, true, true, All));
+        Assert.Equal("special:azman", AudioMix.ResolveFightKey(null, true, false, true, true, All));
+        Assert.Equal("special:holding_baskin", AudioMix.ResolveFightKey(null, false, false, true, true, All));
+        Assert.Equal("special:kucuk_kabarma", AudioMix.ResolveFightKey(null, false, false, false, true, All));
+        Assert.Null(AudioMix.ResolveFightKey(null, false, false, false, false, All));
+        // Dosyasi olmayan holding_baskin sessizce Kucuk Kabarma'ya / M1'e duser.
+        Assert.Equal("special:kucuk_kabarma", AudioMix.ResolveFightKey(null, false, false, true, true, k => k != "special:holding_baskin"));
+        Assert.Null(AudioMix.ResolveFightKey(null, false, false, true, false, _ => false));
+    }
+
+    [Fact]
+    public void Voice_keys_resolve_in_locale_table_and_voice_lang_maps_to_tr_or_en()
+    {
+        var a = D.Audio;
+        Assert.True(a.VoiceKeys.Count >= 22, $"yalniz {a.VoiceKeys.Count} ses anahtari");
+        var locDir = Path.Combine(AppContext.BaseDirectory, "locale");
+        var t = new LocTable();
+        foreach (var f in Directory.GetFiles(locDir, "*.loc").OrderBy(x => x))
+            if (Path.GetFileName(f) != "languages.loc") t.AddCsv(File.ReadAllText(f), Path.GetFileName(f));
+        foreach (var (locKey, voiceId) in a.VoiceKeys)
+        {
+            Assert.True(t.Has(locKey), $"voiceKeys: {locKey} ceviri tablosunda yok");
+            Assert.Matches("^[a-z0-9_]+$", voiceId);
+        }
+        Assert.Equal("tr", AudioMix.VoiceLang("tr"));
+        Assert.Equal("en", AudioMix.VoiceLang("en"));
+        Assert.Equal("en", AudioMix.VoiceLang("de"));
+        Assert.Equal("en", AudioMix.VoiceLang("ja"));
+        Assert.Equal("tr", AudioMix.VoiceLang("", "tr"));
     }
 }
