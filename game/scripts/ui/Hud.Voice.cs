@@ -33,6 +33,22 @@ public partial class Hud
         }
         catch (System.Exception e) { GD.PushWarning($"Suna sesi: {ScenarioPath} okunamadi ({e.Message}); replikler yalniz altyazi"); }
         foreach (var (id, l) in _d.Data.Suna.Lines) { _voiceIds.TryAdd(l.Tr.Trim(), id); if (l.En.Length > 0) _voiceIds.TryAdd(l.En.Trim(), id); } // M6: ogretici replikleri
+        // 10 dilde altyazi -> replik kimligi (line.<id> ve ses.json voiceKeys): diger 8 dilde de EN ses calar.
+        Loc.Init();
+        var tbl = Loc.Table;
+        if (tbl != null)
+        {
+            foreach (var key in tbl.Keys)
+            {
+                string voiceId = key.StartsWith("line.") ? key[5..] : _d.Data.Audio.VoiceKeys.GetValueOrDefault(key);
+                if (string.IsNullOrEmpty(voiceId)) continue;
+                foreach (var code in LocTable.Codes)
+                {
+                    var s = tbl.Raw(code, key);
+                    if (!string.IsNullOrWhiteSpace(s)) _voiceIds.TryAdd(s.Trim(), voiceId);
+                }
+            }
+        }
         _voice = new AudioStreamPlayer { Name = "SunaVoice", Bus = Sfx.BusOr(_d.Data.Audio.Radio.Bus) };
         AddChild(_voice);
         _voice.Finished += () => { Sfx.Play(_d.Data.Audio.Radio.Latch); Sfx.Duck(false); };
@@ -51,9 +67,10 @@ public partial class Hud
         Sfx.Play(r.Latch);
 
         string id = VoiceId(text);
-        var path = id == null ? null : _d.Data.Audio.VoicePath(r.Language, id);
+        string lang = AudioMix.VoiceLang(Loc.Language, r.Language);
+        var path = id == null ? null : _d.Data.Audio.VoicePath(lang, id);
         var stream = path != null && ResourceLoader.Exists(path) ? GD.Load<AudioStream>(path) : null;
-        GD.Print($"SUNA line={id ?? "-"} voice={(stream != null ? "yes" : "no")}");
+        GD.Print($"SUNA line={id ?? "-"} lang={lang} voice={(stream != null ? "yes" : "no")}");
         if (stream == null) return;
 
         // Altyazi ses bitene dek ekranda kalir.

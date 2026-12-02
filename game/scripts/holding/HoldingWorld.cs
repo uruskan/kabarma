@@ -53,11 +53,11 @@ public partial class HoldingWorld : Node3D
             D.Hud.Big(hq ? Loc.T("holding.big_hq") : Loc.T("holding.big_camp"), Palette.HoldingRed, 3f);
             D.Hud.Hint(hq ? Loc.T("holding.hint_hq") : c.Slot == 1 ? Loc.T("holding.hint_branch") : Loc.T("holding.hint_new_branch", c.Slot), 5f);
         };
-        H.LevelUp += (c, l) => { GD.Print($"HOLDING camp#{c.Id} levelup {l}"); D.Hud.Big($"Holding kampı · Sv. {l}", Palette.HoldingRed, 2f); };
+        H.LevelUp += (c, l) => { GD.Print($"HOLDING camp#{c.Id} levelup {l}"); D.Hud.Big(Loc.T("holding.camp_levelup", l), Palette.HoldingRed, 2f); };
         H.CaravanDeparted += (c, k) => GD.Print($"HOLDING caravan camp#{c.Id} day={k.Day} guards={c.Units.Count(u => u.Job == "caravan")}");
         H.Ambushed += OnAmbushed;
         H.StructureDestroyed += OnStructureDestroyed;
-        H.RaidLaunched += (c, team) => { GD.Print($"HOLDING raid camp#{c.Id} n={team.Count}"); D.Hud.Big("HOLDING BASKINI", Palette.HoldingRed, 2.5f); };
+        H.RaidLaunched += (c, team) => { GD.Print($"HOLDING raid camp#{c.Id} n={team.Count}"); D.Hud.Big(Loc.T("holding.raid_big"), Palette.HoldingRed, 2.5f); };
         InitNet(); // HoldingWorld.Net.cs
     }
 
@@ -229,6 +229,7 @@ public partial class HoldingWorld : Node3D
 
     public bool InPerdeDay(int campId, Vector3 pos) => H.Camp(campId) is HoldingCamp c && H.PerdeUp(c) && H.InPerde(c, pos.X, pos.Z);
     public float ProvokedAt(int campId) => _provoked.GetValueOrDefault(campId);
+    public bool AnyProvoked => _provoked.Values.Any(t => t > 0f);
     public void Provoke(int campId) => _provoked[campId] = Def.Camp.ProvokeSeconds;
 
     /// <summary>En yakin ayaktaki oyuncu (ortak oyunda butun oyuncular). (konum, es, var mi)</summary>
@@ -252,7 +253,7 @@ public partial class HoldingWorld : Node3D
         var muzzle = a.Center + Vector3.Up * 0.3f;
         var hit = target + Vector3.Up * 1.0f;
         Tracer(muzzle, hit);
-        Sfx.Play("civi", muzzle, -8f);
+        Sfx.Play("atis_civi", muzzle, -8f);
         byte local = D.Net?.LocalPeer ?? 0;
         if (peer == local) D.Player.Hurt(dmg, a.GlobalPosition);
         else HurtRemote(peer, dmg, a.GlobalPosition);
@@ -429,7 +430,7 @@ public partial class HoldingWorld : Node3D
     {
         var parts = l.Items.Select(kv => $"{ItemNames.Of(kv.Key)} ×{kv.Value}").ToList();
         if (l.Credits > 0) parts.Add(Loc.T("holding.credits", l.Credits));
-        if (l.Token.Length > 0) parts.Add(ItemNames.Of(l.Token) + " (depoda)");
+        if (l.Token.Length > 0) parts.Add(Loc.T("holding.in_depot", ItemNames.Of(l.Token)));
         return string.Join(", ", parts);
     }
 

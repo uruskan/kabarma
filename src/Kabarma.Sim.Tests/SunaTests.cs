@@ -7,7 +7,7 @@ namespace Kabarma.Sim.Tests;
 /// <summary>M6 ogretici: suna.json replikleri (TR ve EN, anahtarli) ve ogretici tetikleyicileri.</summary>
 public class SunaTests
 {
-    static readonly string[] Triggers = { "biome", "station", "automation", "vehicle", "ata", "ks", "tuzuk", "husumet" };
+    static readonly string[] Triggers = { "biome", "station", "automation", "vehicle", "ata", "ks", "tuzuk", "husumet", "raid", "oyuk", "alaca", "azman", "tame", "mudur", "down", "ocak_tier" };
 
     [Fact]
     public void Every_line_has_tr_and_en_text_a_translation_key_and_a_tone()

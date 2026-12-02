@@ -133,7 +133,7 @@ public partial class AtaSystem : Node3D
             ? _d.Net.Players().Where(x => !x.down).Select(x => new Vector2(x.pos.X - ctr.X, x.pos.Z - ctr.Z).Length()).DefaultIfEmpty(0f).Min() // ortak: en yakin oyuncu
             : new Vector2(p.GlobalPosition.X - ctr.X, p.GlobalPosition.Z - ctr.Z).Length();
         _awayT = away > def0.Arena.Leash ? _awayT + dt : 0f;
-        if (_awayT > Data.AbandonSeconds) { GD.Print($"ATA abandon {def0.Id}"); _d.Hud.Say($"{def0.Name} ormana çekildi."); Cleanup(); AtaRules.Abandon(Progress); }
+        if (_awayT > Data.AbandonSeconds) { GD.Print($"ATA abandon {def0.Id}"); _d.Hud.Say(Loc.T("ata.abandoned", def0.Name)); Cleanup(); AtaRules.Abandon(Progress); }
     }
 
     void AltarTick(AtaDef def, Player p, float dt)
