@@ -8661,37 +8661,37 @@
     "file": "res://assets/audio/music/stinger_1.mp3",
     "volumeDb": -4.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    },
    "alaca": {
     "file": "res://assets/audio/music/stinger_2.mp3",
     "volumeDb": -4.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    },
    "ata": {
     "file": "res://assets/audio/music/stinger_3.mp3",
     "volumeDb": -4.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    },
    "basamak": {
     "file": "res://assets/audio/music/stinger_4.mp3",
     "volumeDb": -4.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    },
    "safak": {
     "file": "res://assets/audio/music/stinger_5.mp3",
     "volumeDb": -4.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    },
    "is_emri": {
     "file": "res://assets/audio/music/stinger_6.mp3",
     "volumeDb": -4.0,
     "loop": false,
-    "placeholder": true
+    "placeholder": false
    }
   },
   "kabarmaSets": [
@@ -8741,37 +8741,37 @@
     "file": "res://assets/audio/music/radyo_1.mp3",
     "volumeDb": -8.0,
     "loop": true,
-    "placeholder": true
+    "placeholder": false
    },
    {
     "file": "res://assets/audio/music/radyo_2.mp3",
     "volumeDb": -8.0,
     "loop": true,
-    "placeholder": true
+    "placeholder": false
    },
    {
     "file": "res://assets/audio/music/radyo_3.mp3",
     "volumeDb": -8.0,
     "loop": true,
-    "placeholder": true
+    "placeholder": false
    },
    {
     "file": "res://assets/audio/music/radyo_4.mp3",
     "volumeDb": -8.0,
     "loop": true,
-    "placeholder": true
+    "placeholder": false
    },
    {
     "file": "res://assets/audio/music/radyo_5.mp3",
     "volumeDb": -8.0,
     "loop": true,
-    "placeholder": true
+    "placeholder": false
    },
    {
     "file": "res://assets/audio/music/radyo_6.mp3",
     "volumeDb": -8.0,
     "loop": true,
-    "placeholder": true
+    "placeholder": false
    }
   ],
   "base": {

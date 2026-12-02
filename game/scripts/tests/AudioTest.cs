@@ -127,16 +127,42 @@ public partial class AudioTest : Node
         await Wait(a.HoldSeconds + 0.6);
         Check(Sfx.HeldCount == 0, "tutulan dongu cagri kesilince sonmedi");
 
-        // Us radyosu (RadioPlayer): acilma, istasyon degisimi ve kapanma.
+        // Us radyosu (RadioPlayer): 6 gercek parca yuklu; acilma, 6 istasyon degisimi ve kapanma.
+        var playlist = Sfx.RadioPlaylist();
+        Check(playlist.Count == a.Music2.Radio.Count && playlist.Count == 6, $"radyo parcalari eksik: {playlist.Count}/6");
         var radioNode = new Node3D { Name = "TestRadio" };
         AddChild(radioNode);
         int r1 = Sfx.ToggleRadio(radioNode);
         Check(r1 == 1, $"radyo acilmadi: {r1}");
-        int guard = 0;
+        int guard = 0, steps = 1;
         int cur = r1;
-        while (cur > 0 && guard++ < 12) cur = Sfx.ToggleRadio(radioNode);
-        Check(cur == 0, $"radyo son istasyondan sonra kapanmadi: {cur}");
+        while (cur > 0 && guard++ < 12) { cur = Sfx.ToggleRadio(radioNode); if (cur > 0) steps++; }
+        Check(cur == 0 && steps == playlist.Count, $"radyo dongusu hatali: steps={steps} cur={cur}");
         radioNode.QueueFree();
+
+        // Tum music2 parcalari (12 biyom + 6 Ata + 3 ozel + 6 stinger + us/menu/safak + 6 radyo) ve 0 yer tutucu.
+        var m2 = a.Music2;
+        var allMusic2 = new List<MusicTrackDef>();
+        allMusic2.AddRange(m2.Day.Values);
+        allMusic2.AddRange(m2.Night.Values);
+        allMusic2.AddRange(m2.Ata.Values);
+        allMusic2.AddRange(m2.Special.Values);
+        allMusic2.AddRange(m2.Stingers.Values);
+        allMusic2.AddRange(m2.Radio);
+        if (m2.Base != null) allMusic2.Add(m2.Base);
+        if (m2.Menu != null) allMusic2.Add(m2.Menu);
+        if (m2.Dawn != null) allMusic2.Add(m2.Dawn);
+        int music2Ok = 0;
+        foreach (var t in allMusic2)
+        {
+            bool exists = !string.IsNullOrEmpty(t.File) && ResourceLoader.Exists(t.File);
+            if (exists && !t.Placeholder) music2Ok++;
+            else Check(false, $"music2 parcasi eksik ya da yer tutucu: {t.File} (placeholder={t.Placeholder})");
+        }
+        foreach (var ks in m2.KabarmaSets)
+            Check(!ks.Placeholder && ks.Layers.All(l => ResourceLoader.Exists(l.File)), $"Kabarma seti hazir degil: {ks.Id}");
+        foreach (var sk in m2.Stingers.Keys) m.Stinger(sk);
+        Check(a.Full.All(s => !s.Placeholder), "ses.json full icinde placeholder=true kaldi");
 
         // Suna ses dosyalari (TR ve EN): suna.json ve ses.json voiceKeys eksiksiz yuklenebilir.
         int voiceOk = 0, voiceTotal = 0;
@@ -158,7 +184,7 @@ public partial class AudioTest : Node
         Check(Mathf.Abs(Sfx.DuckLevel) < 0.1f, "kisma geri gelmedi");
 
         string ok = _fails.Count == 0 ? "ok" : "fail";
-        GD.Print($"AUDIO RESULT {ok} sounds={a.Sounds.Count} playable={playable} variant_files={files} full={fullPlayable}/{a.Full.Count} buses={a.Buses.Count} layers_loaded={m.LayersLoaded}/{a.Music.Kabarma.Layers.Count} kabarma_sets={m.KabarmaSetsAvailable} day_music={(m.DayLoaded ? "yes" : "no")} voices={voiceOk}/{voiceTotal}"
+        GD.Print($"AUDIO RESULT {ok} sounds={a.Sounds.Count} playable={playable} variant_files={files} full={fullPlayable}/{a.Full.Count} buses={a.Buses.Count} layers_loaded={m.LayersLoaded}/{a.Music.Kabarma.Layers.Count} kabarma_sets={m.KabarmaSetsAvailable} music2={music2Ok}/{allMusic2.Count} radio={playlist.Count}/6 day_music={(m.DayLoaded ? "yes" : "no")} voices={voiceOk}/{voiceTotal}"
                  + (_fails.Count > 0 ? " :: " + string.Join("; ", _fails) : ""));
         // Calan sesler durmadan cikilirsa Godot cikista AudioStreamPlayback sizintisi yazar (Sfx.StopAll).
         Sfx.StopAll(GetTree().Root);

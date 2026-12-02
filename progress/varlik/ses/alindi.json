@@ -6254,5 +6254,89 @@
   ],
   "time": "2026-12-02T01:57:11Z",
   "credits": 1575
+ },
+ "ses/muzik_radyo_1/music": {
+  "files": [
+   "game/assets/audio/music/radyo_1.mp3"
+  ],
+  "time": "2026-12-02T02:05:58Z",
+  "credits": 675
+ },
+ "ses/muzik_radyo_2/music": {
+  "files": [
+   "game/assets/audio/music/radyo_2.mp3"
+  ],
+  "time": "2026-12-02T02:05:58Z",
+  "credits": 675
+ },
+ "ses/muzik_radyo_3/music": {
+  "files": [
+   "game/assets/audio/music/radyo_3.mp3"
+  ],
+  "time": "2026-12-02T02:05:58Z",
+  "credits": 675
+ },
+ "ses/muzik_radyo_4/music": {
+  "files": [
+   "game/assets/audio/music/radyo_4.mp3"
+  ],
+  "time": "2026-12-02T02:05:58Z",
+  "credits": 675
+ },
+ "ses/muzik_radyo_5/music": {
+  "files": [
+   "game/assets/audio/music/radyo_5.mp3"
+  ],
+  "time": "2026-12-02T02:05:58Z",
+  "credits": 675
+ },
+ "ses/muzik_radyo_6/music": {
+  "files": [
+   "game/assets/audio/music/radyo_6.mp3"
+  ],
+  "time": "2026-12-02T02:05:58Z",
+  "credits": 675
+ },
+ "ses/muzik_stinger_1/music": {
+  "files": [
+   "game/assets/audio/music/stinger_1.mp3"
+  ],
+  "time": "2026-12-02T02:02:53Z",
+  "credits": 60
+ },
+ "ses/muzik_stinger_2/music": {
+  "files": [
+   "game/assets/audio/music/stinger_2.mp3"
+  ],
+  "time": "2026-12-02T02:02:53Z",
+  "credits": 60
+ },
+ "ses/muzik_stinger_3/music": {
+  "files": [
+   "game/assets/audio/music/stinger_3.mp3"
+  ],
+  "time": "2026-12-02T02:02:53Z",
+  "credits": 60
+ },
+ "ses/muzik_stinger_4/music": {
+  "files": [
+   "game/assets/audio/music/stinger_4.mp3"
+  ],
+  "time": "2026-12-02T02:02:53Z",
+  "credits": 60
+ },
+ "ses/muzik_stinger_5/music": {
+  "files": [
+   "game/assets/audio/music/stinger_5.mp3"
+  ],
+  "time": "2026-12-02T02:02:53Z",
+  "credits": 60
+ },
+ "ses/muzik_stinger_6/music": {
+  "files": [
+   "game/assets/audio/music/stinger_6.mp3"
+  ],
+  "time": "2026-12-02T02:02:53Z",
+  "credits": 60
  }
 }
