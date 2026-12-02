@@ -27,8 +27,9 @@ public partial class Player
     AnimMode _mode = AnimMode.Move;
     float _modeT, _modeLen, _airT;
     bool _jumped, _poseLocks;
-    string _cur = "", _curId = "";
+    string _cur = "", _curId = "", _lastSector = "f";
     float _curSign = 1f, _idleT;
+    bool _animMoving, _animRunning, _animSprinting;
 
     /// <summary>El Arabasi'ni itiyor (el arabasi kodu ayarlar): ust govde itme katmani (push_cart).</summary>
     public bool PushingCart;
@@ -260,18 +261,34 @@ public partial class Player
         return xf;
     }
 
-    /// <summary>Hareket yonunun govdeye gore sekiz dilimi: f, fl, l, bl, b, br, r, fr (sol = +X).</summary>
+    static readonly (string id, float deg)[] Sectors =
+    {
+        ("f", 0f), ("fl", 45f), ("l", 90f), ("bl", 135f), ("b", 180f), ("br", -135f), ("r", -90f), ("fr", -45f),
+    };
+
+    /// <summary>Hareket yonunun govdeye gore sekiz dilimi: f, fl, l, bl, b, br, r, fr (sol = +X). +/-8 deg histerezis.</summary>
     string Sector(Vector3 flat)
     {
         var l = Visual.GlobalBasis.Orthonormalized().Inverse() * flat;
         float a = Mathf.RadToDeg(Mathf.Atan2(l.X, l.Z));
+        // Onceki dilimin merkezine 30.5 deg icindeyse (22.5 + 8 deg histerezis) sinirda titresme yapma.
+        foreach (var (sid, deg) in Sectors)
+        {
+            if (sid == _lastSector)
+            {
+                float d = Mathf.Abs(Mathf.Wrap(a - deg, -180f, 180f));
+                if (d < 30.5f) return _lastSector;
+                break;
+            }
+        }
         float m = Mathf.Abs(a);
         string side = a > 0 ? "l" : "r";
-        if (m < 22.5f) return "f";
-        if (m < 67.5f) return "f" + side;
-        if (m < 112.5f) return side;
-        if (m < 157.5f) return "b" + side;
-        return "b";
+        _lastSector = m < 22.5f ? "f"
+            : m < 67.5f ? "f" + side
+            : m < 112.5f ? side
+            : m < 157.5f ? "b" + side
+            : "b";
+        return _lastSector;
     }
 
     /// <summary>Govde animasyonu: model yoksa kodla sekme/egilme, varsa klip secimi.</summary>
@@ -326,16 +343,20 @@ public partial class Player
             _mode = AnimMode.Move;
         }
 
-        // Yurume: hiz ve yon. Nisan alirken govde nisana bakar, ayaklar yone gore klip secer.
-        if (sp < 0.4f)
+        // Yurume: hiz (histerezisli) ve yon. Nisan alirken govde nisana bakar, ayaklar yone gore klip secer.
+        _animMoving = _animMoving ? sp >= 0.25f : sp >= 0.45f;
+        if (!_animMoving)
         {
+            _animRunning = false; _animSprinting = false;
             _idleT += dt;
             if (_idleT > 12f) { _idleT = 0f; PlayAction("idle_2", 6f); return; }
-            Play("idle", 0.25);
+            Play("idle", 0.22);
             return;
         }
         _idleT = 0f;
-        string gait = Carrying && _anim.HasAnimation("carry") ? "carry" : _sprinting && sp > 6.5f ? "sprint" : sp > 4.2f ? "run" : "walk";
+        _animSprinting = _animSprinting ? (_sprinting && sp >= 5.4f) : (_sprinting && sp >= 6.2f);
+        _animRunning = _animRunning ? sp >= 3.65f : sp >= 4.35f;
+        string gait = Carrying && _anim.HasAnimation("carry") ? "carry" : _animSprinting ? "sprint" : _animRunning ? "run" : "walk";
         string id = gait;
         if ((Facing || AimOverride != null) && gait is "walk" or "run")
         {
@@ -344,6 +365,6 @@ public partial class Player
         }
         float refSp = _clips.Clip(id)?.RefSpeed ?? 0f;
         if (refSp <= 0) refSp = _clips.Clip(gait)?.RefSpeed ?? 3.2f;
-        Play(id, 0.2, Mathf.Clamp(sp / refSp, 0.6f, 1.6f));
+        Play(id, 0.18, Mathf.Clamp(sp / refSp, 0.65f, 1.45f));
     }
 }

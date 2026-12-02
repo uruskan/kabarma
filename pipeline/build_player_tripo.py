@@ -32,7 +32,7 @@ ap.add_argument("--anims", required=True)
 ap.add_argument("--out", required=True)
 ap.add_argument("--height", type=float, default=1.6)
 ap.add_argument("--bag-height", type=float, default=0.42)
-ap.add_argument("--bag-rot", type=float, nargs=3, default=[0, 0, 180], help="canta mesh'i icin XYZ derece (Blender, kemik cercevesinde onceden)")
+ap.add_argument("--bag-rot", type=float, nargs=3, default=[0, 0, 0], help="canta mesh'i icin XYZ derece (Blender, kemik cercevesinde onceden)")
 ap.add_argument("--bag-sink", type=float, default=0.02, help="canta govdeye bu kadar gomulur (m)")
 ap.add_argument("--keep-native", nargs="*", default=[], help="Tripo klibi:kimlik. Bos: hepsi eski Meshy kliplerinden yeniden hedeflenir (Tripo idle/cheer/greet_01 T-poz sabit cikti, walk 2,33 sn ile oyunun yurume hizina uymadi)")
 ap.add_argument("--step", type=int, default=4, help="yeniden hedefleme ornekleme adimi (kare; sahne 120 fps)")
@@ -259,7 +259,7 @@ if missing:
     fail(f"klipler eksik: {missing}")
 
 # ---------- Backpack ----------
-CHEST = "Spine"
+CHEST = "Spine02"
 bpy.context.view_layer.objects.active = arm
 bpy.ops.object.mode_set(mode="EDIT")
 chest_head = arm.data.edit_bones[CHEST].head.copy()
@@ -329,6 +329,9 @@ mod = bag.modifiers.new("Armature", "ARMATURE")
 mod.object = arm
 
 # ---------- NLA ve disa aktarim ----------
+# Eski OLD armaturunu disa aktarimdan once temizle (tek skin: Armature)
+if old.name in bpy.data.objects:
+    bpy.data.objects.remove(old, do_unlink=True)
 arm.animation_data_create()
 for name, a in sorted(final_actions.items()):
     tr = arm.animation_data.nla_tracks.new(); tr.name = name

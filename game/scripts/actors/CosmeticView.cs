@@ -115,7 +115,7 @@ public static class CosmeticView
     {
         int bi = skel.FindBone("Backpack");
         if (bi < 0 || BagBox(skel) is not Aabb box) return null;
-        var want = new Vector3(box.GetCenter().X + 0.1f, box.Position.Y + 0.12f, box.Position.Z - 0.03f);
+        var want = new Vector3(box.GetCenter().X + 0.08f, box.Position.Y + 0.12f, box.Position.Z - 0.01f);
         return skel.GetBoneGlobalRest(bi).AffineInverse() * want;
     }
 

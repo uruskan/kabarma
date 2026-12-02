@@ -52,17 +52,22 @@ public partial class HoldingUnitActor : Node3D
             var model = ownModel ? GD.Load<PackedScene>(CreatureModels.PathFor(own)).Instantiate<Node3D>() : scene.Instantiate<Node3D>();
             if (ownModel)
             {
-                var src = scene.Instantiate<Node3D>();
-                var srcAnim = src.FindChildren("*", "AnimationPlayer", true, false).OfType<AnimationPlayer>().FirstOrDefault();
                 var dst = model.FindChildren("*", "AnimationPlayer", true, false).OfType<AnimationPlayer>().FirstOrDefault();
-                if (dst == null) { dst = new AnimationPlayer { Name = "AnimationPlayer" }; model.AddChild(dst); }
-                if (srcAnim != null)
-                    foreach (var ln in srcAnim.GetAnimationLibraryList())
-                    {
-                        if (dst.HasAnimationLibrary(ln)) dst.RemoveAnimationLibrary(ln);
-                        dst.AddAnimationLibrary(ln, (AnimationLibrary)srcAnim.GetAnimationLibrary(ln).Duplicate(true));
-                    }
-                src.Free();
+                // Birimin kendi GLB'sinde yeniden hedeflenmis idle/walk/run varsa koru (kemik yuvarlanmasi ve +Z yonu birebir);
+                // yoksa yedek olarak player.glb kutuphanesini tak.
+                if (dst == null || !dst.HasAnimation("idle"))
+                {
+                    var src = scene.Instantiate<Node3D>();
+                    var srcAnim = src.FindChildren("*", "AnimationPlayer", true, false).OfType<AnimationPlayer>().FirstOrDefault();
+                    if (dst == null) { dst = new AnimationPlayer { Name = "AnimationPlayer" }; model.AddChild(dst); }
+                    if (srcAnim != null)
+                        foreach (var ln in srcAnim.GetAnimationLibraryList())
+                        {
+                            if (dst.HasAnimationLibrary(ln)) dst.RemoveAnimationLibrary(ln);
+                            dst.AddAnimationLibrary(ln, (AnimationLibrary)srcAnim.GetAnimationLibrary(ln).Duplicate(true));
+                        }
+                    src.Free();
+                }
             }
             _visual.AddChild(model);
             var meshes = model.FindChildren("*", "MeshInstance3D", true, false).OfType<MeshInstance3D>().ToList();
