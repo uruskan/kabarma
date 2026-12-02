@@ -1,21 +1,21 @@
 {
   "name": "paytak_rig",
-  "input": "C:\\Users\\uruskan\\AppData\\Local\\Temp\\canli_tmp\\paytak\\paytak_mesh.glb",
+  "input": "F:\\kabarma-wt\\canli\\game\\assets\\models\\paytak\\paytak.glb",
   "height": 0.95,
   "src_forward": "+z",
   "weights": "geo",
   "heat_error": null,
   "heat_check": {
-    "vertices": 5666,
-    "unweighted": 5666,
+    "vertices": 5688,
+    "unweighted": 5688,
     "region_vertices": 0,
     "wrong_region": 0,
     "wrong_ratio": 0.0
   },
   "check": {
-    "vertices": 5666,
+    "vertices": 5688,
     "unweighted": 0,
-    "region_vertices": 2720,
+    "region_vertices": 3535,
     "wrong_region": 0,
     "wrong_ratio": 0.0
   },
@@ -24,12 +24,12 @@
     "root": {
       "head": [
         0.0,
-        -0.075,
+        -0.08,
         0.0
       ],
       "tail": [
         0.0,
-        -0.075,
+        -0.08,
         0.114
       ],
       "parent": null
@@ -37,12 +37,12 @@
     "body": {
       "head": [
         0.0,
-        -0.075,
-        0.057
+        -0.08,
+        0.095
       ],
       "tail": [
         0.0,
-        -0.075,
+        -0.094,
         0.551
       ],
       "parent": "root"
@@ -50,12 +50,12 @@
     "head": {
       "head": [
         0.0,
-        -0.075,
+        -0.094,
         0.551
       ],
       "tail": [
         0.0,
-        -0.075,
+        -0.107,
         0.817
       ],
       "parent": "body"
@@ -101,39 +101,39 @@
     },
     "thigh_l": {
       "head": [
-        0.142,
-        0.0,
-        0.076
+        0.161,
+        -0.056,
+        0.114
       ],
       "tail": [
-        0.142,
-        0.0,
-        0.0
+        0.161,
+        -0.056,
+        0.035
       ],
       "parent": "body"
     },
     "shin_l": {
       "head": [
-        0.142,
-        0.0,
-        0.0
+        0.161,
+        -0.056,
+        0.035
       ],
       "tail": [
-        0.142,
-        0.0,
-        0.029
+        0.161,
+        -0.056,
+        0.018
       ],
       "parent": "thigh_l"
     },
     "foot_l": {
       "head": [
-        0.142,
-        0.0,
-        0.029
+        0.161,
+        -0.056,
+        0.018
       ],
       "tail": [
-        0.142,
-        0.0,
+        0.161,
+        -0.196,
         0.009
       ],
       "parent": "shin_l"
@@ -153,46 +153,46 @@
     },
     "thigh_r": {
       "head": [
-        -0.142,
-        0.0,
-        0.076
+        -0.16,
+        -0.038,
+        0.114
       ],
       "tail": [
-        -0.142,
-        0.0,
-        0.0
+        -0.16,
+        -0.038,
+        0.035
       ],
       "parent": "body"
     },
     "shin_r": {
       "head": [
-        -0.142,
-        0.0,
-        0.0
+        -0.16,
+        -0.038,
+        0.035
       ],
       "tail": [
-        -0.142,
-        0.0,
-        0.029
+        -0.16,
+        -0.038,
+        0.018
       ],
       "parent": "thigh_r"
     },
     "foot_r": {
       "head": [
-        -0.142,
-        0.0,
-        0.029
+        -0.16,
+        -0.038,
+        0.018
       ],
       "tail": [
-        -0.142,
-        0.0,
+        -0.16,
+        -0.184,
         0.009
       ],
       "parent": "shin_r"
     }
   },
   "landmarks": {
-    "body_bottom": 0.0,
+    "body_bottom": 0.057,
     "head_base": 0.551,
     "beak_y": -0.434,
     "W": 0.944,

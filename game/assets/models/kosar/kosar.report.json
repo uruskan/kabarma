@@ -1,35 +1,35 @@
 {
   "name": "kosar_rig",
-  "input": "C:\\Users\\uruskan\\AppData\\Local\\Temp\\canli_tmp\\kosar\\kosar_mesh.glb",
+  "input": "F:\\kabarma-wt\\canli\\game\\assets\\models\\kosar\\kosar.glb",
   "height": 1.45,
   "src_forward": "+z",
   "weights": "geo",
   "heat_error": null,
   "heat_check": {
-    "vertices": 6172,
-    "unweighted": 33,
-    "region_vertices": 2605,
-    "wrong_region": 488,
-    "wrong_ratio": 0.187
+    "vertices": 6195,
+    "unweighted": 14,
+    "region_vertices": 3633,
+    "wrong_region": 637,
+    "wrong_ratio": 0.175
   },
   "check": {
-    "vertices": 6172,
+    "vertices": 6195,
     "unweighted": 0,
-    "region_vertices": 2605,
-    "wrong_region": 87,
-    "wrong_ratio": 0.033
+    "region_vertices": 3633,
+    "wrong_region": 0,
+    "wrong_ratio": 0.0
   },
   "tris": 7758,
   "bones": {
     "root": {
       "head": [
         0.0,
-        -0.013,
+        -0.011,
         0.0
       ],
       "tail": [
         0.0,
-        -0.013,
+        -0.011,
         0.174
       ],
       "parent": null
@@ -37,12 +37,12 @@
     "body": {
       "head": [
         0.0,
-        -0.013,
-        0.087
+        -0.011,
+        0.399
       ],
       "tail": [
         0.0,
-        -0.013,
+        -0.144,
         0.841
       ],
       "parent": "root"
@@ -50,12 +50,12 @@
     "head": {
       "head": [
         0.0,
-        -0.013,
+        -0.144,
         0.841
       ],
       "tail": [
         0.0,
-        -0.013,
+        -0.276,
         1.247
       ],
       "parent": "body"
@@ -101,40 +101,40 @@
     },
     "thigh_l": {
       "head": [
-        0.102,
-        0.0,
-        0.116
+        0.151,
+        0.038,
+        0.428
       ],
       "tail": [
-        0.102,
-        0.0,
-        0.0
+        0.151,
+        0.038,
+        0.211
       ],
       "parent": "body"
     },
     "shin_l": {
       "head": [
-        0.102,
-        0.0,
-        0.0
+        0.151,
+        0.038,
+        0.211
       ],
       "tail": [
-        0.102,
-        0.0,
-        0.043
+        0.151,
+        0.038,
+        0.085
       ],
       "parent": "thigh_l"
     },
     "foot_l": {
       "head": [
-        0.102,
-        0.0,
-        0.043
+        0.151,
+        0.038,
+        0.085
       ],
       "tail": [
-        0.102,
-        0.0,
-        0.014
+        0.151,
+        -0.114,
+        0.035
       ],
       "parent": "shin_l"
     },
@@ -153,46 +153,46 @@
     },
     "thigh_r": {
       "head": [
-        -0.102,
-        0.0,
-        0.116
+        -0.129,
+        0.038,
+        0.428
       ],
       "tail": [
-        -0.102,
-        0.0,
-        0.0
+        -0.129,
+        0.038,
+        0.211
       ],
       "parent": "body"
     },
     "shin_r": {
       "head": [
-        -0.102,
-        0.0,
-        0.0
+        -0.129,
+        0.038,
+        0.211
       ],
       "tail": [
-        -0.102,
-        0.0,
-        0.043
+        -0.129,
+        0.038,
+        0.085
       ],
       "parent": "thigh_r"
     },
     "foot_r": {
       "head": [
-        -0.102,
-        0.0,
-        0.043
+        -0.129,
+        0.038,
+        0.085
       ],
       "tail": [
-        -0.102,
-        0.0,
+        -0.129,
+        -0.08,
         0.014
       ],
       "parent": "shin_r"
     }
   },
   "landmarks": {
-    "body_bottom": 0.0,
+    "body_bottom": 0.341,
     "head_base": 0.841,
     "beak_y": -0.562,
     "W": 0.677,

@@ -473,6 +473,16 @@ def repair(bm, ext):
             fan_fill(bm)
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
         log.append({"pass": f"sarim{k + 1}", "deleted_faces": len(fs), **edge_census(bm)})
+    # Eksi hacimli kapali parca (ters sarimli normaller -> Godot'ta ici disina cikar): disari cevir.
+    for comp in components(bm):
+        fs = list({f for v in comp for f in v.link_faces})
+        if not fs:
+            continue
+        vol = sum(f.verts[0].co.dot(f.verts[i].co.cross(f.verts[i + 1].co)) / 6.0
+                  for f in fs for i in range(1, len(f.verts) - 1))
+        if vol < -1e-6:
+            bmesh.ops.reverse_faces(bm, faces=fs)
+            log.append({"pass": "flip_neg_vol", "faces": len(fs), "vol": round(vol, 4)})
     return log
 
 if not args.no_repair:

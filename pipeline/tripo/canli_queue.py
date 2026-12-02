@@ -262,6 +262,66 @@ CREATURES += [
               + STYLE_SHEET + " Plain pure white background, no shadow, no text.")),
 ]
 
+# ---- Grup 7: M1 baslangic yaratiklari B yolu yeniden yapimi (dizi_8.png: Gidak, Pofuduk, Zipzip plastik/oyuncaksi) ----
+BIRD_IMG = ("Full-body front three-quarter view of a single bird standing upright on two sturdy feet flat on the ground, "
+            "both legs clearly visible and apart, wings neatly folded against the sides of the body, whole body visible, symmetric.")
+BIRD_GATE = ("KAPI: onden uc ceyrek tam boy, iki ayak yerde ve ayrik, kanatlar govdeye yapisik, tek kus, oyuncak gibi degil; "
+             "degilse 'kapi KALDI' ve zinciri birak.")
+CREATURES += [
+    dict(g=7, id="gidak", plan="bird", chain="mesh", rev="b", pri=7, gate=BIRD_GATE, p="",
+         img=(f"{BIRD_IMG} A plump pear-shaped golden meadow farm hen creature: layered textured cream-white and warm buff feathers "
+              "with subtle earthy speckles and farm dust wear, a small fleshy red-orange comb on top of the head, sturdy warm ochre beak, "
+              "grounded expressive dark eyes, short raised feathered tail, sturdy scaly ochre legs with three toes. "
+              + STYLE_SHEET + " Plain pure white background, no shadow, no text.")),
+    dict(g=7, id="pofuduk", plan="quad", chain="rig", rev="b", pri=7, p="",
+         img=(f"{IMG_POSE['quad']} Plump woolly meadow sheep creature, round horizontal body covered in thick layered cream-white wool "
+              "clumps with subtle warm golden-dust wear, calm dark grey-brown muzzle and face, small rounded dark ears, gentle dark "
+              "expressive eyes, four sturdy dark grey-brown legs clearly apart with small dark hooves, short fluffy cream tail. "
+              + STYLE_SHEET + " Plain pure white background, no shadow, no text.")),
+    dict(g=7, id="zipzip", plan="biped", chain="humanoid", rev="b", pri=7, gate=HUMAN_GATE, p="",
+         anims={"idle": "The bipedal hare creature stands alert on two legs, breathes, ears twitching and looking around nervously, idle, seamless loop",
+                "walk": "The bipedal hare creature walks forward with a quick light bouncy step on two legs, arms tucked, in place, seamless loop",
+                "run": "The bipedal hare creature bounds forward quickly on two legs, leaning forward, in place, seamless loop",
+                "jump": "The bipedal hare creature crouches low and springs high into the air in a strong upward hop, then lands on both feet"},
+         img=(f"{HUMAN_IMG} A nimble bipedal meadow hare-jerboa pest creature: warm rust-orange and sandy-tawny textured fur with cream "
+              "belly and subtle soil wear on the paws, tall alert upright rabbit ears with dark brown tips, expressive amber eyes, small "
+              "dark nose and closed mouth, compact forepaws at the ends of short arms, sturdy hind legs with big flat jumping feet, "
+              "fluffy tail with a cream tip behind. " + STYLE_SHEET + " Plain pure white background, no shadow, no text.")),
+]
+
+# ---- Grup 8: Grup 3 kalan 5 parca icin temiz H3.5 B-yolu yenileri (eski H3.1 satirlari skipped olur) ----
+CREATURES += [
+    dict(g=8, id="azman_kiskac", plan="arthropod", chain="retopo", rev="b", pri=8, p="",
+         gate="KAPI: alcak alti bacakli bocek, butun bacaklar ayrik, iki iri kiskac, tek yaratik; degilse 'kapi KALDI' ve zinciri birak.",
+         img=("Full-body elevated three-quarter view of a single monstrous giant six-legged armoured crab-beetle standing low on flat ground, "
+              "all six thick segmented legs spread wide and clearly separated from each other and from the body, symmetric, two huge rounded "
+              "dark slate-blue pincers held forward, heavy weathered slate-blue chitin shell plates with faint glowing violet cracks, small "
+              "stalked eyes, a soft pale pink vulnerable patch on the rear back plate. " + STYLE_SHEET +
+              " Plain pure white background, no shadow, no text.")),
+    dict(g=8, id="kuvars_akrebi", plan="arthropod", chain="mesh", rev="b", pri=8, p="",
+         gate="KAPI: alcak sekiz bacakli kuvars akrebi, kuyruk kivrili, iki iri kiskac, ince diken yok, tek yaratik; degilse 'kapi KALDI' ve zinciri birak.",
+         img=("Full-body elevated three-quarter view of a single giant desert quartz crystal scorpion standing low on flat ground, all eight "
+              "thick legs spread wide and clearly separated, symmetric, heavy faceted pale rose-pink and pale clear quartz crystal armour "
+              "plates with subtle desert dust wear, two large chunky crystal pincers held forward, thick curled segmented tail arching overhead "
+              "ending in a blunt dark violet stinger. " + STYLE_SHEET + " Plain pure white background, no shadow, no text.")),
+    dict(g=8, id="yarasa", plan="swarm", chain="mesh", rev="b", pri=8, p="",
+         gate="KAPI: kanatlari simetrik acik tek magara yarasasi, kalin okunur kanatlar, tek yaratik; degilse 'kapi KALDI' ve zinciri birak.",
+         img=("Full-body elevated front three-quarter view of a single small cave bat mid-flight with wide leathery dark brown-grey wings "
+              "spread symmetrically open to the sides, textured dusky brown-grey fur on a compact torso, large pointed ears, tiny fangs, "
+              "no base, readable silhouette at small scale. " + STYLE_SHEET + " Plain pure white background, no shadow, no text.")),
+    dict(g=8, id="ana_yarasa", plan="swarm", chain="mesh", rev="b", pri=8, p="",
+         gate="KAPI: iri ana yarasa, kanatlar govde cevresinde yari katli, buyuk sivri kulaklar, tek yaratik; degilse 'kapi KALDI' ve zinciri birak.",
+         img=("Full-body front three-quarter view of a single large heavy queen cave bat hovering with thick dark violet-grey leathery wings "
+              "semi-folded around a stout furred body, textured weathered dusky violet-grey fur, large pointed ears, glowing pale amber eyes, "
+              "small dark claws tucked below. " + STYLE_SHEET + " Plain pure white background, no shadow, no text.")),
+    dict(g=8, id="buz_aynasi", plan="prop", chain="mesh", rev="b", pri=8, p="",
+         gate="KAPI: dikey oval kalin buz cerceveli ayna, ortasi duz yansitici yuzey, ince kirilgan diken yok, tek parca; degilse 'kapi KALDI' ve zinciri birak.",
+         img=("Front three-quarter view of a single tall oval frost-framed standing magical ice mirror, thick bevelled chunks of translucent "
+              "pale ice forming a carved oval stone-and-ice frame with chunky frost crystals along the outer rim, smooth reflective pale "
+              "silver-blue mirror surface in the center, sturdy frosted stone base, no thin fragile spikes. " + STYLE_SHEET +
+              " Plain pure white background, no shadow, no text.")),
+]
+
 
 def lines_for(c):
     cid, plan, chain, g = c["id"], c["plan"], c["chain"], c["g"]

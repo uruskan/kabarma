@@ -22,7 +22,7 @@
         "height": 3.0,
         "yaw": -1,
         "triBudget": 12000,
-        "bones": {"root": "tripo::Root", "spine": "bone_4", "top": "tripo::Spine_2", "head": "tripo::Head_0", "front_l": "tripo::0_Left_Limb_0", "frontlow_l": "tripo::0_Left_Limb_1", "front_r": "tripo::0_Right_Limb_0", "frontlow_r": "tripo::0_Right_Limb_1", "back_l": "tripo::1_Left_Limb_0", "backlow_l": "tripo::1_Left_Limb_1", "back_r": "tripo::1_Right_Limb_0", "backlow_r": "tripo::1_Right_Limb_1", "ear_l": "bone_11", "ear_r": "bone_10", "tail": "bone_37"},
+        "bones": {"root": "tripo::Root", "spine": "tripo::Spine_1", "top": "tripo::Spine_2", "head": "tripo::Head_0", "front_l": "tripo::0_Left_Limb_0", "frontlow_l": "tripo::0_Left_Limb_1", "front_r": "tripo::0_Right_Limb_0", "frontlow_r": "tripo::0_Right_Limb_1", "back_l": "tripo::1_Left_Limb_0", "backlow_l": "tripo::1_Left_Limb_1", "back_r": "tripo::1_Right_Limb_0", "backlow_r": "tripo::1_Right_Limb_1", "ear_l": "bone_11", "ear_r": "bone_10", "tail": "bone_37"},
         "clips": {"idle": "pose", "walk": "glb:walk", "run": "glb:walk", "attack1": "pose", "attack2": "pose", "hit": "pose", "eat": "pose", "rest": "pose"},
         "clipSpeed": {"run": 2.2},
         "placeholder": ["idle", "attack1", "attack2", "hit", "eat", "rest"] }
@@ -37,7 +37,16 @@
       "attacks": ["uproot"], "attackEvery": 8.5, "firstAttack": 2.5, "telegraph": 1.6,
       "uproot": { "treeReach": 22, "pull": 1.4, "throwSpeed": 17, "damage": 24, "radius": 2.6, "knockback": 10, "structureDamage": 90, "logDamage": 70, "logSeconds": 25 },
       "_uproot": "Telegraph: en yakin agaca (treeReach) yuruyup kutuk soker (pull sn); agac yoksa yerden kaya kopar. Kutuk oyuncuya yay cizer; dustugu yerde hasar ve yapi hasari. Yerde kalan kutuk Cekim'le alinip Azman'a firlatilabilir (logDamage, Darbe, zirhsiz); logSeconds sonra cozulur.",
-      "reward": { "oz": 200, "items": [ { "item": "azman_boynuzu", "count": 1 }, { "item": "hard_wood", "count": 8 } ] }
+      "reward": { "oz": 200, "items": [ { "item": "azman_boynuzu", "count": 1 }, { "item": "hard_wood", "count": 8 } ] },
+      "rig": { "plan": "quadruped",
+        "model": "res://assets/models/azman_bozuk/azman_bozuk.glb",
+        "height": 3.6,
+        "yaw": -89,
+        "triBudget": 12000,
+        "bones": {"root": "tripo::Root", "spine": "tripo::Spine_1", "top": "tripo::Spine_2", "head": "tripo::Head_0", "front_l": "tripo::0_Left_Limb_0", "frontlow_l": "tripo::0_Left_Limb_1", "front_r": "tripo::0_Right_Limb_0", "frontlow_r": "tripo::0_Right_Limb_1", "back_l": "tripo::1_Left_Limb_0", "backlow_l": "tripo::1_Left_Limb_1", "back_r": "tripo::1_Right_Limb_0", "backlow_r": "tripo::1_Right_Limb_1"},
+        "clips": {"idle": "pose", "walk": "glb:walk", "run": "glb:walk", "attack1": "pose", "attack2": "pose", "hit": "pose", "eat": "pose", "rest": "pose"},
+        "clipSpeed": {"run": 2.2},
+        "placeholder": ["idle", "attack1", "attack2", "hit", "eat", "rest"] }
     },
     {
       "id": "azman_kiskac", "name": "Azman Kıskaç", "nameEn": "Brute Pincer", "biome": "isil_sazlik",
@@ -69,7 +78,7 @@
         "height": 2.9,
         "yaw": 0,
         "triBudget": 12000,
-        "bones": {"root": "tripo::Root", "spine": "tripo::0_Left_Limb_2", "top": "tripo::Spine_3", "head": "tripo::Head_0", "back_l": "tripo::0_Left_Limb_0", "backlow_l": "tripo::0_Left_Limb_1", "tail": "bone_20"},
+        "bones": {"root": "tripo::Root", "spine": "tripo::0_Left_Limb_1", "top": "tripo::0_Left_Limb_2", "head": "tripo::Head_1", "front_l": "bone_10", "frontlow_l": "bone_11", "front_r": "bone_15", "frontlow_r": "bone_16", "back_l": "bone_25", "backlow_l": "bone_26", "back_r": "bone_32", "backlow_r": "bone_33", "tail": "bone_20"},
         "clips": {"idle": "pose", "walk": "glb:walk", "run": "glb:walk", "attack1": "pose", "attack2": "pose", "hit": "pose", "eat": "pose", "rest": "pose"},
         "clipSpeed": {"run": 2.2},
         "placeholder": ["idle", "attack1", "attack2", "hit", "eat", "rest"] }
@@ -90,7 +99,7 @@
         "height": 2.8,
         "yaw": 0,
         "triBudget": 12000,
-        "bones": {"root": "tripo::Root", "spine": "tripo::Spine_1", "top": "tripo::Spine_1", "head": "tripo::Head_2", "front_l": "tripo::0_Left_Limb_0", "frontlow_l": "tripo::0_Left_Limb_1", "front_r": "tripo::0_Right_Limb_0", "frontlow_r": "tripo::0_Right_Limb_1", "back_l": "tripo::1_Left_Limb_0", "backlow_l": "tripo::1_Left_Limb_1", "back_r": "tripo::1_Right_Limb_0", "backlow_r": "tripo::1_Right_Limb_1", "ear_l": "bone_22", "ear_r": "bone_23", "tail": "bone_39"},
+        "bones": {"root": "tripo::Root", "spine": "tripo::Spine_0", "top": "tripo::Spine_1", "head": "tripo::Head_2", "front_l": "tripo::0_Left_Limb_0", "frontlow_l": "tripo::0_Left_Limb_1", "front_r": "tripo::0_Right_Limb_0", "frontlow_r": "tripo::0_Right_Limb_1", "back_l": "tripo::1_Left_Limb_0", "backlow_l": "tripo::1_Left_Limb_1", "back_r": "tripo::1_Right_Limb_0", "backlow_r": "tripo::1_Right_Limb_1", "ear_l": "bone_22", "ear_r": "bone_23", "tail": "bone_39"},
         "clips": {"idle": "pose", "walk": "glb:walk", "run": "glb:walk", "attack1": "pose", "attack2": "pose", "hit": "pose", "eat": "pose", "rest": "pose"},
         "clipSpeed": {"run": 2.2},
         "placeholder": ["idle", "attack1", "attack2", "hit", "eat", "rest"] }
@@ -105,7 +114,14 @@
       "attacks": ["charge"], "attackEvery": 5.5, "firstAttack": 2.0, "telegraph": 1.2,
       "charge": { "speed": 13, "seconds": 2.0, "damage": 22, "knockback": 10, "structureDamage": 90, "structureRadius": 2.2, "wallStun": 1.0 },
       "split": { "at": [0.66, 0.33], "pieces": 2, "hpFrac": 0.14, "scaleMult": 0.72, "speedMult": 1.15 },
-      "reward": { "oz": 300, "items": [ { "item": "azman_hamuru", "count": 1 }, { "item": "ham_maya", "count": 4 } ] }
+      "reward": { "oz": 300, "items": [ { "item": "azman_hamuru", "count": 1 }, { "item": "ham_maya", "count": 4 } ] },
+      "rig": { "plan": "reptile",
+        "model": "res://assets/models/azman_hamur/azman_hamur.glb",
+        "height": 3.0,
+        "yaw": 0,
+        "triBudget": 12000,
+        "bones": {"root": "root", "spine": "spine", "head": "head", "tail": "tail", "tail2": "tail2"},
+        "placeholder": ["walk"] }
     }
   ]
 }

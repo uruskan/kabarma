@@ -54,41 +54,41 @@
         { "part": "model", "prompt": "Frost sprayer trap, a single standing object: a low round dark blue base 1.2 m wide, a central off-white coolant canister column 1 m tall with a frosty pale blue spray nozzle dome on top, three short thick sprinkler stubs standing around the base, frost crystals on the metal." }
       ] },
 
-    { "id": "civi_kulesi", "priority": 60, "note": "build_defense.py yer tutucusunun yerine",
+    { "id": "civi_kulesi", "priority": 20, "note": "build_defense.py yer tutucusunun yerine",
       "target": { "footprint": 1.3, "head_y": 1.5, "height": 2.27, "muzzle": [0, 0.45, -0.99] },
       "parts": [
         { "part": "base", "prompt": "Pedestal body of a nail-gun defence tower for a farm colony, shown alone. Round tower about 1.3 m wide and 1.5 m tall, wooden planks bound by dark iron bands, heavy stone footing. The top is a flat round turntable plate with nothing mounted on it." },
         { "part": "head", "prompt": "Rotating nail-gun turret head, shown alone with no stand and no pedestal. Boxy dark iron housing with a flat round underside, one thick barrel pointing straight forward, a round drum magazine of big nails on top, warning-yellow trim. About 1.3 m long, 0.9 m wide." }
       ] },
-    { "id": "sapan_kulesi", "priority": 60, "note": "build_defense.py yer tutucusunun yerine",
+    { "id": "sapan_kulesi", "priority": 20, "note": "build_defense.py yer tutucusunun yerine",
       "target": { "footprint": 1.3, "head_y": 1.5, "height": 2.7, "muzzle": [0, 0.94, 0.42] },
       "parts": [
         { "part": "base", "prompt": "Pedestal body of a slingshot defence tower for a farm colony, shown alone. Round tower about 1.3 m wide and 1.5 m tall, stacked logs and wooden planks with rope lashings, stone footing. The top is a flat round turntable plate with nothing mounted on it." },
         { "part": "head", "prompt": "Rotating giant slingshot turret head, shown alone with no stand and no pedestal. A thick Y-shaped wooden fork on a round turntable with a flat underside, a thick rubber band pulled back to a leather pouch holding a stone, facing forward. Thick parts, as thick as a wrist. About 1.2 m tall, 0.9 m wide." }
       ] },
-    { "id": "sacma_kulesi", "priority": 60, "note": "build_defense.py yer tutucusunun yerine",
+    { "id": "sacma_kulesi", "priority": 20, "note": "build_defense.py yer tutucusunun yerine",
       "target": { "footprint": 1.32, "head_y": 1.5, "height": 2.25, "muzzle": [0, 0.46, -0.96] },
       "parts": [
         { "part": "base", "prompt": "Pedestal body of a scatter-shot defence tower for a farm colony, shown alone. Round tower about 1.3 m wide and 1.5 m tall, riveted dark iron plates over wood, stone footing. The top is a flat round turntable plate with nothing mounted on it." },
         { "part": "head", "prompt": "Rotating scatter-gun turret head, shown alone with no stand and no pedestal. Wide dark iron housing with a flat round underside, one short thick flared bell-mouth barrel pointing straight forward, a hopper of pellets on top. About 1.3 m long, 1 m wide." }
       ] },
-    { "id": "diken_tarlasi", "priority": 61,
+    { "id": "diken_tarlasi", "priority": 21,
       "target": { "width": 1.8, "depth": 1.8, "height": 0.24 },
       "parts": [
         { "part": "model", "prompt": "Spike field trap, a single flat object: a square wooden plank board 1.8 m by 1.8 m, low, covered in rows of short thick cone-shaped iron spikes, each spike as thick as a thumb at the base and blunt-tipped, mud on the boards." }
       ] },
-    { "id": "yapiskan_zemin", "priority": 61,
+    { "id": "yapiskan_zemin", "priority": 21,
       "target": { "width": 1.8, "depth": 1.8, "height": 0.15 },
       "parts": [
         { "part": "model", "prompt": "Sticky floor trap, a single flat object: a square low wooden frame 1.8 m by 1.8 m filled with thick glossy amber honey-like goo with bubbles, goo drips over the frame edge." }
       ] },
-    { "id": "firlatma_pedi", "priority": 61,
+    { "id": "firlatma_pedi", "priority": 21,
       "target": { "width": 1.6, "depth": 1.6, "height": 0.25 },
       "parts": [
         { "part": "base", "prompt": "Base frame of a launch pad trap, shown alone: a low square dark iron frame 1.6 m by 1.6 m and 0.15 m tall with a square recess in the middle and big coil springs visible inside the recess, warning-yellow and black striped edges." },
         { "part": "plate", "prompt": "Square spring launch plate, shown alone: a flat square metal plate 1.3 m by 1.3 m and 8 cm thick, warning-yellow with a black arrow pointing up, riveted edges." }
       ] },
-    { "id": "cukur_kapagi", "priority": 61,
+    { "id": "cukur_kapagi", "priority": 21,
       "target": { "width": 1.8, "depth": 1.8, "height": 0.14, "pit_depth": 1.0 },
       "parts": [
         { "part": "frame", "prompt": "Pit trap frame, shown alone: a square heavy wooden and iron frame 1.8 m by 1.8 m and 12 cm tall around an empty square hole, the inside walls go down 1 m and are lined with dirt and wooden boards, iron hinges on two opposite edges." },

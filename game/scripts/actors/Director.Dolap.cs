@@ -151,15 +151,17 @@ public partial class Director
         Hud.ShowMenu(Loc.T("dolap.title") + " · " + title, items, Loc.T("dolap.footer_back"));
     }
 
-    /// <summary>Takili jesti oynatir (mevcut klip ya da poz; hareket edince kesilir).</summary>
+    /// <summary>Takili jesti oynatir (gercek klip varsa onu, yoksa cosmetics.json yedek klip/pozunu; hareket edince kesilir).</summary>
     public void PlayGesture()
     {
         var c = Data.Cosmetics.Get(State.Wardrobe.Equipped("jest"));
         if (c == null || Player == null) return;
-        string clip = c.Look.GetValueOrDefault("clip", "wave");
-        float speed = float.TryParse(c.Look.GetValueOrDefault("speed", "1"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var s) ? s : 1f;
+        var nativeClip = Data.PlayerAnims.Clip(c.Id);
+        bool useNative = nativeClip != null && !nativeClip.Placeholder;
+        string clip = useNative ? c.Id : c.Look.GetValueOrDefault("clip", "wave");
+        float speed = useNative ? 1f : (float.TryParse(c.Look.GetValueOrDefault("speed", "1"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var s) ? s : 1f);
         float seconds = 2.6f / Mathf.Max(0.3f, speed);
-        if (clip is "sleep" or "eat" or "plant") Player.PlayPose(clip, seconds);
+        if (!useNative && clip is "sleep" or "eat" or "plant") Player.PlayPose(clip, seconds);
         else Player.PlayAction(clip, seconds);
         Player.Visor?.Event("kutlama");
     }
