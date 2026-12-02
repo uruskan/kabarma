@@ -32,7 +32,7 @@ public partial class PlayerBody : SkeletonModifier3D
     public TwoBoneIK3D LegIk;
     public Node3D[] FootTargets = new Node3D[2], KneePoles = new Node3D[2];
 
-    float _push, _wade, _foot, _pelvis, _lean, _bank;
+    float _push, _wade, _foot, _pelvis, _lean, _bank, _lookYaw, _lookPitch, _yawRateSmooth;
     int _hips = -1, _bag = -1;
     int[] _spine = new int[0];
     readonly int[] _feet = { -1, -1 }, _knees = { -1, -1 };
@@ -93,23 +93,30 @@ public partial class PlayerBody : SkeletonModifier3D
             _snapT += dt;
         }
 
-        // 2. Egilme ve yana yatma
-        float leanDeg = Sprint ? Def.LeanSprintDeg : Speed > 4.2f ? Def.LeanRunDeg : Speed / 4.2f * Def.LeanRunDeg * 0.5f;
-        leanDeg += Mathf.Clamp(AccelModel.Z * Def.LeanAccelDeg, -Def.LeanSprintDeg, Def.LeanSprintDeg);
+        // 2. Egilme ve yana yatma (kosu/depar sirasinda kambur ve ani sarsintiyi onlemek icin yumusatilmis/sinirli)
+        float maxSprintLean = Mathf.Min(Def.LeanSprintDeg, 9f);
+        float leanDeg = Sprint ? maxSprintLean : Speed > 4.2f ? Mathf.Min(Def.LeanRunDeg, 5f) : Speed / 4.2f * 2.5f;
+        leanDeg += Mathf.Clamp(AccelModel.Z * Def.LeanAccelDeg, -3.5f, 3.5f);
+        leanDeg = Mathf.Clamp(leanDeg, -4f, maxSprintLean + 2f);
         _lean = Mathf.Lerp(_lean, OnFloor ? leanDeg : 0f, Mathf.Min(1f, dt * 6f));
-        float bank = Mathf.Clamp(-YawRate * Speed * Def.BankGain, -Def.BankMaxDeg, Def.BankMaxDeg);
-        _bank = Mathf.Lerp(_bank, OnFloor ? bank : 0f, Mathf.Min(1f, dt * 5f));
+        _yawRateSmooth = Mathf.Lerp(_yawRateSmooth, Mathf.Clamp(YawRate, -5f, 5f), Mathf.Min(1f, dt * 8f));
+        float maxBank = Mathf.Min(Def.BankMaxDeg, 5f);
+        float bank = Mathf.Clamp(-_yawRateSmooth * Speed * Def.BankGain * 0.55f, -maxBank, maxBank);
+        _bank = Mathf.Lerp(_bank, OnFloor ? bank : 0f, Mathf.Min(1f, dt * 6f));
         if (_hips >= 0 && Mathf.Abs(_bank) > 0.01f) RotateGlobal(s, _hips, new Quaternion(new Vector3(0, 0, 1), Mathf.DegToRad(_bank)));
         if (_spine.Length > 0 && _spine[0] >= 0 && Mathf.Abs(_lean) > 0.01f) RotateGlobal(s, _spine[0], new Quaternion(Vector3.Right, Mathf.DegToRad(_lean)));
 
-        // 3. Govde donusu: yatay aci omurgaya, dikey acinin bir payi gogse.
-        float yaw = Mathf.Clamp(LookYaw, -Mathf.DegToRad(Def.TwistMaxDeg), Mathf.DegToRad(Def.TwistMaxDeg));
+        // 3. Govde donusu: yumusatilmis yatay/dikey bakis omurgaya paylastirilir (ani +/-180 sicramasi yok).
+        float targetYaw = Mathf.Clamp(LookYaw, -Mathf.DegToRad(Def.TwistMaxDeg), Mathf.DegToRad(Def.TwistMaxDeg));
+        float targetPitch = Mathf.Clamp(LookPitch, -0.7f, 0.7f);
+        _lookYaw = Mathf.Lerp(_lookYaw, targetYaw, Mathf.Min(1f, dt * 8f));
+        _lookPitch = Mathf.Lerp(_lookPitch, targetPitch, Mathf.Min(1f, dt * 8f));
         for (int i = 0; i < _spine.Length; i++)
         {
             if (_spine[i] < 0) continue;
             float share = i < Def.TwistShare.Count ? Def.TwistShare[i] : 0f;
-            var q = new Quaternion(Vector3.Up, yaw * share);
-            if (i == _spine.Length - 1) q = new Quaternion(Vector3.Right, -LookPitch * Def.PitchShare) * q;
+            var q = new Quaternion(Vector3.Up, _lookYaw * share);
+            if (i == _spine.Length - 1) q = new Quaternion(Vector3.Right, -_lookPitch * Def.PitchShare) * q;
             RotateGlobal(s, _spine[i], q);
         }
 
@@ -149,9 +156,17 @@ public partial class PlayerBody : SkeletonModifier3D
 
     void FootIk(Skeleton3D s, float dt)
     {
-        _foot = Mathf.MoveToward(_foot, FootIkWanted && OnFloor ? 1f : 0f, dt * Def.FootBlend);
+        // Ayak IK'si bekleme ve yavas adimda tam calisir; kosu/deparda (Speed > 1.2..2.6 m/s) yumusakca kapanir ki
+        // TwoBoneIK3D dizleri kilitlemesin veya kosu adimiyla savasmasin.
+        float speedFade = Mathf.Clamp((2.6f - Speed) / 1.4f, 0f, 1f);
+        float wantFoot = (FootIkWanted && OnFloor) ? speedFade : 0f;
+        _foot = Mathf.MoveToward(_foot, wantFoot, dt * Def.FootBlend);
         if (LegIk != null) LegIk.Influence = _foot;
-        if (_foot <= 0.001f || _feet[0] < 0 || _feet[1] < 0 || !IsInsideTree()) { _pelvis = 0f; return; }
+        if (_foot <= 0.001f || _feet[0] < 0 || _feet[1] < 0 || !IsInsideTree())
+        {
+            _pelvis = Mathf.Lerp(_pelvis, 0f, Mathf.Min(1f, dt * Def.FootBlend));
+            return;
+        }
         var xf = s.GlobalTransform;
         var space = s.GetWorld3D().DirectSpaceState;
         var dy = new float[2];

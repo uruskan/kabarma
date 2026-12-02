@@ -15,9 +15,12 @@ public partial class Capa
     Node3D _ghost;
     StandardMaterial3D _okOverlay, _badOverlay;
     string _ghostId;
-    float _ghostYaw;
+    float _ghostYawDeg;
+    float _ghostYaw => Mathf.DegToRad(_ghostYawDeg);
     bool _ghostOk;
     string _planPiece;
+
+    public int GhostAngleDeg => PlanInHand && _d.Build != null ? _d.Build.GhostAngleDeg : Mathf.PosMod(Mathf.RoundToInt(_ghostYawDeg), 360);
 
     /// <summary>Elde tutulan esya: kemerin secili yuvasi (null: eller bos).</summary>
     public string HeldItem => _d?.State?.Belt.Held;
@@ -55,7 +58,21 @@ public partial class Capa
         _d.Build?.Select(id);
     }
 
-    public void RotateGhost() { _ghostYaw += Mathf.Pi / 12f; if (PlanInHand && _d.Build != null) _d.Build.Rotate(); }
+    public void RotateGhost(int dir = 1, bool fine = false)
+    {
+        if (dir == 0) return;
+        int sign = System.Math.Sign(dir);
+        if (PlanInHand && _d.Build != null)
+        {
+            _d.Build.Rotate(sign, fine);
+        }
+        else
+        {
+            float step = fine ? 15f : 45f;
+            _ghostYawDeg = Mathf.PosMod(_ghostYawDeg + sign * step, 360f);
+        }
+        Sfx.Play("place", null, -26f, fine ? 1.35f : sign > 0 ? 1.1f : 0.9f);
+    }
 
     PlaceableDef DefOf(string id) => _d.Data.Tool.Placeables.FirstOrDefault(p => p.Id == id);
 
@@ -129,7 +146,8 @@ public partial class Capa
         _badOverlay ??= new StandardMaterial3D { ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, Transparency = BaseMaterial3D.TransparencyEnum.Alpha, AlbedoColor = new Color(1f, 0.3f, 0.25f, 0.4f) };
         foreach (var mi in _ghost.FindChildren("*", "MeshInstance3D", true, false).OfType<MeshInstance3D>()) { mi.Transparency = 0.4f; mi.MaterialOverlay = _ghostOk ? _okOverlay : _badOverlay; mi.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off; }
         int have = _d.State.Backpack.Count(id);
-        _d.Hud.Hint(Loc.T("capa.build_hint", def.Name, have), 0.2f);
+        string err = _ghostOk ? "" : (def.Id != "ocak" && _d.Ocak == null ? Loc.T("capa.ocak_first") : Loc.T("capa.cant_place_here"));
+        _d.Hud.SetPlacementBanner(def.Name, $"×{have}", err, GhostAngleDeg, isPlan: false, isSnapped: false);
     }
 
     public void PlaceOcak(Vector3 at)

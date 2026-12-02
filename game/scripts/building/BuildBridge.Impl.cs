@@ -52,8 +52,10 @@ public partial class BuildBridge
     public string NameOf(string id) => id == Sok ? Loc.T("build.dismantle") : id == Onar ? Loc.T("build.repair") : _sys.Kit.Pieces.FirstOrDefault(p => p.Id == id)?.Name ?? id;
 
     partial void SelectImpl(string id) => _sys.Select(id);
-    partial void RotateImpl() => _sys.Rotate();
+    partial void RotateImpl(int dir, bool fine) => _sys.Rotate(dir, fine);
     partial void HideImpl() { if (_sys.Active) _sys.SetActive(false); Highlight(null, false); }
+    public int GhostAngleDeg => _sys?.CurrentAngleDeg ?? 0;
+    public bool GhostSnapped => _sys?.IsSnapped ?? false;
 
     partial void TickImpl(Player p, Vector3 aim, bool place)
     {
@@ -73,7 +75,8 @@ public partial class BuildBridge
         int wood = free ? cost : setMat == null ? _d.State.Backpack.Count("wood") : (setCost.All(kv => _d.State.Backpack.Count(kv.Key) >= kv.Value) ? cost : 0);
         // M2: kurma tapu disinda da serbest (GDD 7); orada sokum iadesi %50 (BuildBridge.Yapi.cs RefundFor).
         string why = cur == null ? "" : !cur.Valid ? cur.Reason : wood < cost ? (setMat == null ? Loc.T("build.need_wood", wood, cost) : Loc.T("build.need_item", ItemNames.Of(setCost.Keys.First()), _d.State.Backpack.Count(setCost.Keys.First()), cost)) : "";
-        _d.Hud.Hint(Loc.T("build.hint", NameOf(id), (setMat == null ? cost + " " + ItemNames.Of("wood") : string.Join(" + ", setCost.Select(kv => kv.Value + " " + ItemNames.Of(kv.Key)))), (why != "" ? "  ·  " + why : "")), 0.2f);
+        string costStr = setMat == null ? cost + " " + ItemNames.Of("wood") : string.Join(" + ", setCost.Select(kv => kv.Value + " " + ItemNames.Of(kv.Key)));
+        _d.Hud.SetPlacementBanner(NameOf(id), costStr, why, GhostAngleDeg, isPlan: true, isSnapped: GhostSnapped);
         if (!place || cur == null) return;
         if (why != "") { Sfx.Play("hit", null, -10f); return; }
         if (_d.Net?.ForwardPlace(_sys) == true) return; // ortak: istemcide host kurar, parca bolumle doner
@@ -139,7 +142,7 @@ public partial class BuildBridge
     bool Fits(Dictionary<string, int> items)
     {
         var inv = _d.State.Backpack;
-        var probe = new Inventory(inv.Slots, _d.Data.Tool.StackOf);
+        var probe = new Inventory(inv.TotalSlots, _d.Data.Tool.StackOf);
         foreach (var (id, n, stars) in inv.Stacks) probe.Add(id, n, stars);
         return items.All(kv => probe.Add(kv.Key, kv.Value) == kv.Value);
     }

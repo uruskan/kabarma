@@ -117,7 +117,7 @@ public partial class AbilitySystem : Node3D
         var p = D.Player;
         if (p == null || p.Down || p.UiCapture || D.Hud.MenuOpen) return;
         if (D.Night?.Offer != null) return; // kart secimi kolun yon tuslarini kullanir
-        if (Input.IsActionJustPressed("ability_1")) TryUse(0);
+        if (Input.IsActionJustPressed("ability_1") && D.Capa.CurrentPlaceable == "") TryUse(0);
         if (Input.IsActionJustPressed("ability_2")) TryUse(1);
         if (Input.IsActionJustPressed("ulti")) TryUse(-1);
     }

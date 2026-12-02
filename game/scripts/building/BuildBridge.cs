@@ -28,14 +28,14 @@ public partial class BuildBridge : Node
     partial void InitImpl();
     partial void TickImpl(Player p, Vector3 aim, bool place);
     partial void SelectImpl(string id);
-    partial void RotateImpl();
+    partial void RotateImpl(int dir, bool fine);
     partial void HideImpl();
 
     void Init() => InitImpl();
     public bool Handles(string id) => _set.Contains(id);
     public void Tick(Player p, Vector3 aim, bool place) => TickImpl(p, aim, place);
     public void Select(string id) { if (Handles(id)) SelectImpl(id); }
-    public void Rotate() => RotateImpl();
+    public void Rotate(int dir = 1, bool fine = false) => RotateImpl(dir, fine);
     public void Hide() => HideImpl();
 
     internal void Register(string id) { if (_set.Add(id)) PieceIds.Add(id); }

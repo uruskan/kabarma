@@ -89,7 +89,7 @@ menu.slot_line,{0}  ·  Gün {1}  ·  {2}  ·  {3},{0}  ·  Day {1}  ·  {2}  ·
 menu.slot_n,Yuva {0},Slot {0},Platz {0},Emplacement {0},Ranura {0},Slot {0},Слот {0},存档位 {0},スロット {0},슬롯 {0}
 menu.slot_title,Yuva: {0},Slot: {0},Platz: {0},Emplacement : {0},Ranura: {0},Slot: {0},Слот: {0},存档位：{0},スロット: {0},슬롯: {0}
 menu.slot_unreadable,{0}  ·  okunamadı ({1}),{0}  ·  unreadable ({1}),{0}  ·  nicht lesbar ({1}),{0}  ·  illisible ({1}),{0}  ·  ilegible ({1}),{0}  ·  ilegível ({1}),{0}  ·  не читается ({1}),{0}  ·  无法读取（{1}）,{0}  ·  読み込めません ({1}),{0}  ·  읽을 수 없음 ({1})
-menu.soon,yakında,coming soon,bald,bientôt,próximamente,em breve,скоро,即将推出,近日公開,곧 추가
+menu.soon,kapalı,unavailable,nicht verfügbar,indisponible,no disponible,indisponível,недоступно,不可用,利用不可,사용 불가
 menu.subtitle,Kooperatif çiftliği · Altın Çayır,Co-op farm · Golden Meadow,Koop-Farm · Goldene Wiese,Ferme coopérative · Prairie Dorée,Granja cooperativa · Prado Dorado,Fazenda cooperativa · Campo Dourado,Кооперативная ферма · Золотой луг,合作农场 · 金色草地,協力プレイの農場 · 黄金の草原,협동 농장 · 황금 초원
 menu.to_desktop,Masaüstüne çık,Quit to desktop,Zum Desktop beenden,Quitter vers le bureau,Salir al escritorio,Sair para a área de trabalho,Выйти на рабочий стол,退出到桌面,デスクトップに戻る,바탕 화면으로 나가기
 menu.why_cart,araba itiliyor,pushing a cart,Wagen wird geschoben,chariot poussé,empujando un carro,empurrando um carrinho,катится тачка,正在推车,カートを押している,수레를 미는 중

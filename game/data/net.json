@@ -63,7 +63,7 @@
     "radioGain": 0.85,
     "gate": 0.015
   },
-  "saveBridgeSkip": ["player.pack", "capa", "night", "craft"],
+  "saveBridgeSkip": ["player.pack", "capa", "night", "craft", "world.drops"],
   "_saveBridgeSkip": "Kayit koprusune (NetSync.Save.cs) girmeyen dunya bolumleri: kisisel olanlar (canta, Capa kilitleri: GDD 22.1; el uretim kuyrugu: oyuncu basina, NetSync.Stations 'craft' bolumu) ve set'i canli oyunda nesne sifirlayanlar (night: Night=null). Yeni bolum ekleyen akis gerekirse buraya bir satir ekler.",
   "stress": {
     "_not": "--test=stress (URETIM 6 M3 kabulu: KS 30 stres sahnesi, 8 bot; TEKNIK 5.3, 10). Butceler belgeden; sahne sayilari _belgesiz.",

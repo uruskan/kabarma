@@ -1,0 +1,50 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "resolution": "1600x900",
+  "modes": [
+    {
+      "Index": 1,
+      "Id": "pbr",
+      "Label": "1. Mevcut PBR (Taban)",
+      "Image": "01_pbr.png",
+      "Fps": 112,
+      "AvgMs": 8.93,
+      "P95Ms": 12.13,
+      "DeltaMs": 0,
+      "Samples": 120
+    },
+    {
+      "Index": 2,
+      "Id": "stylized_ramp",
+      "Label": "2. Yumu\u015Fak Stilize Ramp \u002B Depth Outline",
+      "Image": "02_stylized_ramp.png",
+      "Fps": 118.4,
+      "AvgMs": 8.44,
+      "P95Ms": 9.97,
+      "DeltaMs": -0.49,
+      "Samples": 120
+    },
+    {
+      "Index": 3,
+      "Id": "painterly_kuwahara",
+      "Label": "3. Hafif Painterly Kuwahara (r=2) \u002B Depth Outline",
+      "Image": "03_painterly_kuwahara.png",
+      "Fps": 106.8,
+      "AvgMs": 9.36,
+      "P95Ms": 11.73,
+      "DeltaMs": 0.43,
+      "Samples": 120
+    },
+    {
+      "Index": 4,
+      "Id": "soft_tex",
+      "Label": "4. Hafif Doku Yumu\u015Fatma (Post-Process Yok)",
+      "Image": "04_soft_tex.png",
+      "Fps": 109.2,
+      "AvgMs": 9.16,
+      "P95Ms": 11,
+      "DeltaMs": 0.23,
+      "Samples": 120
+    }
+  ]
+}

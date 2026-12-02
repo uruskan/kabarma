@@ -37,6 +37,8 @@ public partial class Hud
     Vector2 TopFrame => new(CanvasFrame.X, 0);
     /// <summary>Sol ust (Suna).</summary>
     static Vector2 TopLeftFrame => Vector2.Zero;
+    /// <summary>Sol alt (baglamsal tus kisayol haplari).</summary>
+    Vector2 BottomLeftFrame => new(0, ScreenSize.Y - T.Px(T.DesignH));
 
     /// <summary>Isaretci bu cercevenin tasarim koordinatinda.</summary>
     Vector2 DesignPointer => (_pointer - _o) / T.Scale;

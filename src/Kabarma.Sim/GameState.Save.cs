@@ -32,15 +32,17 @@ public sealed class EntityRecord
     public SortedDictionary<string, string> Params { get; set; } = new(StringComparer.Ordinal);
 }
 
-/// <summary>Bir yuva: esya kimligi, adet, kalite (yildiz 1-3).</summary>
+/// <summary>Bir yuva: esya kimligi, adet, kalite (yildiz 1-3) ve konum (-1: eski kayit, sirayla).</summary>
 public sealed class StackSave
 {
     public string Id { get; set; } = "";
     public int Count { get; set; }
     public int Stars { get; set; } = Inventory.BaseStars;
+    public int Slot { get; set; } = -1;
 
-    public static List<StackSave> Of(Inventory inv) => inv.Stacks.Select(s => new StackSave { Id = s.id, Count = s.count, Stars = s.stars }).ToList();
-    public static void Into(Inventory inv, List<StackSave>? list) => inv.Load((list ?? new()).Select(s => (s.Id, s.Count, s.Stars)));
+    public static List<StackSave> Of(Inventory inv) => inv.OwnStacksWithSlots().Select(s => new StackSave { Id = s.id, Count = s.count, Stars = s.stars, Slot = s.slot }).ToList();
+    public static List<StackSave> OfBelt(Belt belt) => belt.StacksWithSlots().Select(s => new StackSave { Id = s.id, Count = s.count, Stars = s.stars, Slot = s.slot }).ToList();
+    public static void Into(Inventory inv, List<StackSave>? list) => inv.LoadSlotted((list ?? new()).Select(s => (s.Slot, s.Id, s.Count, s.Stars)));
 }
 
 public sealed class SaleSave
@@ -68,6 +70,8 @@ public sealed class PackSave
     public string Player { get; set; } = GameState.LocalPlayer;
     public List<StackSave> Backpack { get; set; } = new();
     public List<string?> Belt { get; set; } = new();
+    /// <summary>Gercek kemer yuvalari (null ise eski kayit: Belt kimlikleri cantadan kemere goc eder).</summary>
+    public List<StackSave>? BeltStacks { get; set; }
     public int BeltSelected { get; set; } = -1;
     public float TankLiters { get; set; }
     public StaminaSave Stamina { get; set; } = new();
@@ -161,6 +165,7 @@ public sealed partial class GameState
                     Player = LocalPlayer,
                     Backpack = StackSave.Of(Backpack),
                     Belt = Belt.Ids.ToList(),
+                    BeltStacks = StackSave.OfBelt(Belt),
                     BeltSelected = Belt.Selected,
                     TankLiters = Tank.Liters,
                     Stamina = Stamina.Save(),
@@ -173,7 +178,8 @@ public sealed partial class GameState
             var p = value.Players.FirstOrDefault(x => x.Player == LocalPlayer) ?? value.Players.FirstOrDefault();
             if (p == null) return;
             StackSave.Into(Backpack, p.Backpack); // once canta: Changed yaymaz, kemer kendiliginden dolmaz
-            Belt.Load(p.Belt, p.BeltSelected);
+            if (p.BeltStacks != null) Belt.LoadStacks(p.BeltStacks.Select(s => (s.Slot, s.Id, s.Count, s.Stars)), p.BeltSelected);
+            else Belt.Load(p.Belt, p.BeltSelected); // eski kayit gocu: esya kaybi yok
             Tank.Restore(p.TankLiters);
             Stamina.Load(p.Stamina ?? new StaminaSave { Value = Stamina.Max });
             Food.Load(p.Food ?? new(), id => Data.Tool.Foods.FirstOrDefault(f => f.Id == id));

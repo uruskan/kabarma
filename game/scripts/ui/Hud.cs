@@ -101,7 +101,7 @@ public partial class Hud : CanvasLayer
         root.AddChild(_goalPanel);
         _goalPanel.Resized += () => _goalPanel.Position = new Vector2(GetViewport().GetVisibleRect().Size.X - _goalPanel.Size.X - 24, 24);
 
-        // Kemer: alt orta, 8 yuva (GDD 5). Cantadaki esyalara kisayol; Alt+1..8 ile kullanilir.
+        // Kemer: alt orta, 8 gercek yuva (GDD 5). 1-8 ve fare tekerlegi ile secilir.
         _belt = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
         _belt.AddThemeConstantOverride("separation", 6);
         _belt.SetAnchorsPreset(Control.LayoutPreset.CenterBottom);
@@ -110,7 +110,7 @@ public partial class Hud : CanvasLayer
             var p = new PanelContainer { CustomMinimumSize = new Vector2(104, 66) };
             p.AddThemeStyleboxOverride("panel", Box(new Color(Palette.NightDeep, 0.7f), 12, new Color(Palette.OffWhite, 0.22f), 2));
             var v = new VBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
-            var k = L($"Alt+{i + 1}", 12, Palette.Warning, true); k.HorizontalAlignment = HorizontalAlignment.Left;
+            var k = L($"{i + 1}", 12, Palette.Warning, true); k.HorizontalAlignment = HorizontalAlignment.Left;
             var n = L("", 15, Palette.OffWhite, true); n.HorizontalAlignment = HorizontalAlignment.Center; n.ClipText = true; n.CustomMinimumSize = new Vector2(92, 0);
             var c = L("", 18, Palette.Warning, true); c.HorizontalAlignment = HorizontalAlignment.Right;
             v.AddChild(k); v.AddChild(n); v.AddChild(c);
@@ -130,13 +130,13 @@ public partial class Hud : CanvasLayer
         _headTag.AddChild(hv);
         root.AddChild(_headTag);
 
-        // Baslik carki (GDD 4: "sayi tuslari ya da cark"): Q basili tutulur, fareyle secilir, birakinca takilir.
+        // Baslik carki (GDD 4): Q basili tutulur, fareyle secilir, birakinca takilir.
         _wheel = new Control { Visible = false, MouseFilter = Control.MouseFilterEnum.Ignore };
         root.AddChild(_wheel);
         for (int i = 0; i < Capa.HeadNames.Length; i++)
         {
             var wp = new PanelContainer { CustomMinimumSize = new Vector2(150, 54) };
-            var wl = L($"{i + 1}  {Capa.HeadNames[i]}", 19, Palette.OffWhite, true);
+            var wl = L(Capa.HeadNames[i], 19, Palette.OffWhite, true);
             wl.HorizontalAlignment = HorizontalAlignment.Center;
             wp.AddChild(wl);
             _wheel.AddChild(wp);

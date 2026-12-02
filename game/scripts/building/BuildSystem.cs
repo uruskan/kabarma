@@ -61,7 +61,8 @@ public partial class BuildSystem : Node3D
     public const uint BuildLayer = 1u << 9;
     /// <summary>Dusen parcalar: nisan isini onlara takilmaz.</summary>
     public const uint FallingLayer = 1u << 2;
-    public const float RotateStepDeg = 15f;
+    public const float RotateStepDeg = 90f;
+    public const float FineRotateStepDeg = 15f;
 
     public float MaxReach = 14f;
     public float SnapRadius = 2.3f;
@@ -101,8 +102,12 @@ public partial class BuildSystem : Node3D
     Func<Vector3, float> _heightAt;
     bool _active;
     int _sel;
-    int _rotStep;
+    float _rotDeg;
     int _rotIndex;
+    public int CurrentAngleDeg => IsSnapped && _current != null
+        ? Mathf.PosMod(Mathf.RoundToInt(Mathf.RadToDeg(_current.Xf.Basis.GetEuler().Y)), 360)
+        : Mathf.PosMod(Mathf.RoundToInt(_rotDeg), 360);
+    public bool IsSnapped => _current != null && _current.Mode == "snap" && Blueprint == null;
     BuildPlacement _current;
     Node3D _ghost;
     PieceDef _ghostDef;
@@ -184,11 +189,26 @@ public partial class BuildSystem : Node3D
         SelectionChanged?.Invoke(Selected);
     }
 
-    /// <summary>R: serbest yerlesimde 15° doner; yuvaya otururken bir sonraki uygun yonelime gecer.</summary>
-    public void Rotate(int dir = 1)
+    /// <summary>R: yapi parcalarinda 90° (yuvaya otururken bir sonraki/onceki dik yonelim); Alt+R / Shift+tekerlek 15° ince donus.</summary>
+    public void Rotate(int dir = 1, bool fine = false)
     {
-        if (_current != null && _current.Mode == "snap" && Blueprint == null) _rotIndex += dir;
-        else _rotStep += dir;
+        if (dir == 0) return;
+        int sign = Math.Sign(dir);
+        if (_current != null && _current.Mode == "snap" && Blueprint == null)
+        {
+            _rotIndex += sign;
+            return;
+        }
+        if (fine)
+        {
+            _rotDeg = Mathf.PosMod(_rotDeg + sign * FineRotateStepDeg, 360f);
+            return;
+        }
+        float rem = Mathf.PosMod(_rotDeg, RotateStepDeg);
+        if (rem > 0.01f && rem < RotateStepDeg - 0.01f)
+            _rotDeg = Mathf.PosMod(sign > 0 ? _rotDeg + (RotateStepDeg - rem) : _rotDeg - rem, 360f);
+        else
+            _rotDeg = Mathf.PosMod(_rotDeg + sign * RotateStepDeg, 360f);
     }
 
     /// <summary>Isteğe bagli hazir tus baglama: R dondur, Q/E parca degistir. Islediyse true.</summary>
@@ -257,7 +277,7 @@ public partial class BuildSystem : Node3D
         if (p == null && def.Ground != null) p = GroundPlacement(def, hit);
         if (p == null)
         {
-            var b = new Basis(Vector3.Up, Mathf.DegToRad(_rotStep * RotateStepDeg));
+            var b = new Basis(Vector3.Up, Mathf.DegToRad(_rotDeg));
             p = new BuildPlacement { Def = def, Xf = new Transform3D(b, hit), Mode = "free", Valid = false, Reason = Loc.T("build.no_socket") };
         }
         _current = p;
@@ -389,7 +409,7 @@ public partial class BuildSystem : Node3D
 
     BuildPlacement GroundPlacement(PieceDef def, Vector3 hit, string material = "wood")
     {
-        var basis = new Basis(Vector3.Up, Mathf.DegToRad(_rotStep * RotateStepDeg));
+        var basis = new Basis(Vector3.Up, Mathf.DegToRad(_rotDeg));
         var xf = new Transform3D(basis, new Vector3(hit.X, 0, hit.Z));
         bool ok = GroundFit(def, ref xf, out string why, adjustY: true);
         var p = Evaluate(def, xf, "ground", material);

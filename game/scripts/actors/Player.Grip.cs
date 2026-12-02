@@ -36,7 +36,7 @@ public partial class Player
         if (bi < 0 || CosmeticView.BagBox(skel) is not Aabb box) return;
         var center = box.GetCenter();
         var basis = new Basis(new Vector3(-1, 0, 0), new Vector3(0, 0, -1), new Vector3(0, -1, 0)); // Z (namlu) asagi, Y arkaya
-        var want = new Transform3D(basis, new Vector3(center.X, box.Position.Y + 0.04f, box.Position.Z - 0.07f));
+        var want = new Transform3D(basis, new Vector3(center.X, box.Position.Y + 0.06f, box.Position.Z - 0.03f));
         _capaBack = skel.GetBoneGlobalRest(bi).AffineInverse() * want;
     }
     Vector3 _aimCache;
@@ -140,9 +140,12 @@ public partial class Player
             _cartR = cart != null && cd?.Right != null ? cart.FindChild(cd.Right.Node, true, false) as Node3D : null;
             _cartL = cart != null && cd?.Left != null ? cart.FindChild(cd.Left.Node, true, false) as Node3D : null;
         }
+        Rig.SetGripBars(_sockR.Basis.Y, _sockL.Basis.Y);
         Rig.RightGoal = null;
         Rig.LeftGoal = null;
         Rig.RightCarry = null;
+        Rig.GripCurlR = 0f;
+        Rig.GripCurlL = 0f;
         var vis = Visual.GlobalTransform;
         var lastVis = _visPrev;
         _visPrev = vis;
@@ -154,17 +157,60 @@ public partial class Player
             var step = vis * lastVis.AffineInverse();
             if (_cartR != null && cart2.Right != null) Rig.RightGoal = WristFor(step * GripWorld(_cartR, cart2.Right), _sockR);
             if (_cartL != null && cart2.Left != null) Rig.LeftGoal = WristFor(step * GripWorld(_cartL, cart2.Left), _sockL);
+            Rig.GripCurlR = 1f;
+            Rig.GripCurlL = 1f;
             return;
         }
-        if (_capaDef == null || _capaOnBack) return;
-        // Alcak hazir tutus: namlu govdenin onune, CarryPitchDeg kadar asagi; yalniz bilek doner (kol animasyondan).
         var front = vis.Basis.Z with { Y = 0 };
         front = front.LengthSquared() > 1e-4f ? front.Normalized() : Vector3.Back;
+        var side = vis.Basis.X with { Y = 0 }; // +X sol, -X sag
+        side = side.LengthSquared() > 1e-4f ? side.Normalized() : Vector3.Right;
+        float moveSp = new Vector2(Velocity.X, Velocity.Z).Length();
+
+        if (_capaOnBack)
+        {
+            if (_handItem != null)
+            {
+                // Kemerden elde tutulan esya (Meshale, Insa Plani, yerlestirilebilir kutu): parmaklar kapali ve dogal tasiyis.
+                Rig.GripCurlR = 1f;
+                var sh = Rig.BoneOrigin("RightArm");
+                float sway = moveSp > 0.4f ? Mathf.Sin(_bob) * 0.02f : 0f;
+                bool isTorch = _handItemId == "mesale";
+                float pitchItem = Mathf.DegToRad(isTorch ? -10f : -18f);
+                var itemFwd = front * Mathf.Cos(pitchItem) + Vector3.Up * Mathf.Sin(pitchItem);
+                var itemBasis = Basis.LookingAt(-itemFwd, Vector3.Up);
+                var gripBasis = itemBasis * _handItemGrip.Basis;
+                Rig.CarryWeight = 1f;
+                Rig.RightCarry = gripBasis * _sockR.Basis.Inverse();
+                var holdPos = isTorch
+                    ? sh + front * 0.34f - side * 0.06f + Vector3.Down * 0.06f + Vector3.Up * sway
+                    : sh + front * 0.28f - side * 0.11f + Vector3.Down * 0.18f + Vector3.Up * sway;
+                Rig.RightGoal = WristFor(new Transform3D(gripBasis, holdPos), _sockR);
+            }
+            return;
+        }
+        if (_capaDef == null) return;
+        Rig.GripCurlR = 1f;
+        // Alcak hazir tutus: namlu govdenin onune, CarryPitchDeg kadar asagi.
         float pitch = Mathf.DegToRad(_capaDef.CarryPitchDeg);
         var carryFwd = front * Mathf.Cos(pitch) + Vector3.Up * Mathf.Sin(pitch);
+        var carryGripBasis = Basis.LookingAt(-carryFwd, Vector3.Up) * _capaGripR.Basis;
         Rig.CarryWeight = _capaDef.CarryAlign;
-        Rig.RightCarry = Basis.LookingAt(-carryFwd, Vector3.Up) * _capaGripR.Basis * _sockR.Basis.Inverse();
-        if (!(Facing || AimOverride != null)) return;
+        Rig.RightCarry = carryGripBasis * _sockR.Basis.Inverse();
+        if (!(Facing || AimOverride != null))
+        {
+            // Kosu/depar sirasinda kolun geriye savrulup bilegi bukmesini ve Capa'nin bacaga saplanmasini onle:
+            // sag el omuzla birlikte sallanarak kalca yan-onunde atletik alcak hazir pozunda tasir.
+            if (moveSp > 1.2f && !ArmsPosed)
+            {
+                var sh = Rig.BoneOrigin("RightArm");
+                float swayY = Mathf.Sin(_bob * 2f) * 0.018f;
+                float swayZ = Mathf.Cos(_bob) * 0.025f;
+                var carryPos = sh + front * (0.27f + swayZ) - side * 0.09f + Vector3.Down * 0.23f + Vector3.Up * swayY;
+                Rig.RightGoal = WristFor(new Transform3D(carryGripBasis, carryPos), _sockR);
+            }
+            return;
+        }
 
         // Nisan: yumruk omzun AimReach onunde, AimDrop altinda; namlu nisana; geri tepme yumrugu geri ve yukari iter.
         var shoulder = Rig.BoneOrigin("RightArm");
@@ -193,8 +239,13 @@ public partial class Player
         _wristErr = Rig.RightGoal is Transform3D g && Rig.RightWeight > 0.99f ? g.Origin.DistanceTo(hand.Origin) : 0f;
         _leftErr = Rig.LeftGoal is Transform3D lg && Rig.LeftWeight > 0.99f ? Rig.BoneOrigin("LeftHand").DistanceTo(lg.Origin) : 0f;
         var sockR = SocketWorld(hand, _sockR);
-        // Kemerden elde tutulan esya (Meshale, Insa Plani; Player.Hand.cs) araba itilirken gizlenir: iki el saplarda.
-        if (_handItem != null) _handItem.Visible = _cart == null;
+        // Kemerden elde tutulan esya (Meshale, Insa Plani, yerlestirilebilir; Player.Hand.cs) son iskelet pozundan
+        // yerlesir (1 karelik gecikme/kopma yok) ve araba itilirken gizlenir: iki el saplarda.
+        if (_handItem != null)
+        {
+            _handItem.Visible = _cart == null;
+            if (_cart == null) _handItem.GlobalTransform = sockR * _handItemGrip.AffineInverse();
+        }
         if (_cart != null)
         {
             var sockL = SocketWorld(Rig.BoneWorld("LeftHand"), _sockL);

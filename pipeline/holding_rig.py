@@ -36,20 +36,28 @@ arm.animation_data_clear()
 arm.name, body.name = "Armature", "char1"
 report = {"in": a.inp, "out": a.out}
 
-# olcek
+# olcek ve Node_0/node_0 sarmalayici temizligi (body + arm birlikte world matrisiyle cikarilir -> cift-donme yok!)
+bpy.context.view_layer.update()
+arm_mw = arm.matrix_world.copy()
+body_mw = body.matrix_world.copy()
+arm.parent = None; body.parent = None
+arm.matrix_parent_inverse = Matrix.Identity(4); body.matrix_parent_inverse = Matrix.Identity(4)
+arm.matrix_world = arm_mw; body.matrix_world = body_mw
+for o in list(bpy.data.objects):
+    if o not in (arm, body):
+        bpy.data.objects.remove(o, do_unlink=True)
 bpy.context.view_layer.update()
 zs = [(body.matrix_world @ v.co).z for v in body.data.vertices]
 s = a.height / (max(zs) - min(zs))
-mw = body.matrix_world.copy()
-body.parent = None
-body.matrix_world = mw
-arm.scale = (s, s, s)
-body.scale = (s, s, s)
+zmin = min(zs)
+M_fix = Matrix.Translation((0.0, 0.0, -zmin * s)) @ Matrix.Scale(s, 4)
+arm.matrix_world = M_fix @ arm.matrix_world
+body.matrix_world = M_fix @ body.matrix_world
 bpy.ops.object.select_all(action="DESELECT")
 for o in (arm, body):
     o.select_set(True)
 bpy.context.view_layer.objects.active = arm
-bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 body.parent = arm
 body.matrix_parent_inverse = Matrix.Identity(4)
 mod = body.modifiers.get("Armature") or next((m for m in body.modifiers if m.type == "ARMATURE"), None)

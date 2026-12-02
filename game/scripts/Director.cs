@@ -143,6 +143,7 @@ public partial class Director : Node3D
         if (Main.Args.ContainsKey("ragtest")) GetTree().CreateTimer(1.5).Timeout += () => Player.Hurt(999, Player.GlobalPosition + Player.Visual.GlobalBasis.Z * 2f);
         if (Main.Args.ContainsKey("showwheel")) GetTree().CreateTimer(1.0).Timeout += () => { Hud.OpenWheel(0); Hud.WheelMotion(new Vector2(30, 10)); };
         InitSave(); // save/Director.Save.cs: kayit bolumleri, otomatik kayit, bekleyen kaydin yuklenmesi (TEKNIK 9)
+        InitDrops(); // Director.Drops.cs: yere atilan esyalar (dunya dugumleri, kayit ve ortak oyun)
         InitCreative(); // Director.Creative.cs: Yaratici kip paneli (F9) ve --test=creative
     }
 
@@ -192,6 +193,7 @@ public partial class Director : Node3D
         ApplyFoodEffects(); // Director.Asi.cs: Dayaniklilik eki, depar bedeli, hiz (ICERIK 15 ozel etkileri)
         if (Input.IsActionJustPressed("ui_accept") && Hud.ReportOpen) CloseReport();
         TickEconomy(dt); // Director.Economy.cs: gecikmeli odeme, kasa izleme
+        TickDrops(dt);   // Director.Drops.cs: yere atilmis esyalarin senkronu ve yuruyerek toplanmasi
         TickKemer(dt);   // Director.Belt.cs: elde tutulan esya, el uretim kuyrugu (karar 23)
         TickRivalry(dt); // Director.Rivalry.cs: Cekisme dunyasi (kapaliyken bos)
         TickZincir(dt);  // Director.Zincir.cs: Tarayici, Ocak basamagi, arastirma geri bildirimi (zincir M2)

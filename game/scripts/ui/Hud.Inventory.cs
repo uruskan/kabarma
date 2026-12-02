@@ -32,6 +32,8 @@ public partial class Hud
     public int InventoryPage => _invPage;
     /// <summary>Secili canta yuvasi.</summary>
     public int InventorySelected => _invSel;
+    /// <summary>Envanterde secili kemer yuvasi (-1: odakta canta var).</summary>
+    public int InventoryBeltSelected => _invFocusBelt;
 
     /// <summary>Canta izgarasinin sutun sayisi: yuva sayisini tam bolen ilk secenek (ui.json; 20 -> 5).</summary>
     public int InventoryColumns
@@ -71,8 +73,18 @@ public partial class Hud
         RefreshInventoryPage();
     }
 
+    sealed record ActiveContainer(Inventory Store, Func<bool> AllowPut, Action Refresh);
+    ActiveContainer _activeContainer;
+
+    /// <summary>Sandik / El Arabasi acikken Shift+tik bu kaba aktarir.</summary>
+    public void SetActiveContainer(Inventory store, Func<bool> allowPut, Action refresh) =>
+        _activeContainer = store == null ? null : new ActiveContainer(store, allowPut, refresh);
+
+    void ClearActiveContainer() => _activeContainer = null;
+
     public void CloseInventory()
     {
+        ClearActiveContainer();
         if (_menu != null) _menu.Visible = false; // acik istasyon paneli de kapanir
         if (!InventoryOpen) return;
         _invOpen = false;
@@ -103,74 +115,123 @@ public partial class Hud
 
     // ---------- Oyuncunun eylemleri (bot da bunlari cagirir) ----------
 
-    /// <summary>Secili yuvadaki esyanin birincil eylemi: yemekse ye, degilse kemere tak ya da cikar.</summary>
+    /// <summary>Secili yuvadaki esyanin birincil eylemi: yemekse ye, akuyse sarj ol, degilse kemer/canta hizli aktar.</summary>
     public void InventoryAccept()
     {
         if (!InventoryOpen || _invPage != 0) return;
-        var id = SelectedItem();
-        if (id == null) { Sfx.Play("hit", null, -14f); return; }
-        if (Director.IsRobotBattery(id) && _d.State.Wardrobe.Flag("no_food")) { _d.ChargeRobotBattery(id); return; }
-        var food = _d.Data.Tool.Foods.FirstOrDefault(f => f.Id == id);
-        if (food != null) _d.EatFood(food);
-        else ToggleBelt(id);
+        var slot = SelectedSlot();
+        if (slot is not { } s) { Sfx.Play("hit", null, -14f); return; }
+        if (Director.IsRobotBattery(s.id) && _d.State.Wardrobe.Flag("no_food")) { _d.ChargeRobotBattery(s.id); return; }
+        var food = _d.Data.Tool.Foods.FirstOrDefault(f => f.Id == s.id);
+        if (food != null) { _d.EatFood(food); return; }
+        InventoryQuickMove(_invFocusBelt >= 0, _invFocusBelt >= 0 ? _invFocusBelt : _invSel);
     }
 
-    void ToggleBelt(string id)
-    {
-        bool on = _d.State.Belt.Toggle(id);
-        Hint(on ? Loc.T("inv.belt_on", ItemNames.Of(id)) : Loc.T("inv.belt_off", ItemNames.Of(id)), 1f);
-        Sfx.Play("place", null, -12f);
-    }
-
-    /// <summary>1-8: secili esyayi o kemer yuvasina koyar (bos yuva secildiyse kemer yuvasini bosaltir).</summary>
+    /// <summary>1-8: secili yuvayi o kemer yuvasiyla tasir / yer degistirir.</summary>
     public void InventoryNumber(int slot)
     {
         if (!InventoryOpen || _invPage != 0 || slot < 0 || slot >= Kabarma.Sim.Belt.Slots) return;
-        var id = SelectedItem();
-        _d.State.Belt.Assign(slot, id);
-        FlashBelt(slot);
-        Sfx.Play("place", null, -12f);
+        bool fromBelt = _invFocusBelt >= 0;
+        int fromIdx = fromBelt ? _invFocusBelt : _invSel;
+        if (_d.State.Belt.MoveSlot(fromBelt, fromIdx, true, slot))
+        {
+            _invFocusBelt = slot;
+            FlashBelt(slot);
+            Sfx.Play("place", null, -12f);
+        }
+        else Sfx.Play("hit", null, -16f);
     }
 
-    /// <summary>Esyanin ilk durdugu yuvayi secer (oyuncu yon tuslariyla oraya gider).</summary>
+    /// <summary>X / Del ya da AT dugmesi: secili kemer veya canta yuvasindan yere atar (Shift: tek adet).</summary>
+    public void InventoryDropSelected(bool single = false)
+    {
+        if (!InventoryOpen || _invPage != 0) return;
+        bool fromBelt = _invFocusBelt >= 0;
+        int idx = fromBelt ? _invFocusBelt : _invSel;
+        _d.DropFromSlot(fromBelt, idx, single);
+    }
+
+    /// <summary>Esyanin ilk durdugu yuvayi secer (once canta, sonra kemer).</summary>
     public bool InventorySelect(string id)
     {
-        var c = _d.State.Backpack.Contents;
-        for (int i = 0; i < c.Count; i++) if (c[i].id == id) { _invSel = i; _invFocusBelt = -1; return true; }
+        var inv = _d.State.Backpack;
+        for (int i = 0; i < inv.Slots; i++) if (inv.SlotAt(i)?.id == id) { _invSel = i; _invFocusBelt = -1; return true; }
+        int bi = _d.State.Belt.SlotOf(id);
+        if (bi >= 0) { _invFocusBelt = bi; return true; }
         return false;
     }
 
     public void InventoryMove(int dx, int dy)
     {
         int n = _d.State.Backpack.Slots, cols = InventoryColumns;
-        int x = _invSel % cols + dx, y = _invSel / cols + dy;
         int rows = (n + cols - 1) / cols;
-        x = Mathf.PosMod(x, cols); y = Mathf.PosMod(y, rows);
+        if (_invFocusBelt >= 0)
+        {
+            if (dx != 0) _invFocusBelt = Mathf.PosMod(_invFocusBelt + dx, Kabarma.Sim.Belt.Slots);
+            else if (dy < 0)
+            {
+                int col = Mathf.Clamp(_invFocusBelt, 0, cols - 1);
+                _invSel = Mathf.Clamp((rows - 1) * cols + col, 0, n - 1);
+                _invFocusBelt = -1;
+            }
+            else if (dy > 0)
+            {
+                int col = Mathf.Clamp(_invFocusBelt, 0, cols - 1);
+                _invSel = Mathf.Clamp(col, 0, n - 1);
+                _invFocusBelt = -1;
+            }
+            Sfx.Play("place", null, -24f);
+            return;
+        }
+        int x = _invSel % cols, y = _invSel / cols;
+        if (dy > 0 && y >= rows - 1) { _invFocusBelt = Mathf.Clamp(x, 0, Kabarma.Sim.Belt.Slots - 1); Sfx.Play("place", null, -24f); return; }
+        if (dy < 0 && y <= 0) { _invFocusBelt = Mathf.Clamp(x, 0, Kabarma.Sim.Belt.Slots - 1); Sfx.Play("place", null, -24f); return; }
+        x = Mathf.PosMod(x + dx, cols);
+        y = Mathf.Clamp(y + dy, 0, rows - 1);
         _invSel = Mathf.Clamp(y * cols + x, 0, n - 1);
-        _invFocusBelt = -1;
         Sfx.Play("place", null, -24f);
     }
 
     /// <summary>
-    /// Hizli aktarim (Shift+tik, sag tik): cantadaki esya kemere girer ya da cikar; kemerdeki esya kemerden cikar.
-    /// Acik bir kap (Sandik) birlesince cantadan kaba aktarim buraya eklenir.
+    /// Hizli aktarim (Shift+tik, sag tik): Sandik / El Arabasi aciksa dogrudan kaba aktarir;
+    /// degilse canta &lt;-&gt; kemer arasinda gercek yigin tasir (aletler kemerde kalir).
     /// </summary>
     public void InventoryQuickMove(bool fromBelt, int index)
     {
-        if (fromBelt)
+        var cell = fromBelt ? _d.State.Belt.StackAt(index) : _d.State.Backpack.SlotAt(index);
+        if (cell is not { } c) return;
+        if (_d.State.Belt.IsTool(c.id))
         {
-            if (_d.State.Belt.At(index) is string bid) { _d.State.Belt.Assign(index, null); Hint(Loc.T("inv.belt_off", ItemNames.Of(bid)), 1f); Sfx.Play("place", null, -12f); }
+            Sfx.Play("hit", null, -14f);
+            Hint(Loc.T("inv.tool_stays_belt"), 1.3f);
             return;
         }
-        var c = _d.State.Backpack.Contents;
-        if (index >= 0 && index < c.Count) ToggleBelt(c[index].id);
+        if (StationOpen && _activeContainer != null && _activeContainer.AllowPut())
+        {
+            if (_d.QuickTransferToContainer(fromBelt, index, _activeContainer.Store))
+            {
+                Sfx.Play("place", null, -8f);
+                _activeContainer.Refresh();
+            }
+            else
+            {
+                Sfx.Play("hit", null, -14f);
+                Hint(Loc.T("inv.container_full"), 1.2f);
+            }
+            return;
+        }
+        if (_d.State.Belt.QuickMove(fromBelt, index))
+        {
+            if (!fromBelt) { int bi = _d.State.Belt.SlotOf(c.id); if (bi >= 0) FlashBelt(bi); }
+            Sfx.Play("place", null, -12f);
+        }
+        else Sfx.Play("hit", null, -16f);
     }
 
-    string SelectedItem()
-    {
-        var c = _d.State.Backpack.Contents;
-        return _invSel >= 0 && _invSel < c.Count ? c[_invSel].id : null;
-    }
+    (string id, int count, int stars)? SelectedSlot() =>
+        _invFocusBelt >= 0 ? _d.State.Belt.StackAt(_invFocusBelt) : _d.State.Backpack.SlotAt(_invSel);
+
+    string SelectedItem() => SelectedSlot()?.id;
 
     // ---------- Kare ----------
 
@@ -290,19 +351,44 @@ public partial class Hud
         else PaintDetail();
     }
 
-    /// <summary>Sol sutun: kusam (M1'de yok: bos ve kilitli), yemek yuvalari, Kredi ve yumurta.</summary>
+    /// <summary>Sol sutun: gercek kusam yuvalari (zirh + moduller + uye/dolap ozeti), yemek yuvalari, Kredi ve yumurta.</summary>
     void PaintGear()
     {
         var iv = T.Data.Inventory;
         float top = BagY0;
         Section(Loc.T("inv.gear"), LeftX, top - 34);
-        for (int i = 0; i < iv.GearSlots; i++)
+        var inv = _d.State.Backpack;
+        int CountOf(string id) => inv.Count(id);
+        var armor = _d.Data.Armor;
+        var worn = ArmorRules.Worn(armor, CountOf);
+        int modSlots = ArmorRules.ModuleSlots(armor, CountOf);
+        var mods = ArmorRules.ActiveModules(armor, CountOf);
+        int totalSlots = Math.Max(1, iv.GearSlots);
+        float s = (ColW + 5) / totalSlots - 5;
+        for (int i = 0; i < totalSlots; i++)
         {
-            float x = LeftX + i * (ColW + 5) / iv.GearSlots, s = (ColW + 5) / iv.GearSlots - 5;
-            Rect(x, top, s, s, T.Locked);
-            Lock(x + s / 2f, top + s / 2f + 3, s * 0.26f, T.A(T.Muted, 0.55f));
+            float x = LeftX + i * (ColW + 5) / totalSlots;
+            bool unlocked = i == 0 || i <= modSlots;
+            Rect(x, top, s, s, unlocked ? T.Panel : T.Locked);
+            if (i == 0 && worn != null)
+            {
+                ItemIcon(worn.Id, x + 5, top + 5, s - 10, s - 10);
+            }
+            else if (i > 0 && i - 1 < mods.Count)
+            {
+                ItemIcon(mods[i - 1].Id, x + 5, top + 5, s - 10, s - 10);
+            }
+            else if (!unlocked)
+            {
+                Lock(x + s / 2f, top + s / 2f + 3, s * 0.24f, T.A(T.Muted, 0.45f));
+            }
         }
-        Text(Loc.T("inv.no_gear"), LeftX, top + 80, T.Data.Type.Caption, T.A(T.Muted, 0.8f), true, true);
+        string memberName = _d.State.Wardrobe.ActiveDef?.Name ?? "";
+        int armorPts = Mathf.RoundToInt(ArmorRules.ArmorPoints(armor, CountOf));
+        string gearSub = worn != null || armorPts > 0
+            ? Loc.T("inv.gear_line", worn?.Name ?? memberName, armorPts)
+            : Loc.T("inv.gear_member", memberName);
+        Text(Fit(T.Upper(gearSub), ColW, T.Data.Type.Caption, true, true), LeftX, top + 80, T.Data.Type.Caption, T.A(T.Ink, 0.78f), true, true);
 
         // Yemek yuvalari (GDD 3.3: uc yuva, ayni yemek iki yuvaya konmaz)
         float fy = top + 112;
@@ -337,7 +423,7 @@ public partial class Hud
         Text(s0.Eggs.ToString(CultureInfo.InvariantCulture), LeftX + bw + 25, sy + 28, 34, T.Ink, true, true);
     }
 
-    /// <summary>Orta: canta izgarasi (secili yuva mavi), ustunde baslik ve doluluk.</summary>
+    /// <summary>Orta: konumlu canta izgarasi (secili yuva mavi), ustunde baslik ve doluluk.</summary>
     void PaintBag()
     {
         _o = CanvasFrame;
@@ -346,24 +432,21 @@ public partial class Hud
         Section(Loc.T("inv.bag_title", inv.UsedSlots, inv.Slots), BagX0, BagY0 - 34);
         for (int i = 0; i < inv.Slots; i++)
         {
-            bool has = i < inv.Contents.Count;
-            string id = has ? inv.Contents[i].id : null;
-            int count = has ? inv.Contents[i].count : 0;
+            var st = inv.SlotAt(i);
+            string id = st?.id;
+            int count = st?.count ?? 0;
+            int stars = st != null ? Shown(st.Value.stars) : 0;
             bool dragged = _drag is { Moving: true, FromBelt: false } d && d.Index == i;
-            SlotBox(BagX(i), BagY(i), iv.Slot, id, count, true, i == _invSel && _invFocusBelt < 0, 0, ItemCondition(id), StarsAt(i), dragged ? 0.35f : 1f);
-            if (has && _d.State.Belt.Contains(id))
-            {
-                int bi = _d.State.Belt.Ids.ToList().IndexOf(id);
-                // Kemerdeki esya: sol ustte kemer yuvasinin numarasi
-                Rect(BagX(i) + 4, BagY(i) + 4, 16, 16, T.A(T.Selected, 0.9f));
-                TextIn((bi + 1).ToString(CultureInfo.InvariantCulture), BagX(i) + 4, BagY(i) + 4, 16, 13, T.Ivory, HorizontalAlignment.Center, true, true);
-            }
+            bool dropHover = _drag is { Moving: true } && BagSlotRect(i).HasPoint(_pointer);
+            SlotBox(BagX(i), BagY(i), iv.Slot, id, count, true, i == _invSel && _invFocusBelt < 0, 0, ItemCondition(id), stars, dragged ? 0.35f : 1f);
+            if (dropHover) Frame(BagX(i), BagY(i), iv.Slot, iv.Slot, T.SelectedEdge, 2f);
         }
     }
 
     /// <summary>Esyanin turu (ayrinti kutusunda bir satir).</summary>
     string ItemKind(string id)
     {
+        if (_d.State.Belt.IsTool(id)) return Loc.T("inv.kind_tool");
         var tool = _d.Data.Tool;
         if (tool.Foods.Any(f => f.Id == id)) return Loc.T("inv.kind_food");
         if (id == tool.Nailgun.Ammo) return Loc.T("inv.kind_ammo");
@@ -372,37 +455,42 @@ public partial class Hud
         return Loc.T("inv.kind_resource");
     }
 
-    /// <summary>Sag sutun: secili esyanin ayrintisi (ad, tur, bilgi satirlari, eylemler).</summary>
+    /// <summary>Sag sutun: secili canta veya kemer yuvasinin ayrintisi (ad, tur, bilgi satirlari, eylemler).</summary>
     void PaintDetail()
     {
         _o = CanvasFrame;
         float x = RightX, y = BagY0 - 34;
         var s = _d.State;
         var inv = s.Backpack;
-        var id = SelectedItem();
-        if (id == null)
+        var slot = SelectedSlot();
+        if (slot is not { } sel)
         {
             Section(Loc.T("inv.empty_slot"), x, y);
             Rect(x, y + 34, ColW, 60, T.Panel);
             Text(Loc.T("inv.bag_full", inv.UsedSlots, inv.Slots, inv.StackSize), x + 14, y + 52, 17, T.Ink);
             return;
         }
+        string id = sel.id;
+        bool isTool = s.Belt.IsTool(id);
         Section(Fit(T.Upper(ItemNames.Of(id)), ColW, T.Data.Type.Section, true, true), x, y);
         // Tur ve ikon
         Rect(x, y + 34, ColW, 86, T.Panel);
         Paragraph(ItemKind(id), x + 14, y + 46, ColW - 120, 16, T.Ink, 3);
         ItemIcon(id, x + ColW - 88, y + 41, 74, 72);
-        for (int st = 0, n = StarsAt(_invSel); st < n; st++) Star(x + ColW - 22 - st * 13, y + 50, 6, T.Star);
+        for (int st = 0, n = Shown(sel.stars); st < n; st++) Star(x + ColW - 22 - st * 13, y + 50, 6, T.Star);
 
         // Bilgi satirlari (sol) ve eylemler (sag)
         float infoW = 300, actX = x + infoW + 10, actW = ColW - infoW - 10, ry = y + 126;
-        var rows = new List<(string label, string value, bool good)>
+        var rows = new List<(string label, string value, bool good)>();
+        if (!isTool)
         {
-            (Loc.T("inv.have"), inv.Count(id).ToString(CultureInfo.InvariantCulture), true),
-            (Loc.T("inv.stack"), inv.StackSize.ToString(CultureInfo.InvariantCulture), true),
-        };
-        int bi = s.Belt.Ids.ToList().IndexOf(id);
-        rows.Add((Loc.T("inv.on_belt"), bi >= 0 ? Loc.T("inv.slot_n", bi + 1) : Loc.T("inv.none"), bi >= 0));
+            rows.Add((Loc.T("inv.have"), inv.Count(id).ToString(CultureInfo.InvariantCulture), true));
+            rows.Add((Loc.T("inv.stack"), $"{sel.count}/{inv.StackOf(id)}", true));
+        }
+        else
+        {
+            rows.Add((Loc.T("inv.have"), "1", true));
+        }
         var food = _d.Data.Tool.Foods.FirstOrDefault(f => f.Id == id);
         if (food != null)
         {
@@ -425,7 +513,15 @@ public partial class Hud
         Paragraph(Loc.T("inv.hint_belt"), x, ry + 26 + Math.Max(rows.Count * 22 + 12, k * 40 + 8) + 8, ColW, 14, T.A(T.Ink, 0.7f), 2);
     }
 
-    /// <summary>Secili esyanin eylemleri (dugme etiketi, yaptigi). Tiklama ve cizim ayni listeyi kullanir.</summary>
+    /// <summary>Secili esyanin eylemleri (dugme etiketi, yaptigi). Tiklama ve cizim ayni listeyi kullanir. KEMERE TAK kaldirildi.</summary>
+    public IReadOnlyList<string> CurrentDetailActionLabels() => DetailActions(SelectedItem()).Select(a => a.label).ToList();
+
+    public void InventorySelectBelt(int slot)
+    {
+        if (slot < 0 || slot >= Kabarma.Sim.Belt.Slots) return;
+        _invFocusBelt = slot;
+    }
+
     List<(string label, Action act)> DetailActions(string id)
     {
         var l = new List<(string, Action)>();
@@ -433,8 +529,8 @@ public partial class Hud
         if (Director.IsRobotBattery(id) && _d.State.Wardrobe.Flag("no_food")) l.Add((Loc.T("inv.charge_battery"), () => _d.ChargeRobotBattery(id)));
         var food = _d.Data.Tool.Foods.FirstOrDefault(f => f.Id == id);
         if (food != null) l.Add((Loc.T("inv.eat"), () => _d.EatFood(food)));
-        bool on = _d.State.Belt.Contains(id);
-        l.Add((on ? Loc.T("inv.belt_remove") : Loc.T("inv.belt_add"), () => ToggleBelt(id)));
+        if (!_d.State.Belt.IsTool(id))
+            l.Add((Loc.T("inv.drop"), () => InventoryDropSelected(Input.IsKeyPressed(Key.Shift))));
         return l;
     }
 
@@ -445,7 +541,23 @@ public partial class Hud
         return Area(x + infoW + 10, BagY0 - 34 + 126 + 30 + k * 40, ColW - infoW - 10, 36);
     }
 
-    /// <summary>Surukleme hayaleti ve isaretcinin altindaki esyanin adi.</summary>
+    /// <summary>Envanter ve kemer panellerinin disinda kalan bos ekran alani: surukleyip birakinca yere atilir.</summary>
+    bool IsDropOutsidePoint(Vector2 screen)
+    {
+        if (SlotAt(screen) != null) return false;
+        _o = CanvasFrame;
+        var iv = T.Data.Inventory;
+        int rows = (_d.State.Backpack.Slots + InventoryColumns - 1) / InventoryColumns;
+        float bagW = (InventoryColumns - 1) * iv.Pitch + iv.Slot;
+        float bagH = (rows - 1) * iv.Pitch + iv.Slot;
+        if (Area(BagX0 - 12, BagY0 - 40, bagW + 24, bagH + 52).HasPoint(screen)) return false;
+        var b = T.Data.Belt;
+        float beltW = (Kabarma.Sim.Belt.Slots - 1) * b.Pitch + b.Size;
+        if (Area(BeltX(0) - 12, b.Y - 12, beltW + 24, b.Size + 24).HasPoint(screen)) return false;
+        return true;
+    }
+
+    /// <summary>Surukleme hayaleti (adet ve yere-at gostergesi) ve isaretcinin altindaki esyanin adi.</summary>
     void PaintDragAndTooltip()
     {
         if (!_pointerSeen || _invPage != 0) return;
@@ -454,13 +566,26 @@ public partial class Hud
         if (_drag is { Moving: true } drag)
         {
             float s = T.Data.Inventory.Slot;
-            ItemIcon(drag.Id, p.X - s / 2f, p.Y - s / 2f, s, s, 0.85f);
+            ItemIcon(drag.Id, p.X - s / 2f, p.Y - s / 2f, s, s, 0.9f);
+            if (drag.Count > 1 && !_d.State.Belt.IsTool(drag.Id))
+                TextIn(Count(drag.Count), p.X - s / 2f + 4, p.Y + s / 2f - T.Data.Type.Count - 4, s - 8, T.Data.Type.Count, T.Ink, HorizontalAlignment.Right, true, false, true);
+            if (IsDropOutsidePoint(_pointer))
+            {
+                bool blocked = _d.State.Belt.IsTool(drag.Id);
+                string pill = blocked ? Loc.T("inv.drop_blocked_pill") : Loc.T("inv.drop_here_pill");
+                float pw = Measure(pill, 15, true, true) + 20;
+                float px = Mathf.Clamp(p.X - pw / 2f, 12, T.DesignW - 12 - pw);
+                float py = Math.Min(p.Y + s / 2f + 6, T.DesignH - 34);
+                Rect(px, py, pw, 26, blocked ? T.A(T.Red, 0.85f) : T.A(T.Brick, 0.92f));
+                TextIn(pill, px, py + 4, pw, 15, T.Ivory, HorizontalAlignment.Center, true, true);
+            }
             return;
         }
         if (SlotAt(_pointer) is not (bool belt, int index)) return;
-        string id = belt ? _d.State.Belt.At(index) : index < _d.State.Backpack.Contents.Count ? _d.State.Backpack.Contents[index].id : null;
-        if (id == null) return;
-        string name = ItemNames.Of(id);
+        var cell = belt ? _d.State.Belt.StackAt(index) : _d.State.Backpack.SlotAt(index);
+        if (cell is not { } c) return;
+        string name = ItemNames.Of(c.id);
+        if (c.count > 1 && !_d.State.Belt.IsTool(c.id)) name += $" ×{c.count}";
         float w = Measure(name, 18) + 24;
         float x = Math.Min(p.X + 16, T.DesignW - 10 - w), y = Math.Min(p.Y + 20, T.DesignH - 36);
         Rect(x, y, w, 31, T.Tooltip);
@@ -469,7 +594,7 @@ public partial class Hud
 
     // ---------- Fare (Hud.Pointer.cs cagirir) ----------
 
-    sealed class DragState { public bool FromBelt; public int Index; public string Id; public Vector2 Origin; public bool Moving; }
+    sealed class DragState { public bool FromBelt; public int Index; public string Id; public int Count; public Vector2 Origin; public bool Moving; }
     DragState _drag;
 
     void InventoryPress(InputEventMouseButton mb)
@@ -493,22 +618,18 @@ public partial class Hud
                 if (TabRect(pg).HasPoint(at)) { if (!StationOpen) { if (pg == CraftPage) _craftStation = null; SetInventoryPage(pg); } return; }
             return;
         }
-        string id = belt ? _d.State.Belt.At(index) : index < _d.State.Backpack.Contents.Count ? _d.State.Backpack.Contents[index].id : null;
+        var cell = belt ? _d.State.Belt.StackAt(index) : _d.State.Backpack.SlotAt(index);
+        string id = cell?.id;
         if (mb.ButtonIndex == MouseButton.Right || (mb.ButtonIndex == MouseButton.Left && mb.ShiftPressed))
         {
             if (id != null) InventoryQuickMove(belt, index);
             return;
         }
         if (mb.ButtonIndex != MouseButton.Left) return;
-        if (belt)
-        {
-            _invFocusBelt = index;
-            if (id != null) InventorySelect(id);
-            _invFocusBelt = index;
-        }
+        if (belt) _invFocusBelt = index;
         else { _invSel = index; _invFocusBelt = -1; }
         Sfx.Play("place", null, -24f);
-        if (id != null) _drag = new DragState { FromBelt = belt, Index = index, Id = id, Origin = at };
+        if (cell is { } c) _drag = new DragState { FromBelt = belt, Index = index, Id = c.id, Count = c.count, Origin = at };
     }
 
     void InventoryMotion(InputEventMouseMotion mm)
@@ -517,31 +638,32 @@ public partial class Hud
     }
 
     /// <summary>
-    /// Birakma: kemer yuvasina birakilan esya o yuvaya girer (kemer icinde yer degistirir); kemerden kemer disina
-    /// birakilan esya kemerden cikar. Canta icinde siralama yok: Sim cantasi sikisik liste (konumlu yuva ekonomi akisinda).
+    /// Surukle-birak: canta &lt;-&gt; kemer / canta ici / kemer ici (tasima, yigin birlestirme, yer degistirme);
+    /// envanter ve kemer disindaki bos alana birakilirsa dunyaya yere atilir.
     /// </summary>
     void InventoryRelease(InputEventMouseButton mb)
     {
         if (mb.ButtonIndex != MouseButton.Left || _drag is not DragState d) return;
         _drag = null;
         if (!d.Moving) return;
-        var belt = _d.State.Belt;
         var target = SlotAt(mb.Position);
-        if (target is (true, int k))
+        if (target is (bool toBelt, int toIdx))
         {
-            if (d.FromBelt)
+            if (d.FromBelt == toBelt && d.Index == toIdx) return;
+            if (_d.State.Belt.MoveSlot(d.FromBelt, d.Index, toBelt, toIdx))
             {
-                if (k == d.Index) return;
-                string other = belt.At(k);
-                belt.Assign(k, d.Id);
-                belt.Assign(d.Index, other);
+                if (toBelt) { _invFocusBelt = toIdx; FlashBelt(toIdx); }
+                else { _invSel = toIdx; _invFocusBelt = -1; }
+                Sfx.Play("place", null, -10f);
             }
-            else belt.Assign(k, d.Id);
-            _invFocusBelt = k;
-            FlashBelt(k);
-            Sfx.Play("place", null, -10f);
+            else if (_d.State.Belt.IsTool(d.Id) && !toBelt)
+            {
+                Sfx.Play("hit", null, -14f);
+                Hint(Loc.T("inv.tool_stays_belt"), 1.3f);
+            }
             return;
         }
-        if (d.FromBelt) { belt.Assign(d.Index, null); _invFocusBelt = -1; Sfx.Play("place", null, -14f); Hint(Loc.T("inv.belt_off", ItemNames.Of(d.Id)), 1f); }
+        if (IsDropOutsidePoint(mb.Position))
+            _d.DropFromSlot(d.FromBelt, d.Index, mb.ShiftPressed);
     }
 }

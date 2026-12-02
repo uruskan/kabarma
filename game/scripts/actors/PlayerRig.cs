@@ -35,6 +35,8 @@ public sealed class PlayerRig
     /// <summary>Hedef yokken sag elin istenen dunya yonu (alcak hazir tutus: kol animasyondan, yalniz bilek doner).</summary>
     public Basis? RightCarry;
     public float CarryWeight = 1f;
+    /// <summary>Parmak bukumu (0: acik el, 1: tutamak etrafinda kavrama).</summary>
+    public float GripCurlR, GripCurlL;
     float _carryW;
     Basis _alignBasis = Basis.Identity;
     /// <summary>Kol IK'sinin acilip kapanma hizi (grips.json armBlend).</summary>
@@ -94,7 +96,7 @@ public sealed class PlayerRig
         _arm.SetEndBoneName(0, "RightHand");
         _arm.SetTargetNode(0, _arm.GetPathTo(HandTarget));
         _arm.SetPoleNode(0, _arm.GetPathTo(ElbowPole));
-        _alignR = new HandAlign { Name = "AlignR", BoneName = "RightHand" };
+        _alignR = new HandAlign { Name = "AlignR", BoneName = "RightHand", IsLeft = false, BarLocal = Vector3.Right };
         skel.AddChild(_alignR);
 
         // 4. Sol kol IK'si (ikinci tutamak)
@@ -106,7 +108,7 @@ public sealed class PlayerRig
         _armL.SetEndBoneName(0, "LeftHand");
         _armL.SetTargetNode(0, _armL.GetPathTo(HandTargetL));
         _armL.SetPoleNode(0, _armL.GetPathTo(ElbowPoleL));
-        _alignL = new HandAlign { Name = "AlignL", BoneName = "LeftHand" };
+        _alignL = new HandAlign { Name = "AlignL", BoneName = "LeftHand", IsLeft = true, BarLocal = Vector3.Back };
         skel.AddChild(_alignL);
 
         // 5. Bakis
@@ -172,6 +174,13 @@ public sealed class PlayerRig
 
     public void Exclude(Rid body) { _rag.PhysicalBonesAddCollisionException(body); Body.Exclude = body; }
 
+    /// <summary>El soketlerinin tutamak eksenini (grips.json bar) parmak bukucu degistiricilere verir.</summary>
+    public void SetGripBars(Vector3 rightBarLocal, Vector3 leftBarLocal)
+    {
+        if (rightBarLocal.LengthSquared() > 1e-4f) _alignR.BarLocal = rightBarLocal.Normalized();
+        if (leftBarLocal.LengthSquared() > 1e-4f) _alignL.BarLocal = leftBarLocal.Normalized();
+    }
+
     void OnSkeletonUpdated()
     {
         if (Ragdolling)
@@ -209,6 +218,7 @@ public sealed class PlayerRig
         if (Ragdolling)
         {
             _arm.Influence = 0; _armL.Influence = 0; _alignR.Weight = 0; _alignL.Weight = 0; _look.Influence = 0;
+            _alignR.GripCurl = 0; _alignL.GripCurl = 0;
             _armW = _armLW = _carryW = 0;
             Body.FootIkWanted = false; Body.Speed = 0; Body.PushTarget = 0; Body.WadeTarget = 0;
             return;
@@ -216,11 +226,23 @@ public sealed class PlayerRig
         bool posed = st.Posed;
         _armW = Mathf.MoveToward(_armW, RightGoal != null && !posed ? 1f : 0f, dt * ArmBlend);
         _armLW = Mathf.MoveToward(_armLW, LeftGoal != null && !posed ? 1f : 0f, dt * ArmBlend);
-        _lookW = Mathf.MoveToward(_lookW, posed ? 0f : 1f, dt * 3f);
         _carryW = Mathf.MoveToward(_carryW, RightCarry != null && !posed ? CarryWeight : 0f, dt * ArmBlend);
         _arm.Influence = _armW; _alignR.Weight = Mathf.Max(_armW, _carryW);
         _armL.Influence = _armLW; _alignL.Weight = _armLW;
-        _look.Influence = _lookW * 0.9f;
+        _alignR.GripCurl = posed ? 0f : GripCurlR;
+        _alignL.GripCurl = posed ? 0f : GripCurlL;
+
+        // Bakis acisi: kameraya dogru kosarken (|rawYaw| > 95 deg) Atan2'nin +/-180'de sicrayip
+        // omurgayi ve boynu 110 derece cevirmesini onle — bakis yumusakca 0'a (kosu yonune) soner.
+        var inv = visual.GlobalBasis.Orthonormalized().Inverse();
+        var look = inv * (aimPoint - (visual.GlobalPosition + Vector3.Up * 1.4f));
+        float rawYaw = Mathf.Atan2(look.X, look.Z);
+        float rawPitch = Mathf.Atan2(look.Y, new Vector2(look.X, look.Z).Length());
+        float absYawDeg = Mathf.RadToDeg(Mathf.Abs(rawYaw));
+        float lookFade = posed ? 0f : Mathf.Clamp((115f - absYawDeg) / 35f, 0f, 1f);
+        _lookW = Mathf.MoveToward(_lookW, lookFade, dt * 5f);
+        _look.Influence = _lookW * 0.85f;
+
         // Dirsekler asagi ve disari (sag kolda modelin -X'i, solda +X'i).
         var side = visual.GlobalBasis.X;
         // Elin yonu: nisan hedefinden, yoksa alcak hazir tutustan; gecis IK agirligiyla harmanlanir.
@@ -244,10 +266,8 @@ public sealed class PlayerRig
         LookTarget.GlobalPosition = aimPoint;
 
         // Govde katmani girdileri, model uzayinda.
-        var inv = visual.GlobalBasis.Orthonormalized().Inverse();
-        var look = inv * (aimPoint - (visual.GlobalPosition + Vector3.Up * 1.4f));
-        Body.LookYaw = posed || aiming ? 0f : Mathf.Atan2(look.X, look.Z);
-        Body.LookPitch = posed ? 0f : Mathf.Atan2(look.Y, new Vector2(look.X, look.Z).Length());
+        Body.LookYaw = posed || aiming ? 0f : rawYaw * lookFade;
+        Body.LookPitch = posed ? 0f : rawPitch * lookFade;
         Body.Speed = st.Speed; Body.Sprint = st.Sprint; Body.OnFloor = st.OnFloor; Body.YawRate = st.YawRate;
         Body.AccelModel = inv * st.Accel;
         Body.Recoil = st.Recoil;
