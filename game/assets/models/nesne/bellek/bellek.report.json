@@ -1,0 +1,163 @@
+{
+  "name": "bellek",
+  "label": "bellek",
+  "input": "F:\\KabarmaUretim\\tripo\\nesne\\bellek\\nesne__bellek__model__export.glb",
+  "class": "esya_kaya",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "tripo_image_123bdc79-2994-47e0-a028-092d9fbce6e0_0": [
+          512,
+          512
+        ],
+        "tripo_image_123bdc79-2994-47e0-a028-092d9fbce6e0_1": [
+          512,
+          512
+        ],
+        "NormalGL_71298f94-a1f1-4c4c-8548-f251410f3bc4": [
+          512,
+          512
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 1024
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 4364,
+      "budget": 6000,
+      "class": "esya_kaya",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": true,
+      "thin_share": 0.0186,
+      "allowed_share": 0.02,
+      "limit_m": 0.06,
+      "stick_min_t_m": 0.0001,
+      "plate_share": 0.0335,
+      "faces_measured": 4363,
+      "old_bbox_min_ratio": 0.519,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 1
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_123bdc79-2994-47e0-a028-092d9fbce6e0"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1987918,
+  "welded_verts": 289429,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 512,
+  "tris": 4364,
+  "size_m": [
+    0.519,
+    0.746,
+    1.0
+  ],
+  "parts": 1,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 17.3,
+    "share": [
+      {
+        "color": "tones.turnip_top",
+        "hex": "9158B7",
+        "share": 0.756
+      },
+      {
+        "color": "neutral.dark_grey",
+        "hex": "3B3F4A",
+        "share": 0.089
+      },
+      {
+        "color": "altin_cayir.ground",
+        "hex": "E2B54A",
+        "share": 0.044
+      },
+      {
+        "color": "altin_cayir.shadow",
+        "hex": "5A4A6B",
+        "share": 0.033
+      },
+      {
+        "color": "tones.ground_dark",
+        "hex": "A88A52",
+        "share": 0.015
+      },
+      {
+        "color": "altin_cayir.fog",
+        "hex": "F3D9A4",
+        "share": 0.012
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\bellek\\bellek_icon.png",
+  "out": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\bellek\\bellek.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 4364,
+      "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\bellek\\bellek.glb",
+      "tex": 512
+    }
+  ],
+  "hull": {
+    "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\bellek\\bellek_hull.tres",
+    "points": 64,
+    "volume_m3": 0.2926,
+    "mesh_volume_m3": 0.2312,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": true
+}

@@ -1,0 +1,184 @@
+{
+  "name": "ekin_leaven_mushroom",
+  "label": "ekin_leaven_mushroom",
+  "input": "C:\\Users\\uruskan\\.gemini\\antigravity\\brain\\25b6dcac-c11e-4e76-8173-d7193e84b617\\scratch\\fix_ekin_leaven_mushroom.glb",
+  "class": "esya_kaya",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "tripo_image_b08e83f7-9dba-4270-944b-1982987d6e21_0": [
+          512,
+          512
+        ],
+        "tripo_image_b08e83f7-9dba-4270-944b-1982987d6e21_1": [
+          512,
+          512
+        ],
+        "NormalGL_abacc406-d430-43c3-ad16-5f19ee75ed56": [
+          512,
+          512
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 1024
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 4364,
+      "budget": 6000,
+      "class": "esya_kaya",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": false,
+      "thin_share": 0.0366,
+      "allowed_share": 0.02,
+      "limit_m": 0.0644,
+      "stick_min_t_m": 0.0001,
+      "plate_share": 0.0171,
+      "faces_measured": 4352,
+      "old_bbox_min_ratio": 0.008,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 2
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_b08e83f7-9dba-4270-944b-1982987d6e21"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1609721,
+  "welded_verts": 110115,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 29,
+    "wire": 2
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 29,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    },
+    {
+      "pass": 2,
+      "deleted_slivers": 0,
+      "filled_faces": 29,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [
+    {
+      "verts": 13,
+      "gap_m": 0.086,
+      "z_m": 0.366,
+      "center": [
+        0.244,
+        0.372,
+        0.368
+      ],
+      "area_share": 0.0002
+    }
+  ],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 512,
+  "tris": 4364,
+  "size_m": [
+    0.761,
+    1.073,
+    1.0
+  ],
+  "parts": 2,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 15.5,
+    "share": [
+      {
+        "color": "neutral.wood",
+        "hex": "B07A4A",
+        "share": 0.654
+      },
+      {
+        "color": "tones.wood_dark",
+        "hex": "7E5A48",
+        "share": 0.213
+      },
+      {
+        "color": "altin_cayir.ground",
+        "hex": "E2B54A",
+        "share": 0.067
+      },
+      {
+        "color": "tones.accent_dark",
+        "hex": "B85A48",
+        "share": 0.033
+      },
+      {
+        "color": "tones.turnip_top",
+        "hex": "9158B7",
+        "share": 0.031
+      },
+      {
+        "color": "tones.soil",
+        "hex": "81605C",
+        "share": 0.001
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\ekin_leaven_mushroom\\ekin_leaven_mushroom_icon.png",
+  "out": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\ekin_leaven_mushroom\\ekin_leaven_mushroom.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 4364,
+      "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\ekin_leaven_mushroom\\ekin_leaven_mushroom.glb",
+      "tex": 512
+    }
+  ],
+  "hull": {
+    "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\ekin_leaven_mushroom\\ekin_leaven_mushroom_hull.tres",
+    "points": 63,
+    "volume_m3": 0.3696,
+    "mesh_volume_m3": 0.2469,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": false
+}

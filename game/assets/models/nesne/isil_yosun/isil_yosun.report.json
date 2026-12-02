@@ -1,0 +1,163 @@
+{
+  "name": "isil_yosun",
+  "label": "isil_yosun",
+  "input": "F:\\KabarmaUretim\\tripo\\nesne\\isil_yosun\\nesne__isil_yosun__model__export.glb",
+  "class": "esya_kaya",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "tripo_image_2986a272-e308-4831-b5bd-86176b3020ce_0": [
+          512,
+          512
+        ],
+        "tripo_image_2986a272-e308-4831-b5bd-86176b3020ce_1": [
+          512,
+          512
+        ],
+        "NormalGL_ea5f157b-9713-43ea-80bf-a15de77ff2cb": [
+          512,
+          512
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 1024
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 4364,
+      "budget": 6000,
+      "class": "esya_kaya",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": false,
+      "thin_share": 0.0685,
+      "allowed_share": 0.02,
+      "limit_m": 0.0701,
+      "stick_min_t_m": 0.0001,
+      "plate_share": 0.042,
+      "faces_measured": 4322,
+      "old_bbox_min_ratio": 0.005,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 5
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_2986a272-e308-4831-b5bd-86176b3020ce"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1929964,
+  "welded_verts": 130418,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 512,
+  "tris": 4364,
+  "size_m": [
+    0.997,
+    1.169,
+    1.0
+  ],
+  "parts": 5,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 18.9,
+    "share": [
+      {
+        "color": "tones.wood_dark",
+        "hex": "7E5A48",
+        "share": 0.539
+      },
+      {
+        "color": "altin_cayir.plant",
+        "hex": "7FA650",
+        "share": 0.381
+      },
+      {
+        "color": "tones.soil",
+        "hex": "81605C",
+        "share": 0.031
+      },
+      {
+        "color": "tones.plant_dark",
+        "hex": "60845A",
+        "share": 0.017
+      },
+      {
+        "color": "tones.ground_dark",
+        "hex": "A88A52",
+        "share": 0.017
+      },
+      {
+        "color": "neutral.dark_grey",
+        "hex": "3B3F4A",
+        "share": 0.007
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\isil_yosun\\isil_yosun_icon.png",
+  "out": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\isil_yosun\\isil_yosun.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 4360,
+      "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\isil_yosun\\isil_yosun.glb",
+      "tex": 512
+    }
+  ],
+  "hull": {
+    "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\isil_yosun\\isil_yosun_hull.tres",
+    "points": 64,
+    "volume_m3": 0.5497,
+    "mesh_volume_m3": 0.5033,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": false
+}

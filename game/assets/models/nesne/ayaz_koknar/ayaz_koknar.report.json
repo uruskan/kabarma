@@ -1,0 +1,168 @@
+{
+  "name": "ayaz_koknar",
+  "label": "ayaz_koknar",
+  "input": "F:\\KabarmaUretim\\tripo\\nesne\\ayaz_koknar\\nesne__ayaz_koknar__model__export.glb",
+  "class": "agac",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "tripo_image_05830ace-b1dd-4db9-af7d-4397b26c92fc_0": [
+          1024,
+          1024
+        ],
+        "tripo_image_05830ace-b1dd-4db9-af7d-4397b26c92fc_1": [
+          1024,
+          1024
+        ],
+        "NormalGL_171a009e-f49d-4831-b5f0-fb2ef5414804": [
+          1024,
+          1024
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 1024
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 6790,
+      "budget": 8000,
+      "class": "agac",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": true,
+      "thin_share": 0.0195,
+      "allowed_share": 0.02,
+      "limit_m": 0.06,
+      "stick_min_t_m": 0.0001,
+      "plate_share": 0.5909,
+      "faces_measured": 6756,
+      "old_bbox_min_ratio": 0.018,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [
+        {
+          "verts": 3,
+          "volume": -0.0
+        }
+      ],
+      "floating_parts": [],
+      "loose_parts": 2
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_05830ace-b1dd-4db9-af7d-4397b26c92fc"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1891288,
+  "welded_verts": 126850,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 1024,
+  "tris": 6790,
+  "size_m": [
+    0.74,
+    0.799,
+    1.0
+  ],
+  "parts": 2,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 19.2,
+    "share": [
+      {
+        "color": "neutral.dark_grey",
+        "hex": "3B3F4A",
+        "share": 0.761
+      },
+      {
+        "color": "tones.plant_dark",
+        "hex": "60845A",
+        "share": 0.115
+      },
+      {
+        "color": "tones.turnip_body",
+        "hex": "E1DACD",
+        "share": 0.065
+      },
+      {
+        "color": "tones.rock",
+        "hex": "9C909B",
+        "share": 0.039
+      },
+      {
+        "color": "altin_cayir.sky",
+        "hex": "8CC8E8",
+        "share": 0.017
+      },
+      {
+        "color": "tones.soil",
+        "hex": "81605C",
+        "share": 0.003
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\ayaz_koknar\\ayaz_koknar_icon.png",
+  "out": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\ayaz_koknar\\ayaz_koknar.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 6789,
+      "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\ayaz_koknar\\ayaz_koknar.glb",
+      "tex": 1024
+    }
+  ],
+  "hull": {
+    "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\ayaz_koknar\\ayaz_koknar_hull.tres",
+    "points": 64,
+    "volume_m3": 0.189,
+    "mesh_volume_m3": 0.0709,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": true
+}

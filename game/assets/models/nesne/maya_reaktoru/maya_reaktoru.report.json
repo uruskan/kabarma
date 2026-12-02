@@ -1,0 +1,175 @@
+{
+  "name": "maya_reaktoru",
+  "label": "maya_reaktoru",
+  "input": "F:\\KabarmaUretim\\tripo\\nesne\\maya_reaktoru\\nesne__maya_reaktoru__model__export.glb",
+  "class": "makine",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "nesne__maya_reaktoru__model__export_basecolor.jpg": [
+          1024,
+          1024
+        ],
+        "nesne__maya_reaktoru__model__export_rm.jpg": [
+          1024,
+          1024
+        ],
+        "nesne__maya_reaktoru__model__export_normal.png": [
+          1024,
+          1024
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 2048
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 11520,
+      "budget": 15000,
+      "class": "makine",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": false,
+      "thin_share": 0.0397,
+      "allowed_share": 0.02,
+      "limit_m": 0.06,
+      "stick_min_t_m": 0.0001,
+      "plate_share": 0.2194,
+      "faces_measured": 11507,
+      "old_bbox_min_ratio": 0.037,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 2
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_b35e09b6-7498-483b-928f-bb08acdc416f"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1984922,
+  "welded_verts": 40318,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [
+    {
+      "verts": 62,
+      "gap_m": 0.049,
+      "z_m": 0.014,
+      "center": [
+        -0.104,
+        -0.347,
+        0.034
+      ],
+      "area_share": 0.006
+    }
+  ],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 1024,
+  "tris": 11520,
+  "size_m": [
+    0.878,
+    0.945,
+    1.0
+  ],
+  "parts": 2,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 14.9,
+    "share": [
+      {
+        "color": "tones.soil",
+        "hex": "81605C",
+        "share": 0.61
+      },
+      {
+        "color": "tones.rock",
+        "hex": "9C909B",
+        "share": 0.128
+      },
+      {
+        "color": "tones.turnip_top",
+        "hex": "9158B7",
+        "share": 0.105
+      },
+      {
+        "color": "tones.rock_dark",
+        "hex": "827488",
+        "share": 0.037
+      },
+      {
+        "color": "tones.wood_dark",
+        "hex": "7E5A48",
+        "share": 0.031
+      },
+      {
+        "color": "neutral.dark_grey",
+        "hex": "3B3F4A",
+        "share": 0.024
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\maya_reaktoru\\maya_reaktoru_icon.png",
+  "out": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\maya_reaktoru\\maya_reaktoru.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 11520,
+      "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\maya_reaktoru\\maya_reaktoru.glb",
+      "tex": 1024
+    }
+  ],
+  "hull": {
+    "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\maya_reaktoru\\maya_reaktoru_hull.tres",
+    "points": 64,
+    "volume_m3": 0.3577,
+    "mesh_volume_m3": 0.2058,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": false
+}

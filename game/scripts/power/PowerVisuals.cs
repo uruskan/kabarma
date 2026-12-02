@@ -13,7 +13,7 @@ public static class PowerVisuals
     static readonly Color Ceramic = Palette.OffWhite;
     static readonly Color WoodDark = Palette.Wood.Lerp(Palette.Shadow, 0.3f);
 
-    public static bool Has(string id) => id is "direk" or "salter" or "ruzgar_gulu" or "hayvan_carki" or "aku_mk1" or "elektrik_lambasi" or "dugme" or "basinc_plakasi";
+    public static bool Has(string id) => id is "direk" or "salter" or "ruzgar_gulu" or "hayvan_carki" or "aku_mk1" or "elektrik_lambasi" or "dugme" or "basinc_plakasi" || PowerVisuals4.Has(id);
 
     /// <summary>Kablonun taktigi soket noktasi (yerel).</summary>
     public static Vector3 Socket(string id) => id switch

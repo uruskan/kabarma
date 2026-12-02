@@ -13,6 +13,12 @@ public static class PowerVisuals4
     static readonly Color Metal = Palette.DarkGrey.Lerp(Palette.OffWhite, 0.35f);
     static readonly Color Cer = Palette.OffWhite.Lerp(Palette.Warning, 0.15f);
 
+    public static bool Has(string id) => id is "su_carki" or "biyoyakit_jeneratoru" or "gunes_paneli" or "cizbiz_tanki" or "kabarma_toplayicisi"
+        or "maya_reaktoru" or "aku_mk2" or "aku_mk3" or "aku_mk4" or "sigorta_kutusu" or "salter_kolu" or "hareket_sensoru" or "gun_gece_sensoru"
+        or "kabarma_sensoru" or "depo_sensoru" or "guc_sensoru" or "nem_sensoru" or "sayac" or "zamanlayici" or "kapi_ve" or "kapi_veya"
+        or "kapi_degil" or "karsilastirici" or "bellek" or "siren" or "sinyal_lambasi" or "bant" or "ayirici" or "birlestirici"
+        or "tasima_kolu" or "boru" or "pompa" or "drone_istasyonu" or "teleferik_istasyonu" or "teleferik_diregi";
+
     /// <summary>Kimligin yer tutucusunu kit'e yazar (ve gerekirse root'a "rotor", "knob", "bulb" ekler). Tanimsizsa false.</summary>
     public static bool Make(string id, MeshKit kit, Node3D root)
     {

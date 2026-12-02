@@ -1,0 +1,163 @@
+{
+  "name": "sazlik_cicek",
+  "label": "sazlik_cicek",
+  "input": "F:\\KabarmaUretim\\tripo\\nesne\\sazlik_cicek\\nesne__sazlik_cicek__model__export.glb",
+  "class": "esya_kaya",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "tripo_image_0d35db3b-efe0-4c1e-a339-7e9dd02443cb_0": [
+          512,
+          512
+        ],
+        "tripo_image_0d35db3b-efe0-4c1e-a339-7e9dd02443cb_1": [
+          512,
+          512
+        ],
+        "NormalGL_4b6a90b7-881b-4bf4-90a4-8b4a0c6e60df": [
+          512,
+          512
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 1024
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 4364,
+      "budget": 6000,
+      "class": "esya_kaya",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": false,
+      "thin_share": 0.0211,
+      "allowed_share": 0.02,
+      "limit_m": 0.06,
+      "stick_min_t_m": 0.0002,
+      "plate_share": 0.6715,
+      "faces_measured": 4350,
+      "old_bbox_min_ratio": 0.248,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 2
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_0d35db3b-efe0-4c1e-a339-7e9dd02443cb"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1970764,
+  "welded_verts": 105394,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 512,
+  "tris": 4364,
+  "size_m": [
+    0.877,
+    0.939,
+    1.0
+  ],
+  "parts": 2,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 20.0,
+    "share": [
+      {
+        "color": "tones.plant_dark",
+        "hex": "60845A",
+        "share": 0.597
+      },
+      {
+        "color": "altin_cayir.plant",
+        "hex": "7FA650",
+        "share": 0.209
+      },
+      {
+        "color": "altin_cayir.fog",
+        "hex": "F3D9A4",
+        "share": 0.09
+      },
+      {
+        "color": "tones.ground_dark",
+        "hex": "A88A52",
+        "share": 0.037
+      },
+      {
+        "color": "tones.plant_light",
+        "hex": "A9C477",
+        "share": 0.027
+      },
+      {
+        "color": "tones.turnip_body",
+        "hex": "E1DACD",
+        "share": 0.013
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\sazlik_cicek\\sazlik_cicek_icon.png",
+  "out": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\sazlik_cicek\\sazlik_cicek.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 4364,
+      "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\sazlik_cicek\\sazlik_cicek.glb",
+      "tex": 512
+    }
+  ],
+  "hull": {
+    "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\sazlik_cicek\\sazlik_cicek_hull.tres",
+    "points": 64,
+    "volume_m3": 0.2692,
+    "mesh_volume_m3": 0.0409,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": false
+}

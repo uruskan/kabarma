@@ -1,0 +1,168 @@
+{
+  "name": "kilim",
+  "label": "kilim",
+  "input": "C:\\Users\\uruskan\\.gemini\\antigravity\\brain\\25b6dcac-c11e-4e76-8173-d7193e84b617\\scratch\\fix_kilim.glb",
+  "class": "makine",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "tripo_image_08af00c1-3e7e-4500-903e-08f1bcf55f0c_0": [
+          1024,
+          1024
+        ],
+        "tripo_image_08af00c1-3e7e-4500-903e-08f1bcf55f0c_1": [
+          1024,
+          1024
+        ],
+        "NormalGL_1e446f34-56d5-46c7-b730-bccce7318c64": [
+          1024,
+          1024
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 2048
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 11640,
+      "budget": 15000,
+      "class": "makine",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": true,
+      "thin_share": 0.0,
+      "allowed_share": 0.02,
+      "limit_m": 0.6563,
+      "stick_min_t_m": 0.0,
+      "plate_share": 0.9934,
+      "faces_measured": 11608,
+      "old_bbox_min_ratio": 0.091,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 1
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_08af00c1-3e7e-4500-903e-08f1bcf55f0c"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1973440,
+  "welded_verts": 122847,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    },
+    {
+      "pass": "flip_neg_vol",
+      "faces": 11640,
+      "vol": -0.0165
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 1024,
+  "tris": 11640,
+  "size_m": [
+    10.939,
+    8.038,
+    1.0
+  ],
+  "parts": 1,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 21.3,
+    "share": [
+      {
+        "color": "tones.accent_dark",
+        "hex": "B85A48",
+        "share": 0.457
+      },
+      {
+        "color": "tones.wood_dark",
+        "hex": "7E5A48",
+        "share": 0.209
+      },
+      {
+        "color": "tones.blue_dark",
+        "hex": "2E5580",
+        "share": 0.089
+      },
+      {
+        "color": "altin_cayir.shadow",
+        "hex": "5A4A6B",
+        "share": 0.05
+      },
+      {
+        "color": "neutral.dark_grey",
+        "hex": "3B3F4A",
+        "share": 0.047
+      },
+      {
+        "color": "altin_cayir.accent",
+        "hex": "F26B3A",
+        "share": 0.041
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\kilim\\kilim_icon.png",
+  "out": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\kilim\\kilim.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 11640,
+      "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\kilim\\kilim.glb",
+      "tex": 1024
+    }
+  ],
+  "hull": {
+    "file": "F:\\kabarma-wt\\nesne\\game\\assets\\models\\nesne\\kilim\\kilim_hull.tres",
+    "points": 64,
+    "volume_m3": 40.7204,
+    "mesh_volume_m3": 10.6288,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": true
+}

@@ -13,5 +13,12 @@
   "elektrik_lambasi": { "hide": ["bulb"], "scale": 1.18 },
   "dugme": { "fullBox": true, "hide": ["knob"], "scale": 1.15 },
   "basinc_plakasi": { "hide": ["knob"] },
-  "tavan_kapagi": { "axis": "y" }
+  "tavan_kapagi": { "axis": "y" },
+  "sirt_yazicisi": { "scale": 1.15 },
+  "ambar": { "scale": 1.1 },
+  "su_carki": { "fullBox": true, "hide": ["rotor"] },
+  "salter_kolu": { "fullBox": true, "hide": ["knob"] },
+  "siren": { "fullBox": true, "hide": ["bulb"] },
+  "sinyal_lambasi": { "fullBox": true, "hide": ["bulb"] },
+  "kilim": { "axis": "y" }
 }
