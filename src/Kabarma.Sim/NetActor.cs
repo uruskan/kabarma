@@ -85,7 +85,7 @@ public static class NetRules
     /// <summary>Iade ya da kazanc cantaya sigiyor mu (tasan esya kaybolmasin).</summary>
     public static bool Fits(Inventory bag, IReadOnlyDictionary<string, int> items, Func<string, int> stackOf)
     {
-        var probe = new Inventory(bag.Slots, stackOf);
+        var probe = new Inventory(bag.TotalSlots, stackOf);
         foreach (var (id, n, stars) in bag.Stacks) probe.Add(id, n, stars);
         return items.All(kv => probe.Add(kv.Key, kv.Value) == kv.Value);
     }

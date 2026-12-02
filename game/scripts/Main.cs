@@ -91,6 +91,7 @@ public partial class Main : Node3D
         ["savunma"] = m => { Args["savunmatest"] = "1"; Args["mute"] = "1"; Sfx.Muted = true; if (m._quitAfter <= 0) m._quitAfter = 300; return false; }, // savunma M3: kuleler ve tuzaklar (defense/DefenseTest.cs)
         ["input"] = m => { m._inputDevice = InputDriver.ParseDevice(Args.TryGetValue("device", out var d) ? d : "kbm"); if (m._quitAfter <= 0) m._quitAfter = 900; return false; }, // zincir bitince Bot.Hands cikar; bu ust sinir
         ["creative"] = m => { Args["creativetest"] = "1"; Args["mute"] = "1"; Sfx.Muted = true; if (m._quitAfter <= 0) m._quitAfter = 180; return false; }, // yaratici kip sinamasi (tests/CreativeTest.cs)
+        ["uiux"] = m => { Args["mute"] = "1"; Sfx.Muted = true; if (m._quitAfter <= 0) m._quitAfter = 180; m.AddChild(new UiUxTest()); return false; }, // kemer/envanter/atma/dondurme/HUD sinamasi + 5 pencereli goruntu (tests/UiUxTest.cs)
     };
 
     public override void _Ready()

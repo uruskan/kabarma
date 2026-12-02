@@ -52,15 +52,19 @@ public partial class Hud
         var s = _d.State;
         for (int i = 0; i < Kabarma.Sim.Belt.Slots; i++)
         {
-            var id = s.Belt.At(i);
-            int n = id == null ? 0 : s.Backpack.Count(id);
+            var st = s.Belt.StackAt(i);
+            var id = st?.id;
+            int n = st?.count ?? 0;
+            int stars = st != null ? Shown(st.Value.stars) : 0;
             float x = BeltX(i), y = b.Y;
             float flash = (float)(_now - _beltFlashAt[i]);
             if (flash < b.FlashSeconds) y -= 4 * (1 - flash / b.FlashSeconds);
             bool sel = inventory ? _invFocusBelt == i : BeltSelected == i;
             bool dragged = _drag is { Moving: true, FromBelt: true } d && d.Index == i;
+            bool dropHover = inventory && _drag is { Moving: true } && BeltSlotRect(i).HasPoint(_pointer);
             bool tool = id != null && s.Belt.IsTool(id);
-            SlotBox(x, y, b.Size, tool && !ItemIcons.Has(id) ? null : id, id == null || tool ? -1 : n, inventory, sel, i + 1, ItemCondition(id), StarsOf(id), dragged ? 0.35f : 1f, dim: id != null && !tool && n == 0);
+            SlotBox(x, y, b.Size, tool && !ItemIcons.Has(id) ? null : id, id == null || tool ? -1 : n, inventory, sel, i + 1, ItemCondition(id), stars, dragged ? 0.35f : 1f, dim: false);
+            if (dropHover) Frame(x, y, b.Size, b.Size, T.SelectedEdge, 2f);
             if (tool && !ItemIcons.Has(id)) Glyph(id == PlanTools.Plan ? "insa" : "kazma", new Vector2(x + b.Size / 2f, y + b.Size / 2f), b.Size * 0.26f, T.A(T.Ivory, dragged ? 0.35f : 1f)); // ikonu olmayan alet: glif
             if (id == PlanTools.Capa) PaintHeadBadge(x, y, b.Size); // takili baslik Capa'nin yuvasinda
         }
@@ -68,7 +72,7 @@ public partial class Hud
         {
             // Secilen yuvanin adi kemerin ustunde (Rust'ta elde tutulanin adi gibi), sonra soner
             float age = (float)(_now - _beltNameAt);
-            if (BeltSelected >= 0 && age < b.NameSeconds && s.Belt.At(BeltSelected) is string sid)
+            if (!WheelOpen && !PlacementBannerActive && BeltSelected >= 0 && age < b.NameSeconds && s.Belt.At(BeltSelected) is string sid)
             {
                 float a = Mathf.Clamp((b.NameSeconds - age) / 0.4f, 0, 1);
                 CentreText(T.Upper(ItemNames.Of(sid)), b.Y - 30, T.Data.Type.Body + 2, T.A(T.Ink, a), true, true, true);
@@ -90,7 +94,6 @@ public partial class Hud
         Disc(cx, cy, r, T.A(T.Shade, 0.9f));
         Disc(cx, cy, r, flash < 0.3f ? T.A(T.Ivory, 1 - flash / 0.3f) : T.A(T.Ivory, 0.55f), false, 1.2f);
         Glyph(HeadGlyphName(h), new Vector2(cx, cy), 7.5f, T.Ivory);
-        if (_d.Capa.InHand && !InventoryOpen) Keycap(KeyText("head_wheel", PadDevice ? "LB" : "Q"), x + size / 2f - 10, y - 24, 20, T.A(T.Ink, 0.8f), PadDevice);
     }
 
     /// <summary>Takili baslik degisti (Capa.Select -> OnHead): baslik yuvasi bir an parlar.</summary>
@@ -144,8 +147,8 @@ public partial class Hud
     /// </summary>
     int StarsOf(string id) => id == null ? 0 : Shown(_d.State.Backpack.Stacks.Where(s => s.id == id).Select(s => s.stars).DefaultIfEmpty(0).Max());
 
-    /// <summary>Canta yuvasinin kalite yildizi (Inventory.Stacks[i].stars; Contents ile ayni sira).</summary>
-    int StarsAt(int bagIndex) { var st = _d.State.Backpack.Stacks; return bagIndex >= 0 && bagIndex < st.Count ? Shown(st[bagIndex].stars) : 0; }
+    /// <summary>Canta yuvasinin kalite yildizi (konumlu yuva, Inventory.SlotAt).</summary>
+    int StarsAt(int bagIndex) => _d.State.Backpack.SlotAt(bagIndex) is { } st ? Shown(st.stars) : 0;
 
     /// <summary>Taban kalite (Inventory.BaseStars) yildizsiz gorunur; ustu yuvada yildizla.</summary>
     static int Shown(int stars) => stars > Inventory.BaseStars ? stars : 0;

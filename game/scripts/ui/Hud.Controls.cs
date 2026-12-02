@@ -35,7 +35,7 @@ public partial class Hud
         if (_menuFoot != null) _menuFoot.Text = G(_menuFootRaw);
         for (int i = 0; i < _beltSlots.Count; i++)
             if (_beltSlots[i].GetChild(0) is VBoxContainer v && v.GetChildCount() > 0 && v.GetChild(0) is Label k)
-                k.Text = _d?.Controls?.Last == InputDevice.Pad ? "" : $"Alt+{i + 1}";
+                k.Text = _d?.Controls?.Last == InputDevice.Pad ? "" : $"{i + 1}";
     }
 
     public int MenuCount => CraftOpen ? CraftRows().Count : _menuItems.Count;

@@ -2,10 +2,10 @@ key,tr,en,de,fr,es,pt_BR,ru,zh_CN,ja,ko
 hud.suna_title_legacy,◉ SUNA · Kooperatif Santrali,◉ SUNA · Co-op Switchboard,◉ SUNA · Kooperativ-Zentrale,◉ SUNA · Standard coopératif,◉ SUNA · Central cooperativa,◉ SUNA · Central cooperativa,◉ SUNA · Кооперативная станция,◉ SUNA · 合作社总机,◉ SUNA · 協同組合交換所,◉ SUNA · 협동조합 교환대
 hud.suna_title,SUNA · KOOPERATİF SANTRALİ,SUNA · CO-OP SWITCHBOARD,SUNA · KOOPERATIV-ZENTRALE,SUNA · STANDARD COOPÉRATIF,SUNA · CENTRAL COOPERATIVA,SUNA · CENTRAL COOPERATIVA,SUNA · КООПЕРАТИВНАЯ СТАНЦИЯ,SUNA · 合作社总机,SUNA · 協同組合交換所,SUNA · 협동조합 교환대
 hud.defter_order_title,DEFTER · İş emri,NOTEBOOK · Work order,NOTIZBUCH · Arbeitsauftrag,CARNET · Ordre de travail,CUADERNO · Orden de trabajo,CADERNO · Ordem de serviço,БЛОКНОТ · Наряд,笔记本 · 工单,ノート · 作業指示,수첩 · 작업 지시
-hud.head_hint_init,Q: çark  ·  1–8  ·  tekerlek,Q: wheel  ·  1–8  ·  scroll,Q: Rad  ·  1–8  ·  Mausrad,Q : roue  ·  1–8  ·  molette,Q: rueda  ·  1–8  ·  rueda del ratón,Q: roda  ·  1–8  ·  rolagem,Q: колесо  ·  1–8  ·  прокрутка,Q：轮盘  ·  1–8  ·  滚轮,Q: ホイール  ·  1–8  ·  スクロール,Q: 휠  ·  1–8  ·  스크롤
+hud.head_hint_init,Q: başlık çarkı,Q: head wheel,Q: Kopfrad,Q : roue des têtes,Q: rueda de cabezales,Q: roda de cabeças,Q: колесо насадок,Q：工具头轮盘,Q: ヘッドホイール,Q: 헤드 휠
 hud.hp,CAN,HEALTH,LEBEN,VIE,VIDA,VIDA,ЗДОРОВЬЕ,生命,体力,체력
 hud.menu_empty,Burada yapılacak bir şey yok.,Nothing to do here.,Hier gibt es nichts zu tun.,Rien à faire ici.,Aquí no hay nada que hacer.,Não há nada para fazer aqui.,Здесь нечего делать.,这里没有可做的事。,ここでできることはありません。,여기서 할 수 있는 일이 없습니다.
-hud.head_hint,{act:head_wheel}: çark  ·  {act:head_keys},{act:head_wheel}: wheel  ·  {act:head_keys},{act:head_wheel}: Rad  ·  {act:head_keys},{act:head_wheel} : roue  ·  {act:head_keys},{act:head_wheel}: rueda  ·  {act:head_keys},{act:head_wheel}: roda  ·  {act:head_keys},{act:head_wheel}: колесо  ·  {act:head_keys},{act:head_wheel}：轮盘  ·  {act:head_keys},{act:head_wheel}: ホイール  ·  {act:head_keys},{act:head_wheel}: 휠  ·  {act:head_keys}
+hud.head_hint,{act:head_wheel}: başlık çarkı,{act:head_wheel}: head wheel,{act:head_wheel}: Kopfrad,{act:head_wheel} : roue des têtes,{act:head_wheel}: rueda de cabezales,{act:head_wheel}: roda de cabeças,{act:head_wheel}: колесо насадок,{act:head_wheel}：工具头轮盘,{act:head_wheel}: ヘッドホイール,{act:head_wheel}: 헤드 휠
 hud.wheel_equipped,TAKILI,EQUIPPED,ANGELEGT,ÉQUIPÉ,EQUIPADO,EQUIPADO,УСТАНОВЛЕНО,已装备,装備中,장착됨
 hud.wheel_selected,SEÇİLİ,SELECTED,AUSGEWÄHLT,SÉLECTIONNÉ,SELECCIONADO,SELECIONADO,ВЫБРАНО,已选择,選択中,선택됨
 hud.key_right_click,SAĞ TIK,RIGHT CLICK,RECHTSKLICK,CLIC DROIT,CLIC DERECHO,BOTÃO DIREITO,ПКМ,右键,右クリック,우클릭
@@ -45,3 +45,12 @@ hud.use,Kullan,Use,Benutzen,Utiliser,Usar,Usar,Использовать,使用,�
 hud.sell,Sat,Sell,Verkaufen,Vendre,Vender,Vender,Продать,出售,売る,판매
 hud.kargo_rampasi,Kargo Rampası,Cargo Ramp,Frachtrampe,Rampe de fret,Rampa de carga,Rampa de carga,Грузовая рампа,货运坡道,貨物ランプ,화물 경사로
 hud.give_wheat,Buğday ver,Give wheat,Weizen geben,Donner du blé,Dar trigo,Dar trigo,Дать пшеницу,喂小麦,小麦をあげる,밀 주기
+hud.pickup,Al,Pick up,Aufheben,Ramasser,Recoger,Pegar,Подобрать,拾取,拾う,줍기
+hud.pill_head_wheel,Başlık Çarkı,Head Wheel,Kopfrad,Roue des têtes,Rueda de cabezales,Roda de cabeças,Колесо насадок,工具头轮盘,ヘッドホイール,헤드 휠
+hud.pill_build_wheel,Yapı Çarkı,Build Wheel,Baurad,Roue de construction,Rueda de construcción,Roda de construção,Колесо стройки,建造轮盘,建築ホイール,건축 휠
+hud.pill_rotate,Döndür,Rotate,Drehen,Pivoter,Girar,Girar,Повернуть,旋转,回転,회전
+hud.pill_bag,Çanta,Bag,Rucksack,Sac,Mochila,Mochila,Сумка,背包,バッグ,가방
+hud.pill_belt,Kemer,Belt,Gürtel,Ceinture,Cinturón,Cinto,Пояс,腰带,ベルト,벨트
+hud.pill_creative,Yaratıcı,Creative,Kreativ,Créatif,Creativo,Criativo,Творческий,创造,クリエイティブ,크리에이티브
+hud.rot_rev,Ters,Reverse,Umgekehrt,Inverse,Invertir,Reverso,Обратно,反向,逆回転,역회전
+hud.rot_fine,İnce,Fine,Fein,Précis,Fino,Fino,Точно,微调,微調整,미세

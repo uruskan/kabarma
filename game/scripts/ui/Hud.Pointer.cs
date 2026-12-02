@@ -35,6 +35,12 @@ public partial class Hud
             return;
         }
         if (e is InputEventKey k && CraftKey(k)) { GetViewport().SetInputAsHandled(); return; } // Uretim arama kutusu
+        if (e is InputEventKey dk && dk.Pressed && !dk.Echo && _invPage == 0 && !CraftTyping && dk.PhysicalKeycode is Key.X or Key.Delete)
+        {
+            InventoryDropSelected(dk.ShiftPressed);
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if (e is InputEventMouseButton mb)
         {
             if (mb.Pressed) InventoryPress(mb);

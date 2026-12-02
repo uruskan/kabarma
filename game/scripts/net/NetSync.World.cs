@@ -36,6 +36,7 @@ public partial class NetSync
         Register("rocks", false, WriteRocks, ReadRocks);
         Register("tufts", false, WriteTufts, ReadTufts);
         Register("placed", false, WritePlaced, ReadPlaced);
+        Register("drops", false, WriteDrops, ReadDrops);
         Register("settings", false,
             (w, _) => { w.Str(D.State.Settings.Preset ?? ""); w.U8(D.State.Settings.FriendlyFire == null ? (byte)2 : D.State.Settings.FriendlyFire.Value ? (byte)1 : (byte)0); w.Bool(D.State.Settings.Creative); },
             r => { string p = r.Str(); if (!string.IsNullOrEmpty(p)) D.State.Settings.Preset = p; byte ff = r.U8(); D.State.Settings.FriendlyFire = ff == 2 ? null : ff == 1; D.State.Settings.Creative = r.Bool(); });
@@ -48,6 +49,8 @@ public partial class NetSync
         On("remove", HostRemove);
         On("repair", HostRepair);
         On("placeitem", HostPlaceItem);
+        On("drop_item", HostDropItem);
+        On("pickup_drop", HostPickupDrop);
     }
 
     // ---------------------------------------------------------------- yardimcilar
@@ -506,6 +509,72 @@ public partial class NetSync
         else if (def.Id == "ocak") D.PlaceOcak(at);
         else if (def.Station != null) D.PlaceStation(def, at, yaw);
         else D.PlaceFurniture(def, at, yaw);
+        Flush();
+    }
+
+    // ---------------------------------------------------------------- yere atilmis esyalar (drops)
+
+    void WriteDrops(NetWriter w, int peer)
+    {
+        var list = D.State.Drops.All.OrderBy(d => d.Id).ToList();
+        w.VarU((uint)list.Count);
+        foreach (var d in list)
+        {
+            w.U64(d.Id);
+            w.Str(d.ItemId);
+            w.VarU((uint)d.Count);
+            w.U8((byte)d.Stars);
+            w.Pos(d.X, d.Y, d.Z, ItemQ);
+        }
+    }
+
+    void ReadDrops(NetReader r)
+    {
+        int n = (int)r.VarU();
+        var list = new List<DroppedItem>(n);
+        for (int i = 0; i < n; i++)
+        {
+            ulong id = r.U64();
+            string itemId = r.Str();
+            int count = (int)r.VarU();
+            int stars = r.U8();
+            var (x, y, z) = r.Pos(ItemQ);
+            list.Add(new DroppedItem { Id = id, ItemId = itemId, Count = count, Stars = stars, X = x, Y = y, Z = z });
+        }
+        D.State.Drops.Load(list, D.State.Ids);
+        D.SyncDropNodes();
+    }
+
+    public bool ForwardDropItem(string itemId, int count, int stars, Vector3 at) =>
+        Forward("drop_item", w => { w.Str(itemId); w.VarU((uint)count); w.U8((byte)stars); w.F32(at.X); w.F32(at.Y); w.F32(at.Z); });
+
+    public bool ForwardPickupDrop(ulong dropId) =>
+        Forward("pickup_drop", w => w.U64(dropId));
+
+    void HostDropItem(NetActor a, NetReader r)
+    {
+        string itemId = r.Str();
+        int count = (int)r.VarU();
+        int stars = r.U8();
+        var at = new Vector3(r.F32(), r.F32(), r.F32());
+        if (count <= 0 || string.IsNullOrEmpty(itemId) || D.State.Belt.IsTool(itemId)) { Reject(a, "drop_item invalid"); return; }
+        if (!NetRules.InRange(a, at.X, at.Y, at.Z, Cfg.Ranges.Interact + 2f)) { Reject(a, "drop_item range"); return; }
+        if (a.Bag.Count(itemId, stars) < count) { Reject(a, "drop_item bag"); return; }
+        if (!a.Bag.Remove(itemId, count, stars)) { Reject(a, "drop_item remove"); return; }
+        at = D.World.Ground(at);
+        D.State.Drops.Spawn(D.State.Ids, itemId, count, stars, at.X, at.Y, at.Z);
+        D.SyncDropNodes();
+        Flush();
+    }
+
+    void HostPickupDrop(NetActor a, NetReader r)
+    {
+        ulong dropId = r.U64();
+        var d = D.State.Drops.Find(dropId);
+        if (d == null) return;
+        if (!NetRules.InRange(a, d.X, d.Y, d.Z, Cfg.Ranges.Interact + 1f)) { Reject(a, "pickup_drop range"); return; }
+        D.State.Drops.TryPickup(dropId, a.Bag);
+        D.SyncDropNodes();
         Flush();
     }
 }

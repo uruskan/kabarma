@@ -59,7 +59,7 @@ public partial class BuildSystem
         PlanMode = true;
         _bpAnchor = def?.Ground != null ? GroundPlacement(def, hit, first.Material) : null;
         PlanMode = plan;
-        var xf = _bpAnchor?.Xf ?? new Transform3D(new Basis(Vector3.Up, Mathf.DegToRad(_rotStep * RotateStepDeg)), hit);
+        var xf = _bpAnchor?.Xf ?? new Transform3D(new Basis(Vector3.Up, Mathf.DegToRad(_rotDeg)), hit);
         _bpGhost.Visible = _active;
         _bpGhost.GlobalTransform = xf;
         bool ok = _bpAnchor != null && _bpAnchor.Valid;

@@ -145,7 +145,7 @@ public partial class Hud
             WheelKind.Book => Loc.T("hud.wheel_foot_book", KeyText("plan_book", PadDevice ? "→" : "B")),
             _ => Loc.T("hud.wheel_foot_heads", KeyText("head_wheel", PadDevice ? "LB" : "Q")),
         };
-        CentreText(foot, T.DesignH - 108, 17, T.Ivory, false, false, true);
+        CentreText(foot, cy + w.Outer + 26f, 17, T.Ivory, false, false, true);
     }
 
     /// <summary>Ortadaki alanlarin her biri kendi kutusuna sarar ve sigar.</summary>

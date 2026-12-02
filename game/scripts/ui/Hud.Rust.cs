@@ -135,7 +135,12 @@ void fragment() {
             PaintCompass();   // Hud.Compass.cs
             PaintKabarma();   // Hud.Night.cs
         }
-        if (!inv && !wheel && !report && !down) PaintCentre();
+        if (!inv && !wheel && !report && !down)
+        {
+            PaintCentre();
+            PaintShortcuts();       // Hud.Shortcuts.cs: baglamsal tus kapakciklari (sol alt)
+            PaintPlacementBanner(); // Hud.Shortcuts.cs: yerlestirme aci + dondurme seridi
+        }
         if (!report)
         {
             PaintBelt(inv);   // Hud.Belt.cs
@@ -196,6 +201,8 @@ void fragment() {
         if (MenuOpen || _report.Visible || WheelOpen || _d.Player.Down) return;
         var p = _d.Player.GlobalPosition;
         _promptKey = KeyText("interact", PadDevice ? "X" : "E");
+        var drop = _d.NearestDrop(p);
+        if (drop != null) { _promptVerb = Loc.T("hud.pickup"); _promptObject = drop.DisplayTitle(); return; }
         var st = _d.Stations.Where(s => s.InReach(p)).OrderBy(s => s.GlobalPosition.DistanceTo(p)).FirstOrDefault();
         if (st != null) { _promptVerb = Loc.T("hud.use"); _promptObject = st.Def.Name; return; }
         if (_d.Explorer?.Prompt(p) is { } ex) { _promptVerb = ex.verb; _promptObject = ex.obj; return; } // dunya2: kule, mancinik, yuva

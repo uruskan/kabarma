@@ -121,7 +121,7 @@ public partial class BuildBridge
         var cur = _sys.Current;
         string id = _sys.Selected?.Id ?? "";
         string why = cur == null ? "" : !cur.Valid ? cur.Reason : "";
-        _d.Hud.Hint(Loc.T("build.plan_mode_hint", NameOf(id), CostOf(id), ItemNames.Of("wood"), (why != "" ? "  ·  " + why : "")), 0.2f);
+        _d.Hud.SetPlacementBanner(NameOf(id), $"{CostOf(id)} {ItemNames.Of("wood")}", why, GhostAngleDeg, isPlan: true, isSnapped: GhostSnapped);
         if (!place || cur == null) return true;
         if (why != "") { Sfx.Play("hit", null, -10f); return true; }
         if (_d.Net?.ForwardPlan(_sys) == true) return true; // istemci: host plan olarak kurar

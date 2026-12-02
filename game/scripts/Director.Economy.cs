@@ -169,6 +169,7 @@ public partial class Director
         AddChestTools(items, chest); // zincir: hizli yigma ve siralama (Director.Zincir.cs, GDD 5)
         TransferItems(items, chest.Storage, () => true, () => OpenChestMenu(chest), max: 40);
         Hud.ShowMenu(Loc.T("dir.chest_title", chest.Def.Name, chest.Storage.UsedSlots, chest.Storage.Slots), items, Stack(chest.Storage) + "\n" + Loc.T("dir.menu_close"));
+        Hud.SetActiveContainer(chest.Storage, () => true, () => OpenChestMenu(chest));
     }
 
     public void OpenCartMenu(ElArabasi cart)
@@ -182,6 +183,19 @@ public partial class Director
         string what = cart.Load != null ? Loc.T("dir.cart_load_line", cart.Load is CargoCrateNode cc ? Loc.T("dir.cargo_crate_value", State.Cargo.Value(cc.Crate)) : ItemNames.Of(cart.Load.CropId), cart.Load.Size.Kg) : Stack(cart.Slots);
         Hud.ShowMenu(Loc.T("dir.cart_title", cart.Slots.UsedSlots, cart.Slots.Slots), items,
             what + Loc.T("dir.cart_foot", Data.Economy.Cart.MaxLoadKg.ToString("0", System.Globalization.CultureInfo.InvariantCulture), Data.Economy.Cart.Slots));
+        Hud.SetActiveContainer(cart.Slots, () => cart.CanUseSlots, () => OpenCartMenu(cart));
+    }
+
+    /// <summary>Shift+tik: Sandik ya da El Arabasi acikken secili yuvayi dogrudan kaba aktarir.</summary>
+    public bool QuickTransferToContainer(bool fromBelt, int index, Inventory store)
+    {
+        var cell = fromBelt ? State.Belt.StackAt(index) : State.Backpack.SlotAt(index);
+        if (cell is not { } c || c.count <= 0 || State.Belt.IsTool(c.id)) return false;
+        int room = store.Room(c.id, c.stars);
+        int move = Mathf.Min(c.count, room);
+        if (move <= 0) return false;
+        Net?.ForwardChest(store, c.id, false, move);
+        return State.Belt.QuickMoveTo(fromBelt, index, store) > 0;
     }
 
     /// <summary>Paketleme Tezgahi: cantadan acik kasaya mal koy, kasayi kapat (kasa yuk nesnesi olarak cikar).</summary>

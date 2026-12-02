@@ -6,7 +6,7 @@
   "firstNightSwellsAll": true,
   "intro": ["giris_1", "giris_2"],
   "steps": [
-    { "id": "mine", "target": 10, "goal": "Kemerden Çapa {act:belt_use}: {act:head_wheel} çarkı → Kazma ile 10 Taş topla", "done": "tas_bitti" },
+    { "id": "mine", "target": 10, "goal": "Çapa ile {act:head_wheel} çarkı → Kazma: 10 Taş topla", "done": "tas_bitti" },
     { "id": "odun", "target": 25, "goal": "{act:head_wheel} çarkı → Biçme ile ağaçtan 25 Odun kes", "start": "odun_basla" },
     { "id": "ocak", "target": 1, "goal": "Kemerden Ocak'ı seç {act:belt_use}, {act:fire} ile kur", "start": "ocak_basla", "done": "ocak_bitti" },
     { "id": "tezgah", "target": 1, "goal": "{act:bag} Üretim → Tezgâh; kemerden seç, {act:fire} ile kur", "start": "tezgah_basla" },

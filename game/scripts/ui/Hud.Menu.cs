@@ -31,6 +31,7 @@ public partial class Hud
 
     public void ShowMenu(string title, List<MenuItem> items, string footer)
     {
+        ClearActiveContainer();
         _menuItems.Clear();
         _menuItems.AddRange(items);
         _menuTitle.Text = title;
@@ -52,7 +53,7 @@ public partial class Hud
         OpenInventory(0); // Hud.Inventory.cs: sablon envanter ekrani, panel sag sutunda
     }
 
-    public void HideMenu() { if (_menu != null) _menu.Visible = false; _menuShownTitle = null; CloseInventory(); }
+    public void HideMenu() { ClearActiveContainer(); if (_menu != null) _menu.Visible = false; _menuShownTitle = null; CloseInventory(); }
 
     public void ActivateMenu(int i)
     {

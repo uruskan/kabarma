@@ -98,13 +98,23 @@ public partial class Bot
     bool BagUse(string id)
     {
         if (!UsesInput) { if (!_d.Hud.InventorySelect(id)) return false; _d.Hud.InventoryAccept(); return true; }
-        var c = _d.State.Backpack.Contents;
-        int target = -1;
-        for (int i = 0; i < c.Count; i++) if (c[i].id == id) { target = i; break; }
-        if (target < 0) return false;
+        var bag = _d.State.Backpack;
+        int bagTarget = -1;
+        for (int i = 0; i < bag.Slots; i++) if (bag.SlotAt(i)?.id == id) { bagTarget = i; break; }
+        int beltTarget = bagTarget < 0 ? _d.State.Belt.SlotOf(id) : -1;
+        if (bagTarget < 0 && beltTarget < 0) return false;
+        int curBelt = _d.Hud.InventoryBeltSelected;
+        if (beltTarget >= 0)
+        {
+            if (curBelt < 0) { _driver.Tap("ui_up"); return false; } // ust kenardan dogrudan kemer sirasina gecer
+            if (curBelt == beltTarget) { _driver.Tap("ui_accept"); return true; }
+            _driver.Tap(beltTarget > curBelt ? "move_right" : "move_left");
+            return false;
+        }
+        if (curBelt >= 0) { _driver.Tap("ui_up"); return false; }
         int cur = _d.Hud.InventorySelected, cols = _d.Hud.InventoryColumns;
-        if (cur == target) { _driver.Tap("ui_accept"); return true; }
-        int dx = target % cols - cur % cols, dy = target / cols - cur / cols;
+        if (cur == bagTarget) { _driver.Tap("ui_accept"); return true; }
+        int dx = bagTarget % cols - cur % cols, dy = bagTarget / cols - cur / cols;
         _driver.Tap(dy != 0 ? (dy > 0 ? "ui_down" : "ui_up") : (dx > 0 ? "move_right" : "move_left"));
         return false;
     }

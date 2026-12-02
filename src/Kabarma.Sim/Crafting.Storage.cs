@@ -25,14 +25,15 @@ public sealed partial class Inventory : IItemStore
     /// </summary>
     public void Sort(Func<string, int>? order = null)
     {
-        var totals = _slots.GroupBy(s => (s.id, s.stars)).Select(g => (g.Key.id, g.Key.stars, n: g.Sum(s => s.count)))
+        var totals = OwnStacksWithSlots().GroupBy(s => (s.id, s.stars)).Select(g => (g.Key.id, g.Key.stars, n: g.Sum(s => s.count)))
             .OrderBy(x => order?.Invoke(x.id) ?? 0).ThenBy(x => x.id, StringComparer.Ordinal).ThenByDescending(x => x.stars).ToList();
-        _slots.Clear();
+        var compacted = new List<(string id, int count, int stars)>();
         foreach (var (id, stars, n) in totals)
         {
             int stack = StackOf(id), left = n;
-            while (left > 0) { int put = Math.Min(stack, left); _slots.Add((id, put, stars)); left -= put; }
+            while (left > 0) { int put = Math.Min(stack, left); compacted.Add((id, put, stars)); left -= put; }
         }
+        Load(compacted);
     }
 
     /// <summary>

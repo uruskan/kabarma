@@ -68,13 +68,25 @@ public partial class Director
         {
             // Karar 23: 1-8 ve tekerlek (kolda RB / LT) kemeri secer; secili yuvadaki esya eldedir (Director.Belt.cs).
             // Ctrl ya da Alt basiliyken tekerlek kamerayi yakinlastirir (input.json look.zoomModifiers).
+            // Shift + tekerlek (yerlestirme hayaleti acikken) 15° ince dondurur.
             bool zoomMod = ZoomModifierHeld();
+            bool shiftHeld = Input.IsKeyPressed(Key.Shift);
+            bool altHeld = Input.IsKeyPressed(Key.Alt);
+            bool placing = Capa.CurrentPlaceable != "" && Capa.CurrentPlaceable is not (BuildBridge.Sok or BuildBridge.Onar);
             for (int i = 0; i < 8; i++)
                 if (Input.IsActionJustPressed($"head_{i + 1}")) SelectBelt(i);
             if (!zoomMod && !Hud.WheelOpen)
             {
-                if (Input.IsActionJustPressed("belt_next")) ScrollBelt(1);
-                if (Input.IsActionJustPressed("belt_prev")) ScrollBelt(-1);
+                if (shiftHeld && placing)
+                {
+                    if (Input.IsActionJustPressed("belt_next")) Capa.RotateGhost(1, fine: true);
+                    if (Input.IsActionJustPressed("belt_prev")) Capa.RotateGhost(-1, fine: true);
+                }
+                else
+                {
+                    if (Input.IsActionJustPressed("belt_next")) ScrollBelt(1);
+                    if (Input.IsActionJustPressed("belt_prev")) ScrollBelt(-1);
+                }
             }
             if (Input.IsActionJustPressed("bag")) OpenBagMenu();
             // Baslik carki: yalniz Capa eldeyken; Q / LB basili tut, fareyle ya da sag cubukla sec, birak.
@@ -88,7 +100,7 @@ public partial class Director
                 var pieces = Capa.PlanPieces;
                 if (sel >= 0 && sel < pieces.Count) Capa.SelectPiece(pieces[sel]);
             }
-            if (Input.IsActionJustPressed("build_rotate") && Capa.CurrentPlaceable != "") Capa.RotateGhost();
+            if (Input.IsActionJustPressed("build_rotate") && Capa.CurrentPlaceable != "") Capa.RotateGhost(shiftHeld ? -1 : 1, fine: altHeld);
             if (Input.IsActionJustPressed("build_rotate") && Capa.HeldItem == Data.Power.CableItem) Power?.ToggleMode(); // guc: Kablo eldeyken R guc/sinyal
             // Kartlar (kolda ✚ sol/yukari/sag): menu acikken ✚ menuyu tasir, kart secmez.
             if (Input.IsActionJustPressed("card_1")) ChooseCard(0);
@@ -219,6 +231,7 @@ public partial class Director
 
     public void Interact()
     {
+        if (InteractDrops()) return; // Director.Drops.cs: yere atilmis esyayi E ile topla
         if (ExploreInteract()) return; // Director.Explore.cs: Seyir Kulesi, mancinik, yuva (dunya2)
         if (OyukInteract()) return; // Director.Oyuk.cs: Oyuk agzi, kapi, sandik, kandil (oyuk, M3)
         if (InteractVehicle()) return; // Director.Vehicles.cs: Cekirge ATV'ye bin / in (yaratik2)
