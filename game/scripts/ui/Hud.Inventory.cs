@@ -109,6 +109,7 @@ public partial class Hud
         if (!InventoryOpen || _invPage != 0) return;
         var id = SelectedItem();
         if (id == null) { Sfx.Play("hit", null, -14f); return; }
+        if (Director.IsRobotBattery(id) && _d.State.Wardrobe.Flag("no_food")) { _d.ChargeRobotBattery(id); return; }
         var food = _d.Data.Tool.Foods.FirstOrDefault(f => f.Id == id);
         if (food != null) _d.EatFood(food);
         else ToggleBelt(id);
@@ -429,6 +430,7 @@ public partial class Hud
     {
         var l = new List<(string, Action)>();
         if (id == null) return l;
+        if (Director.IsRobotBattery(id) && _d.State.Wardrobe.Flag("no_food")) l.Add((Loc.T("inv.charge_battery"), () => _d.ChargeRobotBattery(id)));
         var food = _d.Data.Tool.Foods.FirstOrDefault(f => f.Id == id);
         if (food != null) l.Add((Loc.T("inv.eat"), () => _d.EatFood(food)));
         bool on = _d.State.Belt.Contains(id);

@@ -70,11 +70,18 @@ public sealed class FoodSave
 
 public sealed partial class FoodBuffs
 {
+    /// <summary>Robot Kahya uye pasifi: yemek yiyemez, Aku Hucresi/Aku ile sarj olur (kayitla saklanir).</summary>
+    public static readonly FoodDef RobotBatteryBuff = new() { Id = "aku_hucresi", Name = "Akü Hücresi", MaxHp = 45f, Stamina = 50f, Regen = 1f, Seconds = 1200f };
+
     public List<FoodSave> Save() => _active.Select(a => new FoodSave { Id = a.food.Id, Left = a.left }).ToList();
     public void Load(IEnumerable<FoodSave> list, Func<string, FoodDef?> food)
     {
         _active.Clear();
-        foreach (var f in list) if (food(f.Id) is FoodDef d && _active.Count < Slots) _active.Add((d, f.Left));
+        foreach (var f in list)
+        {
+            var d = f.Id == RobotBatteryBuff.Id ? RobotBatteryBuff : food(f.Id);
+            if (d != null && _active.Count < Slots) _active.Add((d, f.Left));
+        }
     }
 }
 

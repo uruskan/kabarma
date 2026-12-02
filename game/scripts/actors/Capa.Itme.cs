@@ -24,7 +24,7 @@ public partial class Capa
             float t = Mathf.Clamp((c - muzzle).Dot(seg) / (len * len), 0f, 1f);
             if ((muzzle + seg * t).DistanceTo(c) > wp.Width + z.Radius) continue;
             var dir = (c - muzzle) with { Y = 0 };
-            z.Push(dir, wp.Force);
+            z.Push(dir, wp.Force * _d.State.Wardrobe.Mult("push")); // dolap: Pehlivan itme +%30
             FeelHit("sulama_itme", c, new Color("BFE6F5"));
             n++;
         }

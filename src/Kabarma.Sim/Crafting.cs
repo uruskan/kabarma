@@ -43,6 +43,8 @@ public sealed partial class StationQueue
     /// guc ag main'e girene kadar uygulanmaz).
     /// </summary>
     public Func<bool>? PowerOk { get; set; }
+    /// <summary>Uretilen esyaya eklenecek kalite yildizi (orn. Asci uye pasifi: yemekler +1 kalite).</summary>
+    public Func<RecipeDef, int>? BonusStars { get; set; }
     /// <summary>Istasyonun istedigi guc (W); 0: gucsuz calisir.</summary>
     public int Watts => _data.Research.Watts.GetValueOrDefault(Station);
 
@@ -141,7 +143,18 @@ public sealed partial class StationQueue
             if (!j.Recipe.Load && inv.Room(j.Recipe.Id) < j.Recipe.Out) { Progress = 1f; Blocked = true; break; }
             left -= need;
             Progress = 0f;
-            if (!j.Recipe.Load) inv.Add(j.Recipe.Id, j.Recipe.Out);
+            if (!j.Recipe.Load)
+            {
+                int bonus = BonusStars?.Invoke(j.Recipe) ?? 0;
+                if (bonus > 0)
+                {
+                    int stars = Inventory.BaseStars + bonus;
+                    if (inv is Inventory bag) bag.Add(j.Recipe.Id, j.Recipe.Out, stars);
+                    else if (inv is ItemPool pool) pool.Add(j.Recipe.Id, j.Recipe.Out, stars);
+                    else inv.Add(j.Recipe.Id, j.Recipe.Out);
+                }
+                else inv.Add(j.Recipe.Id, j.Recipe.Out);
+            }
             j.Left--;
             if (j.Fuel.Count > 0) j.Fuel.RemoveAt(0);
             if (j.Left <= 0) _jobs.RemoveAt(0);
@@ -164,10 +177,10 @@ public sealed partial class FoodBuffs
 
     public FoodBuffs(int slots = 3) { Slots = slots; }
 
-    public bool Eat(FoodDef f)
+    public bool Eat(FoodDef f, float timeMult = 1f)
     {
         int i = _active.FindIndex(a => a.food.Id == f.Id);
-        float seconds = f.Seconds * Math.Max(1f, f.Effect("durationMult")); // Tursu: suresi iki kat (ICERIK 15)
+        float seconds = f.Seconds * Math.Max(1f, f.Effect("durationMult")) * Math.Max(1f, timeMult); // Tursu x2, Asci +30%
         if (i >= 0) { _active[i] = (f, seconds); return true; }  // ayni yemek suresini yeniler, ikinci yuvaya girmez
         if (_active.Count >= Slots) return false;
         _active.Add((f, seconds));
@@ -184,6 +197,7 @@ public sealed partial class FoodBuffs
         }
     }
 
+    public bool Has(string id) => _active.Any(a => a.food.Id == id);
     public float BonusMaxHp => _active.Sum(a => a.food.MaxHp);
     public float BonusStamina => _active.Sum(a => a.food.Stamina);
     public float Regen => _active.Sum(a => a.food.Regen);

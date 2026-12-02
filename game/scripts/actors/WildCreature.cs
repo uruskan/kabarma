@@ -11,6 +11,8 @@ public interface IWildWorld
     Vector3 PlayerPos { get; }
     /// <summary>Takvimin normal gecesi (Kabarma gecesinde yabaniler sahnede degildir).</summary>
     bool Night { get; }
+    /// <summary>Gidak Kostumlu uye pasifi: otcul yabaniler yaklasinca urkmez.</summary>
+    bool HerbivoreCalm => false;
     /// <summary>Hedef ara: "crop" olgun ekin, "grain" olgun tahil, "seed" ekili tohum, "coop" kumes/Gidak, "flower" cicek.</summary>
     bool FindTarget(string kind, Vector3 from, float range, out Vector3 at);
     /// <summary>Davranis olayi: etkiyi sahibi olan sistem uygular (ICERIK §3.8); hasar M2'de kucuk.</summary>
@@ -136,7 +138,7 @@ public partial class WildCreature : Node3D
                 _hasTarget = _w.FindTarget(w.Target, pos, w.TargetSense, out _target);
             }
             var p = _w.PlayerPos;
-            var sense = new WildSense { PlayerX = p.X, PlayerZ = p.Z, Night = _w.Night, Hit = _hit, HasTarget = _hasTarget, TargetX = _target.X, TargetZ = _target.Z };
+            var sense = new WildSense { PlayerX = p.X, PlayerZ = p.Z, Night = _w.Night, Hit = _hit, HasTarget = _hasTarget, TargetX = _target.X, TargetZ = _target.Z, HerbivoreCalm = _w.HerbivoreCalm };
             _hit = false;
             Last = WildBrain.Step(Def, Herd ?? new WildHerdState { WanderX = pos.X, WanderZ = pos.Z, HomeX = pos.X, HomeZ = pos.Z }, State, sense, dt);
             if (Last.Event != WildEvent.None) { _w.Report(this, Last.Event); TraitEvent(Last.Event); } // Traits: menzilli vurus gorseli

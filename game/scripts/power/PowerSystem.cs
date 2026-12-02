@@ -391,6 +391,8 @@ public partial class PowerSystem : Node3D
         if (pdef.IsConsumer || pdef.Kind == "fuse")
             items.Add(new Hud.MenuItem(Loc.T("power.priority_item", n.Priority), () => true, () => { Act(Op.Priority, id); Sfx.Play("place", null, -12f); Re(); }));
         if (pdef.Kind == "button" && dev != null) items.Add(new Hud.MenuItem(Loc.T("power.press"), () => true, () => { Press(dev); Re(); }));
+        if (pdef.Kind == "battery" && _d.State.Wardrobe.Flag("no_food"))
+            items.Add(new Hud.MenuItem(Loc.T("inv.charge_battery"), () => n.StoredWh >= 50f, () => { if (_d.ChargeRobotFromPower()) { n.StoredWh = Mathf.Max(0f, n.StoredWh - 50f); Re(); } }, n.Def));
         TransportPanel(items, n, pdef, dev, Re); // M4 tasima: kol filtresi, yakit, sayac, drone gorevleri, teleferik hatti
         int cables = Net.Links.Count(l => l.A == id || l.B == id);
         items.Add(new Hud.MenuItem(Loc.T("power.unplug", cables), () => cables > 0, () => { Act(Op.Unplug, id); Sfx.Play("pickup", null, -6f); Re(); }, F.CableItem));

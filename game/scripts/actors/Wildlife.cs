@@ -154,6 +154,7 @@ public sealed class DirectorWildWorld : IWildWorld
     public Vector3 Ground(Vector3 p) => _d.World.Ground(p);
     public Vector3 PlayerPos => _d.Player.GlobalPosition;
     public bool Night => _d.State.Calendar.IsNight;
+    public bool HerbivoreCalm => _d.State.Wardrobe.Flag("herbivore_calm");
 
     public bool FindTarget(string kind, Vector3 from, float range, out Vector3 at)
     {
@@ -180,7 +181,11 @@ public sealed class DirectorWildWorld : IWildWorld
         Events.RaiseWildActed(c.Def.Id, e.ToString(), p.X, p.Z);
         // Gunduz vurusu M2'de kucuk hasardir (GDD §16.2 "Gunduz tavri"); tam savas M3.
         if (e == WildEvent.Struck && c.Def.Wild != null && c.Def.Wild.AttackDamage > 0 && p.DistanceTo(_d.Player.GlobalPosition) < c.Def.Wild.AttackRange * 1.6f)
-            _d.Player.Hurt(c.Def.Wild.AttackDamage, p);
+        {
+            float dmg = c.Def.Wild.AttackDamage;
+            if (c.Def.Wild.Projectile is "poison" or "acid") dmg *= 1f - Mathf.Clamp(_d.State.Food.Effect("poisonResist"), 0f, 1f);
+            if (dmg > 0f) _d.Player.Hurt(dmg, p);
+        }
         if (e is WildEvent.Warned or WildEvent.Struck or WildEvent.Took) GD.Print($"WILD {c.Def.Id}#{c.State.Id} {e} at={p.X:0.0},{p.Z:0.0}");
     }
 

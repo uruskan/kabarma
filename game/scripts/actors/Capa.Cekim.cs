@@ -103,8 +103,9 @@ public partial class Capa
 
     bool TooHeavy(float kg, Vector3 at)
     {
-        if (kg <= _t.Carry.MaxKg) return false;
-        _d.Hud.Hint(Loc.T("capa.too_heavy", kg.ToString("0", System.Globalization.CultureInfo.InvariantCulture), _t.Carry.MaxKg.ToString("0", System.Globalization.CultureInfo.InvariantCulture)), 1.5f);
+        float maxKg = _t.Carry.MaxKg * (1f + _d.State.Food.Effect("carry")); // yemek: Findik Ezmesi +%20 tasima gucu
+        if (kg <= maxKg) return false;
+        _d.Hud.Hint(Loc.T("capa.too_heavy", kg.ToString("0", System.Globalization.CultureInfo.InvariantCulture), maxKg.ToString("0", System.Globalization.CultureInfo.InvariantCulture)), 1.5f);
         FeelEmpty("cekim_agir", at);
         _missBeamT = _t.Carry.MissBeamSeconds;
         return true;
@@ -160,7 +161,7 @@ public partial class Capa
         Held = null;
         h.Held = false;
         float k = Mathf.Clamp(_chargeT / Mathf.Max(0.01f, c.ChargeSeconds), 0f, 1f);
-        var v = (aimDir + Vector3.Up * c.ThrowUp).Normalized() * Mathf.Lerp(c.ThrowMinSpeed, c.ThrowMaxSpeed, k);
+        var v = (aimDir + Vector3.Up * c.ThrowUp).Normalized() * Mathf.Lerp(c.ThrowMinSpeed, c.ThrowMaxSpeed, k) * _d.State.Wardrobe.Mult("push"); // Pehlivan itme/firlatma +%30
         ThrowMotion.Start(this, h, v);
         FeelFire("cekim_firlat", muzzle, HeadColors[(int)Head.Cekim]);
     }

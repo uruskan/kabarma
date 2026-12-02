@@ -7,13 +7,11 @@ namespace Kabarma.Game;
 
 /// <summary>
 /// tarim4 (M4): yemek ozel etkilerinin oyuncuya uygulanmasi (foods.json effects) ve Asi Tezgahi'nin menusu (ICERIK 11:
-/// gen aktarma, 200 W). Kural Sim'de (FoodBuffs.Effect, Farm.Graft); burada yalniz baglanti ve menu.
-/// Uygulananlar: Dayaniklilik eki, depar bedeli, yenilenme, hiz. Henuz baglanmayanlar: hasar, sicak/soguk/zehir direnci,
-/// gece gorusu, tasima, Gosteri, Maya yanigi, ulti dolumu, masa (listesi docs/kimlikler-m4.md degil, notlar tarim4-notlar.md).
+/// gen aktarma, 200 W). Kural Sim'de (FoodBuffs.Effect, Farm.Graft); tum 15 ozel yemek etkisi oyuna baglidir.
 /// </summary>
 public partial class Director
 {
-    void ApplyFoodEffects()
+    internal void ApplyFoodEffects()
     {
         var f = State.Food;
         Player.FoodSpeed = f.Effect("speed");
@@ -22,6 +20,9 @@ public partial class Director
         s.DrainMult = Mathf.Max(0.1f, 1f + f.Effect("sprintCost"));
         s.RegenMult = 1f + 0.25f * f.Effect("staminaRegen");
         if (State.Wardrobe.Flag("sprint_free")) s.DrainMult = 0f; // dolap: Kacak
+        if (World != null) World.NightVision = f.Effect("nightVision") > 0f; // Mantar Sote: gece gorusu
+        if (Night != null) Night.GosteriDecayScale = f.Effect("gosteriDecaySlow") > 0f ? 0.5f : 1f; // Baklava: Gosteri daha yavas duser
+        if (State.Ranch != null) State.Ranch.HappinessBonus = State.Wardrobe.Effect("happiness_add"); // Coban: +10 mutluluk
     }
 
     // ---------- Asi Tezgahi ----------

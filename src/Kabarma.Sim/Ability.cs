@@ -137,7 +137,7 @@ public static class AbilityRules
     }
 
     /// <summary>Zaman: beklemeler iner, Sarj gecikmeden sonra dolar, suren etkiler biter.</summary>
-    public static void Tick(AbilitiesFile f, AbilityLoadout l, float dt)
+    public static void Tick(AbilitiesFile f, AbilityLoadout l, float dt, float chargeRegenMult = 1f)
     {
         if (dt <= 0) return;
         foreach (var k in l.Cooldowns.Keys.ToList())
@@ -148,7 +148,7 @@ public static class AbilityRules
         l.SinceSpend += dt;
         float regen = MathF.Min(dt, l.SinceSpend - f.Charge.RegenDelay); // gecikmenin bittigi andan itibaren
         if (regen > 0 && l.Charge < f.Charge.Max)
-            l.Charge = MathF.Min(f.Charge.Max, l.Charge + f.Charge.RegenPerSecond * regen);
+            l.Charge = MathF.Min(f.Charge.Max, l.Charge + f.Charge.RegenPerSecond * MathF.Max(0.1f, chargeRegenMult) * regen);
         l.InvulnLeft = MathF.Max(0, l.InvulnLeft - dt);
         l.GiantLeft = MathF.Max(0, l.GiantLeft - dt);
         l.CloakLeft = MathF.Max(0, l.CloakLeft - dt);
@@ -156,13 +156,17 @@ public static class AbilityRules
         l.MarkLeft = MathF.Max(0, l.MarkLeft - dt);
     }
 
+    /// <summary>Anlik Sarj ekler (orn. Pancar Tatlisi +25, Robot Kahya akusu).</summary>
+    public static void AddCharge(AbilitiesFile f, AbilityLoadout l, float amount) =>
+        l.Charge = Math.Clamp(l.Charge + amount, 0, f.Charge.Max);
+
     /// <summary>Kabarma'da oldurme: olcer dolar (GDD 17.1). Kabarma ya da Ata dovusu disinda cagrilmaz.</summary>
-    public static void OnKill(AbilitiesFile f, AbilityLoadout l, bool elite) =>
-        AddMeter(f, l, elite ? f.UltiMeter.PerEliteKill : f.UltiMeter.PerKill);
+    public static void OnKill(AbilitiesFile f, AbilityLoadout l, bool elite, float ultMult = 1f) =>
+        AddMeter(f, l, (elite ? f.UltiMeter.PerEliteKill : f.UltiMeter.PerKill) * MathF.Max(0.1f, ultMult));
 
     /// <summary>Ata dovusu: Ata'nin canindaki dusus (0..1 oran) olcere yazilir.</summary>
-    public static void OnAtaDamage(AbilitiesFile f, AbilityLoadout l, float hpFraction) =>
-        AddMeter(f, l, MathF.Max(0, hpFraction) * 100f * f.UltiMeter.PerAtaPercent);
+    public static void OnAtaDamage(AbilitiesFile f, AbilityLoadout l, float hpFraction, float ultMult = 1f) =>
+        AddMeter(f, l, MathF.Max(0, hpFraction) * 100f * f.UltiMeter.PerAtaPercent * MathF.Max(0.1f, ultMult));
 
     public static void AddMeter(AbilitiesFile f, AbilityLoadout l, float amount) =>
         l.Meter = Math.Clamp(l.Meter + amount, 0, f.UltiMeter.Max);

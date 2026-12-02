@@ -26,7 +26,10 @@ public partial class Director
             case "is_emri_panosu": Hud.OpenInventory(1); return true; // Defter: is emirleri
             case "harita_masasi": if (MapPanel != null && !MapPanel.Open) MapPanel.Toggle(); return true;
             case "gardirop": OpenWardrobe(); return true;
-            case "radyo": Hud.Hint(Loc.T("dir.hint_radio"), 1.8f); return true;
+            case "radyo":
+                int st = Sfx.ToggleRadio(f);
+                Hud.Hint(st > 0 ? $"{Loc.T("dir.hint_radio")} · #{st}" : Loc.T("power.off"), 1.8f);
+                return true;
             case "saat": Hud.Hint(Loc.T("dir.hint_clock", State.Calendar.Day), 1.8f); return true;
         }
         return false;
