@@ -98,14 +98,14 @@ def to_mp3(src, dst):
     return r.returncode == 0 and dst.exists()
 
 
-def check(path, data):
+def check(path, data, sub="sfx"):
     """(gecti mi, sonuc, son yol): KALDI ise duzeltmeyi dener ve yeniden denetler."""
     verdicts = []
     r, _ = qc.check_file(path, data, verdicts)
     if not any(c["level"] == "KALDI" for c in r["checks"]):
         return True, r, path
     if qc.needs_fix(r):
-        fixed = qc.fix(path, r, STAGE / "_fix")
+        fixed = qc.fix(path, r, STAGE / "_fix" / sub)
         if fixed:
             v2 = []
             r2, _ = qc.check_file(fixed, data, v2)
@@ -341,7 +341,7 @@ def main():
             if not to_mp3(src, staged):
                 print(f"  cevrilemedi {src}")
                 continue
-            passed, r, final = check(staged, data)
+            passed, r, final = check(staged, data, sub)
             r["source"] = str(src)
             results.append(r)
             if not passed:
