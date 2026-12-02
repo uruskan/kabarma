@@ -1,0 +1,181 @@
+{
+  "name": "ana_maya",
+  "label": "ana_maya",
+  "input": "F:\\KabarmaUretim\\tripo\\canli\\ana_maya\\canli__ana_maya__export.glb",
+  "class": "ata",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "canli__ana_maya__export_basecolor.jpg": [
+          1024,
+          1024
+        ],
+        "canli__ana_maya__export_rm.jpg": [
+          1024,
+          1024
+        ],
+        "canli__ana_maya__export_normal.png": [
+          1024,
+          1024
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 2048
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 29072,
+      "budget": 30000,
+      "class": "ata",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": true,
+      "thin_share": 0.0088,
+      "allowed_share": 0.02,
+      "limit_m": 0.0715,
+      "stick_min_t_m": 0.0002,
+      "plate_share": 0.0081,
+      "faces_measured": 29062,
+      "old_bbox_min_ratio": 0.743,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 1
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_c654f3e2-6298-4356-8b7f-778fd82a684f"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 1986379,
+  "welded_verts": 35718,
+  "repair_before": {
+    "fan": 4,
+    "boundary": 2,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 7,
+      "filled_faces": 6,
+      "fan": 3,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 10
+    },
+    {
+      "pass": 2,
+      "deleted_slivers": 6,
+      "filled_faces": 6,
+      "fan": 3,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 10
+    },
+    {
+      "pass": 3,
+      "deleted_slivers": 31,
+      "filled_faces": 5,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 4
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 1024,
+  "tris": 29072,
+  "size_m": [
+    1.192,
+    0.886,
+    1.0
+  ],
+  "parts": 1,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 20.4,
+    "share": [
+      {
+        "color": "tones.rock",
+        "hex": "9C909B",
+        "share": 0.607
+      },
+      {
+        "color": "tones.turnip_top",
+        "hex": "9158B7",
+        "share": 0.223
+      },
+      {
+        "color": "tones.soil_wet",
+        "hex": "6D5564",
+        "share": 0.059
+      },
+      {
+        "color": "tones.rock_dark",
+        "hex": "827488",
+        "share": 0.055
+      },
+      {
+        "color": "tones.soil",
+        "hex": "81605C",
+        "share": 0.042
+      },
+      {
+        "color": "altin_cayir.shadow",
+        "hex": "5A4A6B",
+        "share": 0.007
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "F:\\kabarma-wt\\canli\\game\\assets\\models\\ana_maya\\ana_maya_icon.png",
+  "out": "F:\\kabarma-wt\\canli\\game\\assets\\models\\ana_maya\\ana_maya.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 29072,
+      "file": "F:\\kabarma-wt\\canli\\game\\assets\\models\\ana_maya\\ana_maya.glb",
+      "tex": 1024
+    }
+  ],
+  "hull": {
+    "file": "F:\\kabarma-wt\\canli\\game\\assets\\models\\ana_maya\\ana_maya_hull.tres",
+    "points": 64,
+    "volume_m3": 0.4731,
+    "mesh_volume_m3": 0.3883,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": true
+}

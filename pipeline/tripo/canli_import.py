@@ -28,6 +28,7 @@ LEDGER = os.path.join(ROOT, "pipeline", "tripo", "ledger_canli.jsonl")
 #   atarig / azrig : yaratik_rig + esleme -> atalar.json / azman.json "rig"  | azbody : rig_from_body -> azman.json "rig"
 #   human  : yaratik_rig (insansi, kendi klipleri; Oyuk koruyucusu kodu yukler) | holding : holding_rig.py (oyuncu kemik adlari)
 TABLE = {
+    "gidak": ("bird", 5000), "pofuduk": ("rig", 8000), "zipzip": ("rig", 5000),
     "sinsi": ("rig", 8000), "dalli": ("rig", 8000), "bozuk": ("rig", 12000), "vicik": ("rig", 8000), "tosun": ("rig", 12000),
     "vrak": ("rig", 8000), "kizgin": ("rig", 8000), "dehliz": ("rig", 8000), "ayaz_kurdu": ("rig", 8000), "findikci": ("rig", 5000),
     "kiskac": ("body", 8000),  # Tripo dort ayakli iskeleti alti bacakta rol vermiyor (deneme 1 Aralik): koddan govde iskeleti
@@ -96,8 +97,18 @@ def body_roles(body_id):
     return names
 
 
+def _word_overlap(name, prompt):
+    """Tripo AI klip basligi ('Dazed and Wobbling') ile kuyruk istemi arasinda koken/kelime ortusmesi."""
+    stop = {"the", "and", "with", "into", "onto", "from", "then", "its", "both", "one", "two", "for", "off", "out", "down", "high", "fast", "slow", "loop", "place", "seamless"}
+    def stems(s):
+        ws = [w for w in re.findall(r"[a-z]+", s.lower()) if len(w) >= 3 and w not in stop]
+        return {w[:4] for w in ws} | set(ws)
+    a, b = stems(name), stems(prompt)
+    return len(a & b)
+
+
 def rename_anims(glb, asset):
-    """Tripo AI klipleri istemin basiyla adlanir; kuyruktaki 'name' ile yeniden adlandirir (walk, run, idle, steal...)."""
+    """Tripo AI klipleri istemin basiyla ya da kisa baslikla adlanir; kuyruktaki 'name' ile yeniden adlandirir."""
     import struct
     want = {}
     for ln in open(r"F:\KabarmaUretim\kuyruk\canli.jsonl", encoding="utf-8"):
@@ -111,13 +122,21 @@ def rename_anims(glb, asset):
     j = json.loads(raw[20:20 + jl])
     rest = raw[20 + jl:]
     out = []
+    used = set()
     for a in j.get("animations", []):
         n = a.get("name", "")
-        hit = next((v for p, v in want.items() if n and (p.startswith(n) or n.startswith(p[:40]))), None)
-        if hit is None and n not in want.values():  # uretim istemi degistirmis olabilir: anahtar sozcukle
-            hit = next((v for v in want.values() if v in n.lower() and v not in [x.get("name") for x in j["animations"]]), None)
+        hit = next((v for p, v in want.items() if n and v not in used and (p.startswith(n) or n.startswith(p[:40]))), None)
+        if hit is None and n in want.values() and n not in used:
+            hit = n
+        if hit is None:
+            hit = next((v for v in want.values() if v not in used and v in n.lower()), None)
+        if hit is None:
+            scored = sorted((( _word_overlap(n, p), v) for p, v in want.items() if v not in used), reverse=True)
+            if scored and scored[0][0] >= 1:
+                hit = scored[0][1]
         if hit:
             a["name"] = hit
+            used.add(hit)
         out.append(a.get("name"))
     js = json.dumps(j, separators=(",", ":")).encode()
     js += b" " * ((4 - len(js) % 4) % 4)
@@ -353,8 +372,16 @@ def tripo_rig(asset, src, out, prog, tris, plan, roles, height, dry):
     bones = json.load(open(dump, encoding="utf-8"))["bones"]
     if plan == "biped":
         bm, yaw = map_mixamo(bones), 0
-        clips = {"idle": "glb:idle", "walk": "glb:walk", "run": "glb:run", "attack1": "glb:steal", "attack2": "pose",
-                 "hit": "pose", "eat": "glb:steal", "rest": "pose"}
+        import struct
+        raw = open(out, "rb").read()
+        jl = struct.unpack("<I", raw[12:16])[0]
+        anim_names = {a.get("name", "") for a in json.loads(raw[20:20 + jl]).get("animations", [])}
+        atk1 = "glb:jump" if "jump" in anim_names else ("glb:steal" if "steal" in anim_names else "pose")
+        eat = "glb:steal" if "steal" in anim_names else "pose"
+        clips = {"idle": "glb:idle" if "idle" in anim_names else "pose",
+                 "walk": "glb:walk" if "walk" in anim_names else "pose",
+                 "run": "glb:run" if "run" in anim_names else "pose",
+                 "attack1": atk1, "attack2": "pose", "hit": "pose", "eat": eat, "rest": "pose"}
         speed = {}
     else:
         bm, yaw = map_tripo_quad(bones, roles)
@@ -388,7 +415,10 @@ def import_asset(asset, dry=False):
     if kind in ("rig", "bird", "body"):
         old = old_rig(asset)
         if kind == "rig":
-            rig = tripo_rig(asset, src, out, prog, tris, old["plan"], list(old["bones"].keys()), old["height"], dry)
+            poses_roles = json.load(open(_data_path("poses.json"), encoding="utf-8"))["plans"].get(old["plan"], {}).get("roles")
+            rig = tripo_rig(asset, src, out, prog, tris, old["plan"], poses_roles or list(old["bones"].keys()), old["height"], dry)
+            if "ragdoll" in old:
+                rig["ragdoll"] = old["ragdoll"]
         elif kind == "body":
             if not dry:
                 blender("rig_from_body.py", "--in", src, "--out", out, "--body", asset, "--height", old["height"], "--tris", tris,
@@ -451,6 +481,8 @@ def import_asset(asset, dry=False):
         from glb_external import externalize
         externalize(out)  # doku repoda bir kez: GLB yanindaki dosyayi anar
         ledger(asset)
+        from backfill_assets import upsert_assets
+        upsert_assets([asset])
     return True
 
 if __name__ == "__main__":

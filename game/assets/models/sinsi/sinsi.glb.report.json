@@ -1,21 +1,21 @@
 {
- "in": "F:\\KabarmaUretim\\tripo\\canli\\sinsi\\canli__sinsi__export.glb",
- "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\sinsi\\sinsi.glb",
- "bones": 27,
- "tris_before": 18706,
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\sinsi\\canli__sinsi__export_v35img.glb",
+ "out": "F:\\kabarma-wt\\canli\\game\\assets\\models\\sinsi\\sinsi.glb",
+ "bones": 21,
+ "tris_before": 17749,
  "tris_after": 8000,
  "unweighted_verts": 0,
- "verts": 10262,
+ "verts": 13048,
  "textures": {
-  "canli__sinsi__export_basecolor": [
+  "canli__sinsi__export_v35img_basecolor": [
    2048,
    2048
   ],
-  "canli__sinsi__export_normal": [
+  "canli__sinsi__export_v35img_normal": [
    2048,
    2048
   ],
-  "canli__sinsi__export_rm": [
+  "canli__sinsi__export_v35img_rm": [
    2048,
    2048
   ]
@@ -23,5 +23,5 @@
  "clips": [
   "walk"
  ],
- "size_kb": 2030
+ "size_kb": 3228
 }

@@ -1,0 +1,11 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\azman_hamur\\canli__azman_hamur__export.glb",
+ "out": "F:\\kabarma-wt\\canli\\game\\assets\\models\\azman_hamur\\azman_hamur.glb",
+ "body": "hamurcuk",
+ "tris_before": 1988058,
+ "tris_after": 12000,
+ "heat_failed": false,
+ "unweighted_fixed": 3,
+ "bones": 5,
+ "size_kb": 984
+}

@@ -1,0 +1,143 @@
+{
+  "name": "tosunu_buzul",
+  "label": "tosunu_buzul",
+  "input": "F:\\KabarmaUretim\\tripo\\canli\\tosunu_buzul\\canli__tosunu_buzul__export.glb",
+  "class": "orta_yaratik",
+  "forward": "+X",
+  "checks": {
+    "1_texture": {
+      "pass": true,
+      "textures": {
+        "canli__tosunu_buzul__export_basecolor": [
+          1024,
+          1024
+        ],
+        "canli__tosunu_buzul__export_rm": [
+          1024,
+          1024
+        ],
+        "canli__tosunu_buzul__export_normal": [
+          1024,
+          1024
+        ]
+      },
+      "base_color_maps": 1,
+      "max_tex": 2048
+    },
+    "2_polygon": {
+      "pass": true,
+      "value": 5820,
+      "budget": 8000,
+      "class": "orta_yaratik",
+      "below_min": false
+    },
+    "3_thickness": {
+      "pass": true,
+      "thin_share": 0.0016,
+      "allowed_share": 0.02,
+      "limit_m": 0.1545,
+      "stick_min_t_m": 0.0011,
+      "plate_share": 0.23,
+      "faces_measured": 5812,
+      "old_bbox_min_ratio": 0.388,
+      "note": "cubuk/diken alani (iki yonde ince) / yuzey; levha payi (tek yonde ince: yaprak, kapak) bilgi; eski olcu: parca kutusunun en dar boyutu / en uzun kenar"
+    },
+    "4_integrity": {
+      "pass": true,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "inverted_faces": 0,
+      "inverted_note": "ters sarimli kenar sayisi",
+      "negative_volume_parts": 0,
+      "negative_volume_detail": [],
+      "flat_shells": [],
+      "floating_parts": [],
+      "loose_parts": 1
+    },
+    "5_scale_axis": {
+      "pass": true,
+      "height": 1.0,
+      "target": 1.0,
+      "base_z": 0.0,
+      "center_xy": [
+        0.0,
+        0.0
+      ],
+      "forward": "+X",
+      "note": "on yon betikle olculemez; bildirilen eksen yazilir"
+    }
+  },
+  "source_parts": [
+    "tripo_node_69f8cae9-53a6-4d4b-bc1c-e615a0d6d08d"
+  ],
+  "dropped": [],
+  "merged": {},
+  "tris_in": 5820,
+  "welded_verts": 1586,
+  "repair_before": {
+    "fan": 0,
+    "boundary": 0,
+    "wire": 0
+  },
+  "repair_log": [
+    {
+      "pass": 1,
+      "deleted_slivers": 0,
+      "filled_faces": 0,
+      "fan": 0,
+      "boundary": 0,
+      "wire": 0,
+      "nonmanifold_verts": 0
+    }
+  ],
+  "dropped_floating": [],
+  "snapped_floating": [],
+  "dark_fill": {
+    "patches": 0,
+    "faces": 0,
+    "area_share": 0.0
+  },
+  "tex_size": 1024,
+  "tris": 5820,
+  "size_m": [
+    2.575,
+    1.989,
+    1.0
+  ],
+  "parts": 1,
+  "palette_direction": {
+    "samples": 1500,
+    "mean_dE": 13.9,
+    "share": [
+      {
+        "color": "neutral.coop_blue",
+        "hex": "3E78B2",
+        "share": 0.669
+      },
+      {
+        "color": "altin_cayir.sky",
+        "hex": "8CC8E8",
+        "share": 0.331
+      }
+    ]
+  },
+  "sockets": [],
+  "icon": "C:\\Users\\uruskan\\AppData\\Local\\Temp\\thicken_tosunu_buzul_lf76jd3c\\tosunu_buzul_final_icon.png",
+  "out": "C:\\Users\\uruskan\\AppData\\Local\\Temp\\thicken_tosunu_buzul_lf76jd3c\\tosunu_buzul_final.glb",
+  "lods": [
+    {
+      "level": 0,
+      "tris": 5820,
+      "file": "C:\\Users\\uruskan\\AppData\\Local\\Temp\\thicken_tosunu_buzul_lf76jd3c\\tosunu_buzul_final.glb",
+      "tex": 1024
+    }
+  ],
+  "hull": {
+    "file": "C:\\Users\\uruskan\\AppData\\Local\\Temp\\thicken_tosunu_buzul_lf76jd3c\\tosunu_buzul_final_hull.tres",
+    "points": 64,
+    "volume_m3": 3.3665,
+    "mesh_volume_m3": 2.3329,
+    "note": "Godot ekseninde (Y yukari), model orijinine gore"
+  },
+  "pass_scripted": true
+}
