@@ -240,13 +240,18 @@ def upsert_assets(target_ids=None):
     to_add = []
     to_update = {}
     for cid in all_ids:
-        if cid in have and have[cid] != "canli":
-            continue  # varlik / yaratik (gidak, pofuduk, zipzip, player) satirina dokunma
+        reg_id = cid
+        if reg_id in have and have[reg_id] != "canli":
+            if cid == "cekirge":
+                reg_id = "cekirge_surusu"  # nesne ATV 'cekirge' ile kimlik cakismasi onlenir
+            else:
+                continue  # varlik / yaratik (gidak, pofuduk, zipzip, player) satirina dokunma
         entry = build_entry(cid, budgets, names, linfo)
         if entry is None:
             continue
-        if cid in have:
-            to_update[cid] = entry
+        entry["id"] = reg_id
+        if reg_id in have:
+            to_update[reg_id] = entry
         else:
             to_add.append(entry)
 
