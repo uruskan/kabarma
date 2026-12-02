@@ -119,6 +119,17 @@ public partial class AudioTest : Node
         await Wait(a.HoldSeconds + 0.6);
         Check(Sfx.HeldCount == 0, "tutulan dongu cagri kesilince sonmedi");
 
+        // Us radyosu (RadioPlayer): acilma, istasyon degisimi ve kapanma.
+        var radioNode = new Node3D { Name = "TestRadio" };
+        AddChild(radioNode);
+        int r1 = Sfx.ToggleRadio(radioNode);
+        Check(r1 == 1, $"radyo acilmadi: {r1}");
+        int guard = 0;
+        int cur = r1;
+        while (cur > 0 && guard++ < 12) cur = Sfx.ToggleRadio(radioNode);
+        Check(cur == 0, $"radyo son istasyondan sonra kapanmadi: {cur}");
+        radioNode.QueueFree();
+
         // Suna kismasi
         Sfx.Duck(true);
         await Wait(a.Radio.DuckFadeSeconds + 0.3);

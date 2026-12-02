@@ -91,6 +91,15 @@ public partial class MusicDirector : Node
             return (d.State.Calendar.IsNight ? "gece:" : "gunduz:") + biome;
         };
         m._inBase = () => d.Ocak != null && d.Player != null && !d.State.Calendar.IsNight && d.Player.GlobalPosition.DistanceTo(d.OcakPos) <= Ocak.ClaimRadius;
+        m._insideOyuk = () => d.Oyuk?.Inside != null;
+        m._nearLake = () => d.Player != null && d.World != null && d.Oyuk?.Inside == null && d.World.ShoreDistance(d.Player.GlobalPosition.X, d.Player.GlobalPosition.Z) < 22f;
+        m._weatherKey = () =>
+        {
+            var p = d.Player;
+            string biome = p != null && d.World?.Map != null ? d.World.BiomeAt(p.GlobalPosition) : null;
+            var ata = d.State.Atalar?.Active;
+            return AudioMix.WeatherAmbienceFor(biome, d.Oyuk?.Inside != null, ata?.AtaId, ata?.Phase ?? -1);
+        };
         Events.Dawn += () => { if (IsInstanceValid(m)) { m._dawnPending = true; m.Stinger("safak"); } };
         Events.AtaDefeated += _ => { if (IsInstanceValid(m)) m.Stinger("ata"); };
         Events.PlanCompleted += _ => { if (IsInstanceValid(m)) m.Stinger("is_emri"); };
@@ -136,7 +145,8 @@ public partial class MusicDirector : Node
         if (_fightOverride != null) _fightKey = _fightOverride();
         var target = _target();
         if (target != Current) Enter(target);
-        if (Current == State.Day) { TickDay(dt); TickAmbience(); }
+        TickAmbience();
+        if (Current == State.Day) TickDay(dt);
         else if (Current == State.Kabarma) TickKabarma(now);
         else if (Current == State.Fight) TickFight();
     }
@@ -152,8 +162,10 @@ public partial class MusicDirector : Node
         if (from == State.Fight) StopFight(xf);
         _dayPlaying = false;
 
-        Ambient(_ambDay, to == State.Day, af);
-        Ambient(_ambNight, to == State.Kabarma || (to == State.Fight && _night() != null), af);
+        bool nightAmb = (to == State.Kabarma || (to == State.Fight && _night() != null)) && !(_insideOyuk?.Invoke() ?? false);
+        Ambient(_ambDay, to == State.Day || (_insideOyuk?.Invoke() ?? false), af);
+        Ambient(_ambNight, nightAmb, af);
+        SyncNightExtraAmbience(nightAmb, af);
         _ambKey = null;
 
         if (to == State.Day) _dayWait = _a.Music.Day.StartDelaySeconds;
@@ -165,7 +177,8 @@ public partial class MusicDirector : Node
     void Ambient(AudioStreamPlayer p, bool on, float fade)
     {
         if (p?.Stream == null) return;
-        var def = Sfx.Find(p == _ambDay ? (_ambDayId ?? _a.Ambience.Day) : _a.Ambience.Night);
+        string id = p == _ambDay ? (_ambDayId ?? _a.Ambience.Day) : p == _ambWeather ? (_ambWeatherId ?? _a.Ambience.Day) : _a.Ambience.Night;
+        var def = Sfx.Find(id);
         float db = def?.VolumeDb ?? 0f;
         if (on)
         {

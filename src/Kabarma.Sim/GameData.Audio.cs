@@ -125,6 +125,8 @@ public sealed class MusicStatesDef
     public Dictionary<string, MusicTrackDef> Stingers { get; set; } = new();
     /// <summary>Ek 3-katmanli Kabarma setleri (Set 2, Set 3). Gece basinda art arda ayni set calmaz.</summary>
     public List<KabarmaSetDef> KabarmaSets { get; set; } = new();
+    /// <summary>Us radyosu kisa calgisal parcalari (SANAT-SES §10.2: 6 parca).</summary>
+    public List<MusicTrackDef> Radio { get; set; } = new();
 }
 
 public sealed class MusicLayerDef
