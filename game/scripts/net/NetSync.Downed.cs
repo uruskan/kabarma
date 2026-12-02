@@ -77,6 +77,7 @@ public partial class NetSync
         if (!DownedRules.Revive(s, dt, holding: true, inRange, Cfg.Downed)) return;
         _downed.Remove(target);
         Revives++;
+        D.State.Orders.Report("revive"); // Can Dostu zinciri
         GD.Print($"NET revive peer={target}");
         if (target == 0) D.Player.NetRevive(DownedRules.ReviveHp(D.Player.MaxHp, Cfg.Downed));
         else { var w = NetPackets.Begin(NetMsg.Revived); w.U8(target); SendTo(target, w.ToArray()); }

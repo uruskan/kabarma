@@ -145,14 +145,30 @@ public sealed partial class Cargo
 
     public bool UnloadCrate(CargoCrate c) => _pad.Remove(c);
 
+    /// <summary>Rampadan kasa firlatildi: (sicak kategorideki kasa sayisi, toplam kg). Borsaci & Nakliyeci olculeri.</summary>
+    public event Action<int, float>? CratesLaunched;
+
     /// <summary>Rampadaki kasalari firlatir. Donen: vaat edilen Kredi (0: rampa bos).</summary>
     public int LaunchCrates()
     {
         if (_pad.Count == 0) return 0;
         int v = _pad.Sum(Value); // fiyat firlatma aninda kilitlenir (GDD 13)
         string what = $"kargo_kasasi x{_pad.Count}";
-        if (Pricing.Market is Market m) foreach (var c in _pad) m.RecordSale(m.CategoriesOf(c.Items)); // doygunluk: kasa basina
+        int hot = 0;
+        float totalKg = 0f;
+        var m = Pricing.Market as Market;
+        foreach (var c in _pad)
+        {
+            totalKg += c.Kg;
+            if (m != null)
+            {
+                var cats = m.CategoriesOf(c.Items);
+                if (cats.Any(m.IsHot)) hot++;
+                m.RecordSale(cats); // doygunluk: kasa basina
+            }
+        }
         _pad.Clear();
+        CratesLaunched?.Invoke(hot, totalKg);
         Schedule(v, what);
         return v;
     }

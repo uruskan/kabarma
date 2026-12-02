@@ -219,6 +219,7 @@ public partial class PhotoMode : CanvasLayer
         string path = $"{dir}/foto_{DateTime.Now:yyyyMMdd_HHmmss_fff}.png";
         img.SavePng(path);
         LastPhoto = ProjectSettings.GlobalizePath(path);
+        _d.State.Orders.Report("photo_frame"); // Fotografci zinciri
         GD.Print($"PHOTO {LastPhoto} {img.GetWidth()}x{img.GetHeight()}");
         if (_d.Hud != null) _d.Hud.Visible = hud;
         _shooting = false;

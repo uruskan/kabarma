@@ -23,7 +23,13 @@ public partial class Explorer : Node
     /// <summary>Harita degisti (acilan hucre, yeni nokta, isaret): harita paneli yeniden cizer.</summary>
     public event Action Changed;
     public int Version { get; private set; }
-    void Bump() { Version++; Changed?.Invoke(); }
+    void Bump()
+    {
+        Version++;
+        int pct = Mathf.RoundToInt(X.Percent);
+        if (pct > 0) _d.State.Orders.Level("map_pct", pct); // Kasif zinciri
+        Changed?.Invoke();
+    }
 
     float _tick;
     /// <summary>Tirmanma ya da ucus suruyor: oyuncu fizigi kapali, konum buradan.</summary>
@@ -109,9 +115,15 @@ public partial class Explorer : Node
         foreach (var (id, rock) in W.PoiRocks.ToList())
         {
             var poi = W.Pois.First(q => q.Id == id);
+            var type = W.PoiType(poi.Type);
+            int before = X.Left(poi, type, Day);
             int left = IsInstanceValid(rock) && rock.Stones > 0 ? rock.Stones : 0;
-            X.SetLeft(poi, W.PoiType(poi.Type), Day, left);
-            if (left == 0) W.PoiRocks.Remove(id);
+            X.SetLeft(poi, type, Day, left);
+            if (left == 0)
+            {
+                if (poi.Type == "enkaz" && before > 0) _d.State.Orders.Report("wreck_opened"); // Enkazci zinciri
+                W.PoiRocks.Remove(id);
+            }
         }
         foreach (var (id, tufts) in W.PoiTufts)
         {
@@ -320,6 +332,7 @@ public partial class Explorer : Node
             Done = () =>
             {
                 X.Flights++;
+                _d.State.Orders.Report("catapult_flight"); // Ucan Uye zinciri (Kacak uyeyi acar)
                 GD.Print($"EXPLORE landed {to.Id} at={land.X:0.0},{land.Z:0.0} flights={X.Flights}");
                 Bump();
             },

@@ -298,6 +298,7 @@ public partial class KadimTasSystem : Node3D
         var s = _def;
         bool fresh = AbilityRules.Unlock(F, D.State.Abilities, s.Ability);
         AbilityRules.AutoEquip(F, D.State.Abilities, _sys.L, D.State.Atalar.Ultis);
+        D.State.Orders.ReportKey("kadim_tas", s.Id); // Kadim Yol zinciri
         Results.Add($"{s.Id}:won");
         GD.Print($"KADIM won {s.Id} ability={s.Ability} fresh={fresh} t={Run.Time:0.0} slots={string.Join(",", _sys.L.Slots)}");
         D.Hud.Big(Loc.T("kadim.big_power", F.Def(s.Ability).Name.ToUpperInvariant()), Palette.MayaTeal, 3f);

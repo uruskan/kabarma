@@ -42,6 +42,7 @@ public partial class Director
         if (Player.Down && !_cardsDown && h.TryRevive())
         {
             Player.NetRevive(Player.MaxHp * 0.5f);
+            State.Orders.Report("revive"); // Can Dostu zinciri (tek oyuncuda Ikinci Nefes; ICERIK §18)
             Hud.Big(Loc.T("dir.big_second_wind"), Palette.MayaTeal, 1.6f);
         }
         _cardsDown = Player.Down;

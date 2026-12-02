@@ -41,6 +41,7 @@ public sealed partial class GameState
         n.DawnNow += () =>
         {
             Orders.Report("kabarma_survived");
+            if (Orders.Stats.GetValueOrDefault("kabarma_survived") >= 20) Wardrobe.Unlock("member", "nine"); // Gece Bekcisi 3. adim (ICERIK §9)
             MayaStock.Deposit(n.Maya); // Maya Kazani: gecenin Maya'si (borc dusulmus) esya olarak alinir (MayaVault.cs)
             // M1: ilk Kabarma'nin safagindan sonra gun dongusu baslar; F1'den yeniden oynanan gece saati yalnizca durdurur.
             if (!Calendar.Running) Calendar.Start(Data.Calendar.FirstDay);

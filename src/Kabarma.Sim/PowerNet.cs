@@ -185,6 +185,12 @@ public sealed class PowerNet
         return 0;
     }
 
+    /// <summary>Yeni guc veya sinyal baglantisi kuruldu (Mantikci is emri).</summary>
+    public event Action<PowerLink>? Connected;
+
+    /// <summary>Aglardaki toplam uretim (W; Elektrikci is emri).</summary>
+    public float TotalSupplyW => Nets.Sum(x => x.SupplyW);
+
     /// <summary>Kabloyu ceker (once CanConnect). Cekildiyse kablo, degilse null.</summary>
     public PowerLink? Connect(PowerFile f, int a, int b, bool signal)
     {
@@ -192,6 +198,7 @@ public sealed class PowerNet
         if (signal && SignalDir(f.Def(Get(a)!.Def)!, f.Def(Get(b)!.Def)!) < 0) (a, b) = (b, a);
         var l = new PowerLink { A = a, B = b, Signal = signal, Length = Distance(Get(a)!, Get(b)!) };
         Links.Add(l);
+        Connected?.Invoke(l);
         return l;
     }
 
