@@ -11,6 +11,10 @@ namespace Kabarma.Game;
 /// </summary>
 public partial class Director
 {
+    /// <summary>E ile ozel arayuz veya etkilesim acan hizmet parcalari (sus esyasi sandik/istasyon E'sini calmasin).</summary>
+    public static bool IsServiceProp(string id) => id is "borsa_tahtasi" or "katalog_terminali" or "tohum_carki"
+        or "is_emri_panosu" or "harita_masasi" or "gardirop" or "radyo" or "saat";
+
     /// <summary>E: menzildeki Furniture bir hizmet parcasiysa kendi arayuzunu acar. Isledi ise true.</summary>
     public bool InteractProp(Furniture f)
     {
@@ -20,8 +24,8 @@ public partial class Director
             case "katalog_terminali": OpenCatalogMenu(); return true;
             case "tohum_carki": OpenWheelMenu(); return true;
             case "is_emri_panosu": Hud.OpenInventory(1); return true; // Defter: is emirleri
-            case "harita_masasi": Hud.Hint(Loc.T("dir.hint_map_table"), 2.5f); return true;
-            case "gardirop": Hud.Hint(Loc.T("dir.hint_wardrobe_todo"), 2.5f); return true;
+            case "harita_masasi": if (MapPanel != null && !MapPanel.Open) MapPanel.Toggle(); return true;
+            case "gardirop": OpenWardrobe(); return true;
             case "radyo": Hud.Hint(Loc.T("dir.hint_radio"), 1.8f); return true;
             case "saat": Hud.Hint(Loc.T("dir.hint_clock", State.Calendar.Day), 1.8f); return true;
         }
