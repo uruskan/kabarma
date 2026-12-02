@@ -62,15 +62,23 @@ public static class NesneModels
         if (Disabled || vis == null || vis.HasMeta("nesne")) return vis;
         var body = LoadPart(id, null);
         if (body == null) return vis;
-        if (vis is MeshInstance3D) { var wrap = new Node3D { Name = vis.Name }; wrap.AddChild(vis); vis = wrap; } // kok tek mesh ise
+        if (vis is MeshInstance3D) { var wrap = new Node3D { Name = string.IsNullOrEmpty(vis.Name) ? id : vis.Name }; wrap.AddChild(vis); vis = wrap; } // kok tek mesh ise
         vis.SetMeta("nesne", id);
 
-        // Sabit parcalar: hareketli dugum olmayan ve altinda hareketli dugum bulunmayan MeshInstance3D'ler
+        // Sabit parcalar: hareketli dugum olmayan ve altinda hareketli dugum bulunmayan MeshInstance3D'ler.
+        // Parcali tekerlekli araclarda (segment) Tripo govdesi tekerleklerle yere basar; DropBodyWheels hemen sonra
+        // tekerlekleri atacagi icin kutuyu tekerleklerle (tam arac) olcup yere ve aksa hizaliyoruz.
         var statics = Meshes(vis).Where(mi => !UnderMoving(mi, vis) && !mi.FindChildren("*", "", true, false).Any(IsMoving)).ToList();
-        if (!BoxOf(vis, statics, out var box)) box = new Aabb(new Vector3(-0.5f, 0, -0.5f), Vector3.One);
+        bool wheeledSeg = vis.FindChildren("Wheel*", "Node3D", true, false).Count > 0 && Meshes(body).Skip(1).Any();
+        var boxMeshes = wheeledSeg ? Meshes(vis).ToList() : statics;
+        if (!BoxOf(vis, boxMeshes, out var box)) box = new Aabb(new Vector3(-0.5f, 0, -0.5f), Vector3.One);
         foreach (var mi in statics) Drop(mi);
-        float flat = Mathf.Max(box.Size.X, box.Size.Z) * 0.3f; // basik yer tutucu (hendek, kapak, hali): boy modeli ufaltmasin, ayak izi sinirlar
+        float maxXZ = Mathf.Max(box.Size.X, box.Size.Z);
+        float flat = maxXZ * 0.3f; // basik yer tutucu (hendek, kapak, hali): boy modeli ufaltmasin, ayak izi sinirlar
         if (box.Size.Y < flat) box = new Aabb(box.Position, new Vector3(box.Size.X, flat, box.Size.Z));
+        float thin = maxXZ * 0.25f; // ince duvar/cit/pulluk yer tutucusu: dar derinlik modeli ufaltmasin
+        if (box.Size.X < thin) box = new Aabb(new Vector3(box.GetCenter().X - thin * 0.5f, box.Position.Y, box.Position.Z), new Vector3(thin, box.Size.Y, box.Size.Z));
+        if (box.Size.Z < thin) box = new Aabb(new Vector3(box.Position.X, box.Position.Y, box.GetCenter().Z - thin * 0.5f), new Vector3(box.Size.X, box.Size.Y, thin));
         var fitted = Fit(body, box, id, CfgFloat(id, "yaw", defaultYaw), null);
         vis.AddChild(fitted);
         float bodyTop = BoxOf(vis, Meshes(fitted).ToList(), out var fb) ? fb.End.Y : box.End.Y; // gercek govdenin ustu (bas buna oturur)

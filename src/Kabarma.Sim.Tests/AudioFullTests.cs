@@ -141,4 +141,36 @@ public class AudioFullTests
         Assert.Equal("en", AudioMix.VoiceLang("ja"));
         Assert.Equal("tr", AudioMix.VoiceLang("", "tr"));
     }
+
+    [Fact]
+    public void Weather_cavern_lake_vehicle_and_radio_rules_work()
+    {
+        var m = D.Audio.Music2;
+        Assert.Equal(6, m.Radio.Count);
+        Assert.All(m.Radio, t => Assert.StartsWith("res://assets/audio/music/radyo_", t.File));
+
+        // Hava ve Ata afet ortam katmani
+        Assert.Null(AudioMix.WeatherAmbienceFor("ayaz_yaylasi", insideOyuk: true, "buz_tosunu", 2));
+        Assert.Equal("hava_tipi", AudioMix.WeatherAmbienceFor("ayaz_yaylasi", false, "buz_tosunu", 1));
+        Assert.Equal("hava_kum_firtinasi", AudioMix.WeatherAmbienceFor("kizil_kanyon", false, "ciyan_pasa", 1));
+        Assert.Equal("hava_sis", AudioMix.WeatherAmbienceFor("sis_korusu", false, "boynuzlu_dede", 0));
+        Assert.Equal("hava_kar", AudioMix.WeatherAmbienceFor("ayaz_yaylasi", false, null, -1));
+        Assert.Equal("hava_ruzgarli", AudioMix.WeatherAmbienceFor("kizil_kanyon", false, null, -1));
+        Assert.Equal("hava_maya_yagmuru", AudioMix.WeatherAmbienceFor("gobek", false, null, -1));
+        Assert.Null(AudioMix.WeatherAmbienceFor("altin_cayir", false, null, -1));
+
+        // Birincil ortam: Oyuk > gol kiyisi > biyom gunduz/gece > yedek
+        Assert.Equal("oyuk_ortam", AudioMix.PrimaryAmbienceFor("altin_cayir", false, true, true, _ => true, "ortam_cayir_gunduz"));
+        Assert.Equal("ortam_gol_kiyisi", AudioMix.PrimaryAmbienceFor("altin_cayir", false, false, true, _ => true, "ortam_cayir_gunduz"));
+        Assert.Equal("ortam_sis_korusu_gece", AudioMix.PrimaryAmbienceFor("sis_korusu", true, false, false, _ => true, "ortam_cayir_gunduz"));
+        Assert.Equal("ortam_cayir_gunduz", AudioMix.PrimaryAmbienceFor("sis_korusu", false, false, false, _ => false, "ortam_cayir_gunduz"));
+
+        // Arac motoru: dururken rolanti, hizlaninca surus; dosyasi yoksa sessiz.
+        var (idIdle, pIdle, _) = AudioMix.VehicleEngine("traktor", 0.05f, _ => true);
+        var (idDrive, pDrive, _) = AudioMix.VehicleEngine("traktor", 0.9f, _ => true);
+        Assert.Equal("traktor_rolanti", idIdle);
+        Assert.Equal("traktor_surus", idDrive);
+        Assert.True(pDrive > pIdle);
+        Assert.Null(AudioMix.VehicleEngine("traktor", 0.5f, _ => false).SoundId);
+    }
 }

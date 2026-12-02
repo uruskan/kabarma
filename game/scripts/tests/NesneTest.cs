@@ -41,10 +41,15 @@ public partial class NesneTest : Node
         AddChild(raw); AddChild(up); // dugum yollari ve kuresel donusumler icin
         var rb = Box(raw); var ub = Box(up);
         if (ub.Size.Length() < 0.01f) _fail.Add($"{id}: gorunus bos");
-        // Ayak izi (XZ) siki: carpisma ve yerlesim buna bagli. Boy %25 paylı: kule basi tablanin ustune oturur.
+        // Ayak izi (XZ) siki: carpisma ve yerlesim buna bagli. Ince duvar/cit/pullukta dar yatay eksene %25 pay,
+        // boyda %25 pay (kule basi tablanin ustune oturur), basik yer tutucuda boy serbest (NesneModels.Upgrade).
         float pad = Mathf.Max(0.03f, rb.Size.Length() * 0.03f);
-        bool xz = ub.Position.X >= rb.Position.X - pad && ub.End.X <= rb.End.X + pad && ub.Position.Z >= rb.Position.Z - pad && ub.End.Z <= rb.End.Z + pad;
-        float top = Mathf.Max(rb.End.Y + Mathf.Max(pad, rb.Size.Y * 0.25f), rb.Position.Y + Mathf.Max(rb.Size.X, rb.Size.Z) * 0.3f + pad); // basik yer tutucuda boy serbest (NesneModels.Upgrade)
+        float maxXZ = Mathf.Max(rb.Size.X, rb.Size.Z);
+        float thin = maxXZ * 0.25f;
+        float halfX = Mathf.Max(rb.Size.X, thin) * 0.5f + pad, halfZ = Mathf.Max(rb.Size.Z, thin) * 0.5f + pad;
+        var rc = rb.GetCenter();
+        bool xz = ub.Position.X >= rc.X - halfX && ub.End.X <= rc.X + halfX && ub.Position.Z >= rc.Z - halfZ && ub.End.Z <= rc.Z + halfZ;
+        float top = Mathf.Max(rb.End.Y + Mathf.Max(pad, rb.Size.Y * 0.25f), rb.Position.Y + maxXZ * 0.3f + pad);
         bool y = ub.Position.Y >= rb.Position.Y - pad && ub.End.Y <= top;
         if (!xz || !y) _fail.Add($"{id}: kutu tasiyor yer tutucu {Fmt(rb)} model {Fmt(ub)}");
         if (Main.Args.ContainsKey("nesne_dump")) Dump(up, up, "");
@@ -53,6 +58,26 @@ public partial class NesneTest : Node
         {
             if (!un.TryGetValue(name, out var p2)) _fail.Add($"{id}: '{name}' dugumu yok");
             else if (p2.DistanceTo(pos) > 0.01f) _fail.Add($"{id}: '{name}' yer degistirdi");
+        }
+        // Parcali tekerlekli araclarda DropBodyWheels govdedeki pisirilmis tekerlekleri temizlemis olmali
+        var body = up.GetChildren().OfType<Node3D>().FirstOrDefault(n => n.Name.ToString().StartsWith("nesne_"));
+        if (body != null && rn.Keys.Any(k => k.StartsWith("Wheel")))
+        {
+            var wheels = up.FindChildren("Wheel*", "Node3D", true, false).OfType<Node3D>().ToList();
+            var bMeshes = body.FindChildren("*", "MeshInstance3D", true, false).OfType<MeshInstance3D>().ToList();
+            if (bMeshes.Count > 1)
+                foreach (var mi in bMeshes)
+                {
+                    var mb = up.GlobalTransform.AffineInverse() * mi.GlobalTransform * mi.GetAabb();
+                    var mc = mb.GetCenter();
+                    foreach (var w in wheels)
+                    {
+                        float r = Mathf.Max(0.1f, w.Position.Y);
+                        if (new Vector2(mc.X - w.Position.X, mc.Z - w.Position.Z).Length() < r * 0.9f && Mathf.Abs(mc.Y - w.Position.Y) < r * 0.9f
+                            && Mathf.Max(mb.Size.X, Mathf.Max(mb.Size.Y, mb.Size.Z)) < r * 2.8f)
+                            _fail.Add($"{id}: govdede '{mi.Name}' tekerlek parcasi kalmis");
+                    }
+                }
         }
         raw.QueueFree(); up.QueueFree();
     }

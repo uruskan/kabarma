@@ -108,6 +108,17 @@ public partial class KaleTest : Node
         await Wait(1.2f);
         Check(t.TowerState.Shots == shots, "Havan Kulesi 4 m'deki (menzil alti) hedefe atmaz");
         Clear();
+        // Kabarik Findik gulle yukleme (ICERIK §5, §13): kule yanina birakilan kabarik hazelnut otomatik yuklenir
+        t.TowerState.Mag.Clear();
+        int shotsBefore = t.TowerState.Shots;
+        var sizeL = _d.Data.Crops.SizeClasses.FirstOrDefault(s => s.Id == "L") ?? _d.Data.Crops.SizeClasses[0];
+        var swHaz = new SwollenCrop("hazelnut", sizeL, new Node3D(), null, 1.4f);
+        _d.AddChild(swHaz);
+        swHaz.GlobalPosition = t.GlobalPosition + new Vector3(1.2f, 0.3f, 0);
+        await Wait(0.3f);
+        int loadedOrFired = t.TowerState.Mag.GetValueOrDefault("hazelnut") + (t.TowerState.Shots - shotsBefore);
+        Check(loadedOrFired == TowerRules.SwollenShells(sizeL.Id) && swHaz.Gone,
+            $"Havan Kulesi kabarik Findik yukledi ({t.TowerState.Mag.GetValueOrDefault("hazelnut")} kaldi, {t.TowerState.Shots - shotsBefore} atti)");
     }
 
     PowerDevice Dev(string id, float x, float z) => _d.Power.Place(Def(id), G(x, z), 0);
@@ -285,8 +296,35 @@ public partial class KaleTest : Node
         Check(yatak.Def.Spawn, "Yatak dogma noktasi ve uyku yeri");
         Check(fener.FindChildren("*", "OmniLight3D", true, false).Count > 0, "Fener gece isigi tasir");
         _d.Player.GlobalPosition = borsa.GlobalPosition + Vector3.Back * 1.0f;
+        Check(!PenSystem.IsPenProp("borsa_tahtasi") && Director.IsServiceProp("borsa_tahtasi"), "hizmet parcalari Furniture yoluna duser (PenProp calismaz)");
         Check(_d.InteractProp(borsa), "Borsa Tahtasi E ile Borsa'yi acar (rampa terminaliyle ayni)");
         _d.Hud.HideMenu();
+        var gardirop = _d.PlaceFurniture(Def("gardirop"), G(-50, 50), 0);
+        Check(_d.InteractProp(gardirop) && _d.Hud.MenuOpen, "Gardirop E ile Dolap menusunu acar");
+        _d.Hud.HideMenu();
+        var harita = _d.PlaceFurniture(Def("harita_masasi"), G(-54, 50), 0);
+        Check(_d.InteractProp(harita) && _d.MapPanel.Open, "Harita Masasi E ile Harita panelini acar");
+        if (_d.MapPanel.Open) _d.MapPanel.Toggle();
+        // Kale kapilari ve El Merdiveni (PenProp uzerinden acma/kapama, carpisma ve tirmanis)
+        foreach (var doorId in new[] { "celik_kapi", "cift_kanat_kapi", "garaj_kapisi", "tavan_kapagi" })
+        {
+            var dp = _d.Pens.PlaceProp(Def(doorId), G(-30 - (doorId.Length % 5) * 4, 58), 0);
+            await Wait(0.15f);
+            dp.ToggleDoor();
+            bool opened = dp.DoorOpen && dp.DoorColDisabled;
+            dp.ToggleDoor();
+            bool closed = !dp.DoorOpen && !dp.DoorColDisabled;
+            Check(opened && closed, $"{doorId} acilip kapanir ve carpismayi acar/kapatir");
+        }
+        var ladder = _d.Pens.PlaceProp(Def("el_merdiveni"), G(-22, 58), 0);
+        await Wait(0.15f);
+        _d.Player.GlobalPosition = ladder.GlobalPosition + Vector3.Back * 1.0f;
+        float y0 = _d.Player.GlobalPosition.Y;
+        ladder.ClimbLadder();
+        bool climbed = _d.Player.GlobalPosition.Y > y0 + 2.0f;
+        ladder.ClimbLadder();
+        bool descended = _d.Player.GlobalPosition.Y < y0 + 1.0f;
+        Check(climbed && descended, "El Merdiveni E ile yukari cikarip asagi indirir");
         int placed = _d.Data.Tool.Placeables.Count(p => p.Station == null && !_d.Data.Power.IsDevice(p.Id) && !_d.Data.Defense.Handles(p.Id) && p.Id != "ocak");
         GD.Print($"KALE placeables(istasyon/guc/savunma haric)={placed}");
     }

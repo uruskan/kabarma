@@ -30,6 +30,7 @@ public partial class Foley : Node
         Gidak(dt);
         WildIdle(dt);
         Machines(dt);
+        VehiclesAndTransport(dt);
         // Ocak kurulunca bir kez: ates dongusu (dosyasi yoksa bir daha denenmez).
         if (_d.Ocak != null && _d.Ocak != _fireFor && IsInstanceValid(_d.Ocak))
         {

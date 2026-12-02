@@ -248,6 +248,16 @@ public static partial class Sfx
             Held[key] = node;
         }
         if (at is Vector3 p && node is AudioStreamPlayer3D n3) n3.GlobalPosition = p;
+        if (node is AudioStreamPlayer3D p3u)
+        {
+            p3u.PitchScale = Mathf.Lerp(p3u.PitchScale, pitch, 0.35f);
+            p3u.VolumeDb = Mathf.Lerp(p3u.VolumeDb, volumeDb, 0.35f);
+        }
+        else if (node is AudioStreamPlayer p2u)
+        {
+            p2u.PitchScale = Mathf.Lerp(p2u.PitchScale, pitch, 0.35f);
+            p2u.VolumeDb = Mathf.Lerp(p2u.VolumeDb, volumeDb, 0.35f);
+        }
         node.GetNode<Timer>("Off").Start();
     }
 

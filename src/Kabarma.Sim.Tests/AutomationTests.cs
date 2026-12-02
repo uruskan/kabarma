@@ -35,9 +35,8 @@ public class AutomationTests
                 default: Assert.Contains(fn!, allowedNext); break;
             }
         }
-        // "next:" yalniz o akisin kendi istasyonlari icin; bu istasyonlar M4'te bos kalir ve PROGRESS.md'de satiri var.
-        Assert.Equal(new[] { "mutfak", "zeplin_hangari" },
-            d.Automation.Functions.Where(kv => kv.Value.StartsWith("next:")).Select(kv => kv.Key).OrderBy(x => x).ToArray());
+        // Tum istasyonlarin gercek islevi bagli; "next:" yer tutucusu kalmamali.
+        Assert.DoesNotContain(d.Automation.Functions.Values, v => v.StartsWith("next:"));
         foreach (var m in d.Automation.Machines.Keys) Assert.True(d.Research.Watts.ContainsKey(m), "makine guc ister (watts): " + m);
         Assert.Contains(d.Tool.Recipes, r => r.Id == "tabaklanmis_deri" && r.Station == "tabaklama_askisi");
         Assert.Contains(d.Tool.Recipes, r => r.Id == "kompost" && r.Station == "kompostor");

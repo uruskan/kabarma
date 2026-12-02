@@ -364,7 +364,7 @@ def main():
             rows[sid].update({"placeholder": False, "source": "elevenlabs-web"})
         if kind == "music":
             for group in ses.get("music2", {}).values():
-                tracks = group.values() if isinstance(group, dict) and "file" not in group else [group]
+                tracks = group if isinstance(group, list) else (group.values() if isinstance(group, dict) and "file" not in group else [group])
                 for t in tracks:
                     if isinstance(t, dict) and t.get("file", "").endswith(f"/{stem}.mp3"):
                         t["placeholder"] = False

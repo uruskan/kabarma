@@ -1,6 +1,6 @@
 {
   "group": "6 Capa basliklari",
-  "priority": 52,
+  "priority": 26,
   "_not": "Capa (el aleti) tek modeldir; baslik, capa.glb'nin 'muzzle' dugumune takilan ayri bir uc parcasidir (yaklasik 0.25 m). Her istem: tek parca, arka yuzu duz bir baglanti halkasi, uc ileri bakar.",
   "assets": [
     { "id": "baslik_kazma", "parts": [ { "part": "model", "prompt": "Tool attachment head shown alone, about 25 cm long: a chunky mining pick head with a thick steel point and a flat round mounting collar at the back, warning-yellow band." } ] },

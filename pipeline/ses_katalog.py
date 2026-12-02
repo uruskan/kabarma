@@ -314,6 +314,17 @@ def build():
     for i, w in enumerate(("level up", "rare crop found", "boss defeated", "new tier unlocked", "night survived", "work order done"), 1):
         c.music.append({"id": f"stinger_{i}", "prompt": f"{MUS} Short victory stinger for '{w}', 3 seconds, ends cleanly. No vocals.", "seconds": 4, "batch": 7,
                         "name": f"{w} (Music web min 10s ise 3-4s stinger + sessiz kuyruk uret ya da SFX sekmesinde 4s uret; audio_qc kuyrugu kirpar)"})
+    radio_vibes = [
+        "warm acoustic baglama solo with soft analog synth pad, cozy farmhouse evening radio tune",
+        "upbeat village folk groove with light bendir hand drum and bouncy bass synth, cheerful moon radio",
+        "pastoral kaval flute melody over dreamy lo-fi analog chords, lazy afternoon farm radio",
+        "funky Anatolian psychedelic groove with plucked saz and retro synth bass, quirky space radio",
+        "gentle acoustic guitar and baglama duet, nostalgic campfire porch radio tune",
+        "playful rhythmic halay-lite instrumental with soft percussion and warm keys, celebratory farm radio",
+    ]
+    for i, vibe in enumerate(radio_vibes, 1):
+        c.music.append({"id": f"radyo_{i}", "prompt": f"{MUS} Short base radio instrumental track #{i}: {vibe}, seamless loop. No vocals.",
+                        "seconds": 45, "batch": 7, "priority": 75, "name": f"us radyosu #{i}"})
 
     # ---------------- Suna (TTS, Filiz) ----------------
     suna = load("suna.json")["lines"]
@@ -409,8 +420,9 @@ def cmd_json(c):
             t.update({k: prev[k] for k in ("volumeDb", "placeholder") if k in prev})
         return t
 
-    m2 = {"day": {}, "night": {}, "ata": {}, "special": {}, "stingers": {}, "kabarmaSets": []}
+    m2 = {"day": {}, "night": {}, "ata": {}, "special": {}, "stingers": {}, "kabarmaSets": [], "radio": []}
     old_sets = {s["id"]: s for s in old2.get("kabarmaSets", []) if isinstance(s, dict) and s.get("id")}
+    old_radio = {t["file"]: t for t in old2.get("radio", []) if isinstance(t, dict) and t.get("file")}
     for m in c.music:
         mid = m["id"]
         if mid.endswith("_gunduz"):
@@ -430,6 +442,9 @@ def cmd_json(c):
         elif mid.startswith("stinger_"):
             k = stingers[int(mid.split("_")[1])]
             m2["stingers"][k] = tr(mid, -4.0, prev=old2.get("stingers", {}).get(k))
+        elif mid.startswith("radyo_"):
+            f = f"res://assets/audio/music/{mid}.mp3"
+            m2["radio"].append(tr(mid, -8.0, True, old_radio.get(f)))
         elif mid.startswith("kabarma_set"):
             prev = old_sets.get(mid)
             m2["kabarmaSets"].append({
@@ -481,7 +496,7 @@ def cmd_queue(c, batch, probe):
         if m.get("stems"):
             settings["stems"] = True
         out.append({"id": f"{FLOW}/muzik_{m['id']}/music", "tool": "eleven", "kind": "music", "prompt": m["prompt"],
-                    "settings": settings, "after": None, "priority": 70, "note": m.get("note", m.get("name", m["id"]))})
+                    "settings": settings, "after": None, "priority": m.get("priority", 70), "note": m.get("note", m.get("name", m["id"]))})
     new = [o for o in out if o["id"] not in have]
     QUEUE.parent.mkdir(parents=True, exist_ok=True)
     with QUEUE.open("a", encoding="utf-8", newline="\n") as f:
