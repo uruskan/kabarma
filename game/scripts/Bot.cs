@@ -17,6 +17,8 @@ public partial class Bot : Node
 {
     readonly Director _d;
     public bool Fire, FirePressed;
+    /// <summary>Gomulu alt surucu (or. AtaTest) kendi gercek girdisini surerken Director.ReadInput Bot.Fire'i ezmez.</summary>
+    public bool ExternalInput;
     float _t, _stepT;
     int _cell;
     string _lastStep = "";

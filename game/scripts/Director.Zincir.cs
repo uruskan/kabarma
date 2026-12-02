@@ -98,7 +98,9 @@ public partial class Director
         {
             _mayaAskT = 0.5f;
             if (Net?.Forward("maya", _ => { }) == true) return; // ortak: istemcide host Kazan'dan aktorun cantasina verir (Director.Maya.cs)
-            int got = State.MayaStock.Withdraw(StationStore());
+            var chests = ClaimChests().ToList();
+            IItemStore mayaDest = chests.Count > 0 ? new ItemPool(chests.Cast<IItemStore>().Append(State.Backpack)) : StationStore();
+            int got = State.MayaStock.Withdraw(mayaDest);
             if (got > 0) { Hud.Big(Loc.T("dir.big_maya_gain", got), Palette.MayaTeal, 2f); Sfx.Play("pickup", null, -4f); GD.Print($"MAYA withdrawn {got} left={State.MayaStock.Stock}"); }
             else Hud.Hint(Loc.T("dir.hint_maya_stock", State.MayaStock.Stock), 1.2f);
         }

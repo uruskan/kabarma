@@ -83,12 +83,14 @@ public partial class Bot
     {
         if (_d.State.Backpack.Count(item) >= need) return true;
         var p = P.GlobalPosition;
-        if (item == "wood")
+        if (item == "wood" || item == "hardwood")
         {
             Head(Capa.Head.Bicme);
-            var tr = _d.World.TreePositions.OrderBy(x => x.DistanceTo(p)).First();
+            var tr = _d.World.TreePositions.Where(x => _d.World.TreeWood(x) == item).OrderBy(x => x.DistanceTo(p)).FirstOrDefault();
+            if (tr == Vector3.Zero && !_d.World.TreePositions.Any(x => _d.World.TreeWood(x) == item))
+                tr = _d.World.TreePositions.OrderBy(x => x.DistanceTo(p)).First();
             Aim(tr + Vector3.Up * 1.4f);
-            if (MoveTo(tr, 3.0f)) Fire = true;
+            if (MoveRouted(tr, 3.0f, true)) Fire = true;
             return false;
         }
         if (item == "fiber" || item == "wheat")
@@ -100,14 +102,14 @@ public partial class Bot
             Head(Capa.Head.Bicme);
             Aim(t.Position + Vector3.Up * 0.3f);
             if (BackOffTuft(t.Position)) return false;
-            if (MoveTo(t.Position, 3.0f)) Fire = true;
+            if (MoveRouted(t.Position, 3.0f, true)) Fire = true;
             return false;
         }
         Head(Capa.Head.Kazma);
         var rock = _d.World.Rocks.Where(r => IsInstanceValid(r) && r.Stones > 0 && r.Item == item).OrderBy(r => r.GlobalPosition.DistanceTo(p)).FirstOrDefault();
         if (rock == null) { GD.Print($"BOT no {item} rocks left"); return true; }
         Aim(rock.Center);
-        if (MoveTo(rock.GlobalPosition, 4.5f)) Fire = true;
+        if (MoveRouted(rock.GlobalPosition, 4.5f, true)) Fire = true;
         return false;
     }
 

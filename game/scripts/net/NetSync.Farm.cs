@@ -52,7 +52,7 @@ public partial class NetSync
             float dz = w.HeightAt(px, pz + 0.5f) - w.HeightAt(px, pz - 0.5f);
             farm.Till(cx, cy, Mathf.RadToDeg(Mathf.Atan(Mathf.Sqrt(dx * dx + dz * dz))));
         }
-        else if (plot.Crop == null && seed.Length > 0 && !farm.Plant(cx, cy, seed, a.Bag, D.State.Rng)) Reject(a, "plant"); // tohum aktorun cantasindan
+        else if (!plot.Planted && seed.Length > 0 && !farm.Plant(cx, cy, seed, a.Bag, D.State.Rng)) Reject(a, "plant"); // tohum aktorun cantasindan
     }
 
     void HostWater(NetActor a, NetReader r)

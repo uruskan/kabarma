@@ -40,7 +40,7 @@ public partial class Director
         // Giris
         fire = Input.IsActionPressed("fire");
         firePressed = Input.IsActionJustPressed("fire");
-        if (Bot != null && !Bot.UsesInput) { fire = Bot.Fire; firePressed = Bot.FirePressed; Bot.FirePressed = false; }
+        if (Bot != null && !Bot.UsesInput && !Bot.ExternalInput) { fire = Bot.Fire; firePressed = Bot.FirePressed; Bot.FirePressed = false; }
         if (Input.IsActionJustPressed("controls_panel")) ToggleControlsPanel();
         if (ControlsPanel != null && ControlsPanel.Visible) { fire = false; firePressed = false; return; }
         PadLook();

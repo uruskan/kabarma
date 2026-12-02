@@ -167,7 +167,7 @@ public partial class Director
         chest.Opened = true;
         var items = new List<Hud.MenuItem>();
         AddChestTools(items, chest); // zincir: hizli yigma ve siralama (Director.Zincir.cs, GDD 5)
-        TransferItems(items, chest.Storage, () => true, () => OpenChestMenu(chest));
+        TransferItems(items, chest.Storage, () => true, () => OpenChestMenu(chest), max: 40);
         Hud.ShowMenu(Loc.T("dir.chest_title", chest.Def.Name, chest.Storage.UsedSlots, chest.Storage.Slots), items, Stack(chest.Storage) + "\n" + Loc.T("dir.menu_close"));
     }
 

@@ -172,24 +172,62 @@ public partial class Bot
 
     PenSystem.Gate PenGate => _d.Pens?.Gates.FirstOrDefault(g => g.Leaves.Count > 0);
 
-    /// <summary>Agil duvarlarinin etrafindan (acik kapidan) yurur; oyuncu da duvara yaslanmadan dolasir.</summary>
-    bool MoveRouted(Vector3 target, float within)
+    /// <summary>Verilen kapinin ait oldugu agil (coklu agilda barinak ile hayvan agilini ayirir).</summary>
+    PenShape PenOf(PenSystem.Gate g)
     {
-        var way = _d.Pens?.Route(P.GlobalPosition, target, 0.45f) ?? target;
-        if (new Vector2(way.X - target.X, way.Z - target.Z).Length() > 0.05f) { MoveTo(way, 0.3f, false); return false; }
-        return MoveTo(target, within, false);
+        if (g == null || _d.Pens == null) return null;
+        var w = _d.Pens.Walls.FirstOrDefault(x => _d.Pens.PieceOf(x) == g.Piece);
+        return w != null ? _d.Pens.Pens.FirstOrDefault(p => p.Walls.Contains(w.Id)) : null;
     }
 
-    /// <summary>Kapinin disi ve ici (kapi ortasindan 1,8 m).</summary>
-    (Vector3 outside, Vector3 inside) GatePoints(PenSystem.Gate g)
+    /// <summary>Verilen agilin kapisi (bahce_kapisi ya da kapi_kasasi+ahsap_kapi). Yoksa null.</summary>
+    PenSystem.Gate GateOf(PenShape pen)
     {
-        var pen = _d.Pens.Pens.FirstOrDefault();
+        if (pen == null || _d.Pens == null) return null;
+        var gates = _d.Pens.Gates.ToList();
+        PenSystem.Gate fallback = null;
+        foreach (var w in _d.Pens.Walls)
+        {
+            if (!w.Gate || !pen.Walls.Contains(w.Id)) continue;
+            var piece = _d.Pens.PieceOf(w);
+            var g = gates.FirstOrDefault(x => x.Piece == piece);
+            if (g == null) continue;
+            if (g.Leaves.Count > 0) return g;
+            fallback ??= g;
+        }
+        return fallback;
+    }
+
+    /// <summary>Hayvan agili (bahce_kapisi olan ya da en genis kapili agil; barinak 9 m² iken hayvan agili 18 m²).</summary>
+    PenShape AnimalPen => PenOf(PenGate) ?? _d.Pens?.Pens.Where(p => p.HasGate).OrderByDescending(p => p.Area).FirstOrDefault() ?? _d.Pens?.Pens.FirstOrDefault();
+
+    /// <summary>Agil duvarlarinin etrafindan (acik kapidan) yurur; oyuncu da duvara yaslanmadan dolasir.</summary>
+    bool MoveRouted(Vector3 target, float within, bool sprint = false)
+    {
+        var way = _d.Pens?.Route(P.GlobalPosition, target, 0.45f) ?? target;
+        if (new Vector2(way.X - target.X, way.Z - target.Z).Length() > 0.05f) { MoveTo(way, 0.3f, sprint); return false; }
+        return MoveTo(target, within, sprint);
+    }
+
+    /// <summary>Kapinin disi ve ici (kapi ortasindan disari 1,8 m, iceri 1,5 m; agilin kendi cokgenine gore).</summary>
+    (Vector3 outside, Vector3 inside) GatePoints(PenSystem.Gate g, PenShape pen = null)
+    {
+        pen ??= PenOf(g) ?? _d.Pens.Pens.FirstOrDefault();
         var mid = g.Piece.GlobalPosition with { Y = 0 };
         var c = pen != null ? new Vector3(pen.Centroid.X, 0, pen.Centroid.Z) : _d.OcakPos with { Y = 0 };
         var n = g.Piece.GlobalBasis.Z with { Y = 0 };
         n = n.Normalized();
-        if ((mid - c).Dot(n) < 0) n = -n; // disa dogru
-        return (_d.World.Ground(mid + n * 1.8f), _d.World.Ground(mid - n * 1.8f));
+        // Yon: agilin kendi cokgeni biliniyorsa iceride kalan taraf "ic"tir (coklu agilda baska agilin merkezi yonu terslemez).
+        if (pen != null)
+        {
+            bool plusIn = pen.Contains(new P2(mid.X + n.X * 0.8f, mid.Z + n.Z * 0.8f));
+            bool minusIn = pen.Contains(new P2(mid.X - n.X * 0.8f, mid.Z - n.Z * 0.8f));
+            if (plusIn && !minusIn) n = -n;
+            else if (plusIn == minusIn && (mid - c).Dot(n) < 0) n = -n;
+        }
+        else if ((mid - c).Dot(n) < 0) n = -n; // disa dogru
+        float inDist = pen != null && !pen.Contains(new P2(mid.X - n.X * 1.6f, mid.Z - n.Z * 1.6f)) ? 1.1f : 1.5f;
+        return (_d.World.Ground(mid + n * 1.8f), _d.World.Ground(mid - n * inDist));
     }
 
     PenProp PropIn(string id) => _d.Pens.Pens.Count == 0 ? null : _d.Pens.PropsIn(_d.Pens.Pens[0], id).FirstOrDefault();

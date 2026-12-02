@@ -109,6 +109,7 @@ public partial class PlotView : Node3D
     public void OnPlanted()
     {
         if (_crop != null) { _crop.QueueFree(); _crop = null; _cropSw = null; _cropMat = null; }
+        Lifted = null; _swellT = -1; _soundDone = false; // yeniden ekilen karede onceki kabarik kalintisi kalmasin
         _crop = new Node3D();
         AddChild(_crop);
         bool turnip = Plot.Crop is null or "turnip";

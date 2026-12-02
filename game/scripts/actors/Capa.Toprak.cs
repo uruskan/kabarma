@@ -35,12 +35,12 @@ public partial class Capa
             _d.State.Scenario.SetProgress("till", farm.Plots.Count());
             return true;
         }
-        if (plot.Crop == null)
+        if (!plot.Planted)
         {
             string seed = _d.FarmView.PlantableSeed(); // tarim: secili tohum (H / DPad sol), yoksa elde olan ilk tohum
             if (seed == null || !farm.Plant(x, y, seed, _d.State.Backpack, _d.State.Rng)) { _d.Hud.Hint(Loc.T("capa.no_seed")); return false; }
             FeelHit("toprak_ekim", center + Vector3.Up * 0.2f, Palette.Plant, squash: _d.FarmView.View(x, y));
-            _d.State.Scenario.SetProgress("plant", farm.Plots.Count(q => q.Crop != null));
+            _d.State.Scenario.SetProgress("plant", farm.Plots.Count(q => q.Planted));
             return true;
         }
         return false;
