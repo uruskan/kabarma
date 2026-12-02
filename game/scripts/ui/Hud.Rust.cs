@@ -78,7 +78,11 @@ void fragment() {
         if (InventoryOpen && _invPage == 1) RebuildDefter();
     }
 
-    public override void _ExitTree() => T.ScaleChanged -= OnUiScale;
+    public override void _ExitTree()
+    {
+        T.ScaleChanged -= OnUiScale;
+        UserSettings.Current.Changed -= ApplySubtitleScale;
+    }
 
     /// <summary>Kose yuvarlatmasiz duz panel (Rust): Control olarak kalan rapor ve Defter icin.</summary>
     static StyleBoxFlat FlatBox(Color bg, float marginX = 16, float marginY = 12)

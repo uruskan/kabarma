@@ -30,7 +30,7 @@ public partial class BuildBridge
     public Dictionary<string, int> PieceCost(BuildPiece bp) =>
         bp.Planned ? new Dictionary<string, int>(bp.S.Delivered) : StructureCosts.Cost(BData, bp.Material, _sys.UnitsOf(bp.Def.Id));
 
-    public bool InClaimAt(Vector3 at) => _d.Ocak != null && Structures.InClaim(at.X - _d.OcakPos.X, at.Z - _d.OcakPos.Z, Ocak.ClaimRadius);
+    public bool InClaimAt(Vector3 at) => _d.Ocak != null && Structures.InClaim(at.X - _d.OcakPos.X, at.Z - _d.OcakPos.Z, _d.ClaimRadius);
 
     /// <summary>Sokum iadesi: yapi parcasi tapu icinde %100, disinda %50 (GDD §7); plan parcasi konani aynen; yerlestirilebilir esyanin kendisi.</summary>
     Dictionary<string, int> RefundFor(Node3D t, IReadOnlyDictionary<string, int> cost) => t switch

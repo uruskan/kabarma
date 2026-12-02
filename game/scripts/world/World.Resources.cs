@@ -16,7 +16,34 @@ public partial class World
 {
     readonly List<Rock> _rocks = new();
     public IReadOnlyList<Rock> Rocks => _rocks;
-    public void RemoveRock(Rock r) => _rocks.Remove(r);
+    /// <summary>Tukenmis yenilenebilir maden dugumleri (kaya adi -> yeniden cikacagi oyun gunu; kayitla saklanir).</summary>
+    public readonly Dictionary<string, int> RockRefill = new();
+
+    public void RemoveRock(Rock r) { if (r != null && !r.Renewable) _rocks.Remove(r); }
+
+    /// <summary>Yenilenebilir kaya tukenince yeniden cikacagi gunu isaretler (biomes.json world.mineralRespawnDays).</summary>
+    public void MarkRockDepleted(Rock r, int day, int respawnDays)
+    {
+        if (r == null || !r.Renewable || r.Stones > 0) return;
+        if (!RockRefill.ContainsKey(r.Name)) RockRefill[r.Name] = Mathf.Max(1, day) + Mathf.Max(1, respawnDays);
+    }
+
+    /// <summary>Her sabah: suresi dolan ve uzerinde yapi/istasyon bulunmayan maden dugumlerini geri cikarir.</summary>
+    public int RespawnRocks(int day, System.Func<Vector3, bool> blocked = null)
+    {
+        int n = 0;
+        foreach (var (name, due) in RockRefill.ToList())
+        {
+            if (day < due) continue;
+            var r = _rocks.FirstOrDefault(x => IsInstanceValid(x) && x.Name == name);
+            if (r == null) { RockRefill.Remove(name); continue; }
+            if (blocked != null && blocked(r.GlobalPosition)) continue;
+            r.Restore(r.MaxStones);
+            RockRefill.Remove(name);
+            n++;
+        }
+        return n;
+    }
 
     /// <summary>Bicme ile toplanan tutam: ot ve cali Lif, yabani bugday Bugday verir; geri gelmez (URETIM 6 M1, Capa).</summary>
     public sealed class Tuft
@@ -85,7 +112,7 @@ public partial class World
             {
                 int units = node.Units.Count >= 2 ? rng.RandiRange(node.Units[0], node.Units[1]) : 1;
                 float size = rng.RandfRange(node.Size[0], node.Size.Count > 1 ? node.Size[1] : node.Size[0]);
-                var rock = new Rock(units, size, seed++, node.Item, node.Model, node.Tint) { Name = $"{node.Id}_{seed}" };
+                var rock = new Rock(units, size, seed++, node.Item, node.Model, node.Tint) { Name = $"{node.Id}_{seed}", Renewable = true };
                 AddChild(rock);
                 rock.GlobalPosition = Ground(s) + Vector3.Down * node.Sink * size;
                 _rocks.Add(rock);
@@ -101,8 +128,8 @@ public partial class World
                     int units = node.Units.Count >= 2 ? brng.RandiRange(node.Units[0], node.Units[1]) : 1;
                     float size = brng.RandfRange(node.Size[0], node.Size.Count > 1 ? node.Size[1] : node.Size[0]);
                     var sw = NesneModels.Swap(node.Id, node.Model); // nesne akisi: dugumun kendi Tripo modeli (ton kalkar)
-                    var rock = sw is { } nm ? new Rock(units, size * nm.ratio, seed++, node.Item, nm.path, "") { Name = $"{id}_{node.Id}_{seed}" }
-                        : new Rock(units, size, seed++, node.Item, node.Model, node.Tint) { Name = $"{id}_{node.Id}_{seed}" };
+                    var rock = sw is { } nm ? new Rock(units, size * nm.ratio, seed++, node.Item, nm.path, "") { Name = $"{id}_{node.Id}_{seed}", Renewable = true }
+                        : new Rock(units, size, seed++, node.Item, node.Model, node.Tint) { Name = $"{id}_{node.Id}_{seed}", Renewable = true };
                     AddChild(rock);
                     rock.GlobalPosition = Ground(s) + Vector3.Down * node.Sink * size;
                     _rocks.Add(rock);

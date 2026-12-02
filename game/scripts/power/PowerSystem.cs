@@ -88,9 +88,13 @@ public partial class PowerSystem : Node3D
         float w = F.ConsumerWatts(placeableId);
         if (w <= 0 || owner == null) return null;
         var s = owner.GlobalTransform * PowerVisuals.Socket(placeableId);
-        // Kayittan donen istasyon: ayni yerdeki sahipsiz ucunu (kablolariyla) geri alir.
-        var n = Net.Nodes.FirstOrDefault(x => x.Def == placeableId && !_owners.ContainsKey(x.Id) && new Vector3(x.X, x.Y, x.Z).DistanceTo(s) < 0.6f)
-            ?? Net.Add(F, placeableId, s.X, s.Y, s.Z);
+        // Kayittan donen istasyon: ayni yerdeki sahipsiz ucunu (kablolariyla) geri alir. Ortak oyunda istemci yeni dugum eklemez (host yetkili).
+        var n = Net.Nodes.FirstOrDefault(x => x.Def == placeableId && !_owners.ContainsKey(x.Id) && new Vector3(x.X, x.Y, x.Z).DistanceTo(s) < 0.6f);
+        if (n == null)
+        {
+            if (_d.Net is { IsHost: false }) return null;
+            n = Net.Add(F, placeableId, s.X, s.Y, s.Z);
+        }
         _owners[n.Id] = owner;
         return new PowerPort(this, n.Id, w);
     }
@@ -182,7 +186,8 @@ public partial class PowerSystem : Node3D
         SyncStations();
         Occupancy();
         FeedWorld(); // M4 tasima: gunes, gece, Kabarma, depolar (PowerSystem.Transport.cs)
-        _d.State.TickPower(dt);
+        if (_d.Net is { IsHost: false }) Net.Tick(F, 0f, 0f); // ortak: istemci yalniz goruntu icin cozer, saat/aku/tasima host yetkili
+        else _d.State.TickPower(dt);
         SyncCables();
     }
 

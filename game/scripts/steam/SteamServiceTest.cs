@@ -32,6 +32,7 @@ public partial class SteamServiceTest : Node
         {
             case 0:
                 if (_stage < 1f) return;
+                _svc.ResetForTest(); // onceki test kosusundan kalan user://test/steam_state.json temizlenir
                 Check(!_svc.SteamOn || Main.Args.ContainsKey("steam_on"), "Steam'siz kosuda servis kapali (cokmedi)");
                 var before = _svc.Ledger.Unlocked.Count;
                 Check(!_svc.Ledger.Unlocked.ContainsKey("ilk_gece"), "defterde henuz ilk_gece yok");

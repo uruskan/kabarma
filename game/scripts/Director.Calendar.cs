@@ -21,6 +21,11 @@ public partial class Director
         cal.Morning += day =>
         {
             Hud.Big(Loc.T("dir.big_day", day), Palette.Warning, 2.5f);
+            if (Net is not { IsHost: false } && World != null)
+            {
+                int back = World.RespawnRocks(day, IsRockRespawnBlocked);
+                if (back > 0) GD.Print($"WORLD rocks respawned={back} day={day}");
+            }
             GD.Print($"CALENDAR morning day={day}");
         };
         cal.Dusk += day =>
@@ -49,6 +54,15 @@ public partial class Director
         string why = !cal.Running || NightActive ? Loc.T("dir.hint_sleep_kabarma") : Loc.T("dir.hint_sleep_notnight");
         Hud.Hint(why, 2.5f);
         GD.Print($"SLEPT ignored running={cal.Running} night={cal.IsNight} kabarma={NightActive}");
+    }
+
+    bool IsRockRespawnBlocked(Vector3 at)
+    {
+        if (Ocak != null && at.DistanceTo(OcakPos) < 3f) return true;
+        if (Stations.Any(s => IsInstanceValid(s) && s.GlobalPosition.DistanceTo(at) < 2.2f)) return true;
+        if (Furniture.Any(f => IsInstanceValid(f) && f.GlobalPosition.DistanceTo(at) < 2.0f)) return true;
+        if (Build?.System != null && Build.System.Pieces.Any(p => IsInstanceValid(p) && p.GlobalPosition.DistanceTo(at) < 2.2f)) return true;
+        return false;
     }
 
     void TickCalendar(float dt)

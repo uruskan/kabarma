@@ -34,6 +34,10 @@ public partial class Capa
                 Events.RaiseGathered(item, 1);
             }, item); // nesne akisi: esya ailesinin modeli
         }
-        if (rock.Stones <= 0) _d.World.RemoveRock(rock);
+        if (rock.Stones <= 0)
+        {
+            _d.World.MarkRockDepleted(rock, _d.State.Calendar.Day, _d.Data.Biomes.World.MineralRespawnDays);
+            _d.World.RemoveRock(rock);
+        }
     }
 }

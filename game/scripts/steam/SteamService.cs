@@ -54,6 +54,16 @@ public partial class SteamService : Node
     /// <summary>Defter yolu: oyunda steam.json ledgerFile, otomasyon kosusunda test koku.</summary>
     public string LedgerPath => _automation ? _d.Data.Save.TestRoot.TrimEnd('/') + "/steam_state.json" : Cfg.LedgerFile;
 
+    /// <summary>Yalniz otomasyon testi (--test=steamsvc) basinda temiz defter kurar; sahibin defterine dokunmaz.</summary>
+    public void ResetForTest()
+    {
+        if (!_automation) return;
+        _ledger = new SteamLedger();
+        LedgerWrites = 0;
+        string abs = ProjectSettings.GlobalizePath(LedgerPath);
+        if (File.Exists(abs)) File.Delete(abs);
+    }
+
     string ReadText(string path) => FileAccess.FileExists(path) ? FileAccess.GetFileAsString(path) : "";
 
     void WriteLedger()

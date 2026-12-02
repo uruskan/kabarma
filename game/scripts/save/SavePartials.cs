@@ -12,12 +12,7 @@ public partial class Rock
 {
     internal float Wear => _wear;
 
-    internal void LoadState(int stones, float wear)
-    {
-        Stones = Mathf.Clamp(stones, 0, _max);
-        _wear = wear;
-        if (_mesh != null) _mesh.Scale = Vector3.One * (0.45f + 0.55f * Stones / (float)Mathf.Max(1, _max));
-    }
+    internal void LoadState(int stones, float wear) => Restore(stones, wear);
 }
 
 public partial class PenSystem

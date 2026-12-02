@@ -268,7 +268,7 @@ public partial class PenSystem : Node
         or "yemlik" or "folluk" or "suluk" or "kasinma_fircasi" or "ari_kovani" // M2 hayvan: Suluk, Firca, Kovan
         or "savas_agili_bayragi" or "ahir_zili" or "baglama_diregi" or "eyerlik"; // M3 hayvan (GDD 9.5)
 
-    public PenProp PlaceProp(PlaceableDef def, Vector3 at, float yaw)
+    public PenProp PlaceProp(PlaceableDef def, Vector3 at, float yaw, bool quiet = false)
     {
         var prop = new PenProp(_d, this, def);
         _d.AddChild(prop);
@@ -277,10 +277,13 @@ public partial class PenSystem : Node
         prop.SyncSim(); // Sim nesnesinin konumu (agil uyeligi konumdan)
         if (def.Id is "ahsap_kapi" or "celik_kapi" && FreeKasaNear(at) is BuildPiece kasa) prop.FitInto(kasa, _gates[kasa]);
         _props.Add(prop);
-        Sfx.Play("place", at, 0f);
-        Fx.Burst(at + Vector3.Up * 0.3f, Palette.Wood, 18, 4f, 0.08f, 0.6f);
-        GD.Print($"PLACED {def.Id} at {prop.GlobalPosition}");
-        Events.RaiseStationPlaced(def.Id);
+        if (!quiet)
+        {
+            Sfx.Play("place", at, 0f);
+            Fx.Burst(at + Vector3.Up * 0.3f, Palette.Wood, 18, 4f, 0.08f, 0.6f);
+            GD.Print($"PLACED {def.Id} at {prop.GlobalPosition}");
+            Events.RaiseStationPlaced(def.Id);
+        }
         return prop;
     }
 

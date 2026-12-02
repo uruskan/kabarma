@@ -80,6 +80,8 @@ public sealed class WorldDef
     /// <summary>Cignenmis patikalar: her biri [x, z] noktalarindan cizgi; genislik (m). Zemin toprak katmani, ot yok.</summary>
     public List<List<List<float>>> Paths { get; set; } = new();
     public float PathWidth { get; set; } = 1.6f;
+    /// <summary>Tukenmis dunya maden/kil/tas dugumlerinin yeniden cikma suresi (oyun gunu; biomes.json world.mineralRespawnDays).</summary>
+    public int MineralRespawnDays { get; set; } = 5;
     public List<BookmarkDef> Bookmarks { get; set; } = new();
     /// <summary>M2: biyom haritasi, kesif noktasi turleri, harita, mancinik (GameData.Explore.cs).</summary>
     public BiomeMapDef BiomeMap { get; set; } = new();

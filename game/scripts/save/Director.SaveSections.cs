@@ -53,6 +53,8 @@ public sealed class WorldResSave
     /// <summary>Kaya adi -> kalan birim; kayitta olmayan kaya bitmisti.</summary>
     public SortedDictionary<string, int> Rocks { get; set; } = new(System.StringComparer.Ordinal);
     public SortedDictionary<string, float> Wear { get; set; } = new(System.StringComparer.Ordinal);
+    /// <summary>Tukenmis yenilenebilir madenlerin yeniden cikacagi oyun gunu (kaya adi -> gun).</summary>
+    public SortedDictionary<string, int> RockRefill { get; set; } = new(System.StringComparer.Ordinal);
     /// <summary>Tutamlarin kalan verimi (dunya sirasiyla).</summary>
     public List<int> Tufts { get; set; } = new();
 }
@@ -230,16 +232,20 @@ public partial class Director
             s.Rocks[r.Name] = r.Stones;
             if (r.Wear != 0f) s.Wear[r.Name] = r.Wear;
         }
+        foreach (var (name, due) in World.RockRefill) s.RockRefill[name] = due;
         s.Tufts = World.Tufts.Select(t => t.Left).ToList();
         return s;
     }
 
     void ApplyWorldRes(WorldResSave s)
     {
+        World.RockRefill.Clear();
+        if (s.RockRefill != null) foreach (var (name, due) in s.RockRefill) World.RockRefill[name] = due;
         foreach (var r in World.Rocks.ToList())
         {
             if (!IsInstanceValid(r)) continue;
             if (s.Rocks.TryGetValue(r.Name, out int n)) r.LoadState(n, s.Wear.GetValueOrDefault(r.Name));
+            else if (r.Renewable) r.Restore(0);
             else { World.RemoveRock(r); r.QueueFree(); }
         }
         var tufts = World.Tufts;

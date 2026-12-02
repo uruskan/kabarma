@@ -87,7 +87,7 @@ public partial class PenSystem
             var def = _d.Data.Tool.Placeables.FirstOrDefault(x => x.Id == r.Content);
             if (def == null || r.Pos.Length < 3) continue;
             var q = r.Rot.Length >= 4 ? new Quaternion(r.Rot[0], r.Rot[1], r.Rot[2], r.Rot[3]) : Quaternion.Identity;
-            var prop = PlaceProp(def, new Vector3(r.Pos[0], r.Pos[1], r.Pos[2]), new Basis(q).GetEuler().Y);
+            var prop = PlaceProp(def, new Vector3(r.Pos[0], r.Pos[1], r.Pos[2]), new Basis(q).GetEuler().Y, quiet: true);
             var d = r.Params;
             if (prop.Feeder != null) { prop.Feeder.Id = I(d, "id"); prop.Feeder.Food = d.GetValueOrDefault("food", prop.Feeder.Food); prop.Feeder.Amount = I(d, "amount"); }
             if (prop.Nest != null) { prop.Nest.Id = I(d, "id"); prop.Nest.Eggs = I(d, "eggs"); }
