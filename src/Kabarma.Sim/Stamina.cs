@@ -72,4 +72,7 @@ public sealed partial class Stamina
         if (Exhausted && Value >= Def.UnlockAt) Exhausted = false;
         return Sprinting;
     }
+
+    /// <summary>Dayanikliligi tamamen doldurur (Robot Kahya aku sarji vb.).</summary>
+    public void Refill() { Value = Max; Exhausted = false; }
 }

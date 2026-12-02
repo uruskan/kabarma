@@ -21,14 +21,16 @@ public sealed partial class GameState
     /// </summary>
     public bool RealKabarma => NightsStarted >= Data.Holding.Camp.FirstRealNight;
 
-    /// <summary>Ganimeti uygular: esyalar cantaya (sigmayan geri doner), Kredi cuzdana, token Kooperatif deposuna.</summary>
+    /// <summary>Ganimeti uygular: esyalar cantaya (Holding Firarisi Holding Parcasi +%25; sigmayan geri doner), Kredi cuzdana, token Kooperatif deposuna.</summary>
     public Dictionary<string, int> ApplyLoot(HoldingLoot loot, Inventory to)
     {
         var left = new Dictionary<string, int>();
+        float partsMult = Wardrobe.Mult("holding_parts");
         foreach (var (id, n) in loot.Items)
         {
-            int got = to.Add(id, n);
-            if (got < n) left[id] = n - got;
+            int want = id == "holding_parcasi" && partsMult > 1.001f ? Math.Max(n, (int)MathF.Ceiling(n * partsMult - 1e-4f)) : n;
+            int got = to.Add(id, want);
+            if (got < want) left[id] = want - got;
         }
         if (loot.Credits > 0) Credits += loot.Credits;
         if (loot.Token.Length > 0) Holding.State.Depot[loot.Token] = Holding.State.Depot.GetValueOrDefault(loot.Token) + 1;

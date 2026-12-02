@@ -82,5 +82,17 @@ public sealed class ItemPool : IItemStore
         return amount - left;
     }
 
+    /// <summary>Kaliteli (yildizli) urun ekler (orn. Asci uye pasifi: yemek +1 kalite).</summary>
+    public int Add(string id, int amount, int stars)
+    {
+        int left = amount;
+        foreach (var s in _stores)
+        {
+            if (left <= 0) break;
+            left -= s is Inventory inv ? inv.Add(id, left, stars) : s.Add(id, left);
+        }
+        return amount - left;
+    }
+
     public int Room(string id) => _stores.Sum(s => s.Room(id));
 }

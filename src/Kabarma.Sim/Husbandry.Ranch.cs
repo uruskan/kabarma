@@ -75,6 +75,8 @@ public sealed partial class Ranch
     public double Clock { get; set; }
     public int NextId { get; set; } = 1;
     public RanchRng Rng { get; set; } = new();
+    /// <summary>Uye pasifinden gelen mutluluk eki (Coban +10).</summary>
+    public float HappinessBonus { get; set; }
 
     public Ranch(Coop coop, PenFile pen, HusbandryFile def, CalendarFile cal, ulong seed, GeneticsRules? cropGenetics = null)
     {
@@ -203,7 +205,7 @@ public sealed partial class Ranch
 
             // mutluluk hedefe kayar (GDD 9.2)
             var needs = NeedsOf(a, pen, pen != null && (roof?.Invoke(pen) ?? false));
-            float target = Rules.Target(needs);
+            float target = Rules.Target(needs, HappinessBonus);
             float step = def.Happiness.RatePerDay * days;
             a.Happiness = a.Happiness < target ? Math.Min(target, a.Happiness + step) : Math.Max(target, a.Happiness - step);
 

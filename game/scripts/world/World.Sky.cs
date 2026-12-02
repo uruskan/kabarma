@@ -26,6 +26,8 @@ public partial class World
 
     /// <summary>Su anki harmanlanmis isik (sinamalar ve olcum okur).</summary>
     public TimeLight Light { get; private set; }
+    /// <summary>Mantar Sote gece gorusu yemegi etkin mi (Director.ApplyFoodEffects yazar).</summary>
+    public bool NightVision;
 
     /// <summary>Bir gun saatinin isigi; iki saat arasinda dogrusal harmanlanir.</summary>
     public readonly struct TimeLight
@@ -254,8 +256,8 @@ public partial class World
 
         var env = Env.Environment;
         env.FogLightColor = L.Fog;
-        env.FogDensity = L.FogDensity;
-        env.AmbientLightEnergy = L.Ambient;
+        env.FogDensity = NightVision ? L.FogDensity * 0.55f : L.FogDensity;
+        env.AmbientLightEnergy = NightVision ? Mathf.Max(L.Ambient, 0.72f) : L.Ambient;
         Sun.LightColor = L.LightColor;
         Sun.LightEnergy = L.Energy;
         Sun.Basis = Basis.LookingAt(-lightDir, Mathf.Abs(lightDir.Y) > 0.98f ? Vector3.Forward : Vector3.Up);

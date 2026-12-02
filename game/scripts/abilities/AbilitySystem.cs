@@ -70,7 +70,7 @@ public partial class AbilitySystem : Node3D
     {
         // Olcer yalniz Kabarma'da dolar (GDD 17). Hayaletler bu olayi yaymaz.
         if (!D.NightActive) return;
-        AbilityRules.OnKill(F, L, elite: false); // elit onekleri kabarma3 ile (KS 1-10): o zamana kadar hepsi siradan
+        AbilityRules.OnKill(F, L, elite: false, ultMult: 1f + D.State.Food.Effect("ultChargeMult")); // Maya Corbasi +%20 ulti dolumu
     }
 
     float Filter(Player p, float dmg, Vector3 from)
@@ -90,7 +90,7 @@ public partial class AbilitySystem : Node3D
     public override void _Process(double delta)
     {
         float dt = (float)delta;
-        AbilityRules.Tick(F, L, dt);
+        AbilityRules.Tick(F, L, dt, chargeRegenMult: 1f + 0.5f * D.State.Food.Effect("chargeRegen")); // Kaktus Serbeti: hizli sarj dolumu
         TickPeers(dt); // AbilitySystem.Net.cs: host'ta istemci aynalari
         KadimTasRules.TickRetry(D.State.KadimTas, dt);
         TickAtaMeter();
@@ -108,7 +108,7 @@ public partial class AbilitySystem : Node3D
     {
         var f = D.State.Atalar.Active;
         if (f == null || f.MaxHp <= 0) { _lastAtaHp = -1; return; }
-        if (_lastAtaHp >= 0 && f.Hp < _lastAtaHp) AbilityRules.OnAtaDamage(F, L, (_lastAtaHp - f.Hp) / f.MaxHp);
+        if (_lastAtaHp >= 0 && f.Hp < _lastAtaHp) AbilityRules.OnAtaDamage(F, L, (_lastAtaHp - f.Hp) / f.MaxHp, ultMult: 1f + D.State.Food.Effect("ultChargeMult"));
         _lastAtaHp = f.Hp;
     }
 

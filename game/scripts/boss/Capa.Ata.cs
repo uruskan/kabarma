@@ -21,6 +21,7 @@ public partial class Capa
         float dmg; bool crit;
         if (night != null) (dmg, crit) = night.RollHit(w, t.IsWeakPoint, weakMult);
         else { crit = GD.Randf() < w.CritChance; dmg = Kabarma.Sim.Combat.Raw(w.Damage, crit, w.CritMult, t.IsWeakPoint, weakMult); }
+        dmg *= 1f + _d.State.Food.Effect("damage"); // yemek: Acili Ezme +%5 hasar
         var hit = _d.Savas.WeaponHit(w, dmg, crit, t.IsWeakPoint, w.Knockback * s.KnockbackMult);
         _d.Savas.Hit(t, hit, at - dir);
         FeelHit(feel, at, crit || t.IsWeakPoint ? Palette.Warning : color, crit, t.IsWeakPoint);

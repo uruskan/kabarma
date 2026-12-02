@@ -34,6 +34,11 @@ public partial class Capa
             return false;
         }
         HideHandGhosts();
+        if (Director.IsRobotBattery(id) && _d.State.Wardrobe.Flag("no_food"))
+        {
+            _d.Hud.Hint(Loc.T("capa.battery_hint", ItemNames.Of(id), _d.State.Backpack.Count(id)), 0.2f);
+            if (firePressed) { _d.ChargeRobotBattery(id); return true; }
+        }
         var food = _d.Data.Tool.Foods.FirstOrDefault(f => f.Id == id);
         if (food != null)
         {

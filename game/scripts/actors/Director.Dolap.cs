@@ -10,8 +10,7 @@ namespace Kabarma.Game;
 /// burada baglanti: uye pasifleri oyuna (hiz, can, suzulme, XP, gelir, katalog, mutasyon, uretim hizi, Tirpan hasari),
 /// kozmetigin oyuncuya uygulanmasi (CosmeticView), is emri odulleri (GrantMade -> Unlock), dolap menusu (K), jest (J)
 /// ve ortak oyunda gorunumun senkronu ("looks" bolumu; NetAvatar okur).
-/// Baglanan pasifler: Member liveKeys (members.json). Digerleri (Coban, Asci, Nine, Robot, Holding Firarisi, Makinist kurma hizi,
-/// Pehlivan itme) secilir ama etkisi ilgili sistem Wardrobe.Effect(anahtar) satirini ekleyince calisir.
+/// Tum 12 uye pasifi (members.json liveKeys) oyuna baglidir.
 /// </summary>
 public partial class Director
 {
@@ -24,7 +23,7 @@ public partial class Director
     void InitDolap()
     {
         var w = State.Wardrobe;
-        State.Mastery.XpScale = () => w.Mult("mastery_gain");
+        State.Mastery.XpScale = () => w.Mult("mastery_gain") * (1f + State.Food.Effect("masteryGain")); // Cirak + Bal Kaymak +%10
         State.Cargo.IncomeMult = () => w.Mult("income");
         State.Catalog.PriceMult = () => 1f + w.Effect("catalog");
         State.Orders.GrantMade += (_, g) => { if (g.Kind is "member" or "cosmetic") w.Unlock(g.Kind, g.Id); };
@@ -55,6 +54,7 @@ public partial class Director
         Player.Glide = w.Flag("glide");
         State.Stamina.DrainMult = w.Flag("sprint_free") ? 0f : Mathf.Max(0.1f, 1f + State.Food.Effect("sprintCost")); // Kacak: depar dayaniklilik harcamaz (yemek etkisi: Director.Asi.cs)
         Data.Crops.Genetics.MutationMult = w.Mult("mutation");   // Arici: mutasyon sansi x1,5
+        if (State.Ranch != null) State.Ranch.HappinessBonus = w.Effect("happiness_add"); // Coban: hayvan mutlulugu +10
     }
 
     void OnWardrobeChanged()
