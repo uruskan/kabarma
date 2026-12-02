@@ -225,7 +225,7 @@ public partial class Furniture : Node3D
         AddChild(vis);
         _lid = vis.FindChild("lid", true, false) as Node3D;
         bool any = PlaceableVisuals.Bounds(vis, out var aabb);
-        if (any && Def.Id != "uyku_tulumu") // tulumun ustune basilir
+        if (any && Def.Id is not ("uyku_tulumu" or "hali" or "kilim" or "damla_hatti")) // tulum, hali ve damla hattinin ustune basilir
         {
             var body = new StaticBody3D();
             body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = aabb.Size * new Vector3(0.9f, 1f, 0.9f) }, Position = aabb.GetCenter() });

@@ -75,8 +75,12 @@ public partial class AudioTest : Node
         var g = data.Kabarma.Gosteri;
         int waves = data.Kabarma.FirstNight.Waves.Count;
         var m = new MusicDirector(a, () => target, () => night, barSecondsOverride: 0.25);
+        string fightKey = null;
+        m.SetFightSource(() => fightKey);
         AddChild(m);
         await Wait(0.2);
+        Check(m.DayLoaded, "gunduz muzigi yuklenmedi (.godot/imported eksik olabilir)");
+        Check(m.LayersLoaded == a.Music.Kabarma.Layers.Count, $"Kabarma katmanlari eksik: {m.LayersLoaded}/{a.Music.Kabarma.Layers.Count}");
         Check(m.Current == MusicDirector.State.Day, $"acilista Gunduz bekleniyordu: {m.Current}");
         target = MusicDirector.State.Kabarma;
         night = new MusicDirector.NightInfo(-1, waves, g.Min, g.Min, g.Max);
@@ -95,9 +99,15 @@ public partial class AudioTest : Node
         for (int i = 0; i < 60 && m.LayersActive == 3; i++) await Wait(0.05);
         Check(m.LayersActive == 1, $"bekleme sonrasi 1 katman bekleniyordu: {m.LayersActive}");
         Check(m.LayerChangedBar - openedAt >= a.Music.Kabarma.HoldBars, $"katman {a.Music.Kabarma.HoldBars} olcu beklemeden kapandi ({openedAt} -> {m.LayerChangedBar})");
+        // Holding baskin muzigi durumu (music2.special.holding_baskin): giris ve cikis.
+        fightKey = "special:holding_baskin";
+        target = MusicDirector.State.Fight;
+        await Wait(0.2);
+        Check(m.Current == MusicDirector.State.Fight && m.ActiveFightKey == "special:holding_baskin", $"Holding baskin durumu acilmadi: {m.Current} {m.ActiveFightKey}");
+        fightKey = null;
         target = MusicDirector.State.Day;
         await Wait(0.2);
-        Check(m.Current == MusicDirector.State.Day, "safak: Gunduz'e donmedi");
+        Check(m.Current == MusicDirector.State.Day && m.ActiveFightKey == null, "safak/baskin sonu: Gunduz'e donmedi");
         target = MusicDirector.State.Silence;
         await Wait(0.2);
         Check(m.Current == MusicDirector.State.Silence, "aksam: Sessizlik'e gecmedi");
@@ -108,6 +118,17 @@ public partial class AudioTest : Node
         Check(Sfx.HeldCount == 1, $"tutulan dongu tek olmali: {Sfx.HeldCount}");
         await Wait(a.HoldSeconds + 0.6);
         Check(Sfx.HeldCount == 0, "tutulan dongu cagri kesilince sonmedi");
+
+        // Us radyosu (RadioPlayer): acilma, istasyon degisimi ve kapanma.
+        var radioNode = new Node3D { Name = "TestRadio" };
+        AddChild(radioNode);
+        int r1 = Sfx.ToggleRadio(radioNode);
+        Check(r1 == 1, $"radyo acilmadi: {r1}");
+        int guard = 0;
+        int cur = r1;
+        while (cur > 0 && guard++ < 12) cur = Sfx.ToggleRadio(radioNode);
+        Check(cur == 0, $"radyo son istasyondan sonra kapanmadi: {cur}");
+        radioNode.QueueFree();
 
         // Suna kismasi
         Sfx.Duck(true);

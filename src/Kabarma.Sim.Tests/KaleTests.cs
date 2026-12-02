@@ -232,4 +232,22 @@ public class KaleTests
         Assert.True(P("projektor").LightRange > P("fener").LightRange && P("sokak_lambasi").LightRange > P("fener").LightRange);
         PlaceableDef P(string id) => d.Tool.Placeables.Single(p => p.Id == id);
     }
+
+    [Fact]
+    public void Mortar_loads_swollen_hazelnut_by_size_class_and_respects_magazine_cap()
+    {
+        var d = D.Defense.Tower("havan_kulesi")!;
+        var t = new DefenseState().AddTower(d, Vector3.Zero, 0);
+        Assert.Equal(0, TowerRules.LoadSwollen(t, d, "turnip", 4)); // Havan yalniz havan_mermisi ve hazelnut alir
+        Assert.Equal(1, TowerRules.SwollenShells("S"));
+        Assert.Equal(2, TowerRules.SwollenShells("M"));
+        Assert.Equal(4, TowerRules.SwollenShells("L"));
+        Assert.Equal(6, TowerRules.SwollenShells("XL"));
+        Assert.Equal(4, TowerRules.LoadSwollen(t, d, "hazelnut", TowerRules.SwollenShells("L")));
+        Assert.Equal(4, t.Loaded);
+        Assert.Equal("hazelnut", TowerRules.Fire(t, d));
+        Assert.Equal(3, t.Loaded);
+        Assert.Equal(d.Magazine - 3, TowerRules.LoadSwollen(t, d, "hazelnut", 99)); // sarjor tavanini asmaz
+        Assert.Equal(d.Magazine, t.Loaded);
+    }
 }
