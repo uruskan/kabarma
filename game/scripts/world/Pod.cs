@@ -90,7 +90,20 @@ public partial class Pod : Node3D
         AddChild(_rocket);
     }
 
-    public void BecomeRamp() { if (_rampT < 0) _rampT = 0; IsRamp = true; _pad.Visible = true; }
+    public void BecomeRamp(bool instant = false)
+    {
+        IsRamp = true;
+        _pad.Visible = true;
+        if (instant) { _rampT = 1.2f; ApplyRamp(1f); }
+        else if (_rampT < 0) _rampT = 0;
+    }
+
+    void ApplyRamp(float k)
+    {
+        float openRad = Mathf.DegToRad(Kapsul.RampOpenDegrees > 0 ? Kapsul.RampOpenDegrees : 130f);
+        _hatch.Rotation = new Vector3(Mathf.Lerp(0, openRad, Mathf.SmoothStep(0, 1, k)), 0, 0);
+        _pad.Position = new Vector3(0, Mathf.Lerp(-0.6f, 0f, k), 3.2f);
+    }
 
     /// <summary>Yuku roketle gonderir; roket kalkar.</summary>
     public void Launch()
@@ -107,9 +120,7 @@ public partial class Pod : Node3D
         if (_rampT >= 0 && _rampT < 1.2f)
         {
             _rampT += dt;
-            float k = Mathf.Clamp(_rampT / 1.2f, 0, 1);
-            _hatch.Rotation = new Vector3(Mathf.Lerp(0, 1.45f, Mathf.SmoothStep(0, 1, k)), 0, 0);
-            _pad.Position = new Vector3(0, Mathf.Lerp(-0.6f, 0f, k), 3.2f);
+            ApplyRamp(Mathf.Clamp(_rampT / 1.2f, 0, 1));
         }
         if (_launchT >= 0)
         {

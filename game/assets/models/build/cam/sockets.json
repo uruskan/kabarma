@@ -1,0 +1,762 @@
+{
+ "version": 1,
+ "material": "cam",
+ "grid": 3.0,
+ "storey": 3.0,
+ "axes": "Godot: +Y yukari, -Z ileri; parcanin +Z yuzu 'on/dis' yuzdur. Birim metre.",
+ "support": {
+  "max_span": 3,
+  "hp": 400,
+  "horizontal_kinds": [
+   "floor",
+   "roof",
+   "beam"
+  ]
+ },
+ "socket_types": {
+  "edge": "Temel/zemin/platform ust yuzunun kenar orta noktasi (her 3 m); dir = disa dogru",
+  "corner": "Ust yuz kosesi; dir = parcanin +Z'si",
+  "cell": "3x3 hucre merkezi (ust yuz); merdiven, rampa, kule, makine",
+  "wall_bottom": "Duvar turu parcanin alt kenar merkezi (orijin); dir = duvarin on yuzu",
+  "wall_top": "Duvarin mantiksal ust kenar merkezi (kat cizgisi); dir = on yuz",
+  "wall_end": "Cit/sur ucu (alt); uc uca ekleme",
+  "pillar_bottom": "Sutun alti",
+  "pillar_top": "Sutun tepesi (y=3)",
+  "beam_end": "Kiris ucu, sutun tepesine oturur",
+  "cell_bottom": "Merdiven/rampa/kule taban merkezi",
+  "stair_bottom": "Merdiven/rampa alt kenari",
+  "stair_top": "Merdiven/rampa ust kenari",
+  "roof_eave": "Catinin sacak cizgisi (duvar ust ekseninde)",
+  "roof_top": "Mahya noktasi (+3 m, 3 m iceride)",
+  "roof_side": "Cati yan kenari",
+  "ridge": "Mahya kapaginin orijini",
+  "ridge_end": "Mahya kapagi ucu"
+ },
+ "rules": [
+  {
+   "attach": "edge",
+   "target": "edge",
+   "align": "opposite",
+   "kinds": [
+    "foundation",
+    "floor",
+    "platform",
+    "roof"
+   ]
+  },
+  {
+   "attach": "edge",
+   "target": "wall_top",
+   "align": "either",
+   "kinds": [
+    "floor",
+    "roof"
+   ]
+  },
+  {
+   "attach": "corner",
+   "target": "pillar_top",
+   "align": "any4",
+   "kinds": [
+    "floor",
+    "roof"
+   ]
+  },
+  {
+   "attach": "wall_bottom",
+   "target": "edge",
+   "align": "either"
+  },
+  {
+   "attach": "wall_bottom",
+   "target": "wall_top",
+   "align": "either"
+  },
+  {
+   "attach": "wall_end",
+   "target": "wall_end",
+   "align": "opposite",
+   "kinds": [
+    "fence"
+   ]
+  },
+  {
+   "attach": "wall_end",
+   "target": "wall_end",
+   "align": "any4",
+   "kinds": [
+    "fence"
+   ]
+  },
+  {
+   "attach": "pillar_bottom",
+   "target": "corner",
+   "align": "any4"
+  },
+  {
+   "attach": "pillar_bottom",
+   "target": "pillar_top",
+   "align": "any4"
+  },
+  {
+   "attach": "beam_end",
+   "target": "pillar_top",
+   "align": "any4"
+  },
+  {
+   "attach": "cell_bottom",
+   "target": "cell",
+   "align": "any4"
+  },
+  {
+   "attach": "stair_top",
+   "target": "edge",
+   "align": "opposite"
+  },
+  {
+   "attach": "stair_bottom",
+   "target": "stair_top",
+   "align": "opposite"
+  },
+  {
+   "attach": "roof_eave",
+   "target": "wall_top",
+   "align": "either"
+  },
+  {
+   "attach": "roof_side",
+   "target": "roof_side",
+   "align": "opposite"
+  },
+  {
+   "attach": "ridge",
+   "target": "roof_top",
+   "align": "either"
+  },
+  {
+   "attach": "ridge_end",
+   "target": "ridge_end",
+   "align": "opposite"
+  }
+ ],
+ "pieces": {
+  "cam_duvar": {
+   "kind": "wall",
+   "name": "Cam Duvar",
+   "origin": "bottom_center",
+   "id": "cam_duvar",
+   "glb": "cam_duvar.glb",
+   "tris": 600,
+   "bounds": {
+    "min": [
+     -1.5,
+     -0.02,
+     -0.165
+    ],
+    "max": [
+     1.5,
+     2.99,
+     0.165
+    ]
+   },
+   "center": [
+    0.0,
+    1.485,
+    0.0
+   ],
+   "sockets": [
+    {
+     "name": "bottom",
+     "type": "wall_bottom",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "name": "top",
+     "type": "wall_top",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "name": "end_l",
+     "type": "wall_end",
+     "pos": [
+      -1.5,
+      0,
+      0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "end_r",
+     "type": "wall_end",
+     "pos": [
+      1.5,
+      0,
+      0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "type": "box",
+     "center": [
+      0.0,
+      1.5,
+      0.0
+     ],
+     "size": [
+      3.0,
+      3.0,
+      0.32
+     ],
+     "basis": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "size": [
+    3.0,
+    3.01,
+    0.33
+   ]
+  },
+  "cam_kapi": {
+   "kind": "wall",
+   "name": "Cam Kapı",
+   "origin": "bottom_center",
+   "opening": {
+    "width": 1.5,
+    "height": 2.3
+   },
+   "id": "cam_kapi",
+   "glb": "cam_kapi.glb",
+   "tris": 692,
+   "bounds": {
+    "min": [
+     -1.5,
+     -0.02,
+     -0.175
+    ],
+    "max": [
+     1.5,
+     2.99,
+     0.175
+    ]
+   },
+   "center": [
+    0.0,
+    1.485,
+    0.0
+   ],
+   "sockets": [
+    {
+     "name": "bottom",
+     "type": "wall_bottom",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "name": "top",
+     "type": "wall_top",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "name": "end_l",
+     "type": "wall_end",
+     "pos": [
+      -1.5,
+      0,
+      0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "end_r",
+     "type": "wall_end",
+     "pos": [
+      1.5,
+      0,
+      0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "type": "box",
+     "center": [
+      -1.125,
+      1.5,
+      0.0
+     ],
+     "size": [
+      0.75,
+      3.0,
+      0.32
+     ],
+     "basis": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "type": "box",
+     "center": [
+      1.125,
+      1.5,
+      0.0
+     ],
+     "size": [
+      0.75,
+      3.0,
+      0.32
+     ],
+     "basis": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "type": "box",
+     "center": [
+      0.0,
+      2.65,
+      0.0
+     ],
+     "size": [
+      1.5,
+      0.7,
+      0.32
+     ],
+     "basis": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "size": [
+    3.0,
+    3.01,
+    0.35
+   ]
+  },
+  "cam_zemin": {
+   "kind": "floor",
+   "name": "Cam Zemin",
+   "origin": "top_center",
+   "id": "cam_zemin",
+   "glb": "cam_zemin.glb",
+   "tris": 548,
+   "bounds": {
+    "min": [
+     -1.5,
+     -0.36,
+     -1.525
+    ],
+    "max": [
+     1.5,
+     0.0,
+     1.525
+    ]
+   },
+   "center": [
+    0.0,
+    -0.18,
+    0.0
+   ],
+   "sockets": [
+    {
+     "name": "edge_0",
+     "type": "edge",
+     "pos": [
+      0.0,
+      0.0,
+      1.5
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "name": "edge_1",
+     "type": "edge",
+     "pos": [
+      0.0,
+      0.0,
+      -1.5
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "name": "edge_2",
+     "type": "edge",
+     "pos": [
+      1.5,
+      0.0,
+      0.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "edge_3",
+     "type": "edge",
+     "pos": [
+      -1.5,
+      0.0,
+      0.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "corner_4",
+     "type": "corner",
+     "pos": [
+      -1.5,
+      0.0,
+      -1.5
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "name": "corner_5",
+     "type": "corner",
+     "pos": [
+      -1.5,
+      0.0,
+      1.5
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "name": "corner_6",
+     "type": "corner",
+     "pos": [
+      1.5,
+      0.0,
+      -1.5
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "name": "corner_7",
+     "type": "corner",
+     "pos": [
+      1.5,
+      0.0,
+      1.5
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "name": "cell_8",
+     "type": "cell",
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "type": "box",
+     "center": [
+      0.0,
+      -0.19,
+      0.0
+     ],
+     "size": [
+      3.0,
+      0.38,
+      3.0
+     ],
+     "basis": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "size": [
+    3.0,
+    0.36,
+    3.05
+   ],
+   "footprint": [
+    3.0,
+    3.0
+   ]
+  },
+  "cam_cati": {
+   "kind": "roof",
+   "name": "Cam Çatı",
+   "origin": "eave_center",
+   "id": "cam_cati",
+   "glb": "cam_cati.glb",
+   "tris": 396,
+   "bounds": {
+    "min": [
+     -1.5,
+     -0.37,
+     -3.1076
+    ],
+    "max": [
+     1.5,
+     3.5105,
+     0.562
+    ]
+   },
+   "center": [
+    0.0,
+    1.5703,
+    -1.2728
+   ],
+   "sockets": [
+    {
+     "name": "eave",
+     "type": "roof_eave",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "name": "ridge",
+     "type": "roof_top",
+     "pos": [
+      0,
+      3.0,
+      -3.0
+     ],
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "name": "side_l",
+     "type": "roof_side",
+     "pos": [
+      -1.5,
+      0,
+      0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "side_r",
+     "type": "roof_side",
+     "pos": [
+      1.5,
+      0,
+      0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "type": "box",
+     "center": [
+      0.0,
+      1.6404,
+      -1.3207
+     ],
+     "size": [
+      3.0,
+      0.42,
+      4.9497
+     ],
+     "basis": [
+      [
+       -1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.70711,
+       0.70711
+      ],
+      [
+       0.0,
+       0.70711,
+       -0.70711
+      ]
+     ]
+    }
+   ],
+   "size": [
+    3.0,
+    3.881,
+    3.67
+   ]
+  }
+ }
+}

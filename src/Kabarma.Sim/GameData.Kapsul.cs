@@ -26,6 +26,8 @@ public sealed class KapsulFile
     public float[] HatchClosedRotation { get; set; } = Array.Empty<float>();
     /// <summary>Kapak modelinin boyu (m): uretilen model bu yukseklige olceklenir (0 = olcekleme yok).</summary>
     public float HatchLength { get; set; }
+    /// <summary>Rampa acilma acisi (derece, mentese X ekseni); 0 ise varsayilan 128 derece.</summary>
+    public float RampOpenDegrees { get; set; }
     public string Leg { get; set; } = "";
     /// <summary>Ayak modelinin boyu (m), 0 = olcekleme yok.</summary>
     public float LegLength { get; set; }

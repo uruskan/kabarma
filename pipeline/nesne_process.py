@@ -22,6 +22,7 @@ LEDGER = os.path.join(ROOT, "pipeline", "tripo", "ledger_nesne.jsonl")
 ASSETS = os.path.join(ROOT, "game", "data", "assets.json")
 PROG = os.path.join(ROOT, "progress", "varlik", "nesne")
 BODY_PARTS = ("model", "body", "base", "frame")
+WHEELED_VEHICLES = ("cekirge", "traktor", "kamyon", "bicerdover")
 TRIS = {"makine": 12000, "arac": 16000, "agac": 7000, "esya_kaya": 4500}
 TEX_1K = ("makine", "arac", "agac")
 
@@ -165,10 +166,10 @@ def slim(out):
     base = os.path.splitext(out)[0]
     d, stem = os.path.dirname(out), os.path.basename(base)
     embedded = has_embedded(out)
-    for f in os.listdir(d):
+    for f in list(os.listdir(d)):
         p = os.path.join(d, f)
         is_lod = f.startswith(stem + "_lod")
-        # Godot'un eski ice aktarmada cikardigi kopyalar (GLB hala gomulu tasiyorsa): disari alinca yeniden yazilir
+        # Godot'un eski ice aktarmada cikardigi kopyalar ya da eski cok-parcali dokular: disari alinca yeniden yazilir
         is_extracted = embedded and f.startswith(stem + "_") and (".png" in f or ".jpg" in f) and "_icon.png" not in f \
             and not any(f.startswith(stem + "_" + part) for part in ("head", "plate", "leaf", "rotor"))
         if is_lod or is_extracted:
@@ -206,10 +207,11 @@ def process(gen_id, rows, man, pl, force):
     rdir = os.path.join(URETIM, "hat", "nesne", "render", name)  # gorseller F:'de (C: dar; repoya girmez)
     log = os.path.join(URETIM, "hat", "nesne", "log", name + ".log")
     os.makedirs(os.path.dirname(log), exist_ok=True)
+    seg_flags = (["--strip_wheels", "--atlas"] if asset in WHEELED_VEHICLES else ["--parts", "--atlas"]) if part == "segment" else []
     cmd = [BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", os.path.join(ROOT, "pipeline", "clean_asset.py"), "--",
            "--in", raw, "--out", out, "--name", name, "--label", m.get("note", asset), "--height", str(height),
            "--tris", str(TRIS[k]), "--class", k, "--keep_texture", "--tex_size", "1024" if k in TEX_1K else "512",
-           "--lods", "", "--renders", rdir, "--forward", "+X"] + (["--parts"] if part == "segment" else [])
+           "--lods", "", "--renders", rdir, "--forward", "+X"] + seg_flags
     with open(log, "w", encoding="utf-8") as fh:
         rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0))  # makine duyarli kalsin
     if rc != 0 or not os.path.exists(out):
@@ -227,7 +229,9 @@ def finish(out, gen_id, rows, name, asset, part, m, k, update=False):
     append_asset_row(name, asset, m, k, rep, credits, model=model, part=part, task_id=url, update=update)
     checks = rep.get("checks", {})
     bad = [c for c, v in checks.items() if isinstance(v, dict) and v.get("pass") is False]
-    return "ok" + (f" (kalan olcut: {', '.join(bad)})" if bad else "")
+    sw = rep.get("stripped_wheels") or {}
+    extra = f" [liftY={sw['lift_y_ratio']}]" if sw.get("lift_y_ratio") else ""
+    return "ok" + extra + (f" (kalan olcut: {', '.join(bad)})" if bad else "")
 
 
 def main(argv):

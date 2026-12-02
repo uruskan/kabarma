@@ -1,5 +1,5 @@
 {
-  "cekirge": { "yaw": 90 },
+  "cekirge": { "yaw": 90, "liftY": 0.22 },
   "hava_yastikli": { "yaw": 0 },
   "zeplin": { "yaw": 90 },
   "romork": { "yaw": 0 },

@@ -50,6 +50,8 @@ ap.add_argument("--min_region", type=int, default=0)
 ap.add_argument("--lweight", type=float, default=0.45)
 ap.add_argument("--keep_texture", action="store_true", help="dokulari ve malzemeleri koru (palet oturtma yok)")
 ap.add_argument("--tex_size", type=int, default=1024)
+ap.add_argument("--strip_wheels", action="store_true", help="parcali tekerlekli aracta pisirilmis tekerlek parcalarini at")
+ap.add_argument("--atlas", action="store_true", help="coklu malzeme dokularini tek 1K atlasa (basecolor/rm/normal) paketle")
 ap.add_argument("--parts", action="store_true", help="makine: Tripo'nun parcalarini ayri, adli dugumler olarak koru")
 ap.add_argument("--rename", default="", help="ad duzeltme: kaynak_ya_da_otomatik_ad=yeni,...")
 ap.add_argument("--merge", default="", help="kirinti parcayi baskasina kat: kaynak=hedef_kaynak,...")
@@ -140,6 +142,62 @@ for d in drop:
 for o in [o for o in meshes if o.name in drop]:
     meshes.remove(o); bpy.data.objects.remove(o, do_unlink=True)
 report["dropped"] = drop
+
+# --strip_wheels: parcali tekerlekli araclarda yere basan simetrik tekerlek parcalarini atar (oyun kendi donen tekerlerini takar).
+if args.strip_wheels and len(meshes) > 1:
+    bpy.context.view_layer.update()
+    pinfo = []
+    for o in meshes:
+        pts = [o.matrix_world @ v.co for v in o.data.vertices]
+        if not pts:
+            continue
+        pmn = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+        pmx = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+        pinfo.append({"o": o, "mn": pmn, "mx": pmx, "sz": pmx - pmn, "ctr": (pmn + pmx) / 2})
+    if len(pinfo) > 1:
+        fmn = Vector((min(p["mn"].x for p in pinfo), min(p["mn"].y for p in pinfo), min(p["mn"].z for p in pinfo)))
+        fmx = Vector((max(p["mx"].x for p in pinfo), max(p["mx"].y for p in pinfo), max(p["mx"].z for p in pinfo)))
+        fsz = fmx - fmn
+        fmid = (fmn + fmx) / 2
+        long_ax = 0 if fsz.x >= fsz.y else 1
+        side_ax = 1 - long_ax
+        cands = [p for p in pinfo
+                 if p["mn"].z <= fmn.z + 0.06 * fsz.z
+                 and abs(p["ctr"][side_ax] - fmid[side_ax]) >= 0.25 * fsz[side_ax]
+                 and 0.72 <= p["sz"][long_ax] / max(1e-5, p["sz"].z) <= 1.38
+                 and p["sz"][side_ax] <= 0.85 * p["sz"].z
+                 and p["sz"].z <= 0.80 * fsz.z and p["sz"][long_ax] <= 0.55 * fsz[long_ax]]
+        wheels = []
+        for a in cands:
+            sa = a["ctr"][side_ax] - fmid[side_ax]
+            if any(b is not a and sa * (b["ctr"][side_ax] - fmid[side_ax]) < 0
+                   and abs(a["ctr"][long_ax] - b["ctr"][long_ax]) <= 0.15 * fsz[long_ax]
+                   and abs(a["sz"].z - b["sz"].z) <= 0.25 * max(a["sz"].z, b["sz"].z) for b in cands):
+                wheels.append(a)
+        if 2 <= len(wheels) < len(pinfo):
+            w_objs = {w["o"] for w in wheels}
+            w_names = [w["o"].name for w in wheels]
+            for w in wheels:
+                meshes.remove(w["o"]); bpy.data.objects.remove(w["o"], do_unlink=True)
+            keep = [p for p in pinfo if p["o"] not in w_objs]
+            tot_v = sum(len(p["o"].data.vertices) for p in keep) or 1
+            major = [p for p in keep if len(p["o"].data.vertices) >= max(12, tot_v * 0.01)] or keep
+            bmn_z = min(p["mn"].z for p in major)
+            bmx_z = max(p["mx"].z for p in major)
+            lift_ratio = max(0.0, (bmn_z - fmn.z) / max(1e-5, fsz.z))
+            h_ratio = (bmx_z - bmn_z) / max(1e-5, fsz.z)
+            args.height = round(args.height * h_ratio, 3)
+            report["stripped_wheels"] = {
+                "names": w_names,
+                "lift_y_ratio": round(lift_ratio, 4),
+                "body_height_ratio": round(h_ratio, 4),
+            }
+            for mat in list(bpy.data.materials):
+                if mat.users == 0:
+                    bpy.data.materials.remove(mat)
+            for im in list(bpy.data.images):
+                if im.users == 0:
+                    bpy.data.images.remove(im)
 
 def base_image(mat):
     if not mat or not mat.use_nodes:
@@ -605,12 +663,178 @@ if not args.keep_texture:
     for img in list(bpy.data.images):
         bpy.data.images.remove(img)
 else:
-    for img in bpy.data.images:
-        w, h = img.size
-        if max(w, h) > args.tex_size:
-            k = args.tex_size / max(w, h)
-            img.scale(max(1, int(w * k)), max(1, int(h * k)))
-            img.pack()
+    def linked_image(mat, input_names):
+        if not mat or not mat.use_nodes:
+            return None
+        for n in mat.node_tree.nodes:
+            if n.type == "BSDF_PRINCIPLED":
+                for nm in input_names:
+                    inp = n.inputs.get(nm)
+                    if inp and inp.is_linked:
+                        stack = [inp.links[0].from_node]
+                        seen = set()
+                        while stack:
+                            m = stack.pop()
+                            if m in seen:
+                                continue
+                            seen.add(m)
+                            if m.type == "TEX_IMAGE" and m.image:
+                                return m.image
+                            for i in m.inputs:
+                                if i.is_linked:
+                                    stack.append(i.links[0].from_node)
+        return None
+
+    def pack_atlas(o, tex_size):
+        import numpy as np
+        m = o.data
+        uvl = m.uv_layers.active
+        if uvl is None or len(m.materials) <= 1:
+            return False
+        area_by = {}
+        for p in m.polygons:
+            area_by[p.material_index] = area_by.get(p.material_index, 0.0) + max(p.area, 1e-8)
+        active = sorted(area_by.keys())
+        if len(active) <= 1:
+            return False
+        A = tex_size
+        pad = 4
+        srcs = {}
+        for mi in active:
+            mat = m.materials[mi] if mi < len(m.materials) else None
+            bc = linked_image(mat, ("Base Color",))
+            rm = linked_image(mat, ("Roughness", "Metallic"))
+            nm = linked_image(mat, ("Normal",))
+            _, flat = base_image(mat)
+            src_max = max(bc.size) if bc and bc.size[0] > 0 else 256
+            srcs[mi] = (bc, rm, nm, flat, src_max)
+
+        def try_pack(scale):
+            items = []
+            for mi in active:
+                cap = min(A, max(32, srcs[mi][4] + 2 * pad))
+                raw = scale * math.sqrt(area_by[mi])
+                side = max(32, min(cap, int(round(raw / 8.0)) * 8))
+                items.append((side, area_by[mi], mi))
+            items.sort(key=lambda x: (-x[0], -x[1]))
+            x, y, row_h = 0, 0, 0
+            layout = {}
+            for side, _, mi in items:
+                if x + side > A:
+                    x = 0; y += row_h; row_h = 0
+                if y + side > A or side > A:
+                    return None
+                layout[mi] = (x, y, side)
+                x += side
+                row_h = max(row_h, side)
+            return layout
+
+        lo, hi, best = 0.0, A * 50.0, None
+        for _ in range(28):
+            mid = (lo + hi) * 0.5
+            lay = try_pack(mid)
+            if lay is not None:
+                best = lay; lo = mid
+            else:
+                hi = mid
+        if best is None:
+            return False
+
+        def read_tile(im, default_rgba, iw, ih):
+            if im is None or im.size[0] == 0 or im.size[1] == 0:
+                return np.full((ih, iw, 4), default_rgba, np.float32)
+            tmp = im.copy()
+            if tmp.size[0] != iw or tmp.size[1] != ih:
+                tmp.scale(iw, ih)
+            buf = np.empty(iw * ih * 4, np.float32)
+            tmp.pixels.foreach_get(buf)
+            bpy.data.images.remove(tmp)
+            return buf.reshape(ih, iw, 4)
+
+        def blit(canvas, tile, ox, oy, side):
+            iw = side - 2 * pad
+            canvas[oy + pad:oy + pad + iw, ox + pad:ox + pad + iw] = tile
+            canvas[oy + pad:oy + pad + iw, ox:ox + pad] = tile[:, 0:1, :]
+            canvas[oy + pad:oy + pad + iw, ox + pad + iw:ox + side] = tile[:, -1:, :]
+            canvas[oy:oy + pad, ox:ox + side] = canvas[oy + pad:oy + pad + 1, ox:ox + side]
+            canvas[oy + pad + iw:oy + side, ox:ox + side] = canvas[oy + pad + iw - 1:oy + pad + iw, ox:ox + side]
+
+        a_bc = np.zeros((A, A, 4), np.float32); a_bc[:, :, 3] = 1.0
+        a_rm = np.full((A, A, 4), [1.0, 0.8, 0.0, 1.0], np.float32)
+        a_nm = np.full((A, A, 4), [0.5, 0.5, 1.0, 1.0], np.float32)
+        has_rm = any(srcs[mi][1] is not None for mi in active)
+        has_nm = any(srcs[mi][2] is not None for mi in active)
+        for mi, (ox, oy, side) in best.items():
+            bc, rm, nm, flat, _ = srcs[mi]
+            iw = side - 2 * pad
+            bc_def = (flat[0], flat[1], flat[2], 1.0) if flat else (0.5, 0.5, 0.5, 1.0)
+            blit(a_bc, read_tile(bc, bc_def, iw, iw), ox, oy, side)
+            if has_rm:
+                blit(a_rm, read_tile(rm, (1.0, 0.8, 0.0, 1.0), iw, iw), ox, oy, side)
+            if has_nm:
+                blit(a_nm, read_tile(nm, (0.5, 0.5, 1.0, 1.0), iw, iw), ox, oy, side)
+
+        for p in m.polygons:
+            ox, oy, side = best[p.material_index]
+            iw = side - 2 * pad
+            for li in p.loop_indices:
+                uv = uvl.data[li].uv
+                u = min(1.0, max(0.0, uv.x))
+                v = min(1.0, max(0.0, uv.y))
+                uv.x = (ox + pad + u * iw) / A
+                uv.y = (oy + pad + v * iw) / A
+            p.material_index = 0
+
+        def make_img(nm, arr, cs):
+            im = bpy.data.images.new(nm, A, A, alpha=False)
+            im.colorspace_settings.name = cs
+            im.pixels.foreach_set(arr.ravel())
+            im.pack()
+            return im
+
+        old_mats = list(m.materials)
+        old_imgs = list(bpy.data.images)
+        im_bc = make_img("basecolor", a_bc, "sRGB")
+        im_rm = make_img("rm", a_rm, "Non-Color") if has_rm else None
+        im_nm = make_img("normal", a_nm, "Non-Color") if has_nm else None
+
+        mat = bpy.data.materials.new(args.name + "_atlas")
+        mat.use_nodes = True
+        nt = mat.node_tree
+        bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+        t_bc = nt.nodes.new("ShaderNodeTexImage"); t_bc.image = im_bc
+        nt.links.new(t_bc.outputs["Color"], bsdf.inputs["Base Color"])
+        if im_rm is not None:
+            t_rm = nt.nodes.new("ShaderNodeTexImage"); t_rm.image = im_rm
+            sep = nt.nodes.new("ShaderNodeSeparateColor")
+            nt.links.new(t_rm.outputs["Color"], sep.inputs["Color"])
+            nt.links.new(sep.outputs["Green"], bsdf.inputs["Roughness"])
+            nt.links.new(sep.outputs["Blue"], bsdf.inputs["Metallic"])
+        if im_nm is not None:
+            t_nm = nt.nodes.new("ShaderNodeTexImage"); t_nm.image = im_nm
+            nmap = nt.nodes.new("ShaderNodeNormalMap")
+            nt.links.new(t_nm.outputs["Color"], nmap.inputs["Color"])
+            nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+
+        m.materials.clear()
+        m.materials.append(mat)
+        for om in old_mats:
+            if om and om.users == 0:
+                bpy.data.materials.remove(om)
+        for oi in old_imgs:
+            if oi and oi.users == 0:
+                bpy.data.images.remove(oi)
+        report["atlas"] = {"size": A, "tiles": len(best), "utilization": round(sum(s * s for _, _, s in best.values()) / (A * A), 3)}
+        return True
+
+    packed = pack_atlas(obj, args.tex_size) if args.atlas else False
+    if not packed:
+        for img in bpy.data.images:
+            w, h = img.size
+            if max(w, h) > args.tex_size:
+                k = args.tex_size / max(w, h)
+                img.scale(max(1, int(w * k)), max(1, int(h * k)))
+                img.pack()
     report["tex_size"] = args.tex_size
 
 # ---------------- olcek ve eksen ----------------

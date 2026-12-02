@@ -69,9 +69,11 @@ public static class NesneModels
         // Parcali tekerlekli araclarda (segment) Tripo govdesi tekerleklerle yere basar; DropBodyWheels hemen sonra
         // tekerlekleri atacagi icin kutuyu tekerleklerle (tam arac) olcup yere ve aksa hizaliyoruz.
         var statics = Meshes(vis).Where(mi => !UnderMoving(mi, vis) && !mi.FindChildren("*", "", true, false).Any(IsMoving)).ToList();
-        bool wheeledSeg = vis.FindChildren("Wheel*", "Node3D", true, false).Count > 0 && Meshes(body).Skip(1).Any();
+        float liftY = CfgFloat(id, "liftY", 0f);
+        bool wheeledSeg = vis.FindChildren("Wheel*", "Node3D", true, false).Count > 0 && (liftY > 0f || Meshes(body).Skip(1).Any());
         var boxMeshes = wheeledSeg ? Meshes(vis).ToList() : statics;
         if (!BoxOf(vis, boxMeshes, out var box)) box = new Aabb(new Vector3(-0.5f, 0, -0.5f), Vector3.One);
+        if (liftY > 0f) box = new Aabb(box.Position + new Vector3(0, box.Size.Y * liftY, 0), new Vector3(box.Size.X, box.Size.Y * (1f - liftY), box.Size.Z));
         foreach (var mi in statics) Drop(mi);
         float maxXZ = Mathf.Max(box.Size.X, box.Size.Z);
         float flat = maxXZ * 0.3f; // basik yer tutucu (hendek, kapak, hali): boy modeli ufaltmasin, ayak izi sinirlar
