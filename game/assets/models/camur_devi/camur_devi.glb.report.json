@@ -1,21 +1,21 @@
 {
- "in": "F:\\KabarmaUretim\\tripo\\canli\\camur_devi\\canli__camur_devi__export_anim.2.glb",
- "out": "C:\\Users\\uruskan\\Documents\\GitHub\\kabarma\\.claude\\worktrees\\canli-a77802\\game\\assets\\models\\camur_devi\\camur_devi.glb",
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\camur_devi\\canli__camur_devi__export.3.glb",
+ "out": "F:\\kabarma-wt\\canli\\game\\assets\\models\\camur_devi\\camur_devi.glb",
  "bones": 65,
- "tris_before": 18553,
+ "tris_before": 19610,
  "tris_after": 12000,
  "unweighted_verts": 0,
- "verts": 20670,
+ "verts": 18319,
  "textures": {
-  "canli__camur_devi__export_anim_2_basecolor": [
+  "canli__camur_devi__export_3_basecolor": [
    2048,
    2048
   ],
-  "canli__camur_devi__export_anim_2_normal": [
+  "canli__camur_devi__export_3_normal": [
    2048,
    2048
   ],
-  "canli__camur_devi__export_anim_2_rm": [
+  "canli__camur_devi__export_3_rm": [
    2048,
    2048
   ]
@@ -26,5 +26,5 @@
   "The mud golem raises both fists high and slams them down onto t",
   "The mud golem staggers back from a heavy hit and recovers"
  ],
- "size_kb": 4289
+ "size_kb": 3665
 }

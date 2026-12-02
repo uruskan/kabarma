@@ -257,30 +257,45 @@ def _word_overlap(name, prompt):
     return len(stems(name) & stems(prompt))
 
 
-def match_clip_id(anim_name, pmap, valid_ids, restrict=None, used=None):
+PRESET_MAP = {
+    "greet_01": "jest_el_salla",
+    "look_around": "idle_2",
+    "fall": "fall",
+    "climb": "climb_ladder",
+    "sit": "sit",
+    "bow": "jest_reveranz",
+    "clap": "jest_alkis",
+    "cheer": "jest_zafer",
+}
+
+
+def match_clip_id(anim_name, pmap, valid_ids, used=None):
     used = used or set()
-    pool = set(restrict) if restrict else set(valid_ids)
-    pool -= used
+    pool = set(valid_ids) - used
     n = (anim_name or "").strip()
     if not n:
         return None
+    # 1. Bilinen Tripo hazir (preset) klip eslemesi (or. greet_01 -> jest_el_salla, cheer -> jest_zafer)
+    if n.lower() in PRESET_MAP and PRESET_MAP[n.lower()] in pool:
+        return PRESET_MAP[n.lower()]
+    # 2. Tam veya 63 karakterlik Tripo AI istem oneki eslemesi (tum 40 klip uzerinde, paket sirasina bagli degil!)
+    for pr, cid in pmap.items():
+        if cid in pool and (pr.startswith(n) or n.startswith(pr[:55])):
+            return cid
+    # 3. Tam kimlik adi
     if n in pool:
         return n
     for part in n.split("|"):
         p = part.strip()
         if p in pool:
             return p
-    for pr, cid in pmap.items():
-        if cid in pool and (pr.startswith(n) or n.startswith(pr[:40])):
-            return cid
+    # 4. Kucuk harf kimlik ya da kelime ortusmesi yedegi
     nl = n.lower().replace(" ", "_")
     for cid in sorted(pool, key=len, reverse=True):
         if cid in nl:
             return cid
     scored = sorted(((_word_overlap(n, pr), cid) for pr, cid in pmap.items() if cid in pool), reverse=True)
     if scored and scored[0][0] >= 2:
-        return scored[0][1]
-    if restrict and scored and scored[0][0] >= 1:
         return scored[0][1]
     return None
 
@@ -680,36 +695,19 @@ def main():
 
     packs = args.packs if args.packs is not None else sorted(glob.glob(os.path.join(TRIPO_DIR, "*export*.glb")))
     pmap = prompt_map()
-    batches = export_batches()
     plan = []
+    global_used = set()
     for p in packs:
         j, _ = read_glb(p)
         bname = os.path.basename(p)
-        exp_key = next((k for k in batches if k in bname), None)
-        batch_clips = list(batches.get(exp_key, []))
-        anims_in = j.get("animations", [])
         cmap = {}
-        unmatched = []
-        used = set()
-        for an in anims_in:
+        for an in j.get("animations", []):
             orig = an.get("name", "")
-            cid = match_clip_id(orig, pmap, valid_ids, restrict=batch_clips or None, used=used)
-            if cid is None and batch_clips:
-                cid = match_clip_id(orig, pmap, valid_ids, restrict=None, used=used)
+            cid = match_clip_id(orig, pmap, valid_ids, used=global_used)
             if cid:
                 cmap[orig] = cid
-                used.add(cid)
-            else:
-                unmatched.append(orig)
-        rem_batch = [c for c in batch_clips if c not in used]
-        if unmatched and len(unmatched) == len(rem_batch):
-            for orig, cid in zip(unmatched, rem_batch):
-                cmap[orig] = cid
-                print(f"  PACK {bname}: {orig!r:48s} -> {cid} (batch preset eslesmesi)")
-        for an in anims_in:
-            orig = an.get("name", "")
-            if orig not in unmatched or orig not in cmap:
-                print(f"  PACK {bname}: {orig!r:48s} -> {cmap.get(orig) or '(unmatched)'}")
+                global_used.add(cid)
+            print(f"  PACK {bname}: {orig!r:65s} -> {cid or '(unmatched)'}")
         plan.append({"path": os.path.abspath(p), "map": cmap})
 
     if args.dry:

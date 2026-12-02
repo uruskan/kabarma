@@ -1,0 +1,30 @@
+{
+ "in": "F:\\KabarmaUretim\\tripo\\canli\\zipzip\\canli__zipzip__export.b.glb",
+ "out": "F:\\kabarma-wt\\canli\\game\\assets\\models\\zipzip\\zipzip.glb",
+ "bones": 65,
+ "tris_before": 18362,
+ "tris_after": 5000,
+ "unweighted_verts": 0,
+ "verts": 9957,
+ "textures": {
+  "canli__zipzip__export_b_basecolor": [
+   2048,
+   2048
+  ],
+  "canli__zipzip__export_b_normal": [
+   2048,
+   2048
+  ],
+  "canli__zipzip__export_b_rm": [
+   2048,
+   2048
+  ]
+ },
+ "clips": [
+  "The bipedal hare creature bounds forward quickly on two legs, l",
+  "The bipedal hare creature crouches low and springs high into th",
+  "The bipedal hare creature stands alert on two legs, breathes, e",
+  "The bipedal hare creature walks forward with a quick light boun"
+ ],
+ "size_kb": 3155
+}

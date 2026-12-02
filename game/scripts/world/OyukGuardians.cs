@@ -65,8 +65,8 @@ public partial class MoleVisual : Node3D
             .Cylinder(0.55f, 0.6f, 0.45f, MeshKit.At(0, 2.2f, 0.05f), new Color("2B2230"), 14) // bere (Bey)
             .Cylinder(0.85f, 0.85f, 0.06f, MeshKit.At(0, 2.0f, 0.05f), new Color("2B2230"), 14)
             .Instance();
-        // canli: Tripo Kostebek Bey (insan bicimli, kendi klipleri) kod govdesinin kutusuna oturur; kod govdesi -Z'ye bakar.
-        if (CreatureModels.FitBox("kostebek_bey", CreatureModels.Bounds(_body), 0f) is Node3D model) // Mixamo modeli +Z'ye bakar (dizi cizimi)
+        // canli: Tripo Kostebek Bey (insan bicimli +Z ileri, kendi klipleri); LookAt -Z'yi oyuncuya cevirir -> 180 derece.
+        if (CreatureModels.FitBox("kostebek_bey", CreatureModels.Bounds(_body), 180f) is Node3D model)
         {
             _body.Free(); _body = model;
             _anim = model.FindChildren("*", "AnimationPlayer", true, false).OfType<AnimationPlayer>().FirstOrDefault();

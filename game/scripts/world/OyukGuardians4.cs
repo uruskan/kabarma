@@ -42,8 +42,8 @@ public partial class MudVisual : Node3D
             .Sphere(0.35f, MeshKit.At(0.9f, 2.9f, -0.3f), Palette.Plant, 8, 5).Sphere(0.3f, MeshKit.At(-0.8f, 1.1f, -0.9f), Palette.Plant, 8, 5)
             .Sphere(0.1f, MeshKit.At(-0.25f, 3.8f, 0.75f), Palette.Warning, 6, 4).Sphere(0.1f, MeshKit.At(0.25f, 3.8f, 0.75f), Palette.Warning, 6, 4)
             .Instance());
-        // canli: Tripo Camur Devi (insan bicimli, kendi klipleri); kuruma rengi ust malzemeyle.
-        if (CreatureModels.FitBox("camur_devi", new Aabb(new Vector3(-2.4f, 0, -1.7f), new Vector3(4.8f, 4.3f, 3.4f)), 180f) is Node3D model)
+        // canli: Tripo Camur Devi (insan bicimli +Z ileri, kapidan +Z'ye bakar, kendi klipleri); kuruma rengi ust malzemeyle.
+        if (CreatureModels.FitBox("camur_devi", new Aabb(new Vector3(-2.4f, 0, -1.7f), new Vector3(4.8f, 4.3f, 3.4f)), 0f) is Node3D model)
         {
             foreach (var n in GetChildren()) ((Node3D)n).Visible = false; // kod govdesi gizli kalir (Show olcek/donusunu ondan okur)
             _model = model; AddChild(model);
@@ -108,8 +108,8 @@ public partial class ScorpionVisual : Node3D
         _tail.AddChild(new MeshKit().Cylinder(0.25f, 0.4f, 1.8f, MeshKit.At(0, 0.9f, 0.6f), q, 8).Sphere(0.45f, MeshKit.At(0, 2.1f, 0.3f), q.Darkened(0.1f), 8, 5)
             .Cylinder(0f, 0.18f, 0.8f, MeshKit.At(new Vector3(0, 2.6f, -0.2f), new Vector3(1.0f, 0, 0)), new Color("6A3A5A"), 6).Instance());
         AddChild(_tail);
-        // canli: Tripo Kuvars Akrebi kod govdesinin kutusuna oturur (kod -Z'ye bakar); catlak isiltisi ust malzemeyle.
-        if (CreatureModels.FitBox("kuvars_akrebi", new Aabb(new Vector3(-2.2f, 0, -3.0f), new Vector3(4.4f, 3.2f, 5.6f)), 180f) is Node3D model)
+        // canli: Tripo Kuvars Akrebi (+Z ileri; Show Atan2(-d.X,-d.Z)+Pi ile +Z'yi oyuncuya cevirir); catlak isiltisi ust malzemeyle.
+        if (CreatureModels.FitBox("kuvars_akrebi", new Aabb(new Vector3(-2.2f, 0, -3.0f), new Vector3(4.4f, 3.2f, 5.6f)), 0f) is Node3D model)
         {
             foreach (var n in GetChildren()) if (n != _shell && n != _tail) ((Node3D)n).Visible = false;
             _shell.Mesh = null; _tail.Visible = false;

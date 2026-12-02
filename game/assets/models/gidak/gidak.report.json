@@ -1,0 +1,202 @@
+{
+  "name": "gidak_rig",
+  "input": "C:\\Users\\uruskan\\AppData\\Local\\Temp\\canli_tmp\\gidak\\gidak_mesh.glb",
+  "height": 0.75,
+  "src_forward": "+z",
+  "weights": "geo",
+  "heat_error": null,
+  "heat_check": {
+    "vertices": 5290,
+    "unweighted": 5290,
+    "region_vertices": 0,
+    "wrong_region": 0,
+    "wrong_ratio": 0.0
+  },
+  "check": {
+    "vertices": 5290,
+    "unweighted": 0,
+    "region_vertices": 3923,
+    "wrong_region": 0,
+    "wrong_ratio": 0.0
+  },
+  "tris": 4850,
+  "bones": {
+    "root": {
+      "head": [
+        0.0,
+        -0.059,
+        0.0
+      ],
+      "tail": [
+        0.0,
+        -0.059,
+        0.09
+      ],
+      "parent": null
+    },
+    "body": {
+      "head": [
+        0.0,
+        -0.059,
+        0.169
+      ],
+      "tail": [
+        0.0,
+        -0.118,
+        0.435
+      ],
+      "parent": "root"
+    },
+    "head": {
+      "head": [
+        0.0,
+        -0.118,
+        0.435
+      ],
+      "tail": [
+        0.0,
+        -0.177,
+        0.645
+      ],
+      "parent": "body"
+    },
+    "comb": {
+      "head": [
+        0.0,
+        -0.209,
+        0.645
+      ],
+      "tail": [
+        0.0,
+        -0.209,
+        0.75
+      ],
+      "parent": "head"
+    },
+    "tail": {
+      "head": [
+        0.0,
+        0.177,
+        0.568
+      ],
+      "tail": [
+        0.0,
+        0.353,
+        0.613
+      ],
+      "parent": "body"
+    },
+    "wing_l": {
+      "head": [
+        0.127,
+        -0.085,
+        0.419
+      ],
+      "tail": [
+        0.198,
+        -0.085,
+        0.336
+      ],
+      "parent": "body"
+    },
+    "thigh_l": {
+      "head": [
+        0.091,
+        -0.058,
+        0.184
+      ],
+      "tail": [
+        0.091,
+        -0.058,
+        0.086
+      ],
+      "parent": "body"
+    },
+    "shin_l": {
+      "head": [
+        0.091,
+        -0.058,
+        0.086
+      ],
+      "tail": [
+        0.091,
+        -0.058,
+        0.035
+      ],
+      "parent": "thigh_l"
+    },
+    "foot_l": {
+      "head": [
+        0.091,
+        -0.058,
+        0.035
+      ],
+      "tail": [
+        0.091,
+        -0.209,
+        0.007
+      ],
+      "parent": "shin_l"
+    },
+    "wing_r": {
+      "head": [
+        -0.128,
+        -0.082,
+        0.41
+      ],
+      "tail": [
+        -0.199,
+        -0.082,
+        0.327
+      ],
+      "parent": "body"
+    },
+    "thigh_r": {
+      "head": [
+        -0.09,
+        -0.063,
+        0.184
+      ],
+      "tail": [
+        -0.09,
+        -0.063,
+        0.086
+      ],
+      "parent": "body"
+    },
+    "shin_r": {
+      "head": [
+        -0.09,
+        -0.063,
+        0.086
+      ],
+      "tail": [
+        -0.09,
+        -0.063,
+        0.035
+      ],
+      "parent": "thigh_r"
+    },
+    "foot_r": {
+      "head": [
+        -0.09,
+        -0.063,
+        0.035
+      ],
+      "tail": [
+        -0.09,
+        -0.229,
+        0.007
+      ],
+      "parent": "shin_r"
+    }
+  },
+  "landmarks": {
+    "body_bottom": 0.139,
+    "head_base": 0.435,
+    "beak_y": -0.353,
+    "W": 0.429,
+    "D": 0.706
+  },
+  "pass": true
+}
