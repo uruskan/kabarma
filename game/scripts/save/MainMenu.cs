@@ -77,13 +77,14 @@ public partial class MainMenu : RustMenu
         Row(Loc.T("menu.newmoon_row", _newMoon.Count == 0 ? Loc.T("menu.newmoon_none") : Loc.T("menu.newmoon_n", _newMoon.Count)), ShowNewMoon);
         _ff ??= _data.Net.FriendlyFire.Enabled; // dost atesi (GDD 22.1): dunya ayari, varsayilan acik
         Row(Loc.T("ff.menu_row", _ff.Value ? Loc.T("ff.on") : Loc.T("ff.off"), (_data.Net.FriendlyFire.Mult * 100).ToString("0", System.Globalization.CultureInfo.InvariantCulture)), () => { _ff = !_ff.Value; ShowNew(); });
+        Row(Loc.T("creative.menu_row", _creative ? Loc.T("ff.on") : Loc.T("ff.off")), () => { _creative = !_creative; ShowNew(); });
         foreach (var s in _store.List())
         {
             var slot = s.Slot;
             if (_confirm == slot)
-                Row(Loc.T("menu.overwrite", SlotLine(s)), () => { _confirm = null; _main.StartGame(null, slot, _preset, _newMoon.ToList(), _ff); });
+                Row(Loc.T("menu.overwrite", SlotLine(s)), () => { _confirm = null; _main.StartGame(null, slot, _preset, _newMoon.ToList(), _ff, _creative); });
             else
-                Row(SlotLine(s), () => { if (s.Exists) { _confirm = slot; ShowNew(); } else _main.StartGame(null, slot, _preset, _newMoon.ToList(), _ff); });
+                Row(SlotLine(s), () => { if (s.Exists) { _confirm = slot; ShowNew(); } else _main.StartGame(null, slot, _preset, _newMoon.ToList(), _ff, _creative); });
         }
     }
 
@@ -104,6 +105,7 @@ public partial class MainMenu : RustMenu
 
     string _preset;
     bool? _ff;
+    bool _creative;
 
     void ShowLoad()
     {

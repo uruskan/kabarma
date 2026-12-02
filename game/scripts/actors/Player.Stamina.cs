@@ -17,6 +17,12 @@ public partial class Player
     bool SprintGate(bool want, float dt)
     {
         var s = Stamina;
+        if (InfStamina)
+        {
+            s?.Refill();
+            _sprinting = want;
+            return want;
+        }
         // Duvara dayanip depar tusuna basmak dayaniklilik yemez: yalniz gercekten kosarken (onceki karenin hizi).
         if (want && s != null && new Godot.Vector2(_prevVel.X, _prevVel.Z).Length() < s.Def.MinSpeed) want = false;
         _sprinting = s == null ? want : s.Tick(dt, want);

@@ -42,7 +42,8 @@ public partial class Director
         firePressed = Input.IsActionJustPressed("fire");
         if (Bot != null && !Bot.UsesInput && !Bot.ExternalInput) { fire = Bot.Fire; firePressed = Bot.FirePressed; Bot.FirePressed = false; }
         if (Input.IsActionJustPressed("controls_panel")) ToggleControlsPanel();
-        if (ControlsPanel != null && ControlsPanel.Visible) { fire = false; firePressed = false; return; }
+        if (ControlsPanel != null && ControlsPanel.Visible) { fire = false; firePressed = false; Player.UiCapture = true; return; }
+        if (CreativePanel != null && CreativePanel.IsOpen) { fire = false; firePressed = false; Player.UiCapture = true; return; }
         PadLook();
         if (Hud.CraftTyping) { fire = false; firePressed = false; _menuWasOpen = true; return; } // Uretim arama kutusu: tuslar yaziya gider
         if (Hud.MenuOpen)

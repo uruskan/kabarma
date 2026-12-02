@@ -79,6 +79,7 @@ public partial class SteamService : Node
 
     void SeedFromBook()
     {
+        if (_d.State.Settings.Creative) return;
         bool any = false;
         foreach (var id in _d.State.Achievements.Unlocked) any |= _ledger.Record(id, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
         if (any) WriteLedger();
@@ -86,6 +87,7 @@ public partial class SteamService : Node
 
     void OnUnlocked(Achievement a)
     {
+        if (_d.State.Settings.Creative) return;
         if (_ledger.Record(a.Id, DateTimeOffset.UtcNow.ToUnixTimeSeconds())) WriteLedger(); // yerel kayit: Steam olsun olmasin
         _syncT = 0;
         GD.Print($"STEAM ledger {a.Id} steam={(_steam ? "acik" : "kapali")}");
@@ -128,7 +130,7 @@ public partial class SteamService : Node
 
     void SyncAchievements()
     {
-        if (!_statsReady) return;
+        if (!_statsReady || _d.State.Settings.Creative) return;
         try
         {
             foreach (var id in _ledger.Pending().ToList())

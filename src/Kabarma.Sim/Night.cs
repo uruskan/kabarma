@@ -354,6 +354,9 @@ public sealed partial class KabarmaNight
         return card;
     }
 
+    /// <summary>Yaratici kip: aninda bir kart teklifi acar.</summary>
+    public CardOffer? CreativeOpenOffer() => Phase == NightPhase.Dawn ? null : Hand.Open();
+
     /// <summary>Teklif disindan bir karti bir rutbe verir (uye tipinin baslangic karti, sinamalar). Safaktan sonra islemez.</summary>
     public CardDef? Grant(string id) => Phase == NightPhase.Dawn ? null : Hand.Grant(id);
 

@@ -17,8 +17,16 @@ public class SaveContractTests
     /// </summary>
     static readonly HashSet<string> Transient = new()
     {
-        nameof(GameState.Data),       // veri dosyalari, kayit degil
-        nameof(GameState.LastReport), // son gecenin raporu: ekranda bir kez gosterilir, safaktan sonra yeniden kurulur
+        nameof(GameState.Data),              // veri dosyalari, kayit degil
+        nameof(GameState.LastReport),        // son gecenin raporu: ekranda bir kez gosterilir, safaktan sonra yeniden kurulur
+        nameof(GameState.CreativeGod),       // Yaratici kip oturum anahtari (dunya ayari Settings.Creative kayitli)
+        nameof(GameState.CreativeInfStamina),// Yaratici kip oturum anahtari
+        nameof(GameState.CreativeFly),       // Yaratici kip oturum anahtari
+        nameof(GameState.CreativeFreeBuild), // Yaratici kip oturum anahtari
+        nameof(GameState.GodModeActive),     // Settings.Creative && CreativeGod turevi
+        nameof(GameState.InfStaminaActive),  // Settings.Creative && CreativeInfStamina turevi
+        nameof(GameState.FlyModeActive),     // Settings.Creative && CreativeFly turevi
+        nameof(GameState.FreeBuildActive),   // Settings.Creative && CreativeFreeBuild turevi
     };
 
     static GameState NewState() => new(TestData.Load());

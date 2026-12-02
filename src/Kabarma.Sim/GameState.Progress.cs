@@ -18,7 +18,7 @@ public sealed partial class GameState
     void InitProgress()
     {
         Mastery = new Mastery(Data.Mastery);
-        Achievements = new AchievementBook(Data.Achievements, Orders);
+        Achievements = new AchievementBook(Data.Achievements, Orders) { SuppressUnlock = () => Settings.Creative };
         MasteryRng = new Rng(Seed * 17 + 5);
         Farm.Planted += _ => Mastery.Earn("plant");
         Farm.Harvested += p =>

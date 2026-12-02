@@ -43,7 +43,7 @@ public partial class PauseMenu : RustMenu
         if (Visible && (pause || e.IsActionPressed("ui_cancel"))) { Close(); GetViewport().SetInputAsHandled(); return; }
         if (!pause) return; // kolun B'si (ui_cancel) menu acmaz; Esc ve Start (pause_menu) acar
         var h = _d.Hud;
-        if (h == null || h.MenuOpen || h.WheelOpen || h.ReportOpen || h.CraftTyping || (_d.ControlsPanel?.Visible ?? false)) return;
+        if (h == null || h.MenuOpen || h.WheelOpen || h.ReportOpen || h.CraftTyping || (_d.ControlsPanel?.Visible ?? false) || (_d.CreativePanel?.IsOpen ?? false)) return;
         OpenMenu();
         GetViewport().SetInputAsHandled();
     }

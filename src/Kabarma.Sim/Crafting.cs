@@ -84,12 +84,16 @@ public sealed partial class StationQueue
     /// Malzemeyi ve yakiti hemen alir ve siraya ekler (oyuncu istasyondan uzaklassa da uretim surer). Ayni tarif sondaysa
     /// ona eklenir (Rust: ayni satir buyur); yoksa yeni is.
     /// </summary>
-    public bool Enqueue(RecipeDef r, IItemStore inv)
+    public bool Enqueue(RecipeDef r, IItemStore inv, bool free = false)
     {
-        if (r.Station != Station || !CanMake(r, inv) || Full(r)) return false;
-        var fuel = FuelFor(r, inv); // yakit, girdiler alinmadan secilir (FuelFor girdiyi zaten ayirir)
-        foreach (var kv in r.In) inv.Remove(kv.Key, kv.Value);
-        if (fuel != null && Def != null) inv.Remove(fuel, Def.FuelPerJob);
+        if (r.Station != Station || (!free && !CanMake(r, inv)) || Full(r)) return false;
+        string? fuel = null;
+        if (!free)
+        {
+            fuel = FuelFor(r, inv); // yakit, girdiler alinmadan secilir (FuelFor girdiyi zaten ayirir)
+            foreach (var kv in r.In) inv.Remove(kv.Key, kv.Value);
+            if (fuel != null && Def != null) inv.Remove(fuel, Def.FuelPerJob);
+        }
         var tail = _jobs.Count > 0 && _jobs[^1].Recipe.Id == r.Id ? _jobs[^1] : null;
         if (tail == null) { tail = new Job { Recipe = r }; _jobs.Add(tail); }
         tail.Left++;
