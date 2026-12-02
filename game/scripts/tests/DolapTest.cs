@@ -189,7 +189,7 @@ public partial class DolapTest : Node
         Wear("jest_alkis");
         _d.PlayGesture();
         await Seconds(0.2f);
-        Check(P.CurrentClip == "cheer", $"jest klibi oynamiyor ({P.CurrentClip})");
+        Check(P.CurrentClip == "jest_alkis", $"jest klibi oynamiyor ({P.CurrentClip})");
 
         // ---- 4) menu ----
         _d.OpenWardrobe();

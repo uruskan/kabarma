@@ -768,7 +768,7 @@
       "inGame": true,
       "usedBy": "Player.cs",
       "status": "yer_tutucu",
-      "statusNote": "ölçüt 1–8 bu dalda ölçülmedi (oyuncu akışı); 15 klibin 8'i boş (PROGRESS 17 Kasım)",
+      "statusNote": "55 canli klip (15 mevcut + 40 Tripo Grup 5 animasyon/jest, 0 yer tutucu); dokular disari cikarildi; olcut 6-8 sahibin onayini bekliyor",
       "ownerApproved": false,
       "source": {"pool": "genex", "service": "Genex karakter (Meshy), 6 klip", "credits": 64, "retries": 0, "taskId": "", "date": "2026-11-17"},
       "license": "Genex çıktısı (Genex belgesi: dosyalar yayınlanabilir); plan kaydı pipeline/licenses.md'de yok, doğrulanmadı",

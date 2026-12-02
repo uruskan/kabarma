@@ -80,9 +80,23 @@ public class PlayerAnimsTests
     [Fact]
     public void Backward_placeholder_plays_forward_clip_in_reverse()
     {
-        Assert.Equal(("walk", -1f), Anims.Resolve("walk_b"));
-        Assert.Equal(("run", 1f), Anims.Resolve("run_l"));
+        // Yer tutucu mekanizmasini sentetik veriyle dogrula; gercek veride tum Grup 5 klipleri artik teslim edilmistir.
+        var synthetic = new PlayerAnimsFile
+        {
+            Clips =
+            {
+                new PlayerClipDef { Id = "walk", Source = "library", Action = "walk" },
+                new PlayerClipDef { Id = "walk_b", Source = "locomotion", Placeholder = true, Fallback = "walk", FallbackSpeed = -1f, Request = "test" },
+                new PlayerClipDef { Id = "run", Source = "library", Action = "run" },
+                new PlayerClipDef { Id = "run_l", Source = "locomotion", Placeholder = true, Fallback = "run", Request = "test" },
+            }
+        };
+        Assert.Equal(("walk", -1f), synthetic.Resolve("walk_b"));
+        Assert.Equal(("run", 1f), synthetic.Resolve("run_l"));
+        Assert.Equal(("walk_b", 1f), Anims.Resolve("walk_b"));
+        Assert.Equal(("run_l", 1f), Anims.Resolve("run_l"));
         Assert.Equal(("idle", 1f), Anims.Resolve("idle"));
         Assert.Equal(("nope", 1f), Anims.Resolve("nope"));
+        Assert.Empty(Anims.Clips.Where(c => c.Placeholder));
     }
 }
