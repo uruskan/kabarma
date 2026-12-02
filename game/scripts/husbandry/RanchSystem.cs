@@ -323,7 +323,7 @@ public partial class RanchSystem : Node
                     act = can ? () => Bind(gg) : () => _d.Hud.Hint(label, 1.5f);
                 }
                 else if (s.Tame == "egg") { label = Loc.T("ranch.hatches", s.Name); act = () => _d.Hud.Hint(label, 1.5f); }
-                else if (bag.Count(s.Food) > 0) { label = Loc.T("ranch.give_food", s.Name, ItemNames.Of(s.Food), (a.Trust * 100).ToString("0", System.Globalization.CultureInfo.InvariantCulture)); act = () => Feed(gg); }
+                else if (Genetics.PickFoodItem(_d.Data, bag, s.Food) is string give) { label = Loc.T("ranch.give_food", s.Name, ItemNames.Of(give), (a.Trust * 100).ToString("0", System.Globalization.CultureInfo.InvariantCulture)); act = () => Feed(gg); }
                 else { label = Loc.T("ranch.likes_food", s.Name, ItemNames.Of(s.Food)); act = () => _d.Hud.Hint(label, 1.5f); }
             }
             else if (a.Pending.Count > 0) { label = Loc.T("ranch.collect_pending", s.Name, string.Join(", ", a.Pending.Select(x => $"{x.Count} {ItemNames.Of(x.Item)}"))); act = () => Collect(gg); }
@@ -367,13 +367,14 @@ public partial class RanchSystem : Node
     void Feed(HusbandryAgent ag)
     {
         var s = ag.Species;
-        if (!_d.State.Backpack.Remove(s.Food, 1)) return;
-        bool tamed = Ranch.Rules.Feed(ag.Animal, s.Food);
+        var give = Genetics.PickFoodItem(_d.Data, _d.State.Backpack, s.Food);
+        if (give == null || !_d.State.Backpack.Remove(give, 1)) return;
+        bool tamed = Ranch.Rules.Feed(ag.Animal, give);
         var at = ag.Host.GlobalPosition + Vector3.Up * (s.Size + 0.4f);
         Fx.Burst(at, Palette.Accent, 6, 1.5f, 0.1f, 0.8f, true, -2f);
         Fx.Text3D(at, tamed ? Loc.T("ranch.watching_you") : "♥", Palette.Accent, 72, 1.2f, 1.2f);
         Sfx.Play("pickup", ag.Host.GlobalPosition, -6f);
-        GD.Print($"RANCH fed {s.Id} trust={ag.Animal.Trust:0.00} tame={ag.Animal.Tame}");
+        GD.Print($"RANCH fed {s.Id} ({give}) trust={ag.Animal.Trust:0.00} tame={ag.Animal.Tame}");
         if (tamed) Events.RaiseAnimalTamed(s.Id);
     }
 
@@ -386,13 +387,15 @@ public partial class RanchSystem : Node
 
     void Collect(HusbandryAgent ag)
     {
-        var items = ag.Animal.Pending.Select(x => (x.Item, x.Count)).ToList();
+        var before = ag.Animal.Pending.GroupBy(x => x.Item).ToDictionary(g => g.Key, g => g.Sum(x => x.Count));
         int n = HusbandryRules.Collect(ag.Animal, _d.State.Backpack);
         if (n <= 0) { _d.Hud.Hint(Loc.T("ranch.bag_full"), 1f); return; }
+        var after = ag.Animal.Pending.GroupBy(x => x.Item).ToDictionary(g => g.Key, g => g.Sum(x => x.Count));
+        var got = before.Select(kv => (Item: kv.Key, Count: kv.Value - after.GetValueOrDefault(kv.Key))).Where(x => x.Count > 0).ToList();
         Fx.FlyTo(ag.Host.GlobalPosition + Vector3.Up * 0.6f, () => _d.Player.BackpackPoint.GlobalPosition, Palette.OffWhite, 0.12f);
         Sfx.Play("pickup", ag.Host.GlobalPosition, -2f);
-        foreach (var (item, count) in items) { Events.RaiseGathered(item, count); Events.RaiseAnimalCollected(item, count); }
-        GD.Print($"RANCH collected {ag.Species.Id} {string.Join(",", items.Select(i => i.Item + "x" + i.Count))}");
+        foreach (var (item, count) in got) { Events.RaiseGathered(item, count); Events.RaiseAnimalCollected(item, count); }
+        GD.Print($"RANCH collected {ag.Species.Id} {string.Join(",", got.Select(i => i.Item + "x" + i.Count))}");
     }
 
     void Pet(HusbandryAgent ag)

@@ -461,6 +461,70 @@ public class HusbandryTests
     }
 
     [Fact]
+    public void Alaca_crops_work_as_feeder_and_taming_fallback_after_normal_food()
+    {
+        var (s, r) = Fresh(31);
+        var d = s.Data;
+        var bag = s.Backpack;
+        var f = r.AddFeeder(1, 1);
+        f.Food = "turnip";
+
+        // Yalniz Alaca salgam varken en ucuzu (benekli) secilir; Yemlik temel yem kimligini ("turnip") korur.
+        bag.Add("turnip_aurora", 2);
+        bag.Add("turnip_benekli", 3);
+        Assert.Equal("turnip_benekli", Genetics.PickFoodItem(d, bag, "turnip"));
+        Assert.Equal(3, HusbandryRules.FillWithAlacaFallback(f, bag, "turnip", d));
+        Assert.Equal("turnip", f.Food);
+        Assert.Equal(3, f.Amount);
+        Assert.Equal(0, bag.Count("turnip_benekli"));
+        Assert.Equal(2, bag.Count("turnip_aurora")); // nadir olana dokunulmadi
+
+        // Normal salgam varsa once normal harcanir, Aurora korunur.
+        bag.Add("turnip", 4);
+        Assert.Equal("turnip", Genetics.PickFoodItem(d, bag, "turnip"));
+        Assert.Equal(4, HusbandryRules.FillWithAlacaFallback(f, bag, "turnip", d));
+        Assert.Equal(7, f.Amount);
+        Assert.Equal(0, bag.Count("turnip"));
+        Assert.Equal(2, bag.Count("turnip_aurora"));
+
+        // Evcillestirmede de Alaca salgam Pofuduk'un guvenini doldurur.
+        var pof = r.Wild("pofuduk", 2, 2);
+        Assert.True(r.Rules.Wants(pof, "turnip_benekli"));
+        Assert.True(r.Rules.Wants(pof, "turnip_aurora"));
+        Assert.False(r.Rules.Wants(pof, "wheat_benekli"));
+        Assert.False(r.Rules.Feed(pof, "turnip_benekli"));
+        Assert.False(r.Rules.Feed(pof, "turnip_altin"));
+        Assert.True(r.Rules.Feed(pof, "turnip_aurora"));
+        Assert.True(pof.Tame);
+    }
+
+    [Fact]
+    public void Pofuduk_pending_products_accumulate_past_three_without_stalling()
+    {
+        var (s, r) = Fresh(41);
+        var pen = Square(0, 0, 6);
+        var a = TameIn(r, "pofuduk", pen, 3, 3);
+        var f = r.AddFeeder(1, 1);
+        f.Food = "turnip";
+        f.Amount = f.Capacity; // dolu Yemlik
+
+        // Toplamadan uzun sure calistir: sut (150sn x1) ve yun (420sn x2) 3'te takilmadan birikir.
+        for (int i = 0; i < 60; i++)
+        {
+            f.Amount = f.Capacity;
+            r.Tick(60f, new[] { pen }, _ => true);
+        }
+        int sut = a.Pending.Where(x => x.Item == "sut").Sum(x => x.Count);
+        int yun = a.Pending.Where(x => x.Item == "yun").Sum(x => x.Count);
+        Assert.True(sut > 10, $"sut={sut}");
+        Assert.True(yun > 10, $"yun={yun}");
+        Assert.True(a.Pending.Sum(x => x.Count) > 20);
+        int got = HusbandryRules.Collect(a, s.Backpack);
+        Assert.Equal(sut + yun, got);
+        Assert.Empty(a.Pending);
+    }
+
+    [Fact]
     public void Hundred_day_pen_is_deterministic_for_a_seed()
     {
         Assert.Equal(HundredDays(77).sig, HundredDays(77).sig);
