@@ -227,7 +227,8 @@ public partial class Zipzip : Node3D
             eating = true;
             _eatT += dt * slow * EatMult; // EatMult: Tuzuk Ac Suru (Zipzip.Kabaran.cs)
             if (_rig == null) _body.Rotation = new Vector3(Mathf.Sin(_eatT * 18f) * 0.25f, _body.Rotation.Y, 0);
-            if (_eatT >= Def.EatSeconds)
+            float eatNeed = Def.EatSeconds > 0f ? Def.EatSeconds : 2.5f;
+            if (_eatT >= eatNeed)
             {
                 _dir.State.Farm.Eat(_target.Plot.X, _target.Plot.Y);
                 _target.Claimed = false;

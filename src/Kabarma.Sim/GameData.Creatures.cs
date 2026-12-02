@@ -13,7 +13,7 @@ public sealed class CreatureDef
     public float Speed { get; set; }
     public float SwollenScale { get; set; }
     public float WeakPointMult { get; set; } = 1f;
-    public float EatSeconds { get; set; }
+    public float EatSeconds { get; set; } = 2.5f;
     public float KickInterval { get; set; }
     public float KickRange { get; set; }
     public float SwollenSpeedMult { get; set; } = 1f;

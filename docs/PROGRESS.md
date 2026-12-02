@@ -7,6 +7,25 @@
 
 Sahibin kararı 24 (18 Kasım 2026): ana oturum M2'den M7'ye sormadan ilerler; akışlar CLAUDE.md "M2 akışları" tablosunda. Sıra URETIM §6: M2 çekirdek sandbox → M3 Kabarma ve savaş → M4 dünya ve içerik → M5 çok oyunculu → M6 cila → M7 çıkış.
 
+### Durum (2 Aralık 2026): %100 varlıklar + P0 cila + 46/46 tam regresyon + taze Windows Release dışa aktarma
+
+- **Varlıklar (oyuna bağlandı ve teknik olarak doğrulandı; ölçüt 6–8 👤 sahibin onayını bekliyor):**
+  - `ses`: ✅ **2.567 / 2.567 MP3** oyunda (`--test=audio`: 60/60 ses, 180 sürüm, 548/548 tam, 36/36 müzik, 84/84 Suna seslendirmesi).
+  - `canli`: ✅ tüm yaratıklar (`24/24` tür, `192` klip), Atalar, Azmanlar, Oyuk koruyucuları, 5 Holding birimi (canlı `idle`/`walk`/`run`), 36 dokuda siyah UV-gutter temizliği, oyuncu modeli (`player.glb` 6,61 MB, düzeltilmiş sırt çantası + parmak kavrama + koşu/depar).
+  - `nesne`: ✅ **281 / 281 (%100; 282 GLB, toplam 71,60 MB)** oyunda — 0 bozuk GLB, 0 > 3,5 MB, 0 gömülü doku, 0 eksik harici doku URI'si, 0 > 1K doku; `game/data/assets.json` 383 benzersiz kayıt; `ekin_chili`/`ekin_pumpkin`/`kask_takke`/`turba`/`kanyon_agac` görsel temizlikleri tamamlandı.
+- **Oynanış & P0 Playtest cilası (verifier Batch 6–8 + 3B yer eşyası):**
+  - ✅ **Creative Mod (`F9` / Menü):** serbest yapı, eşya/araç/canlı çağırma, hızlı saat/hava (`--test=creative` 32/32).
+  - ✅ **UI/UX & 3B yer eşyası:** gerçek indeksli Kemer (`0..7`) + Çanta (`0..19`), sürükle-bırak ve `Shift+tık` aktarımı, yere eşya atma (`DroppedItemNode` 8/8 gerçek 3B `esya_*.glb` modeli + Save/Net senkronu), `R`/`Shift+R`/`Alt+R` akıcı döndürme, canlı `KUŞAM` paneli, 10 dilde geliştirici/kilometre taşı metin temizliği (`uiux` 25/25, `dil` 30/30, `arayuz` 36/36).
+  - ✅ **4'lü görsel stil + FPS kıyaslaması (`--test=style_ab`, `progress/polish/style_ab/compare_4way.png`):** varsayılan görsel tarza dokunulmadı; RTX 2070 SUPER 1600×900 VSync kapalı 120 kare ort.: (1) Mevcut PBR `112,0 FPS` / `8,93 ms`, (2) Yumuşak Stilize Ramp + Depth Outline `118,4 FPS` / `8,44 ms` (`-0,49 ms`), (3) Hafif Painterly Kuwahara r=2 + Depth Outline `106,8 FPS` / `9,36 ms` (`+0,43 ms`), (4) Hafif Doku Yumuşatma (post-process yok) `109,2 FPS` / `9,16 ms` (`+0,23 ms`). 👤 Stil seçimi sahibin onayını bekliyor.
+  - ✅ **Kabaran ekin yeme düzeltmesi (`#128`):** `CreatureDef.EatSeconds` varsayılanı `2.5f` yapıldı (`Zipzip.cs` koruma + Sim testi) — `zipzip` dışındaki 20+ Kabaran türünün tarlayı anında silmesi giderildi.
+- **Tam regresyon (`tools/test.ps1 -BotTimeout 900` + `dil, creative, uiux`):** ✅ **46 / 46 PASS** (`build` 0w/0e, `sim` 938/938, `bench` 1000 gün `3,475 sn`, `bot`, `hayvan`, `savashayvan`, `buildtest` 95/95, `audio`, `world` `12,6 sn`, `explore`, `oyuk`, `server`, `steamsvc`, `nesne` 171/171, `ata4` 86/86, `boss`, `savas`, `camera` 73/73, `grip` 67/67, `vfx` 94/94, `dolap` 57/57, `arayuz` 36/36, `save` diff=0, `menu`, `tarim`, `creatures` 24/192, `latency`, `ekonomi` 109/109, `borsa` 25/25, `holding` 51/51, `kale` 50/50, `tasima` 39/39, `zincir`, `kabarma`, `kartlar`, `gece` 2545/2545, `ilerleme`, `savunma`, `vehicles` 34/34, `coop` 4p `1,009 mm`, `cip`, `input_kbm`, `input_pad`, `dil` 30/30, `creative` 32/32, `uiux` 25/25).
+- **Taze Windows Release dışa aktarma (`F:\KabarmaExport\Kabarma.exe`):**
+  - ✅ `Kabarma.exe` (`104,31 MB`) + `Kabarma.pck` (`1.727,25 MB`, PCK v4, `11.679` giriş: `67/67` `data/*.json`, `28/28` `locale/*.loc`, `5/5` `sockets.json`, `1/1` `nesne.json`, `282/282` `nesne` GLB, `2.567/2.567` MP3; toplam ~`1.916 MB`).
+  - ✅ Dışa aktarılan `.exe` üzerinde **9/9 duman testi PASS**: `menu`, `world` (`12,39 sn` ≤ 15 sn), `audio`, `nesne` (`171/171`), `creatures` (`24/192`), `build` (`95/95`), `dil` (`30/30`), `creative` (`32/32`), `uiux` (`25/25`).
+- **Açık / bekleyen:**
+  - ⚠️ `anamayazincir` (sıfır-hile Bölüm 1–6 tam zincir botu): `anamaya` akışında sürüyor (Bölüm 1–2 geçti, Bölüm 3+ koşuyor).
+  - 👤 **Sahibin onayını bekliyor:** 30 dk oynama (Creative Mod + normal oyun), kontrol/vuruş hissi, ses/müzik/Suna dinleme turu, varlık ölçüt 6–8, 4'lü görsel stil seçimi, RTX 2070S 1080p yüksek ≥ 90 FPS doğrulaması, `git push` ve M7 mağaza/yayın işleri.
+
 ### Durum (1 Aralık 2026): yeniden başlama
 
 - **Kararlar:** CLAUDE.md "1 Aralık 2026 kararları" (sahibin kararı 26): Tripossible programıyla Tripo'nun üretebildiği her varlık üretilir; ElevenLabs serbest; kodlama akışları Opus medium, ayak işi Sonnet.

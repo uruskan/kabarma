@@ -139,12 +139,16 @@ public partial class GeceHudTest : Node
                 Then(() => Check(d.Hud.InventoryOpen && d.Hud.InventoryPage == 0, "Tab envanteri acmadi"));
                 Then(() => Check(d.Hud.InventorySelected == 0, "secim ilk yuvada baslamali"));
                 Tap(global::Godot.Key.Right);
-                Then(() => Check(d.Hud.InventorySelected == 1, "sag ok secimi ilerletmedi"));
+                Then(() =>
+                {
+                    Check(d.Hud.InventorySelected == 1, "sag ok secimi ilerletmedi");
+                    _pickedId = s.Backpack.SlotAt(1)?.id;
+                });
                 Tap(global::Godot.Key.Key8);
                 Then(() =>
                 {
-                    var id = s.Backpack.Contents.Count > 1 ? s.Backpack.Contents[1].id : null;
-                    Check(id != null && s.Belt.At(7) == id, $"8 tusu secileni 8. kemer yuvasina koymadi ({id} / {s.Belt.At(7)})");
+                    Check(_pickedId != null && s.Belt.At(7) == _pickedId && s.Backpack.SlotAt(1) == null,
+                        $"8 tusu secileni 8. kemer yuvasina koymadi ({_pickedId} / {s.Belt.At(7)})");
                 });
                 Tap(global::Godot.Key.Q);
                 Then(() => Check(d.Hud.InventoryPage == 1, "Q Defter sayfasina gecmedi"));
@@ -251,11 +255,17 @@ public partial class GeceHudTest : Node
                 Then(() =>
                 {
                     Check(d.Hud.InventoryOpen, "envanter acilmadi");
-                    var c = s.Backpack.Contents;
-                    Check(c.Count > 0, "canta bos: surukle-birak sinanamaz");
-                    _dragIdx = Math.Max(0, Enumerable.Range(0, c.Count).FirstOrDefault(i => !s.Belt.Contains(c[i].id), 0));
-                    _dragId = c[_dragIdx].id;
-                    Mouse(MouseButton.Left, true, d.Hud.BagSlotRect(_dragIdx).GetCenter());
+                    _dragIdx = -1; _dragId = null;
+                    for (int i = 0; i < s.Backpack.Slots; i++)
+                    {
+                        var st = s.Backpack.SlotAt(i);
+                        if (st is { } it && !s.Belt.Contains(it.id)) { _dragIdx = i; _dragId = it.id; break; }
+                    }
+                    if (_dragIdx < 0)
+                        for (int i = 0; i < s.Backpack.Slots; i++)
+                            if (s.Backpack.SlotAt(i) is { } it) { _dragIdx = i; _dragId = it.id; break; }
+                    Check(_dragIdx >= 0 && _dragId != null, "canta bos: surukle-birak sinanamaz");
+                    if (_dragIdx >= 0) Mouse(MouseButton.Left, true, d.Hud.BagSlotRect(_dragIdx).GetCenter());
                 });
                 Then(() => MouseMove(d.Hud.BeltSlotRect(5).GetCenter()));
                 Then(() => Mouse(MouseButton.Left, false, d.Hud.BeltSlotRect(5).GetCenter()));
@@ -291,6 +301,7 @@ public partial class GeceHudTest : Node
     bool _sawOz;
     int _dragIdx;
     string _dragId;
+    string _pickedId;
 
     static void Mouse(MouseButton b, bool pressed, Vector2 at, bool shift = false) =>
         Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = b, Pressed = pressed, Position = at, GlobalPosition = at, ShiftPressed = shift });

@@ -21,4 +21,13 @@ public class DataTests
             Assert.NotNull(night.Grant(c.Id));
         }
     }
+
+    [Fact]
+    public void All_creatures_have_positive_eat_seconds()
+    {
+        var d = Data();
+        Assert.NotEmpty(d.Creatures.Creatures);
+        foreach (var c in d.Creatures.Creatures)
+            Assert.True(c.EatSeconds > 0f, $"{c.Id} EatSeconds > 0 olmali (0 olursa ekini aninda siler)");
+    }
 }

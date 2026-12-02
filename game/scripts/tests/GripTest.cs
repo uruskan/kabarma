@@ -153,6 +153,8 @@ public partial class GripTest : Node
         var pts = new List<Vector3>();
         foreach (var mi in capa.FindChildren("*", "MeshInstance3D", true, false).OfType<MeshInstance3D>())
         {
+            // Namlu ucuna sonradan takilan baslik modeli (Capa.HeadModel.cs: baslik_*.glb) Capa'nin kendi govdesi degildir.
+            if (P.Muzzle != null && P.Muzzle.IsAncestorOf(mi)) continue;
             var t = inv * mi.GlobalTransform;
             for (int s = 0; s < mi.Mesh.GetSurfaceCount(); s++)
                 foreach (var v in (Vector3[])mi.Mesh.SurfaceGetArrays(s)[(int)Mesh.ArrayType.Vertex]) pts.Add(t * v);
