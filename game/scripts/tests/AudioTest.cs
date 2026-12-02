@@ -55,8 +55,15 @@ public partial class AudioTest : Node
         foreach (var old in new[] { "beam_loop", "pickup", "place", "till", "water", "swell", "pop", "nailgun", "hit", "levelup", "siren", "rocket" })
             Check(Sfx.Find(old) != null, $"eski ad '{old}' cozulmuyor");
         Sfx.Play("yok_boyle_ses"); // cokmemeli
-        // Tam liste (ses.json): dosyasi olan da olmayan da cokmeden calar; efekt kopru sesi bilinmeyen kimlikte sessiz.
-        foreach (var s in a.Full) { Sfx.Play(s.Id, Vector3.Zero); Sfx.PlayIf(s.Id); }
+        // Tam liste (ses.json): 548 sesin tamaminda en az bir yuklenebilir dosya olmali ve cokmeden calmali.
+        int fullPlayable = 0;
+        foreach (var s in a.Full)
+        {
+            if (Sfx.Variants(s).Count > 0) fullPlayable++;
+            else Check(false, $"ses.json full dosyasi eksik: {s.Id}");
+            Sfx.Play(s.Id, Vector3.Zero);
+            Sfx.PlayIf(s.Id);
+        }
         Sfx.FromVfx("tower_civi_shot", Vector3.Zero);
         Sfx.FromVfx("yok_boyle_efekt", Vector3.Zero);
         Sfx.Beam(true); Sfx.Beam(false);
@@ -150,7 +157,7 @@ public partial class AudioTest : Node
         Check(Mathf.Abs(Sfx.DuckLevel) < 0.1f, "kisma geri gelmedi");
 
         string ok = _fails.Count == 0 ? "ok" : "fail";
-        GD.Print($"AUDIO RESULT {ok} sounds={a.Sounds.Count} playable={playable} variant_files={files} buses={a.Buses.Count} layers_loaded={m.LayersLoaded}/{a.Music.Kabarma.Layers.Count} day_music={(m.DayLoaded ? "yes" : "no")} voices={voiceOk}/{voiceTotal}"
+        GD.Print($"AUDIO RESULT {ok} sounds={a.Sounds.Count} playable={playable} variant_files={files} full={fullPlayable}/{a.Full.Count} buses={a.Buses.Count} layers_loaded={m.LayersLoaded}/{a.Music.Kabarma.Layers.Count} day_music={(m.DayLoaded ? "yes" : "no")} voices={voiceOk}/{voiceTotal}"
                  + (_fails.Count > 0 ? " :: " + string.Join("; ", _fails) : ""));
         // Calan sesler durmadan cikilirsa Godot cikista AudioStreamPlayback sizintisi yazar (Sfx.StopAll).
         Sfx.StopAll(GetTree().Root);

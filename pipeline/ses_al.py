@@ -214,8 +214,11 @@ def ingest_kabarma_set(jid, stem, files, dest, data, ses, results):
             slot = next((k for k, words in STEM_ROLES if any(w in low for w in words)), "3")
             buckets[slot].append(sf)
         if all(buckets.values()):
+            import numpy as np
             counts = {sf: qc.native(sf)[1] for v in buckets.values() for sf in v}
             min_n = min(counts.values())
+            sr = int(qc.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=sample_rate", "-of", "csv=p=0", str(buckets["1"][0])]).stdout.strip() or "44100")
+            raw_layers = []
             for i, k in enumerate(("1", "2", "3")):
                 cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
                 for sf in buckets[k]:
@@ -223,8 +226,50 @@ def ingest_kabarma_set(jid, stem, files, dest, data, ses, results):
                 cut = "".join(f"[{j}:a]atrim=end_sample={min_n},asetpts=PTS-STARTPTS[s{j}];" for j in range(len(buckets[k])))
                 tail = (f"{''.join(f'[s{j}]' for j in range(len(buckets[k])))}amix=inputs={len(buckets[k])}:normalize=0:duration=first[o]"
                         if len(buckets[k]) > 1 else "[s0]anull[o]")
-                cmd += ["-filter_complex", cut + tail, "-map", "[o]", "-c:a", "libmp3lame", "-q:a", "2", str(outs[i])]
-                subprocess.run(cmd, check=True)
+                cmd += ["-filter_complex", cut + tail, "-map", "[o]", "-ac", "2", "-ar", str(sr), "-f", "f32le", "-"]
+                buf = subprocess.run(cmd, capture_output=True, check=True).stdout
+                raw_layers.append(np.frombuffer(buf, dtype="<f4").reshape(-1, 2).astype(np.float64))
+            n_common = min(x.shape[0] for x in raw_layers)
+            raw_layers = [x[:n_common] for x in raw_layers]
+            total_st = raw_layers[0] + raw_layers[1] + raw_layers[2]
+            # Ortak bas/son sessizligi kirp (tum katmanlarda birebir ayni ornek araligi)
+            thr = 10.0 ** (qc.LIMITS["silence_dbfs"] / 20.0)
+            active = np.where(np.max(np.abs(total_st), axis=1) > thr)[0]
+            if active.size > 0:
+                s0 = max(0, int(active[0]) - int(0.01 * sr)) if active[0] > int(0.05 * sr) else 0
+                e0 = min(n_common, int(active[-1]) + 1 + int(0.02 * sr)) if (n_common - 1 - active[-1]) > int(0.15 * sr) else n_common
+                if e0 - s0 >= int(60.0 * sr):
+                    raw_layers = [x[s0:e0] for x in raw_layers]
+                    total_st = total_st[s0:e0]
+            # Yalniz toplamin dikisi bozuksa 3 katmana ortak esit-guclu capraz gecis uygula (en temiz c'yi sec)
+            def _sum_seam_ok(tot):
+                mono = np.clip(0.5 * (tot[:, 0] + tot[:, 1]), -1.0, 1.0)
+                step_d = max(1, round(sr / qc.PCM_RATE))
+                arr16 = qc.array.array("h", (mono[::step_d] * 32767.0).astype("<i2").tolist())
+                sm = qc.seam(arr16, sr // step_d)
+                lim = max(qc.LIMITS["seam_level_db"], sm.get("seam_ref_db") or 0.0)
+                return ((sm["seam_level_db"] is None or sm["seam_level_db"] <= lim)
+                        and (sm["seam_jump"] is None or sm["seam_jump"] <= qc.LIMITS["seam_jump"]))
+
+            if not _sum_seam_ok(total_st):
+                for xf_s in (0.5, 0.35, 0.75, 0.25):
+                    c = min(int(xf_s * sr), total_st.shape[0] // 5)
+                    if c < int(0.02 * sr):
+                        continue
+                    t_ang = np.linspace(0.0, 0.5 * math.pi, c, dtype=np.float64)[:, None]
+                    fi, fo = np.sin(t_ang), np.cos(t_ang)
+                    cand = [np.concatenate([x[-c:] * fo + x[:c] * fi, x[c:-c]], axis=0) for x in raw_layers]
+                    cand_tot = cand[0] + cand[1] + cand[2]
+                    if _sum_seam_ok(cand_tot) or xf_s == 0.25:
+                        raw_layers, total_st = cand, cand_tot
+                        break
+            peak = max(float(np.max(np.abs(x))) for x in raw_layers + [total_st])
+            scale = min(1.0, (10.0 ** (-2.0 / 20.0)) / max(peak, 1e-9))
+            for arr, out in zip(raw_layers, outs):
+                out.parent.mkdir(parents=True, exist_ok=True)
+                pcm32 = np.clip(arr * scale, -1.0, 1.0).astype("<f4").tobytes()
+                subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "2", "-i", "pipe:0",
+                                "-c:a", "libmp3lame", "-q:a", "2", str(out)], input=pcm32, check=True)
             used_stems = True
 
     if not used_stems:
@@ -234,13 +279,27 @@ def ingest_kabarma_set(jid, stem, files, dest, data, ses, results):
         master = work / f"{stem}_master.mp3"
         if not to_mp3(master_src, master):
             return [], f"cevrilemedi: {master_src.name}"
-        # Dongu dikisini ve tepeyi tam parcada onar, sonra 3 tamamlayici katmana bol.
-        v0 = []
-        r0, _ = qc.check_file(master, data, v0)
+        # Once bas/son olu sessizligi kirp, sonra dongu dikisini onar, sonra 3 tamamlayici katmana bol.
+        r0, _ = qc.check_file(master, data, [])
+        lead0, tail0, dur0 = r0.get("lead_silence_s") or 0.0, r0.get("tail_silence_s") or 0.0, r0.get("duration_s") or 0.0
+        if dur0 > 60.0 and (lead0 > 0.05 or tail0 > 0.15):
+            s0 = max(0.0, lead0 - 0.01) if lead0 > 0.05 else 0.0
+            e0 = dur0 - max(0.0, tail0 - 0.02) if tail0 > 0.15 else dur0
+            if e0 - s0 >= 60.0:
+                tr = work / f"{stem}_trim.mp3"
+                res = qc.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(master),
+                              "-af", f"atrim=start={s0:.3f}:end={e0:.3f},asetpts=PTS-STARTPTS", "-c:a", "libmp3lame", "-q:a", "2", str(tr)])
+                if res.returncode == 0 and tr.exists() and tr.stat().st_size > 0:
+                    master = tr
+                    r0, _ = qc.check_file(master, data, [])
         if qc.seam_failed(r0):
-            xf = work / f"{stem}_xf.mp3"
-            if qc.loop_xfade(master, xf):
-                master = xf
+            for xf_s in (0.5, 0.35, 0.75, 0.25):
+                xf = work / f"{stem}_xf.mp3"
+                if qc.loop_xfade(master, xf, xfade_s=xf_s):
+                    rx, _ = qc.check_file(xf, data, [])
+                    if not qc.seam_failed(rx) or xf_s == 0.25:
+                        master = xf
+                        break
         split_complementary_layers(master, outs)
 
     # Gercek tempoyu olc ve ses.json kabarmaSets'e yaz ki MusicDirector vurus hizasini tam tutsun.
