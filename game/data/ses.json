@@ -8580,6 +8580,44 @@
     "placeholder": true
    }
   ],
+  "radio": [
+   {
+    "file": "res://assets/audio/music/radyo_1.mp3",
+    "volumeDb": -8.0,
+    "loop": true,
+    "placeholder": true
+   },
+   {
+    "file": "res://assets/audio/music/radyo_2.mp3",
+    "volumeDb": -8.0,
+    "loop": true,
+    "placeholder": true
+   },
+   {
+    "file": "res://assets/audio/music/radyo_3.mp3",
+    "volumeDb": -8.0,
+    "loop": true,
+    "placeholder": true
+   },
+   {
+    "file": "res://assets/audio/music/radyo_4.mp3",
+    "volumeDb": -8.0,
+    "loop": true,
+    "placeholder": true
+   },
+   {
+    "file": "res://assets/audio/music/radyo_5.mp3",
+    "volumeDb": -8.0,
+    "loop": true,
+    "placeholder": true
+   },
+   {
+    "file": "res://assets/audio/music/radyo_6.mp3",
+    "volumeDb": -8.0,
+    "loop": true,
+    "placeholder": true
+   }
+  ],
   "base": {
    "file": "res://assets/audio/music/us_temasi.mp3",
    "volumeDb": -8.0,

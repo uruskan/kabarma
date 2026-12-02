@@ -98,6 +98,53 @@ public static class AudioMix
     /// <summary>Suna seslendirme dili (SANAT-SES §10.3: TR ve EN; diger 8 dilde EN ses + yerellestirilmis altyazi).</summary>
     public static string VoiceLang(string? uiLang, string fallback = "tr") =>
         string.IsNullOrEmpty(uiLang) ? fallback : string.Equals(uiLang, "tr", StringComparison.OrdinalIgnoreCase) ? "tr" : "en";
+
+    /// <summary>
+    /// Hava ve afet ortam dongusu (hava_*): Oyuk icindeyken sessiz (null); Ata hava evreleri (Buz Tosunu tipi,
+    /// Ciyan Pasa kum firtinasi, Boynuzlu Dede sisi) once gelir; yoksa biyomun dogal hava katmani.
+    /// </summary>
+    public static string? WeatherAmbienceFor(string? biome, bool insideOyuk, string? activeAtaId, int ataPhase)
+    {
+        if (insideOyuk) return null;
+        if (activeAtaId == "buz_tosunu" && ataPhase >= 1) return "hava_tipi";
+        if (activeAtaId == "ciyan_pasa" && ataPhase >= 1) return "hava_kum_firtinasi";
+        if (activeAtaId == "boynuzlu_dede" && ataPhase >= 0) return "hava_sis";
+        return biome switch
+        {
+            "sis_korusu" => "hava_sis",
+            "kizil_kanyon" => "hava_ruzgarli",
+            "ayaz_yaylasi" => "hava_kar",
+            "gobek" => "hava_maya_yagmuru",
+            _ => null,
+        };
+    }
+
+    /// <summary>
+    /// Birincil ortam dongusu: Oyuk icindeyken "oyuk_ortam", gol kiyisinda "ortam_gol_kiyisi",
+    /// yoksa biyomun gunduz/gece ortami ("ortam_{biyom}_{gunduz|gece}"), yoksa fallbackDay.
+    /// </summary>
+    public static string PrimaryAmbienceFor(string? biome, bool isNight, bool insideOyuk, bool nearLake, Func<string, bool> playable, string fallbackDay)
+    {
+        if (insideOyuk && playable("oyuk_ortam")) return "oyuk_ortam";
+        if (!insideOyuk && nearLake && playable("ortam_gol_kiyisi")) return "ortam_gol_kiyisi";
+        if (!string.IsNullOrEmpty(biome))
+        {
+            string bioId = $"ortam_{biome}_{(isNight ? "gece" : "gunduz")}";
+            if (playable(bioId)) return bioId;
+        }
+        return fallbackDay;
+    }
+
+    /// <summary>Arac motor dongusu: hiz orani 0..1 icin surus/rolanti secimi, perde ve duzey ayari.</summary>
+    public static (string? SoundId, float Pitch, float DbOffset) VehicleEngine(string vehicleId, float speedRatio, Func<string, bool> playable)
+    {
+        float r = Math.Clamp(speedRatio, 0f, 1.5f);
+        string drive = $"{vehicleId}_surus", idle = $"{vehicleId}_rolanti";
+        if (r > 0.15f && playable(drive)) return (drive, 0.85f + r * 0.45f, MathF.Min(2f, r * 2f));
+        if (playable(idle)) return (idle, 0.92f + r * 0.38f, r * 1.5f);
+        if (playable(drive)) return (drive, 0.80f + r * 0.45f, -3f + r * 3f);
+        return (null, 1f, 0f);
+    }
 }
 
 /// <summary>

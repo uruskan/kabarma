@@ -18,16 +18,18 @@ namespace Kabarma.Game;
 /// </summary>
 public partial class MusicDirector
 {
-    string _fightKey, _fightPlaying, _ambKey, _lastDayFile;
-    Func<string> _dayKey, _fightOverride;
-    Func<bool> _inBase;
+    string _fightKey, _fightPlaying, _ambKey, _lastDayFile, _ambWeatherId;
+    Func<string> _dayKey, _fightOverride, _weatherKey;
+    Func<bool> _inBase, _insideOyuk, _nearLake;
     bool _dawnPending;
-    AudioStreamPlayer _fight, _sting;
+    AudioStreamPlayer _fight, _sting, _ambWeather, _ambNightExtra;
 
     MusicStatesDef M2 => _a.Music2;
 
-    /// <summary>Sinama: su an etkin dovus muzigi anahtari ("special:holding_baskin" gibi) ya da null.</summary>
+    /// <summary>Sinama: su an etkin dovus muzigi ve ortam kimlikleri.</summary>
     public string ActiveFightKey => _fightPlaying;
+    public string ActiveAmbienceId => _ambDayId;
+    public string ActiveWeatherId => _ambWeatherId;
 
     /// <summary>Sinama: harici dovus muzigi kaynagi (Director olmadan State.Fight sinamak icin).</summary>
     public void SetFightSource(Func<string> source) => _fightOverride = source;
@@ -152,23 +154,65 @@ public partial class MusicDirector
         _sting.Play();
     }
 
-    /// <summary>Gunduz ortami biyoma gore: "ortam_{biyom}_{gunduz|gece}" calinabiliyorsa o, yoksa audio.json ambience.day.</summary>
+    /// <summary>Ortam donguleri: Oyuk icinde oyuk_ortam, gol kiyisinda ortam_gol_kiyisi, biyom gunduz/gece ve hava katmani (hava_*).</summary>
     void TickAmbience()
     {
-        if (Current != State.Day || _dayKey == null) return;
-        var key = _dayKey();
-        if (key == null || key == _ambKey) return;
-        _ambKey = key;
-        int i = key.IndexOf(':');
-        string id = $"ortam_{key[(i + 1)..]}_{key[..i]}";
-        string want = Sfx.Playable(id) ? id : _a.Ambience.Day;
-        if (want == _ambDayId) return;
-        var old = _ambDay;
-        _ambDayId = want;
-        _ambDay = Sfx.LoopPlayer(want, this);
-        if (old != null && old.Playing) Fade(old, Silent, _a.Ambience.FadeSeconds, stop: true);
-        if (old != null) GetTree().CreateTimer(_a.Ambience.FadeSeconds + 0.2f, true, false, true).Timeout += () => { if (IsInstanceValid(old)) old.QueueFree(); };
-        Ambient(_ambDay, true, _a.Ambience.FadeSeconds);
+        bool oyuk = _insideOyuk?.Invoke() ?? false;
+        if ((Current == State.Day || oyuk) && _dayKey != null)
+        {
+            var key = _dayKey();
+            bool lake = _nearLake?.Invoke() ?? false;
+            string comp = $"{key}|{oyuk}|{lake}";
+            if (key != null && comp != _ambKey)
+            {
+                _ambKey = comp;
+                int i = key.IndexOf(':');
+                string biome = i >= 0 ? key[(i + 1)..] : "";
+                bool night = i >= 0 && key[..i] == "gece";
+                string want = AudioMix.PrimaryAmbienceFor(biome, night, oyuk, lake, Sfx.Playable, _a.Ambience.Day);
+                if (want != _ambDayId)
+                {
+                    var old = _ambDay;
+                    _ambDayId = want;
+                    _ambDay = Sfx.LoopPlayer(want, this);
+                    if (old != null && old.Playing) Fade(old, Silent, _a.Ambience.FadeSeconds, stop: true);
+                    if (old != null) GetTree().CreateTimer(_a.Ambience.FadeSeconds + 0.2f, true, false, true).Timeout += () => { if (IsInstanceValid(old)) old.QueueFree(); };
+                    Ambient(_ambDay, true, _a.Ambience.FadeSeconds);
+                }
+            }
+        }
+        // Hava ve Ata afet ortam katmani (hava_sis, hava_kar, hava_tipi, hava_kum_firtinasi, hava_ruzgarli, hava_maya_yagmuru)
+        if (_weatherKey != null)
+        {
+            string wantW = _weatherKey();
+            if (wantW != null && !Sfx.Playable(wantW)) wantW = null;
+            if (wantW != _ambWeatherId)
+            {
+                var oldW = _ambWeather;
+                _ambWeatherId = wantW;
+                if (oldW != null && oldW.Playing) Fade(oldW, Silent, _a.Ambience.FadeSeconds, stop: true);
+                if (oldW != null) GetTree().CreateTimer(_a.Ambience.FadeSeconds + 0.2f, true, false, true).Timeout += () => { if (IsInstanceValid(oldW)) oldW.QueueFree(); };
+                _ambWeather = wantW != null ? Sfx.LoopPlayer(wantW, this) : null;
+                if (_ambWeather != null) Ambient(_ambWeather, true, _a.Ambience.FadeSeconds);
+            }
+        }
+    }
+
+    /// <summary>Kabarma gecesi ek ortam katmani ("gece_ortam" dosyasi geldiyse gokyuzu_dalga ile birlikte).</summary>
+    void SyncNightExtraAmbience(bool on, float fade)
+    {
+        if (on && Sfx.Playable("gece_ortam"))
+        {
+            _ambNightExtra ??= Sfx.LoopPlayer("gece_ortam", this);
+            var def = Sfx.Find("gece_ortam");
+            if (_ambNightExtra.Stream != null)
+            {
+                if (!_ambNightExtra.Playing) { _ambNightExtra.VolumeDb = Silent; _ambNightExtra.Play(); }
+                Fade(_ambNightExtra, def?.VolumeDb ?? -12f, fade);
+            }
+        }
+        else if (_ambNightExtra != null && _ambNightExtra.Playing)
+            Fade(_ambNightExtra, Silent, fade, stop: true);
     }
 
     string _ambDayId;
